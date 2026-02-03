@@ -14,7 +14,7 @@ BASE_API_URL = os.getenv("BASE_API_URL")
 def update_shiur_api_status(audio_id, state):
     """Update ShiurAPI status"""
     try:
-        api = ShiurAPI(base_url=BASE_API_URL)
+        api = ShiurAPI()
         api.update_shiur(audio_id, state)
     except requests.RequestException as e:
         error_details = str(e)
@@ -33,7 +33,7 @@ def update_shiur_api_status(audio_id, state):
 def complete_shiur_with_transcription(audio_id, transcription_data):
     """Send transcription to complete_shiur API"""
     try:
-        api = ShiurAPI(base_url=BASE_API_URL)
+        api = ShiurAPI()
         # Extract all text segments and concatenate into a single string
         full_text = combine_text_segments(transcription_data)
         logger.info(f"{audio_id}: Sending text payload to complete API (length: {len(full_text)} chars)")
