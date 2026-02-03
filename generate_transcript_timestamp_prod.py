@@ -25,7 +25,8 @@ logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
 INPUT_DIR = "inbox"
 OUTPUT_DIR = "transcriptions"
-WHISPER_MODEL = 'openai/whisper-small'
+# WHISPER_MODEL = 'openai/whisper-small'
+WHISPER_MODEL = 'openai/whisper-large-v3-turbo'
 WHISPER_FINETUNED_MODEL_PATH = './whisper-large-turbo-finetuned'
 
 # Initialize the transcription engine globally
