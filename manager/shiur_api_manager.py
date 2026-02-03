@@ -4,7 +4,6 @@ import requests
 from typing import Dict, List, Optional, Union
 from enum import Enum
 import dotenv
-import os
 dotenv.load_dotenv()
 
 
@@ -21,7 +20,7 @@ class TranscriptionState(Enum):
 class ShiurAPI:
     """Class for handling shiur transcription API operations"""
     
-    def __init__(self, base_url: str = "https://transcription.yutorah.org"):
+    def __init__(self, base_url: str):
         """
         Initialize the ShiurAPI class
         
