@@ -9,8 +9,6 @@ dotenv.load_dotenv()
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
-BASE_API_URL = os.getenv("BASE_API_URL")
-
 def update_shiur_api_status(audio_id, state):
     """Update ShiurAPI status"""
     try:

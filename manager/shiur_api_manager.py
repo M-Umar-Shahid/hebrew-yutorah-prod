@@ -1,10 +1,8 @@
-import os
 import json
 import requests
 from typing import Dict, List, Optional, Union
 from enum import Enum
-import dotenv
-dotenv.load_dotenv()
+from core.config import settings
 
 
 class TranscriptionState(Enum):
@@ -28,7 +26,7 @@ class ShiurAPI:
             base_url (str): Base URL for the API
         """
         self.base_url = base_url.rstrip('/')
-        self.auth_token = os.getenv("X_AUTH_TOKEN")
+        self.auth_token = settings.X_AUTH_TOKEN
         
         if not self.auth_token:
             raise ValueError("X_AUTH_TOKEN environment variable is required")

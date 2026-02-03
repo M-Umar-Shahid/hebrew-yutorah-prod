@@ -5,11 +5,12 @@ import threading
 from utils.logger import get_logger
 from utils.audio_processing import load_audio, chunk_audio
 from utils.text_processing import get_formatted_timestamp
+from core.config import settings
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
 class TranscriptionEngine:
-    def __init__(self, model_name='openai/whisper-large-v3-turbo', finetuned_path='./whisper-large-turbo-finetuned'):
+    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.gpu_lock = threading.Lock()
         

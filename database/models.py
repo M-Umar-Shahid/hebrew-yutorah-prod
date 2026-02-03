@@ -5,9 +5,7 @@ from sqlalchemy import Column, BigInteger, String, Text, DateTime, Index, create
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from datetime import datetime
-import dotenv
-import os
-dotenv.load_dotenv()
+from core.config import settings
 
 Base = declarative_base()
 
@@ -65,12 +63,8 @@ class AudioProcessingJob(Base):
 
 
 def get_engine():
-    """Create database engine from DATABASE_URL environment variable"""
-    database_url = os.getenv("DATABASE_URL")
-    if not database_url:
-        raise ValueError("DATABASE_URL environment variable is not set")
-    
-    return create_engine(database_url)
+    """Create database engine from settings"""
+    return create_engine(settings.DATABASE_URL)
 
 
 def get_session():
@@ -78,4 +72,3 @@ def get_session():
     engine = get_engine()
     Session = sessionmaker(bind=engine)
     return Session()
-

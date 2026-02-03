@@ -20,22 +20,14 @@ from services.api_service import (
     complete_shiur_with_transcription
 )
 from services.transcription_service import TranscriptionEngine
+from core.config import settings
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
-
-INPUT_DIR = "inbox"
-OUTPUT_DIR = "transcriptions"
-# WHISPER_MODEL = 'openai/whisper-small'
-WHISPER_MODEL = 'openai/whisper-large-v3-turbo'
-WHISPER_FINETUNED_MODEL_PATH = './whisper-large-turbo-finetuned'
 
 # Initialize the transcription engine globally
 # It will load the model once when the script starts
 try:
-    engine = TranscriptionEngine(
-        model_name=WHISPER_MODEL, 
-        finetuned_path=WHISPER_FINETUNED_MODEL_PATH
-    )
+    engine = TranscriptionEngine()
 except Exception as e:
     logger.error(f"Failed to initialize Transcription Engine: {e}")
     raise
@@ -53,7 +45,7 @@ def process_single_job(job_data):
         # Download audio file
         try:
             logger.info(f"{audio_id}: Downloading audio from {file_url}")
-            audio_path = download_audio_file(file_url, audio_id, INPUT_DIR)
+            audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
             logger.info(f"{audio_id}: Audio downloaded successfully")
             # Update DB and ShiurAPI status to downloaded
             if job_id is not None:
@@ -82,8 +74,8 @@ def process_single_job(job_data):
             
             # Save transcription
             logger.info(f"{audio_id}: Saving transcription to file")
-            output_file = os.path.join(OUTPUT_DIR, f"{audio_id}_finetuned.json")
-            os.makedirs(OUTPUT_DIR, exist_ok=True)
+            output_file = os.path.join(settings.OUTPUT_DIR, f"{audio_id}_finetuned.json")
+            os.makedirs(settings.OUTPUT_DIR, exist_ok=True)
             with open(output_file, "w", encoding="utf-8") as f:
                 json.dump(transcriptions, f, ensure_ascii=False, indent=2)
             logger.info(f"{audio_id}: Transcription saved to {output_file}")
@@ -132,8 +124,6 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
     
     db_jobs = get_incomplete_jobs()
     logger.info(f"Found {len(db_jobs)} incomplete jobs in database")
-    
-    # Uncommenting this as code depends on api_jobs
     api_jobs = fetch_and_sync_shiurim_from_api(count=shiur_api_count)
     logger.info(f"Found {len(api_jobs)} incomplete jobs in API")
     
@@ -222,22 +212,21 @@ if __name__ == "__main__":
     
     MAX_WORKERS = args.max_workers
     SHIUR_API_COUNT = args.shiur_api_count
-    CHECK_INTERVAL = 30
     
-    logger.info(f"Starting service: {MAX_WORKERS} workers, check every {CHECK_INTERVAL}s")
+    logger.info(f"Starting service: {MAX_WORKERS} workers, check every {settings.CHECK_INTERVAL_SECONDS}s")
     
     try:
         while True:
             try:
                 jobs_processed = process_jobs_queue(
-                    INPUT_DIR, 
-                    OUTPUT_DIR, 
+                    settings.INPUT_DIR, 
+                    settings.OUTPUT_DIR, 
                     max_workers=MAX_WORKERS,
                     shiur_api_count=SHIUR_API_COUNT
                 )
                 
                 if jobs_processed == 0:
-                    time.sleep(CHECK_INTERVAL)
+                    time.sleep(settings.CHECK_INTERVAL_SECONDS)
                 else:
                     time.sleep(5)
                     
@@ -246,8 +235,8 @@ if __name__ == "__main__":
                 break
             except Exception as e:
                 logger.error(f"Error: {e}")
-                time.sleep(CHECK_INTERVAL)
+                time.sleep(settings.CHECK_INTERVAL_SECONDS)
                 
     except Exception as e:
         logger.error(f"Fatal error: {e}")
-        raise
+        time.sleep(settings.CHECK_INTERVAL_SECONDS)

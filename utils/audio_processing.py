@@ -5,10 +5,11 @@ import torchaudio
 from torchaudio.transforms import Resample
 from urllib.parse import urlparse
 from utils.logger import get_logger
+from core.config import settings
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
-def load_audio(path, target_sr=16000):
+def load_audio(path, target_sr=settings.TARGET_SAMPLE_RATE):
     speech_array, sr = torchaudio.load(path)
     if speech_array.shape[0] > 1:
         speech_array = speech_array.mean(dim=0, keepdim=True)
@@ -17,7 +18,7 @@ def load_audio(path, target_sr=16000):
         speech_array = resampler(speech_array)
     return speech_array.squeeze(0), target_sr
 
-def chunk_audio(audio_tensor, chunk_size=30*16000):  # 30 seconds
+def chunk_audio(audio_tensor, chunk_size=settings.CHUNK_DURATION_SECONDS * settings.TARGET_SAMPLE_RATE):
     chunks = []
     for i in range(0, len(audio_tensor), chunk_size):
         chunks.append(audio_tensor[i:i+chunk_size])
