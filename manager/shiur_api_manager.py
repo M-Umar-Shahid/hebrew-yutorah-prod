@@ -1,0 +1,122 @@
+import os
+import json
+import requests
+from typing import Dict, List, Optional, Union
+from enum import Enum
+import dotenv
+import os
+dotenv.load_dotenv()
+
+
+class TranscriptionState(Enum):
+    """Enum for transcription states"""
+    UNPROCESSED = 0
+    FILE_DOWNLOADED = 1
+    FILE_NOT_FOUND = 2
+    PROCESSING_STARTED = 3
+    PROCESSING_COMPLETED = 4
+    PROCESSING_ERROR = 5
+
+
+class ShiurAPI:
+    """Class for handling shiur transcription API operations"""
+    
+    def __init__(self, base_url: str = "https://transcription.yutorah.org"):
+        """
+        Initialize the ShiurAPI class
+        
+        Args:
+            base_url (str): Base URL for the API
+        """
+        self.base_url = base_url.rstrip('/')
+        self.auth_token = os.getenv("X_AUTH_TOKEN")
+        
+        if not self.auth_token:
+            raise ValueError("X_AUTH_TOKEN environment variable is required")
+        
+        self.headers = {
+            'X-Auth-Token': self.auth_token,
+            'Content-Type': 'application/json'
+        }
+    
+    def get_pending_shiur(self, count: int = 1) -> List[Dict]:
+        """
+        Get pending shiur transcriptions
+        
+        Args:
+            count (int): Number of pending transcriptions to retrieve
+            
+        Returns:
+            List[Dict]: List of pending shiur objects
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/pending-transcriptions"
+        params = {'count': count}
+        
+        try:
+            response = requests.get(url, headers=self.headers, params=params)
+            response.raise_for_status()
+            response = response.json()
+            return response
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
+
+    def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
+        """
+        Update the status of a shiur transcription
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to update
+            new_state (TranscriptionState): The new state to set
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-progress/{shiur_id}"
+        params = {'newState': f"{new_state.value}"}
+        
+        try:
+            response = requests.patch(url, headers=self.headers, params=params)
+            response.raise_for_status()
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, 'response') and e.response is not None:
+                error_msg = f"Status: {e.response.status_code}, Response: {e.response.text[:500]}, Error: {str(e)}"
+            raise requests.RequestException(f"Failed to update shiur status: {error_msg}")
+    
+    def complete_shiur(self, shiur_id, data) -> Dict:
+        """
+        Mark a shiur transcription as complete
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to mark as complete
+            data (Union[str, Dict, List]): JSON string or dict/list containing transcription data
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-complete/{shiur_id}"
+        
+        try:
+            # API expects body as a JSON-encoded string (like Postman raw JSON)
+            # Even if data is already a string, we need to JSON-encode it (wrap in quotes)
+            if isinstance(data, str):
+                # JSON-encode the string (wraps it in quotes like Postman does)
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            else:
+                # Convert dict/list to JSON string
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to complete shiur: {str(e)}")
