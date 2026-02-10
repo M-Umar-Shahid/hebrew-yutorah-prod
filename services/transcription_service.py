@@ -11,7 +11,13 @@ logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
 class TranscriptionEngine:
     def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        cuda_available = torch.cuda.is_available()
+        self.device = "cuda" if cuda_available else "cpu"
+        if self.device != "cuda":
+            msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
+            print(msg)
+            logger.error(msg)
+            raise RuntimeError(msg)
         self.gpu_lock = threading.Lock()
         
         logger.info(f"Loading model on {self.device}...")
@@ -42,7 +48,10 @@ class TranscriptionEngine:
         transcriptions = []
         current_start_sample = 0
     
+        total_chunks = len(chunks)
         for i, chunk in enumerate(chunks):
+            pct = int((i + 1) / total_chunks * 100) if total_chunks else 0
+            logger.info(f"Progress: chunk {i + 1}/{total_chunks} ({pct}%)")
             chunk_start_time = current_start_sample / sr
             inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
             input_features = inputs.input_features.to(self.device)
@@ -58,5 +67,6 @@ class TranscriptionEngine:
                     'timestamp': get_formatted_timestamp(chunk_start_time, segment['timestamp']) 
                 })
             current_start_sample += len(chunk)
+            logger.info(f"Chunk {i + 1}/{total_chunks} done — {len(output['offsets'])} segments, total so far: {len(transcriptions)}")
         logger.info(f"Transcription completed: {len(transcriptions)} segments generated")
         return transcriptions

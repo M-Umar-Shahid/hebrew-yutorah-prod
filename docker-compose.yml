@@ -1,0 +1,9 @@
+services:
+  generate_transcriptions:
+    build: .
+    environment:
+      MAX_WORKERS: 1
+      SHIUR_API_COUNT: 2
+      DATABASE_URL: database_url
+      X_AUTH_TOKEN: auth_token
+    command: sh -c "python generate_transcriptions.py --max-workers $$MAX_WORKERS --shiur-api-count $$SHIUR_API_COUNT"
