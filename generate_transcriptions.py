@@ -17,7 +17,7 @@ from services.db_service import (
 )
 from services.api_service import (
     update_shiur_api_status, 
-    complete_shiur_with_transcription
+    complete_shiur_with_transcription_json
 )
 from services.transcription_service import TranscriptionEngine
 from core.config import settings
@@ -82,7 +82,7 @@ def process_single_job(job_data):
             
             # Send transcription to complete_shiur API
             logger.info(f"{audio_id}: Sending transcription to complete_shiur API")
-            complete_shiur_with_transcription(audio_id, transcriptions)
+            complete_shiur_with_transcription_json(audio_id, transcriptions)
             logger.info(f"{audio_id}: Transcription sent to API successfully")
             
             # Update status to completed

@@ -29,7 +29,7 @@ def update_shiur_api_status(audio_id, state):
         logger.error(traceback.format_exc())
 
 def complete_shiur_with_transcription(audio_id, transcription_data):
-    """Send transcription to complete_shiur API"""
+    """Send transcription to complete_shiur API (plain text body)"""
     try:
         api = ShiurAPI()
         # Extract all text segments and concatenate into a single string
@@ -48,4 +48,25 @@ def complete_shiur_with_transcription(audio_id, transcription_data):
         logger.error(f"Error completing shiur for {audio_id}: {error_details}")
     except Exception as e:
         logger.error(f"Error completing shiur for {audio_id}: {str(e)}")
+        logger.error(traceback.format_exc())
+
+def complete_shiur_with_transcription_json(audio_id, transcription_data):
+    """Send transcription to complete_json_shiur API (JSON array of {text, timestamp})"""
+    try:
+        api = ShiurAPI()
+        segments = [{"text": s.get("text", ""), "timestamp": s.get("timestamp", "")} for s in transcription_data]
+        logger.info(f"{audio_id}: Sending JSON payload to transcription-complete-json ({len(segments)} segments)")
+        api.complete_json_shiur(audio_id, segments)
+    except requests.RequestException as e:
+        error_details = str(e)
+        if hasattr(e, 'response') and e.response is not None:
+            try:
+                status_code = e.response.status_code
+                response_text = e.response.text[:500] if e.response.text else "No response body"
+                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
+            except Exception as parse_error:
+                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
+        logger.error(f"Error completing shiur (JSON) for {audio_id}: {error_details}")
+    except Exception as e:
+        logger.error(f"Error completing shiur (JSON) for {audio_id}: {str(e)}")
         logger.error(traceback.format_exc())

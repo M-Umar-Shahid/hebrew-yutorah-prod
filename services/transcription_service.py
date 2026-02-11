@@ -13,9 +13,21 @@ class TranscriptionEngine:
     def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
         cuda_available = torch.cuda.is_available()
         self.device = "cuda" if cuda_available else "cpu"
+        logger.info(f"cuda available: {cuda_available}")
+        logger.info(f"Using device: {self.device}")
+        logger.info(f"************************************************")
+        print("Torch version:", torch.__version__)
+        print("CUDA available:", torch.cuda.is_available())
+        print("CUDA version (torch):", torch.version.cuda)
+        print("GPU count:", torch.cuda.device_count())
+
+        if torch.cuda.is_available():
+            print("GPU name:", torch.cuda.get_device_name(0))
+
+        logger.info(f"************************************************")
+        
         if self.device != "cuda":
             msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
-            print(msg)
             logger.error(msg)
             raise RuntimeError(msg)
         self.gpu_lock = threading.Lock()
