@@ -207,7 +207,7 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Audio transcription service')
     parser.add_argument('--max-workers', type=int, default=1, help='Number of parallel workers')
-    parser.add_argument('--shiur-api-count', type=int, default=2, help='Number of pending shiurim to fetch from API')
+    parser.add_argument('--shiur-api-count', type=int, default=1, help='Number of pending shiurim to fetch from API')
     args = parser.parse_args()
     
     MAX_WORKERS = args.max_workers
