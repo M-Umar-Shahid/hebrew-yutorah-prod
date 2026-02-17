@@ -1,0 +1,843 @@
+import argparse
+import time
+import json
+import os
+from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from queue import Queue
+import json
+import requests
+from typing import Dict, List, Union
+from enum import Enum
+import requests
+import traceback
+import os
+from pydantic_settings import BaseSettings
+import logging
+from pathlib import Path
+import torchaudio
+from torchaudio.transforms import Resample
+from urllib.parse import urlparse
+from transformers import WhisperFeatureExtractor, WhisperTokenizer, WhisperForConditionalGeneration
+import torch
+from types import SimpleNamespace
+import threading
+
+def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> logging.Logger:
+    Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+        formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+
+        file_handler = logging.FileHandler(log_file)
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+
+        stream_handler = logging.StreamHandler()
+        stream_handler.setFormatter(formatter)
+        logger.addHandler(stream_handler)
+    return logger
+
+
+logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
+
+
+class Settings(BaseSettings):
+    APP_NAME: str = "Yutorah Transcription Service"
+    APP_DESCRIPTION: str = "Audio transcription service using Whisper"
+
+    # Database Configuration
+    DATABASE_URL: str
+
+    # API Configuration
+    X_AUTH_TOKEN: str
+    BASE_API_URL: str = "https://transcription.yutorah.org"
+
+    # Whisper Model Configuration
+    WHISPER_MODEL: str = 'openai/whisper-large-v3-turbo'
+    WHISPER_FINETUNED_MODEL_PATH: str = './whisper-large-turbo-finetuned'
+
+    # Audio Processing
+    INPUT_DIR: str = "inbox"
+    OUTPUT_DIR: str = "transcriptions"
+    TARGET_SAMPLE_RATE: int = 16000
+    CHUNK_DURATION_SECONDS: int = 30
+    
+    # Service Configuration
+    CHECK_INTERVAL_SECONDS: int = 30
+    # Save transcription to a local JSON file (default: no)
+    SAVE_TRANSCRIPTION_JSON: bool = False
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
+
+
+
+class TranscriptionEngine:
+    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
+        cuda_available = torch.cuda.is_available()
+        self.device = "cuda" if cuda_available else "cpu"
+
+        if torch.cuda.is_available():
+            print("GPU name:", torch.cuda.get_device_name(0))
+        
+        if self.device != "cuda":
+            msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
+            logger.error(msg)
+            raise RuntimeError(msg)
+        self.gpu_lock = threading.Lock()
+        
+        logger.info(f"Loading model on {self.device}...")
+        
+        self.feature_extractor = WhisperFeatureExtractor.from_pretrained(model_name, force_download=True)
+        self.tokenizer = WhisperTokenizer.from_pretrained(model_name, task="transcribe")
+        self.processor = SimpleNamespace(feature_extractor=self.feature_extractor, tokenizer=self.tokenizer)
+        
+        checkpoint_path = f"{finetuned_path}/checkpoint-1000"
+        try:
+            self.model = WhisperForConditionalGeneration.from_pretrained(checkpoint_path)
+            logger.info(f"Loaded finetuned model from {checkpoint_path}")
+        except Exception as e:
+            logger.warning(f"Could not load finetuned model from {checkpoint_path}, falling back to base model: {e}")
+            self.model = WhisperForConditionalGeneration.from_pretrained(model_name)
+        
+        self.model.config.forced_decoder_ids = None
+        self.model.generation_config.forced_decoder_ids = None
+        self.model.eval()
+        self.model.to(self.device)
+        logger.info("Model loaded successfully")
+
+    def transcribe_audio_in_chunks(self, audio_path):
+        waveform, sr = load_audio(audio_path)
+        num_samples = waveform.numel() if waveform.dim() >= 1 else len(waveform)
+        duration_seconds = float(num_samples) / sr
+        chunks = chunk_audio(waveform)
+        transcriptions = []
+        current_start_sample = 0
+    
+        total_chunks = len(chunks)
+        try:
+            for i, chunk in enumerate(chunks):
+                pct = int((i + 1) / total_chunks * 100) if total_chunks else 0
+                chunk_start_time = current_start_sample / sr
+                inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
+                input_features = inputs.input_features.to(self.device)
+
+                # ✅ Ensure correct tensor dimensions for generation
+                if input_features.dim() == 2:
+                    input_features = input_features.unsqueeze(0)
+                elif input_features.dim() > 3:
+                    input_features = input_features.squeeze()
+                
+                with self.gpu_lock:
+                    with torch.no_grad():
+                        predicted_ids = self.model.generate(input_features, return_timestamps=True)
+
+                # Prefer real segment offsets: call tokenizer._compute_offsets directly on the sequence
+                # (works on newer transformers where batch_decode may return empty offsets)
+                seq = (predicted_ids[0] if predicted_ids.dim() == 2 else predicted_ids).cpu()
+                offsets = []
+                if hasattr(self.processor.tokenizer, "_compute_offsets"):
+                    try:
+                        offsets = self.processor.tokenizer._compute_offsets(seq, time_precision=0.02)
+                    except Exception as e:
+                        logger.debug(f"_compute_offsets failed: {e}")
+                if not offsets:
+
+                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=False, output_offsets=True)
+                    output = decoded[0] if isinstance(decoded, list) else decoded
+                    offsets = output.get("offsets", []) if isinstance(output, dict) else []
+
+                if offsets:
+                    for segment in offsets:
+                        transcriptions.append({
+                            "text": segment.get("text", ""),
+                            "timestamp": get_formatted_timestamp(chunk_start_time, segment.get("timestamp", (0.0, 0.0))),
+                        })
+                else:
+                    # True fallback only when no timestamp segments at all
+                    print("offsets are empty, using fallback")
+                    chunk_duration_sec = len(chunk) / sr
+                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)
+                    text = decoded[0] if isinstance(decoded, list) else (decoded.get("text", "") if isinstance(decoded, dict) else "")
+                    if isinstance(text, list):
+                        text = (text[0] if text else "") or ""
+                    text = (text or "").strip()
+                    transcriptions.append({
+                        "text": text,
+                        "timestamp": get_formatted_timestamp(chunk_start_time, (0.0, chunk_duration_sec)),
+                    })
+                
+                current_start_sample += len(chunk)
+        except Exception as e:
+            logger.error(f"Error transcribing audio: {e}")
+        return transcriptions, duration_seconds
+
+
+def combine_text_segments(transcription_data):
+    """Extract all text segments and combine into a single string"""
+    text_segments = [segment.get('text', '') for segment in transcription_data]
+    full_text = ' '.join(text_segments)
+    return full_text
+
+def get_formatted_timestamp(chunk_start_time, timestamp):
+    def format_time_hhmmssms(seconds: float):
+        total_ms = int(round(seconds * 1000))
+        hours, remainder = divmod(total_ms, 3600000)
+        minutes, remainder = divmod(remainder, 60000)
+        secs, millis = divmod(remainder, 1000)
+        return f"{hours}:{minutes:02}:{secs}:{millis}"
+
+    start_offset, end_offset = timestamp
+    start = format_time_hhmmssms(chunk_start_time + start_offset)
+    end = format_time_hhmmssms(chunk_start_time + end_offset)
+    return f'{start} , {end}'
+
+def update_shiur_api_status(audio_id, state):
+    """Update ShiurAPI status"""
+    try:
+        api = ShiurAPI()
+        api.update_shiur(audio_id, state)
+    except requests.RequestException as e:
+        error_details = str(e)
+        if hasattr(e, 'response') and e.response is not None:
+            try:
+                status_code = e.response.status_code
+                response_text = e.response.text[:500] if e.response.text else "No response body"
+                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
+            except Exception as parse_error:
+                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
+        logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {error_details}")
+    except Exception as e:
+        logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {str(e)}")
+        logger.error(traceback.format_exc())
+
+def complete_shiur_with_transcription(audio_id, transcription_data):
+    """Send transcription to complete_shiur API (plain text body)"""
+    try:
+        api = ShiurAPI()
+        # Extract all text segments and concatenate into a single string
+        full_text = combine_text_segments(transcription_data)
+        logger.info(f"{audio_id}: Sending text payload to complete API (length: {len(full_text)} chars)")
+        api.complete_shiur(audio_id, full_text)
+    except requests.RequestException as e:
+        error_details = str(e)
+        if hasattr(e, 'response') and e.response is not None:
+            try:
+                status_code = e.response.status_code
+                response_text = e.response.text[:500] if e.response.text else "No response body"
+                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
+            except Exception as parse_error:
+                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
+        logger.error(f"Error completing shiur for {audio_id}: {error_details}")
+    except Exception as e:
+        logger.error(f"Error completing shiur for {audio_id}: {str(e)}")
+        logger.error(traceback.format_exc())
+
+def complete_shiur_with_transcription_json(audio_id, transcription_data):
+    """Send transcription to complete_json_shiur API (JSON array of {text, timestamp})"""
+    try:
+        api = ShiurAPI()
+        segments = [{"text": s.get("text", ""), "timestamp": s.get("timestamp", "")} for s in transcription_data]
+        api.complete_json_shiur(audio_id, segments)
+    except requests.RequestException as e:
+        error_details = str(e)
+        if hasattr(e, 'response') and e.response is not None:
+            try:
+                status_code = e.response.status_code
+                response_text = e.response.text[:500] if e.response.text else "No response body"
+                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
+            except Exception as parse_error:
+                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
+        logger.error(f"Error completing shiur (JSON) for {audio_id}: {error_details}")
+    except Exception as e:
+        logger.error(f"Error completing shiur (JSON) for {audio_id}: {str(e)}")
+        logger.error(traceback.format_exc())
+
+
+
+
+def load_audio(path, target_sr=settings.TARGET_SAMPLE_RATE):
+    speech_array, sr = torchaudio.load(path)
+    if speech_array.shape[0] > 1:
+        speech_array = speech_array.mean(dim=0, keepdim=True)
+    if sr != target_sr:
+        resampler = Resample(orig_freq=sr, new_freq=target_sr)
+        speech_array = resampler(speech_array)
+    return speech_array.squeeze(0), target_sr
+
+def chunk_audio(audio_tensor, chunk_size=settings.CHUNK_DURATION_SECONDS * settings.TARGET_SAMPLE_RATE):
+    chunks = []
+    for i in range(0, len(audio_tensor), chunk_size):
+        chunks.append(audio_tensor[i:i+chunk_size])
+    return chunks
+
+def download_audio_file(audio_url, audio_id, input_dir):
+    """Download audio file from URL to local directory"""
+    os.makedirs(input_dir, exist_ok=True)
+    filename = os.path.basename(urlparse(audio_url).path) or f"audio_{audio_id}.mp3"
+    file_path = os.path.join(input_dir, filename)
+    
+    # Check if file already exists
+    if os.path.exists(file_path):
+        return file_path
+        
+    response = requests.get(audio_url, stream=True, timeout=300)
+    response.raise_for_status()
+    with open(file_path, 'wb') as f:
+        for chunk in response.iter_content(chunk_size=8192):
+            f.write(chunk)
+    return file_path
+
+class TranscriptionState(Enum):
+    """Enum for transcription states"""
+    UNPROCESSED = 0
+    FILE_DOWNLOADED = 1
+    FILE_NOT_FOUND = 2
+    PROCESSING_STARTED = 3
+    PROCESSING_COMPLETED = 4
+    PROCESSING_ERROR = 5
+
+
+class ShiurAPI:
+    """Class for handling shiur transcription API operations"""
+    
+    def __init__(self, base_url: str = "https://transcription.yutorah.org"):
+        """
+        Initialize the ShiurAPI class
+        
+        Args:
+            base_url (str): Base URL for the API
+        """
+        self.base_url = base_url.rstrip('/')
+        self.auth_token = settings.X_AUTH_TOKEN
+        
+        if not self.auth_token:
+            raise ValueError("X_AUTH_TOKEN environment variable is required")
+        
+        self.headers = {
+            'X-Auth-Token': self.auth_token,
+            'Content-Type': 'application/json'
+        }
+    
+    def get_pending_shiur(self, count: int = 1) -> List[Dict]:
+        """
+        Get pending shiur transcriptions
+        
+        Args:
+            count (int): Number of pending transcriptions to retrieve
+            
+        Returns:
+            List[Dict]: List of pending shiur objects
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/pending-transcriptions"
+        params = {'count': count}
+        
+        try:
+            response = requests.get(url, headers=self.headers, params=params)
+            response.raise_for_status()
+            response = response.json()
+            return response
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
+
+    def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
+        """
+        Update the status of a shiur transcription
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to update
+            new_state (TranscriptionState): The new state to set
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-progress/{shiur_id}"
+        params = {'newState': f"{new_state.value}"}
+        
+        try:
+            response = requests.patch(url, headers=self.headers, params=params)
+            response.raise_for_status()
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, 'response') and e.response is not None:
+                error_msg = f"Status: {e.response.status_code}, Response: {e.response.text[:500]}, Error: {str(e)}"
+            raise requests.RequestException(f"Failed to update shiur status: {error_msg}")
+    
+    def complete_shiur(self, shiur_id, data) -> Dict:
+        """
+        Mark a shiur transcription as complete
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to mark as complete
+            data (Union[str, Dict, List]): JSON string or dict/list containing transcription data
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-complete/{shiur_id}"
+        
+        try:
+            # API expects body as a JSON-encoded string (like Postman raw JSON)
+            # Even if data is already a string, we need to JSON-encode it (wrap in quotes)
+            if isinstance(data, str):
+                # JSON-encode the string (wraps it in quotes like Postman does)
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            else:
+                # Convert dict/list to JSON string
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to complete shiur: {str(e)}")
+
+    def complete_json_shiur(self, shiur_id: Union[str, int], segments: List[Dict]) -> Dict:
+        """
+        Mark a shiur transcription as complete by sending JSON array of segments.
+
+        Endpoint: POST {base_url}/shiur/transcription-complete-json/{shiur_id}
+        Body: [{"text": "...", "timestamp": "start , end"}, ...]
+
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to mark as complete
+            segments (List[Dict]): List of dicts with "text" and "timestamp" keys
+
+        Returns:
+            Dict: Response from the API
+
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-complete-json/{shiur_id}"
+        try:
+            json_data = json.dumps(segments, ensure_ascii=False)
+            response = requests.post(url, headers=self.headers, data=json_data)
+            response.raise_for_status()
+            return response.json() if response.text else {}
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to complete shiur (JSON): {str(e)}")
+
+
+
+from datetime import datetime, timezone
+from database.models import AudioProcessingJob, get_session
+
+# Statuses that mean the job should not be retried when fetching pending
+FAILED_JOB_STATUSES = ('download_failed', 'transcription_failed', 'crashed')
+
+def get_incomplete_jobs():
+    """Fetch audio processing jobs that are not completed and not failed (so they can be processed)"""
+    session = None
+    try:
+        session = get_session()
+        jobs = session.query(AudioProcessingJob).filter(
+            AudioProcessingJob.status != 'completed',
+            ~AudioProcessingJob.status.in_(FAILED_JOB_STATUSES)
+        ).all()
+        return jobs
+    except Exception as e:
+        logger.error(f"Error fetching incomplete jobs from database: {e}")
+        return []
+    finally:
+        if session:
+            session.close()
+
+def get_or_create_job_from_shiur(shiur_data):
+    """Get existing job from DB or create new one from shiur API data"""
+    session = None
+    try:
+        shiur_id = str(shiur_data.get('id', ''))
+        file_url = shiur_data.get('url', '') or ''
+        
+        if not file_url:
+            logger.warning(f"Shiur {shiur_id} has no URL, marking as failed in DB and Shiur API")
+            session = get_session()
+            job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == shiur_id).first()
+            if not job:
+                new_job = AudioProcessingJob(
+                    audio_id=shiur_id,
+                    file_url='',
+                    status='download_failed',
+                    error_message='no url found'
+                )
+                session.add(new_job)
+                session.commit()
+            update_shiur_api_status(shiur_id, TranscriptionState.PROCESSING_ERROR)
+            return None
+        
+        session = get_session()
+        
+        # Check if job already exists
+        job = session.query(AudioProcessingJob).filter(
+            AudioProcessingJob.audio_id == shiur_id
+        ).first()
+        
+        if job:
+            logger.info(f"Job already exists for audio_id: {shiur_id} (status: {job.status})")
+            return job
+        
+        # Create new job
+        new_job = AudioProcessingJob(
+            audio_id=shiur_id,
+            file_url=file_url,
+            status='pending'
+        )
+        session.add(new_job)
+        session.commit()
+        logger.info(f"Created new job for audio_id: {shiur_id}")
+        return new_job
+        
+    except Exception as e:
+        logger.error(f"Error getting/creating job from shiur data: {e}")
+        if session:
+            session.rollback()
+        return None
+    finally:
+        if session:
+            session.close()
+
+def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
+    """
+    Process one shiur: create/update DB record and optionally mark API failed.
+    Uses its own session (thread-safe). Returns job dict for queue or None if skipped/failed.
+    """
+    session = None
+    try:
+        audio_id = str(shiur.get('id', ''))
+        file_url = shiur.get('url', '') or ''
+
+        if not file_url:
+            session = get_session()
+            job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == audio_id).first()
+            if not job:
+                new_job = AudioProcessingJob(
+                    audio_id=audio_id,
+                    file_url='',
+                    status='download_failed',
+                    error_message='no url found'
+                )
+                session.add(new_job)
+                session.commit()
+            if session:
+                session.close()
+                session = None
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+            return None
+
+        session = get_session()
+        job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == audio_id).first()
+
+        if job:
+            if session:
+                session.close()
+                session = None
+            if job.status in FAILED_JOB_STATUSES:
+                return None
+            return {'job_id': job.id, 'audio_id': audio_id, 'file_url': file_url}
+
+        new_job = AudioProcessingJob(
+            audio_id=audio_id,
+            file_url=file_url,
+            status='pending'
+        )
+        session.add(new_job)
+        session.commit()
+        job_id = new_job.id
+        if session:
+            session.close()
+            session = None
+        return {'job_id': job_id, 'audio_id': audio_id, 'file_url': file_url}
+    except Exception as e:
+        logger.error(f"Error syncing shiur to DB: {e}")
+        if session:
+            try:
+                session.rollback()
+            except Exception:
+                pass
+            try:
+                session.close()
+            except Exception:
+                pass
+        return None
+    finally:
+        if session:
+            try:
+                session.close()
+            except Exception:
+                pass
+
+
+def fetch_and_sync_shiurim_from_api(count=10):
+    """Fetch pending shiurim from API, check/create in DB in parallel, and return with job_id"""
+    try:
+        api = ShiurAPI()
+        pending_shiurim = api.get_pending_shiur(count=count)
+        if not pending_shiurim:
+            return []
+
+        # Run DB sync for all shiurim in parallel (like Promise.all)
+        converted_jobs = []
+        with ThreadPoolExecutor(max_workers=min(count, 32)) as executor:
+            futures = [executor.submit(_sync_single_shiur_to_db, shiur) for shiur in pending_shiurim]
+            for future in as_completed(futures):
+                try:
+                    result = future.result()
+                    if result is not None:
+                        converted_jobs.append(result)
+                except Exception as e:
+                    logger.error(f"Worker error in fetch_and_sync_shiurim_from_api: {e}")
+
+        return converted_jobs
+    except Exception as e:
+        logger.error(f"Error fetching from API: {e}")
+        return []
+
+def update_job_status(job_id, status=None, error_message=None, error_type=None, started_at=None, completed_at=None, audio_duration_seconds=None):
+    """Update job status in database"""
+    session = None
+    try:
+        session = get_session()
+        job = session.query(AudioProcessingJob).filter(AudioProcessingJob.id == job_id).first()
+        if job:
+            if status is not None:
+                job.status = status
+            if error_message is not None:
+                job.error_message = error_message
+            if error_type is not None:
+                job.error_type = error_type
+            if started_at is not None:
+                job.started_at = started_at
+            if completed_at is not None:
+                job.completed_at = completed_at
+            if audio_duration_seconds is not None:
+                job.audio_duration_seconds = audio_duration_seconds
+            job.updated_at = datetime.now(timezone.utc)
+            session.commit()
+    except Exception as e:
+        logger.error(f"Error updating job status: {e}")
+        if session:
+            session.rollback()
+    finally:
+        if session:
+            session.close()
+
+
+
+# Initialize the transcription engine globally
+# It will load the model once when the script starts
+try:
+    engine = TranscriptionEngine()
+except Exception as e:
+    logger.error(f"Failed to initialize Transcription Engine: {e}")
+    raise
+
+def process_single_job(job_data):
+    """Process a single audio job: download, transcribe, and update status"""
+    job_id, audio_id, file_url = job_data
+    
+    logger.info(f"{audio_id}: Starting processing")
+    start_time = time.time()
+    
+    update_job_status(job_id, None, started_at=datetime.now(timezone.utc))
+    
+    try:
+        # Download audio file
+        try:
+            audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
+            # Update DB and ShiurAPI status to downloaded
+            if job_id is not None:
+                update_job_status(job_id, 'downloaded')
+            update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
+        except Exception as e:
+            error_msg = f"Failed to download audio: {str(e)}"
+            error_type = type(e).__name__
+            if job_id is not None:
+                update_job_status(job_id, 'download_failed', error_message=error_msg, error_type=error_type)
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+            logger.error(f"{audio_id}: {error_msg}")
+            return (audio_id, 0, False, error_msg, 'download_failed')
+        
+        if job_id is not None:
+            update_job_status(job_id, 'transcribing')
+        update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_STARTED)
+        
+        try:
+            # Use the global engine instance
+            transcriptions, duration_seconds = engine.transcribe_audio_in_chunks(audio_path)
+
+            # Remove downloaded audio file after transcription
+            try:
+                if os.path.isfile(audio_path):
+                    os.remove(audio_path)
+            except OSError as e:
+                logger.warning(f"{audio_id}: Could not remove audio file {audio_path}: {e}")
+
+            # Save transcription to JSON only when enabled via env
+            if settings.SAVE_TRANSCRIPTION_JSON:
+                output_file = os.path.join(settings.OUTPUT_DIR, f"{audio_id}_finetuned.json")
+                os.makedirs(settings.OUTPUT_DIR, exist_ok=True)
+                with open(output_file, "w", encoding="utf-8") as f:
+                    json.dump(transcriptions, f, ensure_ascii=False, indent=2)
+                logger.info(f"{audio_id}: Transcription saved to {output_file}")
+
+            # Send transcription to complete_shiur API
+            complete_shiur_with_transcription_json(audio_id, transcriptions)            
+            # Update status to completed and save audio duration
+            end_time = time.time()
+            elapsed = end_time - start_time
+            if job_id is not None:
+                update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+            return (audio_id, elapsed, True, None, None)
+            
+        except Exception as e:
+            error_msg = f"Transcription failed: {str(e)}"
+            error_type = type(e).__name__
+            if job_id is not None:
+                update_job_status(job_id, 'transcription_failed', error_message=error_msg, error_type=error_type)
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+            logger.error(f"{audio_id}: {error_msg}")
+            return (audio_id, 0, False, error_msg, 'transcription_failed')
+    
+    except Exception as e:
+        error_msg = f"Unexpected error: {str(e)}"
+        error_type = type(e).__name__
+        if job_id is not None:
+            update_job_status(job_id, 'crashed', error_message=error_msg, error_type=error_type)
+        update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+        logger.error(f"{audio_id}: {error_msg}")
+        return (audio_id, 0, False, error_msg, 'crashed')
+
+def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10):
+    """
+    Process audio jobs from database and ShiurAPI using parallel processing.
+    """
+    os.makedirs(output_dir, exist_ok=True)
+    
+    db_jobs = get_incomplete_jobs()
+    logger.info(f"Found {len(db_jobs)} incomplete jobs in database")
+    api_jobs = fetch_and_sync_shiurim_from_api(count=shiur_api_count)
+    logger.info(f"Found {len(api_jobs)} incomplete jobs in API")
+    
+    all_jobs_dict = {}
+    for job in db_jobs:
+        all_jobs_dict[job.audio_id] = (job.id, job.audio_id, job.file_url)
+    for job in api_jobs:
+        audio_id = job.get('audio_id')
+        if audio_id:
+            all_jobs_dict[audio_id] = (job.get('job_id'), audio_id, job.get('file_url'))
+    
+    all_jobs = list(all_jobs_dict.values())
+    logger.info(f"Found {len(all_jobs)} total jobs")
+    if not all_jobs:
+        return 0
+    
+    # Create queue and add all jobs (only pass job_id, audio_id, file_url)
+    job_queue = Queue()
+    for job_id, audio_id, file_url in all_jobs:
+        job_queue.put((job_id, audio_id, file_url))
+    
+    elapsed_times = []
+    errors = []
+    total_start_time = time.time()
+    
+    # Use ThreadPoolExecutor with queue-based task submission
+    def process_from_queue():
+        """Worker function that processes items from queue"""
+        while True:
+            try:
+                # Get next item (blocks until available)
+                item = job_queue.get()
+                if item is None:  # Sentinel value to stop worker
+                    job_queue.task_done()
+                    break
+                
+                result = process_single_job(item)
+                audio_id, elapsed, success, error_msg, error_type = result
+                if success:
+                    elapsed_times.append((audio_id, elapsed))
+                else:
+                    errors.append((audio_id, error_msg, error_type))
+                
+                job_queue.task_done()
+            except Exception as e:
+                logger.error(f"Worker error: {e}")
+                try:
+                    job_queue.task_done()
+                except ValueError:
+                    pass
+    
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        
+        futures = [
+            executor.submit(process_from_queue)
+            for _ in range(max_workers)
+        ]
+        
+        job_queue.join()
+        
+        for _ in range(max_workers):
+            job_queue.put(None)
+        
+        for future in as_completed(futures):
+            try:
+                future.result()
+            except Exception as e:
+                logger.error(f"Worker thread error: {e}")
+
+    total_elapsed = time.time() - total_start_time
+
+    # Log summary of the run
+    logger.info(
+        f"Processed: {len(elapsed_times)} success, "
+        f"failed {len(errors)} in {total_elapsed:.2f}s"
+    )
+
+    return len(all_jobs)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Audio transcription service')
+    parser.add_argument('--max-workers', type=int, default=6, help='Number of parallel workers')
+    parser.add_argument('--shiur-api-count', type=int, default=60, help='Number of pending shiurim to fetch from API')
+    args = parser.parse_args()
+    
+    MAX_WORKERS = args.max_workers
+    SHIUR_API_COUNT = args.shiur_api_count
+    
+    logger.info(f"Starting service: {MAX_WORKERS} workers, check every {settings.CHECK_INTERVAL_SECONDS}s")
+    
+    try:
+        while True:
+            try:
+                jobs_processed = process_jobs_queue(
+                    settings.INPUT_DIR, 
+                    settings.OUTPUT_DIR, 
+                    max_workers=MAX_WORKERS,
+                    shiur_api_count=SHIUR_API_COUNT
+                )
+                    
+            except KeyboardInterrupt:
+                logger.info("Shutting down...")
+                break
+            except Exception as e:
+                logger.error(f"Error: {e}")
+                time.sleep(settings.CHECK_INTERVAL_SECONDS)
+                
+    except Exception as e:
+        logger.error(f"Fatal error: {e}")
+        time.sleep(settings.CHECK_INTERVAL_SECONDS)
