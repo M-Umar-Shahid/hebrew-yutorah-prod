@@ -88,7 +88,6 @@ class TranscriptionEngine:
             msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
             logger.error(msg)
             raise RuntimeError(msg)
-        self.gpu_lock = threading.Lock()
         
         logger.info(f"Loading model on {self.device}...")
         
@@ -132,9 +131,8 @@ class TranscriptionEngine:
                 elif input_features.dim() > 3:
                     input_features = input_features.squeeze()
                 
-                with self.gpu_lock:
-                    with torch.no_grad():
-                        predicted_ids = self.model.generate(input_features, return_timestamps=True)
+                with torch.no_grad():
+                    predicted_ids = self.model.generate(input_features, return_timestamps=True)
 
                 # Prefer real segment offsets: call tokenizer._compute_offsets directly on the sequence
                 # (works on newer transformers where batch_decode may return empty offsets)
@@ -159,7 +157,6 @@ class TranscriptionEngine:
                         })
                 else:
                     # True fallback only when no timestamp segments at all
-                    print("offsets are empty, using fallback")
                     chunk_duration_sec = len(chunk) / sr
                     decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)
                     text = decoded[0] if isinstance(decoded, list) else (decoded.get("text", "") if isinstance(decoded, dict) else "")
