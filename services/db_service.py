@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from database.models import AudioProcessingJob, get_session
 from manager.shiur_api_manager import ShiurAPI
 from utils.logger import get_logger
+from core.config import settings
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
@@ -67,7 +68,24 @@ def fetch_and_sync_shiurim_from_api(count=10):
     """Fetch pending shiurim from API, check/create in DB, and return with job_id"""
     try:
         api = ShiurAPI()
-        pending_shiurim = api.get_pending_shiur(count=count)
+        
+        # Split count: 30% new, 70% old
+        new_count = int(count * settings.OLD_NEW_SHIURIM_RATIO)
+        old_count = count - new_count
+        
+        pending_shiurim = []
+        if new_count > 0:
+            try:
+                pending_shiurim.extend(api.get_pending_shiur(count=new_count, is_new=True))
+            except Exception as e:
+                logger.error(f"Error fetching new shiurim: {e}")
+                
+        if old_count > 0:
+            try:
+                pending_shiurim.extend(api.get_pending_shiur(count=old_count, is_new=False))
+            except Exception as e:
+                logger.error(f"Error fetching old shiurim: {e}")
+
         if not pending_shiurim:
             return []
     

@@ -320,12 +320,13 @@ class ShiurAPI:
             'Content-Type': 'application/json'
         }
     
-    def get_pending_shiur(self, count: int = 1) -> List[Dict]:
+    def get_pending_shiur(self, count: int = 1, is_new: bool = None) -> List[Dict]:
         """
         Get pending shiur transcriptions
         
         Args:
             count (int): Number of pending transcriptions to retrieve
+            is_new (bool): Filter by new (2) or old (1) shiurim (dateFilter API param)
             
         Returns:
             List[Dict]: List of pending shiur objects
@@ -335,6 +336,8 @@ class ShiurAPI:
         """
         url = f"{self.base_url}/shiur/pending-transcriptions"
         params = {'count': count}
+        if is_new is not None:
+            params['dateFilter'] = 1 if is_new else 2
         
         try:
             response = requests.get(url, headers=self.headers, params=params)
@@ -582,7 +585,24 @@ def fetch_and_sync_shiurim_from_api(count=10):
     """Fetch pending shiurim from API, check/create in DB in parallel, and return with job_id"""
     try:
         api = ShiurAPI()
-        pending_shiurim = api.get_pending_shiur(count=count)
+        
+        # Split count: 30% new, 70% old
+        new_count = int(count * settings.OLD_NEW_SHIURIM_RATIO)
+        old_count = count - new_count
+        
+        pending_shiurim = []
+        if new_count > 0:
+            try:
+                pending_shiurim.extend(api.get_pending_shiur(count=new_count, is_new=True))
+            except Exception as e:
+                logger.error(f"Error fetching new shiurim: {e}")
+                
+        if old_count > 0:
+            try:
+                pending_shiurim.extend(api.get_pending_shiur(count=old_count, is_new=False))
+            except Exception as e:
+                logger.error(f"Error fetching old shiurim: {e}")
+
         if not pending_shiurim:
             return []
 
