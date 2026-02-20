@@ -63,74 +63,40 @@ def get_or_create_job_from_shiur(shiur_data):
     finally:
         if session:
             session.close()
-
 def fetch_and_sync_shiurim_from_api(count=10):
-    """Fetch pending shiurim from API, check/create in DB, and return with job_id"""
+    """Fetch pending shiurim from API, check/create in DB in parallel, and return with job_id"""
     try:
         api = ShiurAPI()
-        
-        # Split count: 30% new, 70% old
-        new_count = int(count * settings.OLD_NEW_SHIURIM_RATIO)
+        new_count = int(count * settings.NEW_SHIURIM_PERCENTAGE)
         old_count = count - new_count
-        
-        pending_shiurim = []
-        if new_count > 0:
-            try:
-                pending_shiurim.extend(api.get_pending_shiur(count=new_count, is_new=True))
-            except Exception as e:
-                logger.error(f"Error fetching new shiurim: {e}")
-                
-        if old_count > 0:
-            try:
-                pending_shiurim.extend(api.get_pending_shiur(count=old_count, is_new=False))
-            except Exception as e:
-                logger.error(f"Error fetching old shiurim: {e}")
+
+        new_shiurim = []
+        old_shiurim = []
+
+        new_shiurim = api.get_pending_shiur(count=new_count,dateFilter=1)
+        old_shiurim = api.get_pending_shiur(count=old_count,dateFilter=2)
+        pending_shiurim = new_shiurim + old_shiurim
 
         if not pending_shiurim:
             return []
-    
+
         converted_jobs = []
-        session = None
-        try:
-            session = get_session()
-            for shiur in pending_shiurim:
-                audio_id = str(shiur.get('id', ''))
-                file_url = shiur.get('url', '')
-                
-                if not file_url:
-                    continue
-                
-                # Check if job exists in DB
-                job = session.query(AudioProcessingJob).filter(
-                    AudioProcessingJob.audio_id == audio_id
-                ).first()
-                
-                if job:
-                    # Job exists, use its job_id
-                    converted_jobs.append({
-                        'job_id': job.id,
-                        'audio_id': audio_id,
-                        'file_url': file_url
-                    })
-                else:
-                    # Create new job in DB
-                    new_job = AudioProcessingJob(
-                        audio_id=audio_id,
-                        file_url=file_url,
-                        status='pending'
-                    )
-                    session.add(new_job)
-                    session.commit()
-                    converted_jobs.append({
-                        'job_id': new_job.id,
-                        'audio_id': audio_id,
-                        'file_url': file_url
-                    })
-        finally:
-            if session:
-                session.close()
-        
+        with ThreadPoolExecutor(max_workers=min(count, 32)) as executor:
+            futures = [
+                executor.submit(_sync_single_shiur_to_db, shiur)
+                for shiur in pending_shiurim
+            ]
+
+            for future in as_completed(futures):
+                try:
+                    result = future.result()
+                    if result is not None:
+                        converted_jobs.append(result)
+                except Exception as e:
+                    logger.error(f"Worker error: {e}")
+
         return converted_jobs
+
     except Exception as e:
         logger.error(f"Error fetching from API: {e}")
         return []

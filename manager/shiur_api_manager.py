@@ -36,13 +36,13 @@ class ShiurAPI:
             'Content-Type': 'application/json'
         }
     
-    def get_pending_shiur(self, count: int = 1, is_new: Optional[bool] = None) -> List[Dict]:
+    def get_pending_shiur(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
         """
         Get pending shiur transcriptions
         
         Args:
             count (int): Number of pending transcriptions to retrieve
-            is_new (Optional[bool]): Filter by new (2) or old (1) shiurim (dateFilter API param)
+            dateFilter (Optional[int]): Filter by new (2) or old (1) shiurim (dateFilter API param)
             
         Returns:
             List[Dict]: List of pending shiur objects
@@ -50,10 +50,12 @@ class ShiurAPI:
         Raises:
             requests.RequestException: If the API request fails
         """
+        if dateFilter not in (0, 1, 2):
+            raise ValueError(
+                f"Invalid dateFilter value: {dateFilter}. Allowed values are 0, 1, 2."
+            )
         url = f"{self.base_url}/shiur/pending-transcriptions"
-        params = {'count': count}
-        if is_new is not None:
-            params['dateFilter'] = 1 if is_new else 2
+        params = {'count': count,'dateFilter': dateFilter}
         
         try:
             response = requests.get(url, headers=self.headers, params=params)
