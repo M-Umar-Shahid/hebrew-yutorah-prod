@@ -1,17 +1,15 @@
 import argparse
+import gc
 import time
 import json
 import os
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from queue import Queue
-import json
 import requests
 from typing import Dict, List, Union
 from enum import Enum
-import requests
 import traceback
-import os
 from pydantic_settings import BaseSettings
 import logging
 from pathlib import Path
@@ -115,6 +113,7 @@ class TranscriptionEngine:
         num_samples = waveform.numel() if waveform.dim() >= 1 else len(waveform)
         duration_seconds = float(num_samples) / sr
         chunks = chunk_audio(waveform)
+        del waveform
         transcriptions = []
         current_start_sample = 0
     
@@ -125,8 +124,8 @@ class TranscriptionEngine:
                 chunk_start_time = current_start_sample / sr
                 inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
                 input_features = inputs.input_features.to(self.device)
+                del inputs
 
-                # ✅ Ensure correct tensor dimensions for generation
                 if input_features.dim() == 2:
                     input_features = input_features.unsqueeze(0)
                 elif input_features.dim() > 3:
@@ -134,9 +133,8 @@ class TranscriptionEngine:
                 
                 with torch.no_grad():
                     predicted_ids = self.model.generate(input_features, return_timestamps=True)
+                del input_features
 
-                # Prefer real segment offsets: call tokenizer._compute_offsets directly on the sequence
-                # (works on newer transformers where batch_decode may return empty offsets)
                 seq = (predicted_ids[0] if predicted_ids.dim() == 2 else predicted_ids).cpu()
                 offsets = []
                 if hasattr(self.processor.tokenizer, "_compute_offsets"):
@@ -145,7 +143,6 @@ class TranscriptionEngine:
                     except Exception as e:
                         logger.debug(f"_compute_offsets failed: {e}")
                 if not offsets:
-
                     decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=False, output_offsets=True)
                     output = decoded[0] if isinstance(decoded, list) else decoded
                     offsets = output.get("offsets", []) if isinstance(output, dict) else []
@@ -157,7 +154,6 @@ class TranscriptionEngine:
                             "timestamp": get_formatted_timestamp(chunk_start_time, segment.get("timestamp", (0.0, 0.0))),
                         })
                 else:
-                    # True fallback only when no timestamp segments at all
                     chunk_duration_sec = len(chunk) / sr
                     decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)
                     text = decoded[0] if isinstance(decoded, list) else (decoded.get("text", "") if isinstance(decoded, dict) else "")
@@ -169,9 +165,14 @@ class TranscriptionEngine:
                         "timestamp": get_formatted_timestamp(chunk_start_time, (0.0, chunk_duration_sec)),
                     })
                 
+                del predicted_ids, seq
                 current_start_sample += len(chunk)
         except Exception as e:
             logger.error(f"Error transcribing audio: {e}")
+        finally:
+            del chunks
+            gc.collect()
+            torch.cuda.empty_cache()
         return transcriptions, duration_seconds
 
 
@@ -284,10 +285,13 @@ def download_audio_file(audio_url, audio_id, input_dir):
         return file_path
         
     response = requests.get(audio_url, stream=True, timeout=300)
-    response.raise_for_status()
-    with open(file_path, 'wb') as f:
-        for chunk in response.iter_content(chunk_size=8192):
-            f.write(chunk)
+    try:
+        response.raise_for_status()
+        with open(file_path, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+    finally:
+        response.close()
     return file_path
 
 class TranscriptionState(Enum):
@@ -709,8 +713,8 @@ def process_single_job(job_data):
                 logger.info(f"{audio_id}: Transcription saved to {output_file}")
 
             # Send transcription to complete_shiur API
-            complete_shiur_with_transcription_json(audio_id, transcriptions)            
-            # Update status to completed and save audio duration
+            complete_shiur_with_transcription_json(audio_id, transcriptions)
+            del transcriptions
             end_time = time.time()
             elapsed = end_time - start_time
             if job_id is not None:
@@ -851,6 +855,9 @@ if __name__ == "__main__":
             except Exception as e:
                 logger.error(f"Error: {e}")
                 time.sleep(settings.CHECK_INTERVAL_SECONDS)
+            finally:
+                gc.collect()
+                torch.cuda.empty_cache()
                 
     except Exception as e:
         logger.error(f"Fatal error: {e}")
