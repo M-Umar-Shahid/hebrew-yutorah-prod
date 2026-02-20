@@ -1,13 +1,29 @@
 """
 Database models for audio processing jobs using SQLAlchemy ORM
 """
-from sqlalchemy import Column, BigInteger, String, Text, DateTime, Float, Index, create_engine, func
+import time
+from typing import Optional
+
+from sqlalchemy import Column, BigInteger, String, Text, DateTime, Float, Index, create_engine, func, text
+from sqlalchemy.exc import OperationalError as SAOperationalError
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from datetime import datetime
 from core.config import settings
 
 Base = declarative_base()
+
+
+def _is_transient_db_disconnect(err: BaseException) -> bool:
+    msg = str(err).lower()
+    return (
+        "server closed the connection unexpectedly" in msg
+        or "terminating connection" in msg
+        or "connection not open" in msg
+        or "could not connect to server" in msg
+        or "connection refused" in msg
+        or "ssl connection has been closed unexpectedly" in msg
+    )
 
 
 class AudioProcessingJob(Base):
@@ -68,11 +84,67 @@ class AudioProcessingJob(Base):
 
 def get_engine():
     """Create database engine from settings"""
-    return create_engine(settings.DATABASE_URL)
+    global _ENGINE, _SessionLocal
+    if _ENGINE is None:
+        # Defensive defaults for long-running workers:
+        # - pool_pre_ping: detects dead connections before use
+        # - pool_recycle: avoids server-side idle timeouts
+        # - keepalives: helps prevent idle connections being killed by network devices
+        _ENGINE = create_engine(
+            settings.DATABASE_URL,
+            pool_pre_ping=True,
+            pool_recycle=1800,
+            pool_size=5,
+            max_overflow=10,
+            pool_timeout=30,
+            connect_args={
+                "keepalives": 1,
+                "keepalives_idle": 30,
+                "keepalives_interval": 10,
+                "keepalives_count": 5,
+            },
+        )
+        _SessionLocal = sessionmaker(bind=_ENGINE)
+    return _ENGINE
+
+
+def dispose_engine():
+    """Dispose pooled connections so next checkout reconnects."""
+    global _ENGINE, _SessionLocal
+    if _ENGINE is not None:
+        _ENGINE.dispose()
+        _ENGINE = None
+        _SessionLocal = None
 
 
 def get_session():
-    """Create database session"""
-    engine = get_engine()
-    Session = sessionmaker(bind=engine)
-    return Session()
+    """Create database session. Retries once on transient disconnect (e.g. server closed connection)."""
+    global _ENGINE, _SessionLocal
+    last_err = None
+    for attempt in range(2):
+        session = None
+        try:
+            engine = get_engine()
+            if _SessionLocal is None:
+                _SessionLocal = sessionmaker(bind=engine)
+            session = _SessionLocal()
+            session.execute(text("SELECT 1"))
+            return session
+        except Exception as e:
+            last_err = e
+            if session:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+            if attempt == 0 and (isinstance(e, SAOperationalError) or _is_transient_db_disconnect(e)):
+                dispose_engine()
+                time.sleep(0.25)
+                continue
+            raise
+    if last_err is not None:
+        raise last_err
+
+
+_ENGINE: Optional[object] = None
+_SessionLocal: Optional[sessionmaker] = None
