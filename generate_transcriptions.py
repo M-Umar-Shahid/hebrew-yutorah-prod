@@ -4,12 +4,14 @@ import json
 import os
 import threading
 from datetime import datetime, timezone
+import gc
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from queue import Queue
-
+from typing import Dict, List, Union
 from manager.shiur_api_manager import TranscriptionState
 from utils.logger import get_logger
 from utils.audio_processing import download_audio_file
+import torch
 from services.db_service import (
     get_incomplete_jobs, 
     fetch_and_sync_shiurim_from_api, 
@@ -44,14 +46,11 @@ def process_single_job(job_data):
     try:
         # Download audio file
         try:
-            logger.info(f"{audio_id}: Downloading audio from {file_url}")
             audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
-            logger.info(f"{audio_id}: Audio downloaded successfully")
             # Update DB and ShiurAPI status to downloaded
             if job_id is not None:
                 update_job_status(job_id, 'downloaded')
             update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
-            logger.info(f"{audio_id}: Status updated to downloaded")
         except Exception as e:
             error_msg = f"Failed to download audio: {str(e)}"
             error_type = type(e).__name__
@@ -61,41 +60,37 @@ def process_single_job(job_data):
             logger.error(f"{audio_id}: {error_msg}")
             return (audio_id, 0, False, error_msg, 'download_failed')
         
-        # Start transcription - update status
-        logger.info(f"{audio_id}: Starting transcription")
         if job_id is not None:
             update_job_status(job_id, 'transcribing')
         update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_STARTED)
-        logger.info(f"{audio_id}: Status updated to transcribing")
         
         try:
             # Use the global engine instance
-            transcriptions = engine.transcribe_audio_in_chunks(audio_path)
-            
-            # Save transcription
-            logger.info(f"{audio_id}: Saving transcription to file")
-            output_file = os.path.join(settings.OUTPUT_DIR, f"{audio_id}_finetuned.json")
-            os.makedirs(settings.OUTPUT_DIR, exist_ok=True)
-            with open(output_file, "w", encoding="utf-8") as f:
-                json.dump(transcriptions, f, ensure_ascii=False, indent=2)
-            logger.info(f"{audio_id}: Transcription saved to {output_file}")
-            
+            transcriptions, duration_seconds = engine.transcribe_audio_in_chunks(audio_path)
+
+            # Remove downloaded audio file after transcription
+            try:
+                if os.path.isfile(audio_path):
+                    os.remove(audio_path)
+            except OSError as e:
+                logger.warning(f"{audio_id}: Could not remove audio file {audio_path}: {e}")
+
+            # Save transcription to JSON only when enabled via env
+            if settings.SAVE_TRANSCRIPTION_JSON:
+                output_file = os.path.join(settings.OUTPUT_DIR, f"{audio_id}_finetuned.json")
+                os.makedirs(settings.OUTPUT_DIR, exist_ok=True)
+                with open(output_file, "w", encoding="utf-8") as f:
+                    json.dump(transcriptions, f, ensure_ascii=False, indent=2)
+                logger.info(f"{audio_id}: Transcription saved to {output_file}")
+
             # Send transcription to complete_shiur API
-            logger.info(f"{audio_id}: Sending transcription to complete_shiur API")
             complete_shiur_with_transcription_json(audio_id, transcriptions)
-            logger.info(f"{audio_id}: Transcription sent to API successfully")
-            
-            # Update status to completed
+            del transcriptions
             end_time = time.time()
             elapsed = end_time - start_time
             if job_id is not None:
-                update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc))
+                update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
             update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
-            logger.info(f"{audio_id}: Status updated to completed")
-            
-            logger.info("=" * 70)
-            logger.info(f"{audio_id}: completed in {elapsed:.2f}s - transcription saved and sent to API")
-            logger.info("=" * 70)
             return (audio_id, elapsed, True, None, None)
             
         except Exception as e:
@@ -224,18 +219,16 @@ if __name__ == "__main__":
                     max_workers=MAX_WORKERS,
                     shiur_api_count=SHIUR_API_COUNT
                 )
-                
-                if jobs_processed == 0:
-                    time.sleep(settings.CHECK_INTERVAL_SECONDS)
-                else:
-                    time.sleep(5)
-                    
+    
             except KeyboardInterrupt:
                 logger.info("Shutting down...")
                 break
             except Exception as e:
                 logger.error(f"Error: {e}")
                 time.sleep(settings.CHECK_INTERVAL_SECONDS)
+            finally:
+                gc.collect()
+                torch.cuda.empty_cache()
                 
     except Exception as e:
         logger.error(f"Fatal error: {e}")

@@ -6,31 +6,22 @@ from utils.logger import get_logger
 from utils.audio_processing import load_audio, chunk_audio
 from utils.text_processing import get_formatted_timestamp
 from core.config import settings
+import gc
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
 class TranscriptionEngine:
-    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
+    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH,allow_cpu=True):
         cuda_available = torch.cuda.is_available()
         self.device = "cuda" if cuda_available else "cpu"
-        logger.info(f"cuda available: {cuda_available}")
-        logger.info(f"Using device: {self.device}")
-        logger.info(f"************************************************")
-        print("Torch version:", torch.__version__)
-        print("CUDA available:", torch.cuda.is_available())
-        print("CUDA version (torch):", torch.version.cuda)
-        print("GPU count:", torch.cuda.device_count())
 
         if torch.cuda.is_available():
             print("GPU name:", torch.cuda.get_device_name(0))
-
-        logger.info(f"************************************************")
         
-        if self.device != "cuda":
+        if self.device != "cuda" and not allow_cpu:
             msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
             logger.error(msg)
             raise RuntimeError(msg)
-        self.gpu_lock = threading.Lock()
         
         logger.info(f"Loading model on {self.device}...")
         
@@ -53,32 +44,68 @@ class TranscriptionEngine:
         logger.info("Model loaded successfully")
 
     def transcribe_audio_in_chunks(self, audio_path):
-        logger.info(f"Starting transcription for {audio_path}")
         waveform, sr = load_audio(audio_path)
+        num_samples = waveform.numel() if waveform.dim() >= 1 else len(waveform)
+        duration_seconds = float(num_samples) / sr
         chunks = chunk_audio(waveform)
-        logger.info(f"Audio split into {len(chunks)} chunks, starting transcription...")
+        del waveform
         transcriptions = []
         current_start_sample = 0
     
         total_chunks = len(chunks)
-        for i, chunk in enumerate(chunks):
-            pct = int((i + 1) / total_chunks * 100) if total_chunks else 0
-            logger.info(f"Progress: chunk {i + 1}/{total_chunks} ({pct}%)")
-            chunk_start_time = current_start_sample / sr
-            inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
-            input_features = inputs.input_features.to(self.device)
-            
-            with self.gpu_lock:
+        try:
+            for i, chunk in enumerate(chunks):
+                pct = int((i + 1) / total_chunks * 100) if total_chunks else 0
+                chunk_start_time = current_start_sample / sr
+                inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
+                input_features = inputs.input_features.to(self.device)
+                del inputs
+
+                if input_features.dim() == 2:
+                    input_features = input_features.unsqueeze(0)
+                elif input_features.dim() > 3:
+                    input_features = input_features.squeeze()
+                
                 with torch.no_grad():
                     predicted_ids = self.model.generate(input_features, return_timestamps=True)
-                output = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=False, output_offsets=True)[0]
-            
-            for segment in output["offsets"]:
-                transcriptions.append({
-                    'text': segment['text'],
-                    'timestamp': get_formatted_timestamp(chunk_start_time, segment['timestamp']) 
-                })
-            current_start_sample += len(chunk)
-            logger.info(f"Chunk {i + 1}/{total_chunks} done — {len(output['offsets'])} segments, total so far: {len(transcriptions)}")
-        logger.info(f"Transcription completed: {len(transcriptions)} segments generated")
-        return transcriptions
+                del input_features
+
+                seq = (predicted_ids[0] if predicted_ids.dim() == 2 else predicted_ids).cpu()
+                offsets = []
+                if hasattr(self.processor.tokenizer, "_compute_offsets"):
+                    try:
+                        offsets = self.processor.tokenizer._compute_offsets(seq, time_precision=0.02)
+                    except Exception as e:
+                        logger.debug(f"_compute_offsets failed: {e}")
+                if not offsets:
+                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=False, output_offsets=True)
+                    output = decoded[0] if isinstance(decoded, list) else decoded
+                    offsets = output.get("offsets", []) if isinstance(output, dict) else []
+
+                if offsets:
+                    for segment in offsets:
+                        transcriptions.append({
+                            "text": segment.get("text", ""),
+                            "timestamp": get_formatted_timestamp(chunk_start_time, segment.get("timestamp", (0.0, 0.0))),
+                        })
+                else:
+                    chunk_duration_sec = len(chunk) / sr
+                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)
+                    text = decoded[0] if isinstance(decoded, list) else (decoded.get("text", "") if isinstance(decoded, dict) else "")
+                    if isinstance(text, list):
+                        text = (text[0] if text else "") or ""
+                    text = (text or "").strip()
+                    transcriptions.append({
+                        "text": text,
+                        "timestamp": get_formatted_timestamp(chunk_start_time, (0.0, chunk_duration_sec)),
+                    })
+                
+                del predicted_ids, seq
+                current_start_sample += len(chunk)
+        except Exception as e:
+            logger.error(f"Error transcribing audio: {e}")
+        finally:
+            del chunks
+            gc.collect()
+            torch.cuda.empty_cache()
+        return transcriptions, duration_seconds

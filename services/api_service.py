@@ -55,7 +55,6 @@ def complete_shiur_with_transcription_json(audio_id, transcription_data):
     try:
         api = ShiurAPI()
         segments = [{"text": s.get("text", ""), "timestamp": s.get("timestamp", "")} for s in transcription_data]
-        logger.info(f"{audio_id}: Sending JSON payload to transcription-complete-json ({len(segments)} segments)")
         api.complete_json_shiur(audio_id, segments)
     except requests.RequestException as e:
         error_details = str(e)

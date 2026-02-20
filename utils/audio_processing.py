@@ -35,8 +35,11 @@ def download_audio_file(audio_url, audio_id, input_dir):
         return file_path
         
     response = requests.get(audio_url, stream=True, timeout=300)
-    response.raise_for_status()
-    with open(file_path, 'wb') as f:
-        for chunk in response.iter_content(chunk_size=8192):
-            f.write(chunk)
+    try:
+        response.raise_for_status()
+        with open(file_path, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+    finally:
+        response.close()
     return file_path
