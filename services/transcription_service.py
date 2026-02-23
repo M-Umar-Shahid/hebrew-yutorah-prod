@@ -11,14 +11,14 @@ import gc
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
 class TranscriptionEngine:
-    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH,allow_cpu=True):
+    def __init__(self, model_name=settings.WHISPER_MODEL, finetuned_path=settings.WHISPER_FINETUNED_MODEL_PATH):
         cuda_available = torch.cuda.is_available()
         self.device = "cuda" if cuda_available else "cpu"
 
         if torch.cuda.is_available():
             print("GPU name:", torch.cuda.get_device_name(0))
         
-        if self.device != "cuda" and not allow_cpu:
+        if self.device != "cuda":
             msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
             logger.error(msg)
             raise RuntimeError(msg)
