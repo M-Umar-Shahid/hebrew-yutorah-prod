@@ -90,7 +90,7 @@ class TranscriptionEngine:
         
         logger.info(f"Loading model on {self.device}...")
         
-        self.feature_extractor = WhisperFeatureExtractor.from_pretrained(model_name, force_download=True)
+        self.feature_extractor = WhisperFeatureExtractor.from_pretrained(model_name)
         self.tokenizer = WhisperTokenizer.from_pretrained(model_name, task="transcribe")
         self.processor = SimpleNamespace(feature_extractor=self.feature_extractor, tokenizer=self.tokenizer)
         
@@ -322,7 +322,9 @@ class ShiurAPI:
         
         self.headers = {
             'X-Auth-Token': self.auth_token,
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'User-Agent': 'YutorahTranscription/1.0 (Python); PostmanRuntime/7.32.3',
         }
     
     def get_pending_shiur(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
