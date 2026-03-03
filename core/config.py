@@ -8,6 +8,15 @@ class Settings(BaseSettings):
     # Database Configuration
     DATABASE_URL: str
 
+    # Gemini Configuration
+    GEMINI_API_KEY: str
+
+    OLD_SHIUR_MODEL: str
+    
+    NEW_SHIUR_MODEL: str
+
+    ENVIORNMENT: str
+
     # API Configuration
     X_AUTH_TOKEN: str
     BASE_API_URL: str = "https://transcription.yutorah.org"

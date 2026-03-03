@@ -67,6 +67,30 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
 
+    def get_pending_refinement(self, count: int = 1) -> List[Dict]:
+        """
+        Get pending shiur refinements
+        
+        Args:
+            count (int): Number of pending refinements to retrieve
+            
+        Returns:
+            List[Dict]: List of pending refinement objects
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcriptions"
+        params = {'count': count}
+        
+        try:
+            response = requests.get(url, headers=self.headers, params=params)
+            response.raise_for_status()
+            response = response.json()
+            return response
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to get pending refinement: {str(e)}")
+
     def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
         """
         Update the status of a shiur transcription
@@ -150,3 +174,62 @@ class ShiurAPI:
             return response.json() if response.text else {}
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to complete shiur (JSON): {str(e)}")
+
+    def submit_refined_transcription(
+        self,
+        shiur_id: Union[str, int],
+        transcription: List[Dict],
+        transcribed_by: str,
+        chapters: str = "",
+        summary: str = "",
+        quiz: Optional[List] = None,
+    ) -> Dict:
+        """
+        Submit a fully refined transcription with metadata.
+
+        Endpoint: POST {base_url}/shiur/refined-transcription/{shiur_id}
+        Body:
+        {
+            "transcription": [{"text": "...", "timestamp": "..."}, ...],
+            "chapters": "...",
+            "summary": "...",
+            "quiz": [...],
+            "transcribedBy": "..."
+        }
+
+        Args:
+            shiur_id: The ID of the shiur
+            transcription: List of refined segments with "text" and "timestamp"
+            transcribed_by: Model name that was used for transcription/refinement
+            chapters: Chapter breakdown string (default "empty")
+            summary: Summary string (default "empty as well")
+            quiz: List of quiz items (default empty list)
+
+        Returns:
+            Dict: Response from the API
+
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/refined-transcription/{shiur_id}"
+        payload = {
+            "transcription": transcription,
+            "chapters": chapters,
+            "summary": summary,
+            "quiz": quiz if quiz is not None else [],
+            "transcribedBy": transcribed_by,
+        }
+        try:
+            response = requests.post(
+                url,
+                headers=self.headers,
+                data=json.dumps(payload, ensure_ascii=False)
+            )
+            response.raise_for_status()
+            return response.json() if response.text else {}
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, 'response') and e.response is not None:
+                error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
+            raise requests.RequestException(f"Failed to submit refined transcription: {error_msg}")
+
