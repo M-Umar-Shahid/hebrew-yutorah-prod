@@ -1,24 +1,22 @@
 import argparse
+import gc
 import time
 import json
 import os
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from queue import Queue
-import json
 import requests
 from typing import Dict, List, Union
 from enum import Enum
-import requests
 import traceback
-import os
 from pydantic_settings import BaseSettings
 import logging
 from pathlib import Path
 import torchaudio
 from torchaudio.transforms import Resample
 from urllib.parse import urlparse
-from transformers import WhisperFeatureExtractor, WhisperTokenizer, WhisperForConditionalGeneration
+from transformers import WhisperFeatureExtractor, WhisperTokenizer, WhisperForConditionalGeneration, AutomaticSpeechRecognitionPipeline
 import torch
 from types import SimpleNamespace
 import threading
@@ -68,6 +66,9 @@ class Settings(BaseSettings):
     CHECK_INTERVAL_SECONDS: int = 30
     # Save transcription to a local JSON file (default: no)
     SAVE_TRANSCRIPTION_JSON: bool = False
+    NEW_SHIURIM_PERCENTAGE: float = 0.3
+    # Sentence splitting: segments with more than this many words are split by sentence
+    MAX_SEGMENT_WORDS: int = 15
 
     class Config:
         env_file = ".env"
@@ -88,11 +89,10 @@ class TranscriptionEngine:
             msg = "Transcription requires a GPU (CUDA). No GPU detected. Aborting."
             logger.error(msg)
             raise RuntimeError(msg)
-        # self.gpu_lock = threading.Lock()
         
         logger.info(f"Loading model on {self.device}...")
         
-        self.feature_extractor = WhisperFeatureExtractor.from_pretrained(model_name, force_download=True)
+        self.feature_extractor = WhisperFeatureExtractor.from_pretrained(model_name)
         self.tokenizer = WhisperTokenizer.from_pretrained(model_name, task="transcribe")
         self.processor = SimpleNamespace(feature_extractor=self.feature_extractor, tokenizer=self.tokenizer)
         
@@ -108,76 +108,102 @@ class TranscriptionEngine:
         self.model.generation_config.forced_decoder_ids = None
         self.model.eval()
         self.model.to(self.device)
+
+        # Build the HuggingFace ASR pipeline once so it can be reused across calls.
+        # The pipeline handles long-audio chunking with stride overlap internally
+        # and supports return_timestamps="word" via DTW cross-attention alignment.
+        self.pipe = AutomaticSpeechRecognitionPipeline(
+            model=self.model,
+            tokenizer=self.tokenizer,
+            feature_extractor=self.feature_extractor,
+            device=self.device,
+        )
+
+        # Word-level timestamps require alignment_heads in generation_config.
+        # Official openai/whisper-large-v3-turbo has them; fine-tuned checkpoints
+        # may or may not inherit them — we detect and fall back gracefully.
+        self._word_timestamps_available = bool(
+            getattr(self.model.generation_config, "alignment_heads", None)
+        )
+        if self._word_timestamps_available:
+            logger.info("alignment_heads found — word-level timestamps enabled")
+        else:
+            logger.warning(
+                "alignment_heads not set in generation_config; "
+                "word-level timestamps unavailable. "
+                "Falling back to segment-level timestamps + sentence post-processing."
+            )
+
+            # raise RuntimeError(msg)
+
         logger.info("Model loaded successfully")
 
     def transcribe_audio_in_chunks(self, audio_path):
-        # print(f"Transcribing audio: {audio_path}")
         waveform, sr = load_audio(audio_path)
         num_samples = waveform.numel() if waveform.dim() >= 1 else len(waveform)
         duration_seconds = float(num_samples) / sr
-        chunks = chunk_audio(waveform)
+        audio_np = waveform.numpy()
+        del waveform
+        logger.info(f"transcribing audio: {audio_path}")
+
         transcriptions = []
-        current_start_sample = 0
-    
-        total_chunks = len(chunks)
         try:
-            for i, chunk in enumerate(chunks):
-                pct = int((i + 1) / total_chunks * 100) if total_chunks else 0
-                # print(f"Transcribing {audio_path}  chunk {i + 1}/{total_chunks} ({pct}%)")
-                chunk_start_time = current_start_sample / sr
-                inputs = self.processor.feature_extractor(chunk, sampling_rate=sr, return_tensors="pt")
-                input_features = inputs.input_features.to(self.device)
+            # When alignment_heads are available the pipeline returns one chunk per
+            # word (return_timestamps="word").  Otherwise it returns phrase-level
+            # segments (return_timestamps=True) which we post-process into sentences.
+            return_ts = "word" if self._word_timestamps_available else True
+
+            print(f"return_ts: {return_ts}")
 
 
-                # ✅ Ensure correct tensor dimensions for generation
-                if input_features.dim() == 2:
-                    input_features = input_features.unsqueeze(0)
-                elif input_features.dim() > 3:
-                    input_features = input_features.squeeze()
-                
-                # with self.gpu_lock:
-                with torch.inference_mode():
-                    predicted_ids = self.model.generate(input_features, return_timestamps=True)
 
-                # Prefer real segment offsets: call tokenizer._compute_offsets directly on the sequence
-                # (works on newer transformers where batch_decode may return empty offsets)
-                seq = (predicted_ids[0] if predicted_ids.dim() == 2 else predicted_ids).cpu()
-                offsets = []
-                if hasattr(self.processor.tokenizer, "_compute_offsets"):
-                    try:
-                        offsets = self.processor.tokenizer._compute_offsets(seq, time_precision=0.02)
-                    except Exception as e:
-                        logger.debug(f"_compute_offsets failed: {e}")
-                if not offsets:
+            result = self.pipe(
+                {"raw": audio_np, "sampling_rate": sr},
+                chunk_length_s=settings.CHUNK_DURATION_SECONDS,
+                stride_length_s=(4, 2),
+                return_timestamps=return_ts,
+                generate_kwargs={"task": "transcribe"},
+            )
 
-                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=False, output_offsets=True)
-                    output = decoded[0] if isinstance(decoded, list) else decoded
-                    offsets = output.get("offsets", []) if isinstance(output, dict) else []
+            print(f"result generated ")            
 
-                if offsets:
-                    for segment in offsets:
-                        transcriptions.append({
-                            "text": segment.get("text", ""),
-                            "timestamp": get_formatted_timestamp(chunk_start_time, segment.get("timestamp", (0.0, 0.0))),
-                        })
-                else:
-                    # True fallback only when no timestamp segments at all
-                    print("offsets are empty, using fallback")
-                    chunk_duration_sec = len(chunk) / sr
-                    decoded = self.processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)
-                    text = decoded[0] if isinstance(decoded, list) else (decoded.get("text", "") if isinstance(decoded, dict) else "")
-                    if isinstance(text, list):
-                        text = (text[0] if text else "") or ""
-                    text = (text or "").strip()
+            chunks = result.get("chunks", [])
+            
+            print(f"chunks length: {len(chunks)}")
+
+            if self._word_timestamps_available:
+                # Group the word-level chunks into sentence-level segments.
+                print(f"_word_timestamps_available: {self._word_timestamps_available}")
+
+                transcriptions = group_word_chunks_into_sentences(chunks, max_words=settings.MAX_SEGMENT_WORDS)
+
+                print("$"*100)
+                print(f"transcriptions: {transcriptions[:10]}")
+                print("$"*100)
+            else:
+                # Convert phrase-level chunks to our segment format, then split
+                # any overly long ones by sentence boundary.
+                for c in chunks:
+                    print(f"chunk : {c}")
+                    ts = c.get("timestamp") or (0.0, 0.0)
+                    start_t = ts[0] if ts[0] is not None else 0.0
+                    end_t   = ts[1] if ts[1] is not None else start_t + settings.CHUNK_DURATION_SECONDS
                     transcriptions.append({
-                        "text": text,
-                        "timestamp": get_formatted_timestamp(chunk_start_time, (0.0, chunk_duration_sec)),
+                        "text": (c.get("text") or "").strip(),
+                        "timestamp": get_formatted_timestamp(0, (start_t, end_t)),
                     })
-                
-                current_start_sample += len(chunk)
+                transcriptions = post_process_transcriptions(transcriptions, settings.MAX_SEGMENT_WORDS)
+                print("$"*100)
+                print(f"transcriptions: {transcriptions[:10]}")
+                print("$"*100)
+
         except Exception as e:
             logger.error(f"Error transcribing audio: {e}")
-        logger.info(f"Transcription completed: {len(transcriptions)} segments generated")
+        finally:
+            del audio_np
+            gc.collect()
+            torch.cuda.empty_cache()
+
         return transcriptions, duration_seconds
 
 
@@ -199,6 +225,161 @@ def get_formatted_timestamp(chunk_start_time, timestamp):
     start = format_time_hhmmssms(chunk_start_time + start_offset)
     end = format_time_hhmmssms(chunk_start_time + end_offset)
     return f'{start} , {end}'
+
+def parse_timestamp_to_seconds(ts_str: str):
+    """
+    Parse a single timestamp token in 'H:MM:SS:MS' format back to a float in seconds.
+    Returns a (start_sec, end_sec) tuple when given 'start , end'.
+    """
+    def _parse_one(token: str) -> float:
+        parts = token.strip().split(":")
+        hours   = int(parts[0])
+        minutes = int(parts[1])
+        secs    = int(parts[2])
+        millis  = int(parts[3])
+        return hours * 3600 + minutes * 60 + secs + millis / 1000.0
+
+    start_token, end_token = ts_str.split(",", 1)
+    return _parse_one(start_token), _parse_one(end_token)
+
+
+def _format_time_hhmmssms(seconds: float) -> str:
+    """Convert a float in seconds to 'H:MM:SS:MS' string."""
+    total_ms = int(round(seconds * 1000))
+    hours, remainder = divmod(total_ms, 3600000)
+    minutes, remainder = divmod(remainder, 60000)
+    secs, millis = divmod(remainder, 1000)
+    return f"{hours}:{minutes:02}:{secs}:{millis}"
+
+
+def split_segment_by_sentences(segment: dict, max_words: int = 15) -> list:
+    """
+    Split a long transcription segment into sentence-level sub-segments.
+
+    Timestamps for sub-segments are linearly interpolated based on each
+    sub-sentence's character-offset ratio within the full segment text.
+
+    If no sentence-ending punctuation is found the text is split into
+    fixed max_words windows as a fallback.
+    """
+    import re
+
+    text = (segment.get("text") or "").strip()
+    ts_str = segment.get("timestamp", "")
+
+    if len(text.split()) <= max_words:
+        return [segment]
+
+    try:
+        seg_start, seg_end = parse_timestamp_to_seconds(ts_str)
+    except Exception:
+        return [segment]
+
+    duration = seg_end - seg_start
+
+    # --- split on sentence-ending punctuation ---
+    sentences = re.split(r'(?<=[.!?])\s+', text)
+    sentences = [s.strip() for s in sentences if s.strip()]
+
+    # If splitting produced only one piece (no punctuation found), fall back
+    # to splitting by max_words word-count windows.
+    if len(sentences) <= 1:
+        words = text.split()
+        sentences = [
+            " ".join(words[i:i + max_words])
+            for i in range(0, len(words), max_words)
+        ]
+
+    if not sentences:
+        return [segment]
+
+    total_chars = len(text)
+    results = []
+    char_cursor = 0
+
+    for i, sentence in enumerate(sentences):
+        char_start = text.find(sentence, char_cursor)
+        if char_start == -1:
+            char_start = char_cursor
+        char_end = char_start + len(sentence)
+        char_cursor = char_end
+
+        sub_start = seg_start + (char_start / total_chars) * duration
+        sub_end   = seg_start + (char_end   / total_chars) * duration
+
+        # Clamp to parent segment bounds
+        sub_start = max(seg_start, min(sub_start, seg_end))
+        sub_end   = max(seg_start, min(sub_end,   seg_end))
+
+        results.append({
+            "text": sentence,
+            "timestamp": f"{_format_time_hhmmssms(sub_start)} , {_format_time_hhmmssms(sub_end)}",
+        })
+
+    return results
+
+
+def group_word_chunks_into_sentences(chunks: list, max_words: int = 20) -> list:
+    """
+    Convert a flat list of word-level pipeline chunks into sentence-level segments.
+
+    Each chunk is expected to have the shape:
+        {"text": " word", "timestamp": (start_sec, end_sec)}
+
+    Words are accumulated until (a) a sentence-ending punctuation (. ! ?) is found,
+    or (b) max_words is reached. This avoids very long segments when the speaker
+    says many sentences without pauses and Whisper outputs little punctuation.
+    """
+    import re
+
+    sentences = []
+    current_words: list = []
+    current_start: float | None = None
+    current_end: float | None = None
+
+    def flush():
+        nonlocal current_words, current_start, current_end
+        text = "".join(current_words).strip()
+        if text and current_start is not None:
+            end = current_end if current_end is not None else current_start
+            sentences.append({
+                "text": text,
+                "timestamp": get_formatted_timestamp(0, (current_start, end)),
+            })
+        current_words = []
+        current_start = None
+        current_end = None
+
+    for chunk in chunks:
+        word = chunk.get("text") or ""
+        ts   = chunk.get("timestamp") or (None, None)
+        start_t, end_t = ts
+
+        if not word.strip():
+            continue
+
+        if current_start is None and start_t is not None:
+            current_start = start_t
+        if end_t is not None:
+            current_end = end_t
+
+        current_words.append(word)
+
+        ends_sentence = bool(re.search(r'[.!?]\s*$', word.rstrip()))
+        if ends_sentence or len(current_words) >= max_words:
+            flush()
+
+    flush()
+    return sentences
+
+
+def post_process_transcriptions(transcriptions: list, max_words: int = 15) -> list:
+    """Apply sentence-level splitting to every segment and return flattened list."""
+    result = []
+    for segment in transcriptions:
+        result.extend(split_segment_by_sentences(segment, max_words))
+    return result
+
 
 def update_shiur_api_status(audio_id, state):
     """Update ShiurAPI status"""
@@ -290,10 +471,13 @@ def download_audio_file(audio_url, audio_id, input_dir):
         return file_path
         
     response = requests.get(audio_url, stream=True, timeout=300)
-    response.raise_for_status()
-    with open(file_path, 'wb') as f:
-        for chunk in response.iter_content(chunk_size=8192):
-            f.write(chunk)
+    try:
+        response.raise_for_status()
+        with open(file_path, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+    finally:
+        response.close()
     return file_path
 
 class TranscriptionState(Enum):
@@ -324,7 +508,9 @@ class ShiurAPI:
         
         self.headers = {
             'X-Auth-Token': self.auth_token,
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'User-Agent': 'YutorahTranscription/1.0 (Python); PostmanRuntime/7.32.3',
         }
     
     def get_pending_shiur(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
@@ -341,10 +527,12 @@ class ShiurAPI:
         Raises:
             requests.RequestException: If the API request fails
         """
+
         if dateFilter not in (0, 1, 2):
             raise ValueError(
                 f"Invalid dateFilter value: {dateFilter}. Allowed values are 0, 1, 2."
             )
+        
         url = f"{self.base_url}/shiur/pending-transcriptions"
         params = {'count': count,'dateFilter': dateFilter}
         
@@ -607,6 +795,7 @@ def fetch_and_sync_shiurim_from_api(count=10):
         if not pending_shiurim:
             return []
 
+        # Run DB sync for all shiurim in parallel (like Promise.all)
         converted_jobs = []
         with ThreadPoolExecutor(max_workers=min(count, 32)) as executor:
             futures = [executor.submit(_sync_single_shiur_to_db, shiur) for shiur in pending_shiurim]
@@ -669,7 +858,7 @@ def process_single_job(job_data):
     logger.info(f"{audio_id}: Starting processing")
     start_time = time.time()
     
-    # update_job_status(job_id, None, started_at=datetime.now(timezone.utc))
+    update_job_status(job_id, None, started_at=datetime.now(timezone.utc))
     
     try:
         # Download audio file
@@ -712,8 +901,8 @@ def process_single_job(job_data):
                 logger.info(f"{audio_id}: Transcription saved to {output_file}")
 
             # Send transcription to complete_shiur API
-            # complete_shiur_with_transcription_json(audio_id, transcriptions)            
-            # Update status to completed and save audio duration
+            # complete_shiur_with_transcription_json(audio_id, transcriptions)
+            del transcriptions
             end_time = time.time()
             elapsed = end_time - start_time
             # if job_id is not None:
@@ -738,6 +927,50 @@ def process_single_job(job_data):
         # update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
         logger.error(f"{audio_id}: {error_msg}")
         return (audio_id, 0, False, error_msg, 'crashed')
+
+AUDIO_EXTENSIONS = (".mp3", ".wav", ".m4a", ".flac", ".ogg", ".opus")
+
+
+def process_inbox_audios(inbox_dir: str, output_dir: str) -> int:
+    """
+    List audio files in the inbox folder and transcribe each one.
+    Uses engine.transcribe_audio_in_chunks; optionally saves JSON when SAVE_TRANSCRIPTION_JSON is True.
+    """
+    os.makedirs(inbox_dir, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
+
+    files = [
+        f for f in os.listdir(inbox_dir)
+        if f.lower().endswith(AUDIO_EXTENSIONS)
+    ]
+
+    if not files:
+        logger.info(f"No audio files found in {inbox_dir}")
+        return 0
+
+    logger.info(f"Found {len(files)} audio file(s) in {inbox_dir}")
+    success_count = 0
+
+    for filename in sorted(files):
+        audio_path = os.path.join(inbox_dir, filename)
+        audio_id = Path(filename).stem
+
+        try:
+            logger.info(f"{audio_id}: Transcribing {filename}")
+            transcriptions, duration_seconds = engine.transcribe_audio_in_chunks(audio_path)
+
+            out_file = os.path.join(output_dir, f"{audio_id}_transcription.json")
+            with open(out_file, "w", encoding="utf-8") as f:
+                json.dump(transcriptions, f, ensure_ascii=False, indent=2)
+            logger.info(f"{audio_id}: Saved to {out_file}")
+
+            success_count += 1
+        except Exception as e:
+            logger.error(f"{audio_id}: Transcription failed: {e}")
+            logger.error(traceback.format_exc())
+
+    return success_count
+
 
 def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10):
     """
@@ -827,11 +1060,11 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
 
     return len(all_jobs)
 
-# thi script has all third party operations of DB an API are commented out and only  fetch pending shiur and transcribe them
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Audio transcription service')
-    parser.add_argument('--max-workers', type=int, default=6, help='Number of parallel workers')
-    parser.add_argument('--shiur-api-count', type=int, default=60, help='Number of pending shiurim to fetch from API')
+    parser.add_argument('--max-workers', type=int, default=1, help='Number of parallel workers')
+    parser.add_argument('--shiur-api-count', type=int, default=1, help='Number of pending shiurim to fetch from API')
     args = parser.parse_args()
     
     MAX_WORKERS = args.max_workers
@@ -842,11 +1075,9 @@ if __name__ == "__main__":
     try:
         while True:
             try:
-                jobs_processed = process_jobs_queue(
-                    settings.INPUT_DIR, 
-                    settings.OUTPUT_DIR, 
-                    max_workers=MAX_WORKERS,
-                    shiur_api_count=SHIUR_API_COUNT
+                jobs_processed = process_inbox_audios(
+                    settings.INPUT_DIR,
+                    settings.OUTPUT_DIR,
                 )
                     
             except KeyboardInterrupt:
@@ -855,6 +1086,10 @@ if __name__ == "__main__":
             except Exception as e:
                 logger.error(f"Error: {e}")
                 time.sleep(settings.CHECK_INTERVAL_SECONDS)
+            finally:
+                gc.collect()
+                torch.cuda.empty_cache()
+                break
                 
     except Exception as e:
         logger.error(f"Fatal error: {e}")
