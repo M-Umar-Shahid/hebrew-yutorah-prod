@@ -843,13 +843,27 @@ def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_
     try:
         # Get pending refinements from API
         logger.info("Fetching pending refinements from API...")
-        pending_jobs = api.get_pending_refinement(count=shiur_api_count)
+        
+        # Calculate split
+        new_count = int(shiur_api_count * settings.NEW_SHIURIM_PERCENTAGE)
+        old_count = shiur_api_count - new_count
+        
+        new_shiurim = []
+        old_shiurim = []
+        
+        logger.debug(f"Fetching up to {new_count} new shiurim (dateFilter=1)")
+        new_shiurim = api.get_pending_refinement(count=new_count, dateFilter=1)
+                
+        logger.debug(f"Fetching up to {old_count} old shiurim (dateFilter=2)")
+        old_shiurim = api.get_pending_refinement(count=old_count, dateFilter=2)
+            
+        pending_jobs = new_shiurim + old_shiurim
         
         if not pending_jobs:
             logger.info("No pending refinements found")
             return 0
         
-        logger.info(f"Found {len(pending_jobs)} jobs to process in this batch")
+        logger.info(f"Found {len(pending_jobs)} jobs to process in this batch ({len(new_shiurim)} new, {len(old_shiurim)} old)")
         
         # Process jobs in parallel
         processed_count = 0

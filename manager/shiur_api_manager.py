@@ -67,21 +67,25 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
 
-    def get_pending_refinement(self, count: int = 1) -> List[Dict]:
+    def get_pending_refinement(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
         """
         Get pending shiur refinements
         
         Args:
             count (int): Number of pending refinements to retrieve
+            dateFilter (int): Filter by new (2) or old (1) shiurim (dateFilter API param)
             
         Returns:
             List[Dict]: List of pending refinement objects
             
-        Raises:
-            requests.RequestException: If the API request fails
         """
+        if dateFilter not in (0, 1, 2):
+            raise ValueError(
+                f"Invalid dateFilter value: {dateFilter}. Allowed values are 0, 1, 2."
+            )
+            
         url = f"{self.base_url}/shiur/transcriptions"
-        params = {'count': count}
+        params = {'count': count, 'dateFilter': dateFilter}
         
         try:
             response = requests.get(url, headers=self.headers, params=params)
