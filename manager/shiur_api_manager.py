@@ -206,7 +206,7 @@ class ShiurAPI:
             transcription: List of refined segments with "text" and "timestamp"
             transcribed_by: Model name that was used for transcription/refinement
             chapters: Chapter breakdown string (default "empty")
-            summary: Summary string (default "empty as well")
+            summary: Summary string (default "empty")
             quiz: List of quiz items (default empty list)
 
         Returns:
@@ -215,12 +215,17 @@ class ShiurAPI:
         Raises:
             requests.RequestException: If the API request fails
         """
-        url = f"{self.base_url}/shiur/refined-transcription/{shiur_id}"
+        url = f"{self.base_url}/shiur/transcription-refined-complete/{shiur_id}"
         payload = {
             "transcription": transcription,
             "chapters": chapters,
             "summary": summary,
-            "quiz": quiz if quiz is not None else [],
+            "quiz": quiz if quiz is not None else [
+                {
+                    "question": "",
+                    "answer": ""
+                }
+            ],
             "transcribedBy": transcribed_by,
         }
         try:
