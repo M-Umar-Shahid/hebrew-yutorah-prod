@@ -1,7 +1,7 @@
 import logging
 import os
 from pathlib import Path
-
+from core.config import settings
 # Add TRACE level (25 is between INFO/20 and WARNING/30)
 # This allows us to show "important workflow" logs in production without all INFO logs.
 TRACE_LEVEL = 25
@@ -21,7 +21,7 @@ def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> log
         - "local": Show everything (DEBUG level)
         - "production": Show important workflow, warnings and errors (TRACE level)
     """
-    env = os.environ.get("ENVIORNMENT", "local").lower()
+    env = settings.ENVIORNMENT.lower()
     
     # Map environment to logging level
     if env == "production":

@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     
     # Service Configuration
     CHECK_INTERVAL_SECONDS: int = 30
-    NEW_SHIURIM_PERCENTAGE: float = 0.3
+    NEW_SHIURIM_PERCENTAGE: float = 1.0
     
     class Config:
         env_file = ".env"

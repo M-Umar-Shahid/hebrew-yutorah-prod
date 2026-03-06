@@ -10,9 +10,343 @@ import argparse
 import gc
 from typing import Dict, Any, Optional, List
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from utils.logger import get_logger
-from manager.shiur_api_manager import ShiurAPI
-from core.config import settings
+import logging
+from pathlib import Path
+from typing import Dict, List, Optional, Union
+from enum import Enum
+
+from pydantic_settings import BaseSettings
+
+
+
+class Settings(BaseSettings):
+    APP_NAME: str = "Yutorah Transcription Service"
+    APP_DESCRIPTION: str = "Audio transcription service using Whisper"
+
+    # Database Configuration
+    DATABASE_URL: str
+
+    # Gemini Configuration
+    GEMINI_API_KEY: str
+
+    OLD_SHIUR_MODEL: str
+    
+    NEW_SHIUR_MODEL: str
+
+    ENVIORNMENT: str
+
+    # API Configuration
+    X_AUTH_TOKEN: str
+    BASE_API_URL: str = "https://transcription.yutorah.org"
+
+    # Whisper Model Configuration
+    WHISPER_MODEL: str = 'openai/whisper-large-v3-turbo'
+    WHISPER_FINETUNED_MODEL_PATH: str = './whisper-large-turbo-finetuned'
+
+    # Audio Processing
+    INPUT_DIR: str = "inbox"
+    OUTPUT_DIR: str = "transcriptions"
+    TARGET_SAMPLE_RATE: int = 16000
+    CHUNK_DURATION_SECONDS: int = 30
+    
+    # Service Configuration
+    CHECK_INTERVAL_SECONDS: int = 30
+    NEW_SHIURIM_PERCENTAGE: float = 1.0
+    
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
+
+
+# Add TRACE level (25 is between INFO/20 and WARNING/30)
+# This allows us to show "important workflow" logs in production without all INFO logs.
+TRACE_LEVEL = 25
+logging.addLevelName(TRACE_LEVEL, "TRACE")
+
+def trace(self, message, *args, **kwargs):
+    if self.isEnabledFor(TRACE_LEVEL):
+        self._log(TRACE_LEVEL, message, args, **kwargs)
+
+logging.Logger.trace = trace
+
+def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> logging.Logger:
+    """
+    Initialize and return a logger based on the environment.
+    
+    ENVIORNMENT:
+        - "local": Show everything (DEBUG level)
+        - "production": Show important workflow, warnings and errors (TRACE level)
+    """
+    env = settings.ENVIORNMENT.lower()
+    
+    # Map environment to logging level
+    if env == "production":
+        level = TRACE_LEVEL
+    else:
+        # Default to local/debug mode
+        level = logging.DEBUG
+    
+    Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+    logger = logging.getLogger(name)
+    logger.setLevel(level)
+    
+    if not logger.handlers:
+        formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+
+        file_handler = logging.FileHandler(log_file)
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+
+        stream_handler = logging.StreamHandler()
+        stream_handler.setFormatter(formatter)
+        logger.addHandler(stream_handler)
+        
+    return logger
+
+
+logger = get_logger(__name__, "transcriptions_refinement.log")
+
+
+
+class TranscriptionState(Enum):
+    """Enum for transcription states"""
+    UNPROCESSED = 0
+    FILE_DOWNLOADED = 1
+    FILE_NOT_FOUND = 2
+    PROCESSING_STARTED = 3
+    PROCESSING_COMPLETED = 4
+    PROCESSING_ERROR = 5
+
+
+class ShiurAPI:
+    """Class for handling shiur transcription API operations"""
+    
+    def __init__(self, base_url: str = "https://transcription.yutorah.org"):
+        """
+        Initialize the ShiurAPI class
+        
+        Args:
+            base_url (str): Base URL for the API
+        """
+        self.base_url = base_url.rstrip('/')
+        self.auth_token = settings.X_AUTH_TOKEN
+        
+        if not self.auth_token:
+            raise ValueError("X_AUTH_TOKEN environment variable is required")
+        
+        self.headers = {
+            'X-Auth-Token': self.auth_token,
+            'Content-Type': 'application/json'
+        }
+    
+    def get_pending_shiur(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
+        """
+        Get pending shiur transcriptions
+        
+        Args:
+            count (int): Number of pending transcriptions to retrieve
+            dateFilter (int): Filter by new (2) or old (1) shiurim (dateFilter API param)
+            
+        Returns:
+            List[Dict]: List of pending shiur objects
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+
+        if dateFilter not in (0, 1, 2):
+            raise ValueError(
+                f"Invalid dateFilter value: {dateFilter}. Allowed values are 0, 1, 2."
+            )
+        
+        url = f"{self.base_url}/shiur/pending-transcriptions"
+        params = {'count': count,'dateFilter': dateFilter}
+        
+        try:
+            response = requests.get(url, headers=self.headers, params=params)
+            response.raise_for_status()
+            response = response.json()
+            return response
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
+
+    def get_pending_refinement(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
+        """
+        Get pending shiur refinements
+        
+        Args:
+            count (int): Number of pending refinements to retrieve
+            dateFilter (int): Filter by new (2) or old (1) shiurim (dateFilter API param)
+            
+        Returns:
+            List[Dict]: List of pending refinement objects
+            
+        """
+        if dateFilter not in (0, 1, 2):
+            raise ValueError(
+                f"Invalid dateFilter value: {dateFilter}. Allowed values are 0, 1, 2."
+            )
+            
+        url = f"{self.base_url}/shiur/transcriptions"
+        params = {'count': count, 'dateFilter': dateFilter}
+        
+        try:
+            response = requests.get(url, headers=self.headers, params=params)
+            response.raise_for_status()
+            response = response.json()
+            return response
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to get pending refinement: {str(e)}")
+
+    def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
+        """
+        Update the status of a shiur transcription
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to update
+            new_state (TranscriptionState): The new state to set
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-progress/{shiur_id}"
+        params = {'newState': f"{new_state.value}"}
+        
+        try:
+            response = requests.patch(url, headers=self.headers, params=params)
+            response.raise_for_status()
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, 'response') and e.response is not None:
+                error_msg = f"Status: {e.response.status_code}, Response: {e.response.text[:500]}, Error: {str(e)}"
+            raise requests.RequestException(f"Failed to update shiur status: {error_msg}")
+    
+    def complete_shiur(self, shiur_id, data) -> Dict:
+        """
+        Mark a shiur transcription as complete
+        
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to mark as complete
+            data (Union[str, Dict, List]): JSON string or dict/list containing transcription data
+            
+        Returns:
+            Dict: Response from the API
+            
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-complete/{shiur_id}"
+        
+        try:
+            # API expects body as a JSON-encoded string (like Postman raw JSON)
+            # Even if data is already a string, we need to JSON-encode it (wrap in quotes)
+            if isinstance(data, str):
+                # JSON-encode the string (wraps it in quotes like Postman does)
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            else:
+                # Convert dict/list to JSON string
+                json_data = json.dumps(data, ensure_ascii=False)
+                response = requests.post(url, headers=self.headers, data=json_data)
+            
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to complete shiur: {str(e)}")
+
+    def complete_json_shiur(self, shiur_id: Union[str, int], segments: List[Dict]) -> Dict:
+        """
+        Mark a shiur transcription as complete by sending JSON array of segments.
+
+        Endpoint: POST {base_url}/shiur/transcription-complete-json/{shiur_id}
+        Body: [{"text": "...", "timestamp": "start , end"}, ...]
+
+        Args:
+            shiur_id (Union[str, int]): The ID of the shiur to mark as complete
+            segments (List[Dict]): List of dicts with "text" and "timestamp" keys
+
+        Returns:
+            Dict: Response from the API
+
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-complete-json/{shiur_id}"
+        try:
+            json_data = json.dumps(segments, ensure_ascii=False)
+            response = requests.post(url, headers=self.headers, data=json_data)
+            response.raise_for_status()
+            return response.json() if response.text else {}
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to complete shiur (JSON): {str(e)}")
+
+    def submit_refined_transcription(
+        self,
+        shiur_id: Union[str, int],
+        transcription: List[Dict],
+        transcribed_by: str,
+        chapters: str = "",
+        summary: str = "",
+        quiz: Optional[List] = None,
+    ) -> Dict:
+        """
+        Submit a fully refined transcription with metadata.
+
+        Endpoint: POST {base_url}/shiur/refined-transcription/{shiur_id}
+        Body:
+        {
+            "transcription": [{"text": "...", "timestamp": "..."}, ...],
+            "chapters": "...",
+            "summary": "...",
+            "quiz": [...],
+            "transcribedBy": "..."
+        }
+
+        Args:
+            shiur_id: The ID of the shiur
+            transcription: List of refined segments with "text" and "timestamp"
+            transcribed_by: Model name that was used for transcription/refinement
+            chapters: Chapter breakdown string (default "empty")
+            summary: Summary string (default "empty")
+            quiz: List of quiz items (default empty list)
+
+        Returns:
+            Dict: Response from the API
+
+        Raises:
+            requests.RequestException: If the API request fails
+        """
+        url = f"{self.base_url}/shiur/transcription-refined-complete/{shiur_id}"
+        payload = {
+            "transcription": transcription,
+            "chapters": chapters,
+            "summary": summary,
+            "quiz": quiz if quiz is not None else [
+                {
+                    "question": "",
+                    "answer": ""
+                }
+            ],
+            "transcribedBy": transcribed_by,
+        }
+        try:
+            logger.info(f"payload: {payload}")
+            response = requests.post(
+                url,
+                headers=self.headers,
+                data=json.dumps(payload, ensure_ascii=False)
+            )
+            response.raise_for_status()
+            return response.json() if response.text else {}
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, 'response') and e.response is not None:
+                error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
+            raise requests.RequestException(f"Failed to submit refined transcription: {error_msg}")
+
 
 # Load environment variables from .env file
 dotenv.load_dotenv()
@@ -38,7 +372,6 @@ REFINEMENT_PROMPT = """
                     The text is attached. Please produce an artifact with the improved text**
         """
 
-logger = get_logger(__name__, "v10_with_timestamps.log")
 
 # Gemini pricing (per million tokens) - using Gemini 1.5 Pro pricing
 GEMINI_INPUT_COST_PER_MILLION = 2
@@ -477,8 +810,14 @@ class GeminiJSONProcessor:
                 for result in results:
                     combined.update(result)
                 return combined
+            elif all(isinstance(result, list) for result in results):
+                # Flatten the list of lists
+                combined = []
+                for result in results:
+                    combined.extend(result)
+                return combined
             else:
-                # If results are not all dictionaries, return as list
+                # If results are not all dictionaries or lists, return as list
                 return results
         else:
             # For text format, concatenate with separators
@@ -816,6 +1155,17 @@ def process_single_refinement_job(job: Dict, processor: GeminiJSONProcessor, api
 
             # Send refined transcription back to API
             logger.info(f"Sending refined transcription for Shiur {shiur_id} back to API")
+            
+            # Save refined transcription to file
+            output_file = f"refinements/refined_{shiur_id}.json"
+            try:
+                os.makedirs(os.path.dirname(output_file), exist_ok=True)
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    json.dump(refined_data, f, ensure_ascii=False, indent=2)
+                logger.info(f"Saved refined_data to {output_file}")
+            except Exception as file_err:
+                logger.error(f"Failed to save refined data to {output_file}: {file_err}")
+
             try:
                 api.submit_refined_transcription(
                     shiur_id=shiur_id,
@@ -838,7 +1188,7 @@ def process_single_refinement_job(job: Dict, processor: GeminiJSONProcessor, api
         processor._log_audio_metrics(filename, current_model, 0, 0, 0.0, 0.0, start_time, end_time)
         return False
 
-def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_workers: int = 2, shiur_api_count: int = 10):
+def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_workers: int = 1, shiur_api_count: int = 100):
     """Fetch and process a batch of refinement jobs in parallel"""
     try:
         # Get pending refinements from API
@@ -865,6 +1215,10 @@ def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_
             if job.get("transcription") and str(job.get("transcription")).strip()
         ]
 
+        if(len(filtered_jobs)==0):
+            logger.info(f"No pending refinements found")
+            return 0
+
         # Process jobs in parallel
         processed_count = 0
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -887,8 +1241,8 @@ def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_
 def main():
     """Main loop for the refinement service"""
     parser = argparse.ArgumentParser(description='Gemini Refinement Service')
-    parser.add_argument('--max-workers', type=int, default=2, help='Number of parallel jobs to process')
-    parser.add_argument('--shiur_api_count', type=int, default=10, help='Number of pending refinements to fetch from API')
+    parser.add_argument('--max-workers', type=int, default=1, help='Number of parallel jobs to process')
+    parser.add_argument('--shiur_api_count', type=int, default=100, help='Number of pending refinements to fetch from API')
     args = parser.parse_args()
     
     MAX_WORKERS = args.max_workers
