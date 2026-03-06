@@ -848,9 +848,6 @@ def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_
         new_count = int(shiur_api_count * settings.NEW_SHIURIM_PERCENTAGE)
         old_count = shiur_api_count - new_count
         
-        new_shiurim = []
-        old_shiurim = []
-        
         logger.debug(f"Fetching up to {new_count} new shiurim (dateFilter=1)")
         new_shiurim = api.get_pending_refinement(count=new_count, dateFilter=1)
                 
@@ -858,24 +855,30 @@ def process_refinement_queue(processor: GeminiJSONProcessor, api: ShiurAPI, max_
         old_shiurim = api.get_pending_refinement(count=old_count, dateFilter=2)
             
         pending_jobs = new_shiurim + old_shiurim
-        
         if not pending_jobs:
             logger.info("No pending refinements found")
             return 0
-        
-        logger.info(f"Found {len(pending_jobs)} jobs to process in this batch ({len(new_shiurim)} new, {len(old_shiurim)} old)")
-        
+
+        # 🔹 Filter out jobs with empty transcription
+        filtered_jobs = [
+            job for job in pending_jobs
+            if job.get("transcription") and str(job.get("transcription")).strip()
+        ]
+
         # Process jobs in parallel
         processed_count = 0
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            futures = [executor.submit(process_single_refinement_job, job, processor, api) for job in pending_jobs]
+            futures = [
+                executor.submit(process_single_refinement_job, job, processor, api)
+                for job in filtered_jobs
+            ]
+
             for future in as_completed(futures):
                 try:
                     if future.result():
                         processed_count += 1
                 except Exception as e:
                     logger.error(f"Job thread failed: {e}")
-        
         return processed_count
     except Exception as e:
         logger.error(f"Error in process_refinement_queue: {e}")
