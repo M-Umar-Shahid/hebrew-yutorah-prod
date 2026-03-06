@@ -333,7 +333,6 @@ class ShiurAPI:
             "transcribedBy": transcribed_by,
         }
         try:
-            logger.info(f"payload: {payload}")
             response = requests.post(
                 url,
                 headers=self.headers,
@@ -1269,7 +1268,7 @@ def main():
                     max_workers=MAX_WORKERS,
                     shiur_api_count=SHIUR_API_COUNT
                 )
-                
+
                 if jobs_processed == 0:
                     logger.info(f"No jobs processed, waiting {settings.CHECK_INTERVAL_SECONDS}s...")
                     time.sleep(settings.CHECK_INTERVAL_SECONDS)
