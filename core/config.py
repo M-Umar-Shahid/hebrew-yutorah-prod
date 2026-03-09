@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     # Whisper Model Configuration
     WHISPER_MODEL: str = 'openai/whisper-large-v3-turbo'
     WHISPER_FINETUNED_MODEL_PATH: str = './whisper-large-turbo-finetuned'
+    SAVE_TRANSCRIPTION_JSON: bool = True
 
     # Audio Processing
     INPUT_DIR: str = "inbox"

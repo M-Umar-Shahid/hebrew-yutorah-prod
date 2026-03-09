@@ -21,7 +21,8 @@ def main():
     args = parser.parse_args()
 
     # Determine the path to the 'refinements' directory
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(current_dir)
     refinements_dir = os.path.join(base_dir, 'refinements')
     
     if not os.path.isdir(refinements_dir):
