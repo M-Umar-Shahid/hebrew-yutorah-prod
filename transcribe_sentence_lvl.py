@@ -20,6 +20,7 @@ from transformers import WhisperFeatureExtractor, WhisperTokenizer, WhisperForCo
 import torch
 from types import SimpleNamespace
 import threading
+from silero_vad import load_silero_vad, get_speech_timestamps
 
 def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> logging.Logger:
     Path(log_file).parent.mkdir(parents=True, exist_ok=True)
@@ -58,7 +59,7 @@ class Settings(BaseSettings):
 
     # Audio Processing
     INPUT_DIR: str = "inbox"
-    OUTPUT_DIR: str = "transcriptions"
+    OUTPUT_DIR: str = "sentence_transcriptions"
     TARGET_SAMPLE_RATE: int = 16000
     CHUNK_DURATION_SECONDS: int = 30
     
@@ -69,7 +70,11 @@ class Settings(BaseSettings):
     NEW_SHIURIM_PERCENTAGE: float = 0.3
     # Sentence splitting: segments with more than this many words are split by sentence
     MAX_SEGMENT_WORDS: int = 15
-
+    gemini_api_key: str
+    old_shiur_model: str
+    new_shiur_model: str
+    enviornment: str
+    
     class Config:
         env_file = ".env"
 
@@ -110,14 +115,22 @@ class TranscriptionEngine:
         self.model.to(self.device)
 
         # Build the HuggingFace ASR pipeline once so it can be reused across calls.
-        # The pipeline handles long-audio chunking with stride overlap internally
-        # and supports return_timestamps="word" via DTW cross-attention alignment.
+        # max_new_tokens caps per-window token generation, preventing very long
+        # chunks when VAD segments still contain several sentences.
         self.pipe = AutomaticSpeechRecognitionPipeline(
             model=self.model,
             tokenizer=self.tokenizer,
             feature_extractor=self.feature_extractor,
             device=self.device,
+            max_new_tokens=128,
         )
+
+        # Silero-VAD is a tiny CPU model used to pre-segment audio at natural
+        # speech pauses before passing each segment to Whisper.
+        logger.info("Loading Silero-VAD model...")
+        self.vad_model = load_silero_vad(onnx=False)
+        self.vad_model.to("cpu")
+        logger.info("Silero-VAD loaded")
 
         # Word-level timestamps require alignment_heads in generation_config.
         # Official openai/whisper-large-v3-turbo has them; fine-tuned checkpoints
@@ -138,71 +151,116 @@ class TranscriptionEngine:
 
         logger.info("Model loaded successfully")
 
+    def _vad_segment_audio(
+        self,
+        audio_np,
+        sr,
+        max_segment_s: float = 15.0,
+        min_silence_ms: int = 300,
+        pad_ms: int = 200,
+    ):
+        """
+        Use Silero-VAD to detect speech boundaries and return a list of
+        (start_sec, end_sec, audio_slice_np) tuples.
+
+        Each tuple represents one continuous speech region separated by a
+        silence of at least min_silence_ms milliseconds.  Regions longer than
+        max_segment_s are hard-split by the VAD at the last detected pause.
+        """
+        wav = torch.from_numpy(audio_np)
+        timestamps = get_speech_timestamps(
+            wav,
+            self.vad_model,
+            sampling_rate=sr,
+            max_speech_duration_s=max_segment_s,
+            min_silence_duration_ms=min_silence_ms,
+            speech_pad_ms=pad_ms,
+            return_seconds=False,  # sample-indexed for slicing
+        )
+
+        if not timestamps:
+            # No speech detected — fall back to treating the whole file as one segment
+            logger.warning("Silero-VAD found no speech segments; treating full audio as one segment")
+            duration_s = len(audio_np) / sr
+            return [(0.0, duration_s, audio_np)]
+
+        segments = []
+        for ts in timestamps:
+            start_sample = ts["start"]
+            end_sample   = ts["end"]
+            start_sec    = start_sample / sr
+            end_sec      = end_sample   / sr
+            chunk_np     = audio_np[start_sample:end_sample]
+            segments.append((start_sec, end_sec, chunk_np))
+
+        logger.info(f"VAD segmented audio into {len(segments)} speech region(s)")
+        return segments
+
     def transcribe_audio_in_chunks(self, audio_path):
         waveform, sr = load_audio(audio_path)
         num_samples = waveform.numel() if waveform.dim() >= 1 else len(waveform)
         duration_seconds = float(num_samples) / sr
         audio_np = waveform.numpy()
         del waveform
-        logger.info(f"transcribing audio: {audio_path}")
 
         transcriptions = []
+        vad_segments = []
         try:
-            # When alignment_heads are available the pipeline returns one chunk per
-            # word (return_timestamps="word").  Otherwise it returns phrase-level
-            # segments (return_timestamps=True) which we post-process into sentences.
-            return_ts = "word" if self._word_timestamps_available else True
+            # Pre-segment the audio using Silero-VAD so each Whisper call
+            # receives a short, pause-bounded speech region (up to 15 s).
+            # This is the primary mechanism for getting sentence-level output.
+            vad_segments = self._vad_segment_audio(audio_np, sr)
 
-            print(f"return_ts: {return_ts}")
+            for seg_idx, (seg_start, seg_end, seg_audio) in enumerate(vad_segments):
+                try:
+                    with torch.no_grad():
+                        # Transcribe each VAD segment as a whole and use the
+                        # VAD boundary as its timestamp. This is lighter and
+                        # more stable than asking for word-level timestamps.
+                        result = self.pipe(
+                            {"raw": seg_audio, "sampling_rate": sr},
+                            return_timestamps=False,
+                            generate_kwargs={"task": "transcribe"},
+                        )
+                        text = (result.get("text") or "").strip()
+                        del result  # release CUDA tensors held by the result immediately
 
+                        if text:
+                            seg_transcriptions = [{
+                                "text": text,
+                                "timestamp": get_formatted_timestamp(0, (seg_start, seg_end)),
+                            }]
+                            # Split any unusually long segment by sentence punctuation
+                            seg_transcriptions = post_process_transcriptions(seg_transcriptions, settings.MAX_SEGMENT_WORDS)
+                        else:
+                            seg_transcriptions = []
 
+                    transcriptions.extend(seg_transcriptions)
 
-            result = self.pipe(
-                {"raw": audio_np, "sampling_rate": sr},
-                chunk_length_s=settings.CHUNK_DURATION_SECONDS,
-                stride_length_s=(4, 2),
-                return_timestamps=return_ts,
-                generate_kwargs={"task": "transcribe"},
-            )
+                    # Periodically synchronize and flush CUDA cache to prevent
+                    # accumulated allocations from causing a crash over long audio.
+                    if (seg_idx + 1) % 25 == 0:
+                        if torch.cuda.is_available():
+                            torch.cuda.synchronize()
+                            torch.cuda.empty_cache()
+                        gc.collect()
 
-            print(f"result generated ")            
+                except Exception as seg_err:
+                    logger.error(f"Error transcribing VAD segment {seg_idx} ({seg_start:.2f}s-{seg_end:.2f}s): {seg_err}")
 
-            chunks = result.get("chunks", [])
-            
-            print(f"chunks length: {len(chunks)}")
-
-            if self._word_timestamps_available:
-                # Group the word-level chunks into sentence-level segments.
-                print(f"_word_timestamps_available: {self._word_timestamps_available}")
-
-                transcriptions = group_word_chunks_into_sentences(chunks, max_words=settings.MAX_SEGMENT_WORDS)
-
-                print("$"*100)
-                print(f"transcriptions: {transcriptions[:10]}")
-                print("$"*100)
-            else:
-                # Convert phrase-level chunks to our segment format, then split
-                # any overly long ones by sentence boundary.
-                for c in chunks:
-                    print(f"chunk : {c}")
-                    ts = c.get("timestamp") or (0.0, 0.0)
-                    start_t = ts[0] if ts[0] is not None else 0.0
-                    end_t   = ts[1] if ts[1] is not None else start_t + settings.CHUNK_DURATION_SECONDS
-                    transcriptions.append({
-                        "text": (c.get("text") or "").strip(),
-                        "timestamp": get_formatted_timestamp(0, (start_t, end_t)),
-                    })
-                transcriptions = post_process_transcriptions(transcriptions, settings.MAX_SEGMENT_WORDS)
-                print("$"*100)
-                print(f"transcriptions: {transcriptions[:10]}")
-                print("$"*100)
+            logger.info(f"Produced {len(transcriptions)} transcription segment(s)")
 
         except Exception as e:
             logger.error(f"Error transcribing audio: {e}")
         finally:
+            # Release all VAD segment slices (views into audio_np) before freeing
+            # audio_np, so no dangling numpy references exist when CUDA cleans up.
+            vad_segments.clear()
             del audio_np
             gc.collect()
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+                torch.cuda.empty_cache()
 
         return transcriptions, duration_seconds
 
@@ -958,6 +1016,7 @@ def process_inbox_audios(inbox_dir: str, output_dir: str) -> int:
         try:
             logger.info(f"{audio_id}: Transcribing {filename}")
             transcriptions, duration_seconds = engine.transcribe_audio_in_chunks(audio_path)
+            logger.info(f"{audio_id}: Transcription completed: {transcriptions}")
 
             out_file = os.path.join(output_dir, f"{audio_id}_transcription.json")
             with open(out_file, "w", encoding="utf-8") as f:

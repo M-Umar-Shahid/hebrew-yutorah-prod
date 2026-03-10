@@ -88,6 +88,7 @@ scikit-learn==1.8.0
 scipy==1.17.0
 setuptools==82.0.0
 shellingham==1.5.4
+silero-vad==6.2.1
 six==1.17.0
 soundfile==0.13.1
 soxr==1.0.0
