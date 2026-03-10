@@ -21,6 +21,10 @@ import torch
 from types import SimpleNamespace
 import threading
 from silero_vad import load_silero_vad, get_speech_timestamps
+from typing import Optional
+from sqlalchemy import Column, BigInteger, String, Text, DateTime, Float, Index, create_engine, func, text
+from sqlalchemy.exc import OperationalError as SAOperationalError
+from sqlalchemy.ext.declarative import declarative_base
 
 def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> logging.Logger:
     Path(log_file).parent.mkdir(parents=True, exist_ok=True)
@@ -40,6 +44,91 @@ def get_logger(name: str = __name__, log_file: str = "lc_compliance.log") -> log
 
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
+
+Base = declarative_base()
+
+class AudioProcessingJob(Base):
+    """Model for audio processing jobs table"""
+    __tablename__ = 'audio_processing_jobs'
+    
+    # Primary identification (BIGSERIAL)
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    audio_id = Column(String(255), nullable=False, unique=True)
+    
+    # File info
+    file_url = Column(Text, nullable=False)
+    
+    # Status (using enum or check constraint)
+    status = Column(String(50), nullable=False, server_default='pending')
+    # Possible values: pending, downloaded, download_failed, 
+    #                  transcribing, transcribed, transcription_failed,
+    #                  completed, crashed
+    
+    # Timestamps
+    created_at = Column(DateTime, server_default=func.current_timestamp(), nullable=False)
+    updated_at = Column(DateTime, server_default=func.current_timestamp(), onupdate=datetime.utcnow, nullable=False)
+    started_at = Column(DateTime, nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    
+    # Error info
+    error_message = Column(Text, nullable=True)
+    error_type = Column(Text, nullable=True)
+
+    # Audio duration in seconds (set when completed)
+    audio_duration_seconds = Column(Float, nullable=True)
+
+    # Indexes
+    __table_args__ = (
+        Index('idx_status', 'status'),
+        Index('idx_audio_id', 'audio_id'),
+    )
+    
+    def __repr__(self):
+        return f"<AudioProcessingJob(id={self.id}, audio_id='{self.audio_id}', status='{self.status}')>"
+    
+    def to_dict(self):
+        """Convert model instance to dictionary"""
+        return {
+            'id': self.id,
+            'audio_id': self.audio_id,
+            'file_url': self.file_url,
+            'status': self.status,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'updated_at': self.updated_at.isoformat() if self.updated_at else None,
+            'started_at': self.started_at.isoformat() if self.started_at else None,
+            'completed_at': self.completed_at.isoformat() if self.completed_at else None,
+            'error_message': self.error_message,
+            'error_type': self.error_type,
+            'audio_duration_seconds': self.audio_duration_seconds
+        }
+
+def get_session():
+    """Create database session. Retries once on transient disconnect (e.g. server closed connection)."""
+    global _ENGINE, _SessionLocal
+    last_err = None
+    for attempt in range(2):
+        session = None
+        try:
+            engine = get_engine()
+            if _SessionLocal is None:
+                _SessionLocal = sessionmaker(bind=engine)
+            session = _SessionLocal()
+            session.execute(text("SELECT 1"))
+            return session
+        except Exception as e:
+            last_err = e
+            if session:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+            if attempt == 0 and (isinstance(e, SAOperationalError) or _is_transient_db_disconnect(e)):
+                dispose_engine()
+                time.sleep(0.25)
+                continue
+            raise
+    if last_err is not None:
+        raise last_err
 
 
 class Settings(BaseSettings):
@@ -689,7 +778,6 @@ class ShiurAPI:
 
 
 from datetime import datetime, timezone
-from database.models import AudioProcessingJob, get_session
 
 # Statuses that mean the job should not be retried when fetching pending
 FAILED_JOB_STATUSES = ('download_failed', 'transcription_failed', 'crashed')
