@@ -4,3 +4,4 @@ __pycache__
 /inbox
 /transcriptions
 stt_whisper_timestamps.log
+/refinements
