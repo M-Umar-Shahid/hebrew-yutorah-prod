@@ -5,3 +5,4 @@ __pycache__
 /transcriptions
 stt_whisper_timestamps.log
 /refinements
+.vscode/
