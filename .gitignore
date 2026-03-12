@@ -2,7 +2,9 @@
 .env
 __pycache__
 /inbox
+/inbox2
 /transcriptions
 stt_whisper_timestamps.log
 /refinements
 .vscode/
+/output

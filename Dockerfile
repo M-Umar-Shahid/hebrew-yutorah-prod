@@ -1,19 +1,27 @@
-# Use Python 3.9.6 slim base image
-FROM python:3.9.6-slim
+FROM python:3.12-slim
 
-# Set working directory inside container
 WORKDIR /app
 
-# Copy requirements first for caching
+# Install system dependencies for audio/video
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    libsndfile1 \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first (cache-friendly)
 COPY requirements.txt .
 
-# Create virtual environment and install dependencies in it
+# Create virtual environment
 RUN python -m venv /app/venv
 ENV PATH="/app/venv/bin:$PATH"
+
+# Upgrade pip and install Python packages
+RUN pip install --upgrade pip setuptools wheel
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of your code
+# Copy the application code
 COPY . .
 
-# Run generate transcriptions (default args; override via docker run or use docker-compose + env)
-CMD ["python", "generate_transcriptions.py", "--max-workers", "1", "--shiur-api-count", "2"]
+# Default command
+CMD ["/app/venv/bin/python", "generate_transcriptions_vast.py", "--max-workers", "6", "--shiur-api-count", "160"]

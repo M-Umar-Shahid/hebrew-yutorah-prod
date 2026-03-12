@@ -909,7 +909,7 @@ def main():
     """Main loop for the refinement service"""
     parser = argparse.ArgumentParser(description='Gemini Refinement Service')
     parser.add_argument('--max-workers', type=int, default=1, help='Number of parallel jobs to process')
-    parser.add_argument('--shiur_api_count', type=int, default=100, help='Number of pending refinements to fetch from API')
+    parser.add_argument('--shiur_api_count', type=int, default=200, help='Number of pending refinements to fetch from API')
     args = parser.parse_args()
     
     MAX_WORKERS = args.max_workers

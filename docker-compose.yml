@@ -1,9 +1,46 @@
 services:
-  generate_transcriptions:
+  transcriber:
     build: .
+    container_name: yutorah-transcriber
+    restart: unless-stopped
+
+    # Load DATABASE_URL, X_AUTH_TOKEN, BASE_API_URL, etc. from .env
+    env_file:
+      - .env
+
+    # Mount input / output directories so audio and transcriptions persist
+    volumes:
+      - ./inbox:/app/inbox
+      - ./transcriptions:/app/transcriptions
+
+    # GPU configuration for Linux + NVIDIA (e.g. GTX 5090)
+    # Requires NVIDIA drivers and nvidia-container-toolkit on the host.
     environment:
-      MAX_WORKERS: 1
-      SHIUR_API_COUNT: 2
-      DATABASE_URL: database_url
-      X_AUTH_TOKEN: auth_token
-    command: sh -c "python generate_transcriptions.py --max-workers $$MAX_WORKERS --shiur-api-count $$SHIUR_API_COUNT"
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1 # use 1 GPU (set to "all" to use all GPUs)
+              capabilities: [ "gpu" ]
+
+  refiner:
+    build:
+      context: .
+      dockerfile: Dockerfile.refiner
+    container_name: yutorah-refiner
+    restart: unless-stopped
+
+    # Load DATABASE_URL, X_AUTH_TOKEN, GEMINI_API_KEY, etc. from .env
+    env_file:
+      - .env
+
+    # Mount output directory so refinement logs persist
+    volumes:
+      - ./refinements:/app/refinements
+
+    # Override the default CMD to run the refinement script
+    command: [ "/app/venv/bin/python", "refine_gemini.py", "--max-workers", "1", "--shiur_api_count", "500" ]
