@@ -51,11 +51,26 @@ def complete_shiur_with_transcription(audio_id, transcription_data):
         logger.error(traceback.format_exc())
 
 def complete_shiur_with_transcription_json(audio_id, transcription_data):
-    """Send transcription to complete_json_shiur API (JSON array of {text, timestamp})"""
+    """
+    Send transcription to complete_json_shiur API.
+    Dumps the word-level JSON as-is without timestamp conversion.
+    """
     try:
         api = ShiurAPI()
-        segments = [{"text": s.get("text", ""), "timestamp": s.get("timestamp", "")} for s in transcription_data]
-        api.complete_json_shiur(audio_id, segments)
+        
+        # If it's the full dict object, extract the 'words' list
+        if isinstance(transcription_data, dict):
+            payload = transcription_data.get('words', [])
+        else:
+            payload = transcription_data
+
+        if not isinstance(payload, list):
+            logger.error(f"{audio_id}: payload is not a list (type: {type(payload)})")
+            return
+        logger.info(f"Payload: {(payload)}")
+        logger.info(f"{audio_id}: Sending {len(payload)} word/segment records to API")
+        api.complete_json_shiur(audio_id, payload)
+        
     except requests.RequestException as e:
         error_details = str(e)
         if hasattr(e, 'response') and e.response is not None:
