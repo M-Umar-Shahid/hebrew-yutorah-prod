@@ -21,9 +21,21 @@ dotenv.load_dotenv()
 CHUNK_SIZE = 2000
 MAX_PARALLEL_JOBS = 3
 
-# Gemini pricing
-GEMINI_INPUT_COST_PER_MILLION = 1.25
-GEMINI_OUTPUT_COST_PER_MILLION = 10
+MODEL_PRICING = {
+    "gemini-2.5-flash": {"input": 0.30, "output": 2.50},
+    "gemini-2.5-pro": {"input": 1.25, "output": 10.00},
+}
+
+def get_audio_duration(words: List[Dict]) -> float:
+    """Calculate audio duration in seconds from word timestamps"""
+    if not words:
+        return 0.0
+    try:
+        start = words[0].get('start', 0)
+        end = words[-1].get('end', 0)
+        return max(0.0, float(end) - float(start))
+    except (ValueError, TypeError, IndexError):
+        return 0.0
 
 REFINEMENT_PROMPT = """
 Assume the role of a best-in-field transcriptionist and linguist, specializing in Hebrew, Yiddish and English.
@@ -65,27 +77,36 @@ class GeminiWordRefiner:
         self.max_workers = max_workers
         self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
         self.headers = {"Content-Type": "application/json"}
-        self.metrics_log_file = "word_refinement_performance.log"
+        self.metrics_log_file = "word_refinement_performance.csv"
         self._initialize_metrics_log()
 
     def _initialize_metrics_log(self):
         """Initialize the metrics log file with headers"""
         if not os.path.exists(self.metrics_log_file):
             with open(self.metrics_log_file, 'w', encoding='utf-8') as f:
-                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Total_Cost_USD,Start_Time,End_Time,Success\n")
+                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Total_Cost_USD,Audio_Duration_Sec,Processing_Time_Sec,Success\n")
 
-    def _calculate_cost(self, input_tokens: int, output_tokens: int) -> float:
-        """Calculate total cost based on Gemini pricing"""
-        input_cost = (input_tokens / 1_000_000) * GEMINI_INPUT_COST_PER_MILLION
-        output_cost = (output_tokens / 1_000_000) * GEMINI_OUTPUT_COST_PER_MILLION
+    def _calculate_cost(self, input_tokens: int, output_tokens: int, model: str) -> float:
+        """Calculate total cost based on Gemini pricing for specific model"""
+        price = MODEL_PRICING.get(model)
+            
+        input_cost = (input_tokens / 1_000_000) * price["input"]
+        output_cost = (output_tokens / 1_000_000) * price["output"]
         return input_cost + output_cost
 
-    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, start_time: str, end_time: str, success: bool):
-        """Log refinement metrics"""
+    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, start_time: str, end_time: str, success: bool, duration_sec: float = 0):
+        """Log refinement metrics including duration and cost benchmarks"""
         timestamp = datetime.datetime.now().isoformat()
-        total_cost = self._calculate_cost(input_tokens, output_tokens)
+        total_cost = self._calculate_cost(input_tokens, output_tokens, model)
+        
+        # Calculate wall-clock time taken
+        dt_start = datetime.datetime.fromisoformat(start_time)
+        dt_end = datetime.datetime.fromisoformat(end_time)
+        processing_time_sec = (dt_end - dt_start).total_seconds()
+        
+        # Log to CSV
         with open(self.metrics_log_file, 'a', encoding='utf-8') as f:
-            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{total_cost:.6f},{start_time},{end_time},{success}\n")
+            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{total_cost:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
 
     def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536) -> Dict[str, Any]:
         """Call Gemini API with exponential timeout growth and full retry logic."""
@@ -304,8 +325,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, api: Sh
     start_time_ts = datetime.datetime.now().isoformat()
     
     try:
-        if isinstance(json_data, str):
-            json_data = json.loads(json_data)
+        # Calculate duration
+        duration_sec = get_audio_duration(json_data)
 
         # Refine!
         result = refiner.refine_shiur_data(json_data, str(shiur_id), model)
@@ -313,7 +334,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, api: Sh
         
         # Save local backup
         output_file = f"refinements/refined_{shiur_id}.json"
-        os.makedirs("output", exist_ok=True)
+        os.makedirs("refinements", exist_ok=True)
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(refined_data, f, ensure_ascii=False, indent=2)
 
@@ -332,13 +353,18 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, api: Sh
         refiner._log_metrics(
             str(shiur_id), model, result["word_count"], 
             result["input_tokens"], result["output_tokens"],
-            start_time_ts, datetime.datetime.now().isoformat(), True
+            start_time_ts, datetime.datetime.now().isoformat(), True,
+            duration_sec=duration_sec
         )
         return True
         
     except Exception as e:
         logger.error(f"Error processing Shiur {shiur_id}: {str(e)}")
-        refiner._log_metrics(str(shiur_id), model, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False)
+        # Try to calculate duration even on failure for logging if possible
+        dur = 0
+        try: dur = get_audio_duration(json_data) if 'json_data' in locals() else 0
+        except: pass
+        refiner._log_metrics(str(shiur_id), model, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur)
         return False
 
 def process_refinement_queue(refiner: GeminiWordRefiner, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):
