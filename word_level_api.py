@@ -3,6 +3,7 @@ import gc
 import json
 import os
 import time
+import threading
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from queue import Queue
@@ -17,12 +18,25 @@ from core.config import Settings
 from manager.shiur_api_manager import ShiurAPI
 from services.db_service import get_incomplete_jobs, update_job_status, fetch_and_sync_shiurim_from_api
 from services.api_service import complete_shiur_with_transcription_json, update_shiur_api_status
+from services.summary_service import GeminiSummaryGenerator
 from manager.shiur_api_manager import TranscriptionState
 from faster_whisper import WhisperModel
 
 logger = get_logger(__name__)
 
 settings = Settings()
+
+# Initialize summary generator
+_gemini_api_key = settings.GEMINI_API_KEY
+try:
+    summary_generator = GeminiSummaryGenerator(_gemini_api_key) if _gemini_api_key else None
+    if summary_generator:
+        logger.info(f"Summary generator initialized (model: {summary_generator.model})")
+    else:
+        logger.warning("GEMINI_API_KEY not set — summary generation disabled")
+except Exception as e:
+    logger.warning(f"Summary generator init failed: {e}. Summaries will be skipped.")
+    summary_generator = None
 
 # ----------------- Word-level transcription engine -----------------
 # MODEL_DIR = "/home/nofal/v10_word_level/whisper-large-turbo-finetuned-ct2"
@@ -125,10 +139,31 @@ def process_single_job(job_data):
                 json.dump(transcriptions, f, ensure_ascii=False, indent=2)
             logger.info(f"{audio_id}: Transcription saved to {output_file}")
 
-            # Send transcription to API
-            complete_shiur_with_transcription_json(audio_id, transcriptions)
-            update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
-            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+            def generate_summary_and_complete():
+                # Generate summary from word-level transcription
+                summary = None
+                if summary_generator:
+                    try:
+                        logger.info(f"{audio_id}: Starting async summary generation...")
+                        words = transcriptions.get("words", []) if isinstance(transcriptions, dict) else transcriptions
+                        summary = summary_generator.generate(words, audio_id)
+                    except Exception as e:
+                        logger.warning(f"{audio_id}: Summary generation failed (non-fatal): {e}")
+
+                # Send transcription (and optional summary) to API
+                try:
+                    complete_shiur_with_transcription_json(audio_id, transcriptions, summary=summary)
+                    update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
+                    update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+                    logger.info(f"{audio_id}: Async API completion finished successfully.")
+                except Exception as e:
+                    error_msg = f"Async completion failed: {e}"
+                    logger.error(f"{audio_id}: {error_msg}")
+                    update_job_status(job_id, 'transcription_failed', error_message=error_msg)
+                    update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+
+            # Do summary and completion asynchronously to free up transcription thread
+            threading.Thread(target=generate_summary_and_complete, daemon=True, name=f"summary_{audio_id}").start()
 
             elapsed = time.time() - start_time
             return (audio_id, elapsed, True, None, None)

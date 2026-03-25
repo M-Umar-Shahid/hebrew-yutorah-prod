@@ -153,16 +153,17 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to complete shiur: {str(e)}")
 
-    def complete_json_shiur(self, shiur_id: Union[str, int], segments: List[Dict]) -> Dict:
+    def complete_json_shiur(self, shiur_id: Union[str, int], segments: List[Dict], summary: str = None) -> Dict:
         """
         Mark a shiur transcription as complete by sending JSON array of segments.
 
         Endpoint: POST {base_url}/shiur/transcription-complete-json/{shiur_id}
-        Body: [{"text": "...", "timestamp": "start , end"}, ...]
+        Body: {"transcription": [...], "summary": "..."}
 
         Args:
             shiur_id (Union[str, int]): The ID of the shiur to mark as complete
             segments (List[Dict]): List of dicts with "text" and "timestamp" keys
+            summary (str, optional): The generated summary string.
 
         Returns:
             Dict: Response from the API
@@ -171,8 +172,17 @@ class ShiurAPI:
             requests.RequestException: If the API request fails
         """
         url = f"{self.base_url}/shiur/transcription-complete-json/{shiur_id}"
+        
+        # Build the payload
+        if summary:
+            # If summary is provided, wrap in a dictionary
+            payload = {"transcription": segments, "summary": summary}
+        else:
+            # Otherwise, just send the segments list directly as before
+            payload = segments
+            
         try:
-            json_data = json.dumps(segments, ensure_ascii=False)
+            json_data = json.dumps(payload, ensure_ascii=False)
             response = requests.post(url, headers=self.headers, data=json_data)
             response.raise_for_status()
             return response.json() if response.text else {}
