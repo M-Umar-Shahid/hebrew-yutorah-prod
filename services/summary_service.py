@@ -56,8 +56,8 @@ class GeminiSummaryGenerator:
                     parts.append(text.strip())
         return " ".join(parts)
 
-    def _call_gemini(self, prompt: str, max_tokens: int = 65536) -> Optional[str]:
-        """Call Gemini API with basic retry logic."""
+    def _call_gemini(self, prompt: str, max_tokens: int = 65536) -> Optional[Dict[str, Any]]:
+        """Call Gemini API with basic retry logic. Returns dict with 'text' and 'usage'."""
         model = self.model
         url = f"{self.base_url}/{model}:generateContent?key={self.api_key}"
         payload = {
@@ -103,7 +103,12 @@ class GeminiSummaryGenerator:
                     logger.error(f"Summary: Empty content. finishReason={candidate.get('finishReason')}")
                     return None
 
-                return parts[0].get("text", "").strip()
+                usage = data.get("usageMetadata", {})
+                return {
+                    "text": parts[0].get("text", "").strip(),
+                    "input_tokens": usage.get("promptTokenCount", 0),
+                    "output_tokens": usage.get("candidatesTokenCount", 0)
+                }
 
             except requests.exceptions.Timeout:
                 logger.warning(f"Summary: Timeout on attempt {attempt+1}/{max_retries}")
@@ -116,7 +121,7 @@ class GeminiSummaryGenerator:
 
         return None
 
-    def generate(self, transcription_data: Any, shiur_id: Any) -> Optional[str]:
+    def generate(self, transcription_data: Any, shiur_id: Any) -> Optional[Dict[str, Any]]:
         """
         Generate a summary from transcription data.
 
@@ -125,7 +130,7 @@ class GeminiSummaryGenerator:
             shiur_id: For logging purposes
 
         Returns:
-            Summary string, or None if generation failed
+            Dict containing 'text' and 'input_tokens', 'output_tokens' or None if generation failed
         """
         if isinstance(transcription_data, str):
             transcript_text = transcription_data
@@ -142,11 +147,11 @@ class GeminiSummaryGenerator:
         prompt = SUMMARY_PROMPT.format(transcript=transcript_text)
         logger.info(f"{shiur_id}: Generating summary using {self.model} ({len(transcript_text)} chars)")
 
-        summary = self._call_gemini(prompt)
+        result = self._call_gemini(prompt)
 
-        if summary:
-            logger.info(f"{shiur_id}: Summary generated ({len(summary)} chars)")
+        if result and result.get("text"):
+            logger.info(f"{shiur_id}: Summary generated using {self.model} ({len(result['text'])} chars)")
+            return result
         else:
             logger.error(f"{shiur_id}: Summary generation failed")
-
-        return summary
+            return None

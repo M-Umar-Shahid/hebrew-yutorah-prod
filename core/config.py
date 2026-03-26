@@ -31,10 +31,11 @@ class Settings(BaseSettings):
     OUTPUT_DIR: str = "transcriptions"
     TARGET_SAMPLE_RATE: int = 16000
     CHUNK_DURATION_SECONDS: int = 30
+    SUMMARY_MODEL: str = "gemini-2.5-flash-lite"
     
     # Service Configuration
     CHECK_INTERVAL_SECONDS: int = 30
-    NEW_SHIURIM_PERCENTAGE: float = 0.3
+    NEW_SHIURIM_PERCENTAGE: float = 1
     class Config:
         env_file = ".env"
 
