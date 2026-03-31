@@ -119,13 +119,6 @@ def process_single_job(job_data):
             except Exception as e:
                 logger.warning(f"{audio_id}: Could not remove audio file: {e}")
 
-            # Save JSON
-            os.makedirs(settings.OUTPUT_DIR, exist_ok=True)
-            output_file = os.path.join(settings.OUTPUT_DIR, f"{audio_id}_transcript.json")
-            with open(output_file, "w", encoding="utf-8") as f:
-                json.dump(transcriptions, f, ensure_ascii=False, indent=2)
-            logger.info(f"{audio_id}: Transcription saved to {output_file}")
-
             # Send transcription to API
             complete_shiur_with_transcription_json(audio_id, transcriptions)
             update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)

@@ -37,11 +37,16 @@ def get_or_create_job_from_shiur(shiur_data):
             session = get_session()
             job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == shiur_id).first()
             if not job:
+                shiur_date_val = shiur_data.get('shiurDate')
+                if not shiur_date_val: shiur_date_val = None
+                
                 new_job = AudioProcessingJob(
                     audio_id=shiur_id,
                     file_url='',
                     status='download_failed',
-                    error_message='no url found'
+                    error_message='no url found',
+                    shiurDate=shiur_date_val,
+                    isNew=shiur_data.get('isNew')
                 )
                 session.add(new_job)
                 session.commit()
@@ -60,10 +65,15 @@ def get_or_create_job_from_shiur(shiur_data):
             return job
         
         # Create new job
+        shiur_date_val = shiur_data.get('shiurDate')
+        if not shiur_date_val: shiur_date_val = None
+
         new_job = AudioProcessingJob(
             audio_id=shiur_id,
             file_url=file_url,
-            status='pending'
+            status='pending',
+            shiurDate=shiur_date_val,
+            isNew=shiur_data.get('isNew')
         )
         session.add(new_job)
         session.commit()
@@ -127,11 +137,16 @@ def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
             session = get_session()
             job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == audio_id).first()
             if not job:
+                shiur_date_val = shiur.get('shiurDate')
+                if not shiur_date_val: shiur_date_val = None
+
                 new_job = AudioProcessingJob(
                     audio_id=audio_id,
                     file_url='',
                     status='download_failed',
-                    error_message='no url found'
+                    error_message='no url found',
+                    shiurDate=shiur_date_val,
+                    isNew=shiur.get('isNew')
                 )
                 session.add(new_job)
                 session.commit()
@@ -152,10 +167,15 @@ def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
                 return None
             return {'job_id': job.id, 'audio_id': audio_id, 'file_url': file_url}
 
+        shiur_date_val = shiur.get('shiurDate')
+        if not shiur_date_val: shiur_date_val = None
+
         new_job = AudioProcessingJob(
             audio_id=audio_id,
             file_url=file_url,
-            status='pending'
+            status='pending',
+            shiurDate=shiur_date_val,
+            isNew=shiur.get('isNew')
         )
         session.add(new_job)
         session.commit()
@@ -211,3 +231,43 @@ def update_job_status(job_id, status=None, error_message=None, error_type=None, 
     finally:
         if session:
             session.close()
+
+def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None, status=None, error=None):
+    """Update refinement stats in database using audio_id (shiur_id)"""
+    session = None
+    try:
+        session = get_session()
+        job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == str(audio_id)).first()
+        if job:
+            if input_tokens is not None: job.refinement_input_tokens = input_tokens
+            if output_tokens is not None: job.refinement_output_tokens = output_tokens
+            if cost is not None: job.refinement_cost = cost
+            if model is not None: job.refinement_model = model
+            if status is not None: job.refinement_status = status
+            if error is not None: job.refinement_error = error
+            job.updated_at = datetime.now(timezone.utc)
+            session.commit()
+    except Exception as e:
+        logger.error(f"Error updating job refinement stats for {audio_id}: {e}")
+        if session: session.rollback()
+    finally:
+        if session: session.close()
+
+def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None):
+    """Update summary stats in database using audio_id (shiur_id)"""
+    session = None
+    try:
+        session = get_session()
+        job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == str(audio_id)).first()
+        if job:
+            if input_tokens is not None: job.summary_input_tokens = input_tokens
+            if output_tokens is not None: job.summary_output_tokens = output_tokens
+            if cost is not None: job.summary_cost = cost
+            if model is not None: job.summary_model = model
+            job.updated_at = datetime.now(timezone.utc)
+            session.commit()
+    except Exception as e:
+        logger.error(f"Error updating job summary stats for {audio_id}: {e}")
+        if session: session.rollback()
+    finally:
+        if session: session.close()

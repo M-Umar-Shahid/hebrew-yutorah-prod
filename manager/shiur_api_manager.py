@@ -183,7 +183,7 @@ class ShiurAPI:
         self,
         shiur_id: Union[str, int],
         transcription: List[Dict],
-        transcribed_by: str,
+        refined_by: str,
         chapters: str = "",
         summary: str = "",
         quiz: Optional[List] = None,
@@ -198,13 +198,13 @@ class ShiurAPI:
             "chapters": "...",
             "summary": "...",
             "quiz": [...],
-            "transcribedBy": "..."
+            "refinedBy": "..."
         }
 
         Args:
             shiur_id: The ID of the shiur
             transcription: List of refined segments with "text" and "timestamp"
-            transcribed_by: Model name that was used for transcription/refinement
+            refined_by: Model name that was used for transcription/refinement
             chapters: Chapter breakdown string (default "empty")
             summary: Summary string (default "empty")
             quiz: List of quiz items (default empty list)
@@ -226,7 +226,7 @@ class ShiurAPI:
                     "answer": ""
                 }
             ],
-            "transcribedBy": transcribed_by,
+            "refinedBy": refined_by,
         }
         try:
             response = requests.post(

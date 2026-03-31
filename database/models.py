@@ -4,7 +4,7 @@ Database models for audio processing jobs using SQLAlchemy ORM
 import time
 from typing import Optional
 
-from sqlalchemy import Column, BigInteger, String, Text, DateTime, Float, Index, create_engine, func, text
+from sqlalchemy import Column, BigInteger, String, Text, DateTime, Float, Index, create_engine, func, text, Boolean
 from sqlalchemy.exc import OperationalError as SAOperationalError
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
@@ -56,6 +56,24 @@ class AudioProcessingJob(Base):
     # Audio duration in seconds (set when completed)
     audio_duration_seconds = Column(Float, nullable=True)
 
+    # Metadata from API
+    shiurDate = Column(DateTime, nullable=True)
+    isNew = Column(Boolean, nullable=True)
+
+    # Refinement Stats
+    refinement_input_tokens = Column(BigInteger, nullable=True)
+    refinement_output_tokens = Column(BigInteger, nullable=True)
+    refinement_cost = Column(Float, nullable=True)
+    refinement_model = Column(String(255), nullable=True)
+    refinement_status = Column(String(50), nullable=True, server_default='not_done', default='not_done') # done, not_done, error
+    refinement_error = Column(Text, nullable=True)
+
+    # Summary Stats
+    summary_input_tokens = Column(BigInteger, nullable=True)
+    summary_output_tokens = Column(BigInteger, nullable=True)
+    summary_cost = Column(Float, nullable=True)
+    summary_model = Column(String(255), nullable=True)
+
     # Indexes
     __table_args__ = (
         Index('idx_status', 'status'),
@@ -78,7 +96,19 @@ class AudioProcessingJob(Base):
             'completed_at': self.completed_at.isoformat() if self.completed_at else None,
             'error_message': self.error_message,
             'error_type': self.error_type,
-            'audio_duration_seconds': self.audio_duration_seconds
+            'audio_duration_seconds': self.audio_duration_seconds,
+            'shiurDate': self.shiurDate.isoformat() if self.shiurDate else None,
+            'isNew': self.isNew,
+            'refinement_input_tokens': self.refinement_input_tokens,
+            'refinement_output_tokens': self.refinement_output_tokens,
+            'refinement_cost': self.refinement_cost,
+            'refinement_model': self.refinement_model,
+            'refinement_status': self.refinement_status,
+            'refinement_error': self.refinement_error,
+            'summary_input_tokens': self.summary_input_tokens,
+            'summary_output_tokens': self.summary_output_tokens,
+            'summary_cost': self.summary_cost,
+            'summary_model': self.summary_model
         }
 
 

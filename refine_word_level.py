@@ -15,6 +15,10 @@ from pathlib import Path
 from utils.logger import get_logger
 from manager.shiur_api_manager import ShiurAPI
 from services.summary_service import GeminiSummaryGenerator
+from services.db_service import (
+    update_job_refinement_stats,
+    update_job_summary_stats
+)
 from core.config import settings
 
 dotenv.load_dotenv()
@@ -345,6 +349,19 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         result = refiner.refine_shiur_data(json_data, str(shiur_id), model)
         refined_data = result["data"]
         
+        # Calculate Refinement cost
+        ref_cost = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model)
+        
+        # Update Refinement Stats in DB (Done)
+        update_job_refinement_stats(
+            shiur_id,
+            input_tokens=result["input_tokens"],
+            output_tokens=result["output_tokens"],
+            cost=ref_cost,
+            model=model,
+            status="done"
+        )
+        
         logger.info(f"Generating summary for Shiur {shiur_id}")
         summary_result = summary_gen.generate(refined_data["words"], str(shiur_id))
         summary_text = ""
@@ -358,14 +375,16 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 summary_result["output_tokens"],
                 summary_gen.model
             )
+            # Update Summary Stats in DB
+            update_job_summary_stats(
+                shiur_id,
+                input_tokens=summary_result["input_tokens"],
+                output_tokens=summary_result["output_tokens"],
+                cost=summary_cost,
+                model=summary_gen.model
+            )
         else:
             logger.warning(f"Summary generation failed for Shiur {shiur_id}, submitting empty summary.")
-
-        # Save local backup
-        output_file = f"refinements/refined_{shiur_id}.json"
-        os.makedirs("refinements", exist_ok=True)
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(refined_data, f, ensure_ascii=False, indent=2)
 
         # Sync back to API
         try:
@@ -373,7 +392,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
             api.submit_refined_transcription(
                 shiur_id=shiur_id,
                 transcription=refined_data["words"],
-                transcribed_by=f"{model}",
+                refined_by=f"{model}",
                 summary=summary_text
             )
         except Exception as api_err:
@@ -391,6 +410,20 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         
     except Exception as e:
         logger.error(f"Error processing Shiur {shiur_id}: {str(e)}")
+        
+        # Update Refinement Stats in DB (Error)
+        error_info = str(e)
+        # Try to extract status code if available (e.g. from requests errors)
+        status_code = ""
+        if hasattr(e, 'response') and e.response is not None:
+            status_code = f" (HTTP {e.response.status_code})"
+        
+        update_job_refinement_stats(
+            shiur_id,
+            status="error",
+            error=f"{error_info}{status_code}"
+        )
+        
         # Try to calculate duration even on failure for logging if possible
         dur = 0
         try: dur = get_audio_duration(json_data) if 'json_data' in locals() else 0
