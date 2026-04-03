@@ -83,7 +83,7 @@ class GeminiWordRefiner:
         self.max_workers = max_workers
         self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
         self.headers = {"Content-Type": "application/json"}
-        self.metrics_log_file = "refinements/word_refinement_performance.csv"
+        self.metrics_log_file = "refinements/word_refinement_performance_with_thought_tokens.csv"
         self._initialize_metrics_log()
 
     def _initialize_metrics_log(self):
@@ -93,21 +93,30 @@ class GeminiWordRefiner:
         
         if not os.path.exists(self.metrics_log_file):
             with open(self.metrics_log_file, 'w', encoding='utf-8') as f:
-                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Refinement_Cost_USD,Summary_Cost_USD,Total_Shiur_Cost_USD,Audio_Duration_Sec,Processing_Time_Sec,Success\n")
+                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Thought_Tokens,Total_Tokens,Summary_Input_Tokens,Summary_Output_Tokens,Summary_Thought_Tokens,Summary_Total_Tokens,Refinement_Cost_USD,Refinement_Cost_With_Thought_USD,Summary_Cost_USD,Summary_Cost_With_Thought_USD,Total_Shiur_Cost_USD,Total_Shiur_Cost_With_Thought_USD,Audio_Duration_Sec,Processing_Time_Sec,Success\n")
 
-    def _calculate_cost(self, input_tokens: int, output_tokens: int, model: str) -> float:
-        """Calculate total cost based on Gemini pricing for specific model"""
+    def _calculate_cost(self, input_tokens: int, output_tokens: int, model: str, thought_tokens: int = 0) -> float:
+        """Calculate total cost based on Gemini pricing for specific model. Thought tokens are billed at output rate."""
         price = MODEL_PRICING.get(model)
+        if not price:
+            return 0.0
             
         input_cost = (input_tokens / 1_000_000) * price["input"]
-        output_cost = (output_tokens / 1_000_000) * price["output"]
+        # Thought tokens are billed as output tokens in Gemini 2.0
+        output_cost = ((output_tokens + thought_tokens) / 1_000_000) * price["output"]
         return input_cost + output_cost
 
-    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, start_time: str, end_time: str, success: bool, duration_sec: float = 0, summary_cost: float = 0):
+    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, thought_tokens: int, start_time: str, end_time: str, success: bool, duration_sec: float = 0, summary_cost: float = 0, summary_cost_with_thought: float = 0, summary_input_tokens: int = 0, summary_output_tokens: int = 0, summary_thought_tokens: int = 0):
         """Log refinement metrics including duration and cost benchmarks"""
         timestamp = datetime.datetime.now().isoformat()
-        refinement_cost = self._calculate_cost(input_tokens, output_tokens, model)
+        refinement_cost = self._calculate_cost(input_tokens, output_tokens, model, thought_tokens=0)
+        refinement_cost_with_thought = self._calculate_cost(input_tokens, output_tokens, model, thought_tokens=thought_tokens)
+        total_tokens = input_tokens + output_tokens + thought_tokens
+
+        summary_total_tokens = summary_input_tokens + summary_output_tokens + summary_thought_tokens
+        
         total_shiur_cost = refinement_cost + summary_cost
+        total_shiur_cost_with_thought = refinement_cost_with_thought + summary_cost_with_thought
         
         # Calculate wall-clock time taken
         dt_start = datetime.datetime.fromisoformat(start_time)
@@ -116,7 +125,7 @@ class GeminiWordRefiner:
         
         # Log to CSV
         with open(self.metrics_log_file, 'a', encoding='utf-8') as f:
-            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{refinement_cost:.6f},{summary_cost:.6f},{total_shiur_cost:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
+            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{thought_tokens},{total_tokens},{summary_input_tokens},{summary_output_tokens},{summary_thought_tokens},{summary_total_tokens},{refinement_cost:.6f},{refinement_cost_with_thought:.6f},{summary_cost:.6f},{summary_cost_with_thought:.6f},{total_shiur_cost:.6f},{total_shiur_cost_with_thought:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
 
     def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536) -> Dict[str, Any]:
         """Call Gemini API with exponential timeout growth and full retry logic."""
@@ -184,6 +193,7 @@ class GeminiWordRefiner:
                     "text": text.strip(),
                     "input_tokens": usage.get('promptTokenCount', 0),
                     "output_tokens": usage.get('candidatesTokenCount', 0),
+                    "thought_tokens": usage.get('thoughtsTokenCount', 0),
                     "finish_reason": finish_reason
                 }
 
@@ -213,7 +223,7 @@ class GeminiWordRefiner:
     def refine_chunk(self, chunk_data: List[Dict], model: str, depth: int = 0) -> Dict[str, Any]:
         """Refines a chunk of words"""
         if not chunk_data:
-            return {"words": [], "input_tokens": 0, "output_tokens": 0}
+            return {"words": [], "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0}
 
         # Build numbered input: "0: word0\n1: word1..."
         input_list = "\n".join([f"{i}: {w['word']}" for i, w in enumerate(chunk_data)])
@@ -263,7 +273,8 @@ DATA TO REFINE:
             return {
                 "words": refined_words,
                 "input_tokens": result["input_tokens"],
-                "output_tokens": result["output_tokens"]
+                "output_tokens": result["output_tokens"],
+                "thought_tokens": result["thought_tokens"]
             }
 
         except Exception as e:
@@ -276,7 +287,7 @@ DATA TO REFINE:
             words = words.get("words", [])
 
         if not words:
-            return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "word_count": 0}
+            return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0, "word_count": 0}
 
         current_chunk_size = 2000
         if "flash" in model.lower():
@@ -284,11 +295,13 @@ DATA TO REFINE:
 
         total_words = len(words)
         chunks = [words[i:i + current_chunk_size] for i in range(0, total_words, current_chunk_size)]
-        logger.info(f"Shiur {shiur_id}: Refining {total_words} words in {len(chunks)} chunks using {model} (chunk_size: {current_chunk_size})")
+        chunks_count = len(chunks)
+        logger.info(f"Shiur {shiur_id}: Refining {total_words} words in {chunks_count} chunks using {model} (chunk_size: {current_chunk_size})")
 
         refined_all_chunks = [None] * len(chunks)
         total_input_tokens = 0
         total_output_tokens = 0
+        total_thought_tokens = 0
         
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             future_to_index = {executor.submit(self.refine_chunk, chunks[i], model): i for i in range(len(chunks))}
@@ -300,9 +313,15 @@ DATA TO REFINE:
                     refined_all_chunks[index] = res["words"]
                     total_input_tokens += res["input_tokens"]
                     total_output_tokens += res["output_tokens"]
+                    total_thought_tokens += res["thought_tokens"]
                     logger.info(f"Shiur {shiur_id}: Progress {((sum(1 for c in refined_all_chunks if c is not None)/len(chunks)*100)):.1f}%")
                 except Exception as e:
                     logger.error(f"Shiur {shiur_id}: Chunk {index} failed: {e}")
+                    # Attach context to exception
+                    if not hasattr(e, 'chunk_index'):
+                        e.chunk_index = index
+                    if not hasattr(e, 'total_chunks'):
+                        e.total_chunks = chunks_count
                     raise
 
         # Flatten list
@@ -321,7 +340,9 @@ DATA TO REFINE:
             "data": json_data,
             "input_tokens": total_input_tokens,
             "output_tokens": total_output_tokens,
-            "word_count": total_words
+            "thought_tokens": total_thought_tokens,
+            "word_count": total_words,
+            "total_chunks": chunks_count
         }
 
 def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI):
@@ -350,16 +371,22 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         refined_data = result["data"]
         
         # Calculate Refinement cost
-        ref_cost = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model)
+        ref_cost = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model, thought_tokens=0)
+        ref_cost_with_thought = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model, thought_tokens=result["thought_tokens"])
+        ref_total_tokens = result["input_tokens"] + result["output_tokens"] + result["thought_tokens"]
         
         # Update Refinement Stats in DB (Done)
         update_job_refinement_stats(
             shiur_id,
             input_tokens=result["input_tokens"],
             output_tokens=result["output_tokens"],
+            thought_tokens=result["thought_tokens"],
+            total_tokens=ref_total_tokens,
             cost=ref_cost,
+            cost_with_thought=ref_cost_with_thought,
             model=model,
-            status="done"
+            status="done",
+            total_chunks=result["total_chunks"]
         )
         
         logger.info(f"Generating summary for Shiur {shiur_id}")
@@ -370,17 +397,30 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         if summary_result and summary_result.get("text"):
             summary_text = summary_result["text"]
             refined_data["summary"] = summary_text
+            
             summary_cost = refiner._calculate_cost(
                 summary_result["input_tokens"],
                 summary_result["output_tokens"],
-                summary_gen.model
+                summary_gen.model,
+                thought_tokens=0
             )
+            summary_cost_with_thought = refiner._calculate_cost(
+                summary_result["input_tokens"],
+                summary_result["output_tokens"],
+                summary_gen.model,
+                thought_tokens=summary_result["thought_tokens"]
+            )
+            summary_total_tokens = summary_result["input_tokens"] + summary_result["output_tokens"] + summary_result["thought_tokens"]
+
             # Update Summary Stats in DB
             update_job_summary_stats(
                 shiur_id,
                 input_tokens=summary_result["input_tokens"],
                 output_tokens=summary_result["output_tokens"],
+                thought_tokens=summary_result["thought_tokens"],
+                total_tokens=summary_total_tokens,
                 cost=summary_cost,
+                cost_with_thought=summary_cost_with_thought,
                 model=summary_gen.model
             )
         else:
@@ -401,19 +441,34 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         # Log metrics
         refiner._log_metrics(
             str(shiur_id), model, result["word_count"], 
-            result["input_tokens"], result["output_tokens"],
+            result["input_tokens"], result["output_tokens"], result["thought_tokens"],
             start_time_ts, datetime.datetime.now().isoformat(), True,
             duration_sec=duration_sec,
-            summary_cost=summary_cost
+            summary_cost=summary_cost,
+            summary_cost_with_thought=(summary_cost_with_thought if 'summary_cost_with_thought' in locals() else 0),
+            summary_input_tokens=(summary_result.get("input_tokens", 0) if summary_result else 0),
+            summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0),
+            summary_thought_tokens=(summary_result.get("thought_tokens", 0) if summary_result else 0)
         )
         return True
         
     except Exception as e:
         logger.error(f"Error processing Shiur {shiur_id}: {str(e)}")
         
+        # ⚠️ NEW: If refinement fails, submit an EMPTY ARRAY to the API so it's not left in 'processing'
+        try:
+            logger.info(f"Refinement failed for {shiur_id}, submitting empty array to API as fallback.")
+            api.submit_refined_transcription(
+                shiur_id=shiur_id,
+                transcription=[],
+                refined_by= None,
+                summary=None
+            )
+        except Exception as fallback_err:
+            logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
+
         # Update Refinement Stats in DB (Error)
         error_info = str(e)
-        # Try to extract status code if available (e.g. from requests errors)
         status_code = ""
         if hasattr(e, 'response') and e.response is not None:
             status_code = f" (HTTP {e.response.status_code})"
@@ -421,14 +476,15 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         update_job_refinement_stats(
             shiur_id,
             status="error",
-            error=f"{error_info}{status_code}"
+            error=f"{error_info}{status_code}",
+            error_chunk=getattr(e, 'chunk_index', None),
+            total_chunks=getattr(e, 'total_chunks', None)
         )
         
-        # Try to calculate duration even on failure for logging if possible
         dur = 0
         try: dur = get_audio_duration(json_data) if 'json_data' in locals() else 0
         except: pass
-        refiner._log_metrics(str(shiur_id), model, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur, summary_cost=0)
+        refiner._log_metrics(str(shiur_id), model, 0, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur, summary_cost=0)
         return False
 
 def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):

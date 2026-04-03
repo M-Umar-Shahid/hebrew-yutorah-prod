@@ -107,7 +107,8 @@ class GeminiSummaryGenerator:
                 return {
                     "text": parts[0].get("text", "").strip(),
                     "input_tokens": usage.get("promptTokenCount", 0),
-                    "output_tokens": usage.get("candidatesTokenCount", 0)
+                    "output_tokens": usage.get("candidatesTokenCount", 0),
+                    "thought_tokens": usage.get("thoughtsTokenCount", 0)
                 }
 
             except requests.exceptions.Timeout:

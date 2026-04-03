@@ -232,7 +232,7 @@ def update_job_status(job_id, status=None, error_message=None, error_type=None, 
         if session:
             session.close()
 
-def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None, status=None, error=None):
+def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None, thought_tokens=None, total_tokens=None, cost=None, cost_with_thought=None, model=None, status=None, error=None, total_chunks=None, error_chunk=None):
     """Update refinement stats in database using audio_id (shiur_id)"""
     session = None
     try:
@@ -241,10 +241,15 @@ def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None,
         if job:
             if input_tokens is not None: job.refinement_input_tokens = input_tokens
             if output_tokens is not None: job.refinement_output_tokens = output_tokens
+            if thought_tokens is not None: job.refinement_thought_tokens = thought_tokens
+            if total_tokens is not None: job.refinement_total_tokens = total_tokens
             if cost is not None: job.refinement_cost = cost
+            if cost_with_thought is not None: job.refinement_cost_with_thought = cost_with_thought
             if model is not None: job.refinement_model = model
             if status is not None: job.refinement_status = status
             if error is not None: job.refinement_error = error
+            if total_chunks is not None: job.refinement_total_chunks = total_chunks
+            if error_chunk is not None: job.refinement_error_chunk = error_chunk
             job.updated_at = datetime.now(timezone.utc)
             session.commit()
     except Exception as e:
@@ -253,7 +258,7 @@ def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None,
     finally:
         if session: session.close()
 
-def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None):
+def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, thought_tokens=None, total_tokens=None, cost=None, cost_with_thought=None, model=None):
     """Update summary stats in database using audio_id (shiur_id)"""
     session = None
     try:
@@ -262,7 +267,10 @@ def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, co
         if job:
             if input_tokens is not None: job.summary_input_tokens = input_tokens
             if output_tokens is not None: job.summary_output_tokens = output_tokens
+            if thought_tokens is not None: job.summary_thought_tokens = thought_tokens
+            if total_tokens is not None: job.summary_total_tokens = total_tokens
             if cost is not None: job.summary_cost = cost
+            if cost_with_thought is not None: job.summary_cost_with_thought = cost_with_thought
             if model is not None: job.summary_model = model
             job.updated_at = datetime.now(timezone.utc)
             session.commit()
