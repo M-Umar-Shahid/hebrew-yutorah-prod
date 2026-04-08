@@ -389,14 +389,21 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
             total_chunks=result["total_chunks"]
         )
         
-        logger.info(f"Generating summary for Shiur {shiur_id}")
+        logger.info(f"Generating summary and chapters for Shiur {shiur_id}")
         summary_result = summary_gen.generate(refined_data["words"], str(shiur_id))
         summary_text = ""
+        chapters_data = []
         summary_cost = 0.0
         
-        if summary_result and summary_result.get("text"):
-            summary_text = summary_result["text"]
+        if summary_result:
+            if "data" in summary_result:
+                summary_text = summary_result["data"].get("summary", "")
+                chapters_data = summary_result["data"].get("chapters", [])
+            else:
+                summary_text = summary_result.get("text", "")
+                
             refined_data["summary"] = summary_text
+            refined_data["chapters"] = chapters_data
             
             summary_cost = refiner._calculate_cost(
                 summary_result["input_tokens"],
@@ -424,7 +431,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 model=summary_gen.model
             )
         else:
-            logger.warning(f"Summary generation failed for Shiur {shiur_id}, submitting empty summary.")
+            logger.warning(f"Summary/Chapter generation failed for Shiur {shiur_id}, submitting empty summary.")
 
         # Sync back to API
         try:
@@ -433,7 +440,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 shiur_id=shiur_id,
                 transcription=refined_data["words"],
                 refined_by=f"{model}",
-                summary=summary_text
+                summary=summary_text,
+                chapters=chapters_data
             )
         except Exception as api_err:
             logger.error(f"Failed to sync Shiur {shiur_id}: {api_err}")
@@ -462,7 +470,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 shiur_id=shiur_id,
                 transcription=[],
                 refined_by= None,
-                summary=None
+                summary=None,
+                chapters=[]
             )
         except Exception as fallback_err:
             logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
@@ -532,6 +541,7 @@ def main():
     parser.add_argument("--shiur_api_count", type=int, default=50)
     parser.add_argument("--interval", type=int, default=settings.CHECK_INTERVAL_SECONDS)
     parser.add_argument("--local", help="Process a single local file")
+    parser.add_argument("--model", help="Force a specific model for refinement (local mode only)")
 
     args = parser.parse_args()
     api_key = os.getenv("GEMINI_API_KEY")
@@ -546,16 +556,27 @@ def main():
     if args.local:
         with open(args.local, 'r', encoding='utf-8') as f:
             data = json.load(f)
-        result = refiner.refine_shiur_data(data, "local", os.getenv("NEW_SHIUR_MODEL", "gemini-2.5-pro"))
+            
+        # Use provided model, or fallback to environment variables
+        model_to_use = args.model or os.getenv("NEW_SHIUR_MODEL", "gemini-2.5-pro")
+        logger.info(f"Local refinement: Using model {model_to_use}")
+        
+        result = refiner.refine_shiur_data(data, "local", model_to_use)
         refined_data = result["data"]
         
-        # 🔹 Generate Summary for local file
-        logger.info(f"Generating summary for local file: {args.local}")
+        # 🔹 Generate Summary and Chapters for local file
+        logger.info(f"Generating summary/chapters for local file: {args.local}")
         summary_result = summary_gen.generate(refined_data["words"], "local")
-        if summary_result and summary_result.get("text"):
-            refined_data["summary"] = summary_result["text"]
+        if summary_result:
+            if "data" in summary_result:
+                refined_data["summary"] = summary_result["data"].get("summary", "")
+                refined_data["chapters"] = summary_result["data"].get("chapters", [])
+            else:
+                refined_data["summary"] = summary_result.get("text", "")
             
-        output_file = f"{os.path.splitext(args.local)[0]}_refined.json"
+        # Clean model name for filename
+        safe_model_name = model_to_use.replace(".", "_").replace("-", "_")
+        output_file = f"{os.path.splitext(args.local)[0]}_{safe_model_name}_refined.json"
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(refined_data, f, indent=2, ensure_ascii=False)
         return

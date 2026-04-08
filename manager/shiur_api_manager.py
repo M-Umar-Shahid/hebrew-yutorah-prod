@@ -184,7 +184,7 @@ class ShiurAPI:
         shiur_id: Union[str, int],
         transcription: List[Dict],
         refined_by: str,
-        chapters: str = "",
+        chapters: List[Dict] = None,
         summary: str = "",
         quiz: Optional[List] = None,
     ) -> Dict:
@@ -195,7 +195,7 @@ class ShiurAPI:
         Body:
         {
             "transcription": [{"text": "...", "timestamp": "..."}, ...],
-            "chapters": "...",
+            "chapters": [...],
             "summary": "...",
             "quiz": [...],
             "refinedBy": "..."
@@ -205,8 +205,8 @@ class ShiurAPI:
             shiur_id: The ID of the shiur
             transcription: List of refined segments with "text" and "timestamp"
             refined_by: Model name that was used for transcription/refinement
-            chapters: Chapter breakdown string (default "empty")
-            summary: Summary string (default "empty")
+            chapters: Chapter breakdown list of objects (title, summary, start_seconds, end_seconds)
+            summary: Summary string
             quiz: List of quiz items (default empty list)
 
         Returns:
@@ -218,7 +218,7 @@ class ShiurAPI:
         url = f"{self.base_url}/shiur/transcription-refined-complete/{shiur_id}"
         payload = {
             "transcription": transcription,
-            "chapters": chapters,
+            "chapters": chapters if chapters is not None else [],
             "summary": summary,
             "quiz": quiz if quiz is not None else [
                 {
