@@ -11,7 +11,6 @@ import gc
 from typing import Dict, Any, Optional, List, Union
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-
 from utils.logger import get_logger
 from manager.shiur_api_manager import ShiurAPI
 from services.summary_service import GeminiSummaryGenerator
@@ -138,8 +137,8 @@ class GeminiWordRefiner:
             }
         }
 
-        max_retries = int(os.getenv("MAX_RETRIES", 5))
-        base_timeout = int(os.getenv("BASE_TIMEOUT", 500))
+        max_retries = 5
+        base_timeout = 500
         retriable_status_codes = [429, 502, 503, 504]
         retriable_status_names = {
             429: "Too Many Requests",
@@ -355,9 +354,9 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         logger.warning(f"Job is missing ID or transcription data, skipping")
         return False
     
-    model = os.getenv("NEW_SHIUR_MODEL", "gemini-2.5-pro")
+    model = settings.NEW_SHIUR_MODEL
     if not is_new:
-        model = os.getenv("OLD_SHIUR_MODEL", "gemini-2.5-flash")
+        model = settings.OLD_SHIUR_MODEL
         
     logger.info(f"Starting word-level refinement for Shiur {shiur_id} using {model}")
     start_time_ts = datetime.datetime.now().isoformat()
@@ -544,7 +543,7 @@ def main():
     parser.add_argument("--model", help="Force a specific model for refinement (local mode only)")
 
     args = parser.parse_args()
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = settings.GEMINI_API_KEY
     if not api_key:
         logger.error("GEMINI_API_KEY not found")
         return
@@ -558,7 +557,7 @@ def main():
             data = json.load(f)
             
         # Use provided model, or fallback to environment variables
-        model_to_use = args.model or os.getenv("NEW_SHIUR_MODEL", "gemini-2.5-pro")
+        model_to_use = args.model or settings.NEW_SHIUR_MODEL
         logger.info(f"Local refinement: Using model {model_to_use}")
         
         result = refiner.refine_shiur_data(data, "local", model_to_use)

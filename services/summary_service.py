@@ -9,13 +9,13 @@ import bisect
 from rapidfuzz import fuzz
 
 from utils.logger import get_logger
-
+from core.config import settings
 dotenv.load_dotenv()
 
 logger = get_logger(__name__, "word_level_refinement_service.log")
 
-# Minimum duration in seconds before chapter extraction is attempted
-MIN_CHAPTER_DURATION_SECONDS = int(os.getenv("MIN_CHAPTER_DURATION_SECONDS", 300))  # 5 minutes
+MIN_CHAPTER_DURATION_SECONDS = 300
+SPLIT_CALL_THRESHOLD_SECONDS = 8000
 
 SUMMARY_PROMPT = """\
 You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
@@ -92,6 +92,50 @@ TRANSCRIPT:
 {transcript}
 """
 
+LONG_SHIUR_SUMMARY_PROMPT = """\
+You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
+You will receive the full transcript of a long Torah lecture (shiur).
+
+YOUR TASK:
+Generate a deep, comprehensive summary of the overall shiur. Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Rishonim, Acharonim), and practical conclusions.
+
+OUTPUT FORMAT:
+Return ONLY a JSON object:
+{{
+  "summary": "A clear, fluent English summary (3-5 paragraphs). Do not use markdown headers or bullet points in this field.",
+  "chapters": []
+}}
+
+TRANSCRIPT:
+{transcript}
+"""
+
+LONG_SHIUR_CHAPTERS_PROMPT = """\
+You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
+You will receive the full transcript of a long Torah lecture (shiur).
+
+YOUR TASK:
+Generate an exhaustive, detailed chapter breakdown for this long lecture. 
+Identify ALL significant topic shifts, shifts in sources, or shifts in the focus of the discussion.
+Because this is a very long lecture, provide granular chapters to ensure the listener can navigate efficiently.
+
+OUTPUT FORMAT:
+Return ONLY a JSON object:
+{{
+  "summary": "",
+  "chapters": [
+    {{
+      "title": "Concise Chapter Title",
+      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. Don't even change a sigle character from the original trascript.",
+      "summary": "A brief summary of what is discussed in this specific chapter."
+    }}
+  ]
+}}
+
+TRANSCRIPT:
+{transcript}
+"""
+
 
 class GeminiSummaryGenerator:
     """Generates shiur summaries and chapters using the Gemini API."""
@@ -102,7 +146,7 @@ class GeminiSummaryGenerator:
         self.api_key = api_key
         self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
         self.headers = {"Content-Type": "application/json"}
-        self.model = os.getenv("SUMMARY_MODEL", "gemini-2.5-flash-lite")
+        self.model = settings.SUMMARY_MODEL
 
     def _extract_text(self, words: List[Dict[str, Any]]) -> str:
         """Flatten word-level transcription data to plain text."""
@@ -139,8 +183,8 @@ class GeminiSummaryGenerator:
             }
         }
 
-        max_retries = int(os.getenv("MAX_RETRIES", 3))
-        base_timeout = int(os.getenv("BASE_TIMEOUT", 120))
+        max_retries = 3
+        base_timeout = 120
         retriable_codes = [429, 502, 503, 504]
 
         for attempt in range(max_retries):
@@ -409,20 +453,69 @@ class GeminiSummaryGenerator:
             logger.warning(f"{shiur_id}: Transcript is empty, skipping summary generation")
             return None
 
-        # --- Pick the right prompt based on duration ---
         short_shiur = duration is not None and duration < MIN_CHAPTER_DURATION_SECONDS
+        long_shiur = duration is not None and duration > SPLIT_CALL_THRESHOLD_SECONDS
+
         if short_shiur:
             logger.info(
                 f"{shiur_id}: Shiur is {duration:.0f}s (<{MIN_CHAPTER_DURATION_SECONDS}s threshold). "
                 f"Generating summary only (no chapters)."
             )
             chosen_prompt = SUMMARY_ONLY_PROMPT.format(transcript=transcript_text)
+        elif long_shiur:
+            logger.info(
+                f"{shiur_id}: Shiur is {duration:.0f}s (> {SPLIT_CALL_THRESHOLD_SECONDS}s threshold). "
+                "Using split-call strategy (separate calls for summary and chapters)."
+            )
+            
+            # 1. Summary Call
+            summary_prompt = LONG_SHIUR_SUMMARY_PROMPT.format(transcript=transcript_text)
+            summary_result = self._call_gemini(summary_prompt)
+            
+            # Retry summary if parse failed
+            if summary_result and summary_result.get("_parse_failed"):
+                # Fallback to strict JSON prompt if the long summary prompt failed
+                summary_result = self._call_gemini(STRICT_JSON_PROMPT.format(transcript=transcript_text))
+            
+            if not summary_result or "data" not in summary_result:
+                logger.error(f"{shiur_id}: Long shiur summary call failed")
+                return None
+            
+            # 2. Chapters Call
+            chapters_prompt = LONG_SHIUR_CHAPTERS_PROMPT.format(transcript=transcript_text)
+            chapters_result = self._call_gemini(chapters_prompt)
+            
+            # Retry chapters if parse failed
+            if chapters_result and chapters_result.get("_parse_failed"):
+                chapters_result = self._call_gemini(STRICT_JSON_PROMPT.format(transcript=transcript_text))
+            
+            if not chapters_result or "data" not in chapters_result:
+                logger.error(f"{shiur_id}: Long shiur chapters call failed")
+                # Fallback: keep summary result as is (it might have 0 chapters)
+                result = summary_result
+            else:
+                # Merge: Combine summary from A and chapters from B
+                result = summary_result
+                result["data"]["chapters"] = chapters_result["data"].get("chapters", [])
+                
+                # Update metrics
+                result["input_tokens"] += chapters_result.get("input_tokens", 0)
+                result["output_tokens"] += chapters_result.get("output_tokens", 0)
+                result["thought_tokens"] += chapters_result.get("thought_tokens", 0)
+            
+            # Resolve timestamps for the combined result and return
+            if isinstance(transcription_data, list):
+                result["data"] = self._resolve_chapters_timestamps(result["data"], transcription_data)
+            
+            chapter_count = len(result["data"].get("chapters", []))
+            logger.info(f"{shiur_id}: Split-call summary complete ({chapter_count} chapters) using {self.model}.")
+            return result
         else:
             chosen_prompt = SUMMARY_PROMPT.format(transcript=transcript_text)
 
         logger.info(f"{shiur_id}: Generating summary using {self.model} ({len(transcript_text)} chars)")
 
-        # --- First attempt ---
+        # --- Standard/Short attempt ---
         result = self._call_gemini(chosen_prompt)
 
         # --- Retry with stricter prompt on JSON parse failure ---
