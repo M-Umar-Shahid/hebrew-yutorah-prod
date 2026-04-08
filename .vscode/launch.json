@@ -1,0 +1,52 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Refine Word Level Transcriptions",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/refine_word_level.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--max-workers",
+                "1",
+                "--shiur_api_count",
+                "5"
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "name": "Refine Word Level local",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/refine_word_level.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--local",
+                "my_refined_results/1040913.json",
+                "--model",
+                "gemini-2.5-flash",
+                "--max-workers",
+                "1",
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "name": "Generate Summary Local",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/generate_summary_local.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--input-dir",
+                "word_level_transcriptions",
+                "--output-dir",
+                "summaries"
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
