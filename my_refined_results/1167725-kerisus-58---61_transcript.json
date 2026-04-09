@@ -1,0 +1,6168 @@
+{
+    "language": "en",
+    "language_probability": 0.76708984375,
+    "words": [
+        {
+            "word": "שֶׁל",
+            "start": 0.0,
+            "end": 0.6,
+            "probability": 0.931
+        },
+        {
+            "word": "הַמְּלֵכִּם,",
+            "start": 0.6,
+            "end": 1.1,
+            "probability": 0.954
+        },
+        {
+            "word": "continuing",
+            "start": 1.16,
+            "end": 1.44,
+            "probability": 1.0
+        },
+        {
+            "word": "here",
+            "start": 1.44,
+            "end": 1.72,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 1.72,
+            "end": 1.86,
+            "probability": 1.0
+        },
+        {
+            "word": "חִיתּוֹת,",
+            "start": 1.86,
+            "end": 2.22,
+            "probability": 0.872
+        },
+        {
+            "word": "פֶּרֶק",
+            "start": 2.28,
+            "end": 2.58,
+            "probability": 1.0
+        },
+        {
+            "word": "ה',",
+            "start": 2.58,
+            "end": 2.84,
+            "probability": 0.864
+        },
+        {
+            "word": "מִשְּׁנוּ",
+            "start": 2.84,
+            "end": 3.4,
+            "probability": 0.963
+        },
+        {
+            "word": "חֵת,",
+            "start": 3.4,
+            "end": 3.78,
+            "probability": 0.844
+        },
+        {
+            "word": "חֲתִיךָ",
+            "start": 3.88,
+            "end": 4.44,
+            "probability": 0.933
+        },
+        {
+            "word": "שֶׁל",
+            "start": 4.44,
+            "end": 4.68,
+            "probability": 0.998
+        },
+        {
+            "word": "חֵלֶב,",
+            "start": 4.68,
+            "end": 5.18,
+            "probability": 0.926
+        },
+        {
+            "word": "וְהַחֲתִיךָ",
+            "start": 5.38,
+            "end": 6.34,
+            "probability": 0.988
+        },
+        {
+            "word": "שֶׁל",
+            "start": 6.34,
+            "end": 6.66,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵלֶב",
+            "start": 6.66,
+            "end": 6.94,
+            "probability": 1.0
+        },
+        {
+            "word": "נּוֹסֵר,",
+            "start": 6.94,
+            "end": 7.38,
+            "probability": 0.924
+        },
+        {
+            "word": "two",
+            "start": 7.48,
+            "end": 7.62,
+            "probability": 1.0
+        },
+        {
+            "word": "pieces",
+            "start": 7.62,
+            "end": 7.92,
+            "probability": 1.0
+        },
+        {
+            "word": "of",
+            "start": 7.92,
+            "end": 8.14,
+            "probability": 1.0
+        },
+        {
+            "word": "meat,",
+            "start": 8.14,
+            "end": 8.32,
+            "probability": 1.0
+        },
+        {
+            "word": "they're",
+            "start": 8.68,
+            "end": 9.0,
+            "probability": 1.0
+        },
+        {
+            "word": "both",
+            "start": 9.0,
+            "end": 9.18,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵלֶב,",
+            "start": 9.18,
+            "end": 9.58,
+            "probability": 1.0
+        },
+        {
+            "word": "but",
+            "start": 9.66,
+            "end": 9.8,
+            "probability": 1.0
+        },
+        {
+            "word": "one",
+            "start": 9.8,
+            "end": 9.98,
+            "probability": 1.0
+        },
+        {
+            "word": "also",
+            "start": 9.98,
+            "end": 10.7,
+            "probability": 0.999
+        },
+        {
+            "word": "is",
+            "start": 10.7,
+            "end": 11.02,
+            "probability": 1.0
+        },
+        {
+            "word": "נּוֹסֵר.",
+            "start": 11.02,
+            "end": 11.52,
+            "probability": 1.0
+        },
+        {
+            "word": "What",
+            "start": 11.8,
+            "end": 12.2,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 12.2,
+            "end": 12.3,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 12.3,
+            "end": 12.4,
+            "probability": 1.0
+        },
+        {
+            "word": "do?",
+            "start": 12.4,
+            "end": 12.68,
+            "probability": 1.0
+        },
+        {
+            "word": "What",
+            "start": 12.88,
+            "end": 13.18,
+            "probability": 1.0
+        },
+        {
+            "word": "happens",
+            "start": 13.18,
+            "end": 13.48,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 13.48,
+            "end": 13.62,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 13.62,
+            "end": 13.7,
+            "probability": 1.0
+        },
+        {
+            "word": "eat",
+            "start": 13.7,
+            "end": 13.9,
+            "probability": 1.0
+        },
+        {
+            "word": "one?",
+            "start": 13.9,
+            "end": 14.1,
+            "probability": 1.0
+        },
+        {
+            "word": "אָלְכָלֶת",
+            "start": 14.62,
+            "end": 15.06,
+            "probability": 0.791
+        },
+        {
+            "word": "אַחַת",
+            "start": 15.06,
+            "end": 15.44,
+            "probability": 0.989
+        },
+        {
+            "word": "מֵהֶן,",
+            "start": 15.44,
+            "end": 16.24,
+            "probability": 0.994
+        },
+        {
+            "word": "if",
+            "start": 16.32,
+            "end": 16.6,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 16.6,
+            "end": 16.7,
+            "probability": 1.0
+        },
+        {
+            "word": "ate",
+            "start": 16.7,
+            "end": 16.88,
+            "probability": 1.0
+        },
+        {
+            "word": "one",
+            "start": 16.88,
+            "end": 17.1,
+            "probability": 1.0
+        },
+        {
+            "word": "of",
+            "start": 17.1,
+            "end": 17.24,
+            "probability": 1.0
+        },
+        {
+            "word": "them,",
+            "start": 17.24,
+            "end": 17.56,
+            "probability": 1.0
+        },
+        {
+            "word": "וְאֵין",
+            "start": 18.06,
+            "end": 18.44,
+            "probability": 0.971
+        },
+        {
+            "word": "יַעֲדוּלָה",
+            "start": 18.44,
+            "end": 19.08,
+            "probability": 0.866
+        },
+        {
+            "word": "אֶת",
+            "start": 19.08,
+            "end": 19.48,
+            "probability": 0.993
+        },
+        {
+            "word": "עֵזוֹ",
+            "start": 19.48,
+            "end": 20.12,
+            "probability": 0.831
+        },
+        {
+            "word": "מֵהֶן",
+            "start": 20.12,
+            "end": 20.54,
+            "probability": 0.983
+        },
+        {
+            "word": "אוֹכַל,",
+            "start": 20.54,
+            "end": 21.24,
+            "probability": 0.907
+        },
+        {
+            "word": "you",
+            "start": 21.24,
+            "end": 21.4,
+            "probability": 0.946
+        },
+        {
+            "word": "don't",
+            "start": 21.4,
+            "end": 21.54,
+            "probability": 1.0
+        },
+        {
+            "word": "know",
+            "start": 21.54,
+            "end": 21.64,
+            "probability": 1.0
+        },
+        {
+            "word": "which",
+            "start": 21.64,
+            "end": 21.84,
+            "probability": 1.0
+        },
+        {
+            "word": "one",
+            "start": 21.84,
+            "end": 22.0,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 22.0,
+            "end": 22.14,
+            "probability": 1.0
+        },
+        {
+            "word": "ate,",
+            "start": 22.14,
+            "end": 22.38,
+            "probability": 1.0
+        },
+        {
+            "word": "maybe",
+            "start": 23.18,
+            "end": 23.82,
+            "probability": 0.991
+        },
+        {
+            "word": "חַתָּת",
+            "start": 23.82,
+            "end": 24.34,
+            "probability": 0.957
+        },
+        {
+            "word": "וְאָשֵׁם",
+            "start": 24.34,
+            "end": 24.86,
+            "probability": 0.986
+        },
+        {
+            "word": "טוֹלוּי,",
+            "start": 24.86,
+            "end": 25.22,
+            "probability": 0.884
+        },
+        {
+            "word": "you",
+            "start": 25.38,
+            "end": 25.62,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 25.62,
+            "end": 25.76,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 25.76,
+            "end": 25.88,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת,",
+            "start": 25.88,
+            "end": 26.44,
+            "probability": 1.0
+        },
+        {
+            "word": "because",
+            "start": 26.54,
+            "end": 26.78,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 26.78,
+            "end": 26.96,
+            "probability": 1.0
+        },
+        {
+            "word": "for",
+            "start": 26.96,
+            "end": 27.12,
+            "probability": 1.0
+        },
+        {
+            "word": "sure",
+            "start": 27.12,
+            "end": 27.34,
+            "probability": 1.0
+        },
+        {
+            "word": "ate",
+            "start": 27.34,
+            "end": 27.5,
+            "probability": 0.999
+        },
+        {
+            "word": "חֵלֶב,",
+            "start": 27.5,
+            "end": 27.98,
+            "probability": 0.996
+        },
+        {
+            "word": "no",
+            "start": 28.08,
+            "end": 28.14,
+            "probability": 1.0
+        },
+        {
+            "word": "matter",
+            "start": 28.14,
+            "end": 28.32,
+            "probability": 1.0
+        },
+        {
+            "word": "which",
+            "start": 28.32,
+            "end": 28.52,
+            "probability": 1.0
+        },
+        {
+            "word": "piece",
+            "start": 28.52,
+            "end": 28.74,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 28.74,
+            "end": 28.88,
+            "probability": 1.0
+        },
+        {
+            "word": "ate,",
+            "start": 28.88,
+            "end": 29.04,
+            "probability": 1.0
+        },
+        {
+            "word": "but",
+            "start": 29.36,
+            "end": 29.7,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 29.7,
+            "end": 29.8,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 29.8,
+            "end": 29.98,
+            "probability": 1.0
+        },
+        {
+            "word": "an",
+            "start": 29.98,
+            "end": 30.08,
+            "probability": 0.939
+        },
+        {
+            "word": "אָשֵׁם",
+            "start": 30.08,
+            "end": 30.32,
+            "probability": 0.999
+        },
+        {
+            "word": "טוֹלְאַי,",
+            "start": 30.32,
+            "end": 30.9,
+            "probability": 0.732
+        },
+        {
+            "word": "because",
+            "start": 31.14,
+            "end": 31.4,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 31.4,
+            "end": 31.58,
+            "probability": 1.0
+        },
+        {
+            "word": "possible",
+            "start": 31.58,
+            "end": 32.12,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 32.12,
+            "end": 32.42,
+            "probability": 0.737
+        },
+        {
+            "word": "ate",
+            "start": 32.42,
+            "end": 32.58,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 32.58,
+            "end": 32.72,
+            "probability": 1.0
+        },
+        {
+            "word": "נוֹסֵר",
+            "start": 32.72,
+            "end": 33.02,
+            "probability": 0.919
+        },
+        {
+            "word": "piece,",
+            "start": 33.02,
+            "end": 33.2,
+            "probability": 0.983
+        },
+        {
+            "word": "אָלְכָל",
+            "start": 33.96,
+            "end": 34.44,
+            "probability": 0.726
+        },
+        {
+            "word": "אֶת",
+            "start": 34.44,
+            "end": 34.64,
+            "probability": 0.751
+        },
+        {
+            "word": "הַשְׁנִיָּה,",
+            "start": 34.64,
+            "end": 35.16,
+            "probability": 0.941
+        },
+        {
+            "word": "if",
+            "start": 35.16,
+            "end": 35.36,
+            "probability": 1.0
+        },
+        {
+            "word": "you,",
+            "start": 35.36,
+            "end": 35.54,
+            "probability": 1.0
+        },
+        {
+            "word": "same",
+            "start": 35.66,
+            "end": 35.86,
+            "probability": 1.0
+        },
+        {
+            "word": "guy,",
+            "start": 35.86,
+            "end": 36.06,
+            "probability": 1.0
+        },
+        {
+            "word": "subsequently",
+            "start": 36.3,
+            "end": 36.74,
+            "probability": 1.0
+        },
+        {
+            "word": "ate",
+            "start": 36.74,
+            "end": 37.3,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 37.3,
+            "end": 37.6,
+            "probability": 1.0
+        },
+        {
+            "word": "other",
+            "start": 37.6,
+            "end": 37.82,
+            "probability": 1.0
+        },
+        {
+            "word": "piece,",
+            "start": 37.82,
+            "end": 38.1,
+            "probability": 1.0
+        },
+        {
+            "word": "maybe",
+            "start": 38.74,
+            "end": 39.0,
+            "probability": 1.0
+        },
+        {
+            "word": "שָׁלוֹשׁ",
+            "start": 39.0,
+            "end": 39.76,
+            "probability": 0.936
+        },
+        {
+            "word": "חַתּוֹת,",
+            "start": 39.76,
+            "end": 40.26,
+            "probability": 0.923
+        },
+        {
+            "word": "then",
+            "start": 40.26,
+            "end": 40.4,
+            "probability": 0.998
+        },
+        {
+            "word": "you",
+            "start": 40.4,
+            "end": 40.48,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 40.48,
+            "end": 40.66,
+            "probability": 1.0
+        },
+        {
+            "word": "three",
+            "start": 40.66,
+            "end": 40.92,
+            "probability": 0.999
+        },
+        {
+            "word": "חַתּוֹת,",
+            "start": 40.92,
+            "end": 41.56,
+            "probability": 1.0
+        },
+        {
+            "word": "right,",
+            "start": 41.74,
+            "end": 41.86,
+            "probability": 1.0
+        },
+        {
+            "word": "because",
+            "start": 41.96,
+            "end": 42.08,
+            "probability": 0.999
+        },
+        {
+            "word": "you",
+            "start": 42.08,
+            "end": 42.16,
+            "probability": 1.0
+        },
+        {
+            "word": "ate",
+            "start": 42.16,
+            "end": 42.28,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵלִב,",
+            "start": 42.28,
+            "end": 42.72,
+            "probability": 0.915
+        },
+        {
+            "word": "you",
+            "start": 42.9,
+            "end": 43.4,
+            "probability": 1.0
+        },
+        {
+            "word": "ate",
+            "start": 43.4,
+            "end": 43.56,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵלִב",
+            "start": 43.56,
+            "end": 43.9,
+            "probability": 1.0
+        },
+        {
+            "word": "again,",
+            "start": 43.9,
+            "end": 44.06,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 44.68,
+            "end": 44.96,
+            "probability": 0.074
+        },
+        {
+            "word": "no,",
+            "start": 44.96,
+            "end": 45.1,
+            "probability": 0.14
+        },
+        {
+            "word": "sir,",
+            "start": 45.26,
+            "end": 45.36,
+            "probability": 0.732
+        },
+        {
+            "word": "three",
+            "start": 45.6,
+            "end": 45.88,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתּוֹת's,",
+            "start": 45.88,
+            "end": 46.52,
+            "probability": 0.933
+        },
+        {
+            "word": "okay,",
+            "start": 46.84,
+            "end": 47.8,
+            "probability": 1.0
+        },
+        {
+            "word": "but",
+            "start": 47.9,
+            "end": 48.0,
+            "probability": 1.0
+        },
+        {
+            "word": "אָלְכָל",
+            "start": 48.0,
+            "end": 48.36,
+            "probability": 0.985
+        },
+        {
+            "word": "אֶת",
+            "start": 48.36,
+            "end": 48.58,
+            "probability": 0.996
+        },
+        {
+            "word": "חַדְּת",
+            "start": 48.58,
+            "end": 48.82,
+            "probability": 0.834
+        },
+        {
+            "word": "הָרִאשׁוֹנָה",
+            "start": 48.82,
+            "end": 49.66,
+            "probability": 0.977
+        },
+        {
+            "word": "וְפָּא",
+            "start": 49.66,
+            "end": 50.1,
+            "probability": 0.935
+        },
+        {
+            "word": "אֲחֵר,",
+            "start": 50.1,
+            "end": 50.58,
+            "probability": 0.983
+        },
+        {
+            "word": "וּאֲכִל",
+            "start": 50.76,
+            "end": 51.18,
+            "probability": 0.689
+        },
+        {
+            "word": "אָלְכָל",
+            "start": 51.18,
+            "end": 51.34,
+            "probability": 0.8
+        },
+        {
+            "word": "אֶת",
+            "start": 51.34,
+            "end": 61.5,
+            "probability": 1.0
+        },
+        {
+            "word": "הָשְׁנִי�",
+            "start": 61.5,
+            "end": 63.18,
+            "probability": 0.922
+        },
+        {
+            "word": "וְזֶה",
+            "start": 63.18,
+            "end": 63.72,
+            "probability": 0.972
+        },
+        {
+            "word": "מֵבִיא",
+            "start": 63.72,
+            "end": 64.02,
+            "probability": 0.992
+        },
+        {
+            "word": "חַתָּת",
+            "start": 64.02,
+            "end": 64.56,
+            "probability": 0.983
+        },
+        {
+            "word": "וְאָשֵׁם",
+            "start": 64.56,
+            "end": 65.1,
+            "probability": 0.982
+        },
+        {
+            "word": "תָּלוֹי,",
+            "start": 65.1,
+            "end": 65.54,
+            "probability": 0.855
+        },
+        {
+            "word": "then",
+            "start": 65.58,
+            "end": 65.76,
+            "probability": 1.0
+        },
+        {
+            "word": "each",
+            "start": 65.76,
+            "end": 65.98,
+            "probability": 1.0
+        },
+        {
+            "word": "person,",
+            "start": 65.98,
+            "end": 66.4,
+            "probability": 1.0
+        },
+        {
+            "word": "both",
+            "start": 66.64,
+            "end": 66.78,
+            "probability": 0.999
+        },
+        {
+            "word": "רוּבֵין",
+            "start": 66.78,
+            "end": 67.22,
+            "probability": 0.832
+        },
+        {
+            "word": "and",
+            "start": 67.22,
+            "end": 67.32,
+            "probability": 1.0
+        },
+        {
+            "word": "שִׁמְעוֹן",
+            "start": 67.32,
+            "end": 67.74,
+            "probability": 0.999
+        },
+        {
+            "word": "both,",
+            "start": 67.74,
+            "end": 68.16,
+            "probability": 0.992
+        },
+        {
+            "word": "bring",
+            "start": 68.38,
+            "end": 68.78,
+            "probability": 0.984
+        },
+        {
+            "word": "a",
+            "start": 68.78,
+            "end": 68.92,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת",
+            "start": 68.92,
+            "end": 69.36,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 69.36,
+            "end": 69.56,
+            "probability": 1.0
+        },
+        {
+            "word": "an",
+            "start": 69.56,
+            "end": 69.66,
+            "probability": 1.0
+        },
+        {
+            "word": "אָשֵׁם",
+            "start": 69.66,
+            "end": 69.96,
+            "probability": 0.948
+        },
+        {
+            "word": "תָּלוֹת,",
+            "start": 69.96,
+            "end": 70.36,
+            "probability": 0.919
+        },
+        {
+            "word": "similar",
+            "start": 70.42,
+            "end": 70.68,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 70.68,
+            "end": 70.88,
+            "probability": 1.0
+        },
+        {
+            "word": "what",
+            "start": 70.88,
+            "end": 70.98,
+            "probability": 1.0
+        },
+        {
+            "word": "we",
+            "start": 70.98,
+            "end": 71.1,
+            "probability": 1.0
+        },
+        {
+            "word": "said",
+            "start": 71.1,
+            "end": 71.3,
+            "probability": 1.0
+        },
+        {
+            "word": "before.",
+            "start": 71.3,
+            "end": 71.62,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 72.52,
+            "end": 73.08,
+            "probability": 0.948
+        },
+        {
+            "word": "שִׁמְעוֹן",
+            "start": 73.08,
+            "end": 73.64,
+            "probability": 0.92
+        },
+        {
+            "word": "אוֹמֵר,",
+            "start": 73.64,
+            "end": 73.92,
+            "probability": 0.998
+        },
+        {
+            "word": "no,",
+            "start": 74.02,
+            "end": 74.16,
+            "probability": 1.0
+        },
+        {
+            "word": "זֶה",
+            "start": 74.56,
+            "end": 74.9,
+            "probability": 0.999
+        },
+        {
+            "word": "חַתָּת",
+            "start": 74.9,
+            "end": 75.34,
+            "probability": 0.959
+        },
+        {
+            "word": "וְזֶה",
+            "start": 75.34,
+            "end": 75.62,
+            "probability": 0.999
+        },
+        {
+            "word": "חַתָּת.",
+            "start": 75.62,
+            "end": 76.0,
+            "probability": 1.0
+        },
+        {
+            "word": "I",
+            "start": 76.1,
+            "end": 76.16,
+            "probability": 1.0
+        },
+        {
+            "word": "agree",
+            "start": 76.16,
+            "end": 76.48,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 76.48,
+            "end": 76.94,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 76.94,
+            "end": 77.12,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 77.12,
+            "end": 77.4,
+            "probability": 1.0
+        },
+        {
+            "word": "both",
+            "start": 77.58,
+            "end": 77.8,
+            "probability": 1.0
+        },
+        {
+            "word": "רוּבֵין",
+            "start": 77.8,
+            "end": 78.24,
+            "probability": 0.716
+        },
+        {
+            "word": "and",
+            "start": 78.24,
+            "end": 78.34,
+            "probability": 1.0
+        },
+        {
+            "word": "שִׁמְעוֹן",
+            "start": 78.34,
+            "end": 78.7,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 78.7,
+            "end": 78.82,
+            "probability": 0.995
+        },
+        {
+            "word": "a",
+            "start": 78.82,
+            "end": 78.94,
+            "probability": 0.998
+        },
+        {
+            "word": "חַתָּת,",
+            "start": 78.94,
+            "end": 79.46,
+            "probability": 1.0
+        },
+        {
+            "word": "but",
+            "start": 80.04,
+            "end": 80.32,
+            "probability": 1.0
+        },
+        {
+            "word": "וּשְׁנֵיִם",
+            "start": 80.32,
+            "end": 81.14,
+            "probability": 0.964
+        },
+        {
+            "word": "מְבִיאִים",
+            "start": 81.14,
+            "end": 81.58,
+            "probability": 0.892
+        },
+        {
+            "word": "חַתָּת",
+            "start": 81.58,
+            "end": 82.18,
+            "probability": 1.0
+        },
+        {
+            "word": "אַחַת.",
+            "start": 82.18,
+            "end": 82.58,
+            "probability": 0.975
+        },
+        {
+            "word": "They",
+            "start": 82.72,
+            "end": 82.88,
+            "probability": 1.0
+        },
+        {
+            "word": "both",
+            "start": 82.88,
+            "end": 83.16,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 83.16,
+            "end": 83.46,
+            "probability": 1.0
+        },
+        {
+            "word": "another",
+            "start": 83.46,
+            "end": 84.22,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת",
+            "start": 84.22,
+            "end": 84.92,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּשּׁוּטְפוּת,",
+            "start": 84.92,
+            "end": 85.88,
+            "probability": 0.859
+        },
+        {
+            "word": "we",
+            "start": 86.06,
+            "end": 86.24,
+            "probability": 1.0
+        },
+        {
+            "word": "talked",
+            "start": 86.24,
+            "end": 86.46,
+            "probability": 1.0
+        },
+        {
+            "word": "about,",
+            "start": 86.46,
+            "end": 86.76,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 86.9,
+            "end": 87.06,
+            "probability": 1.0
+        },
+        {
+            "word": "make",
+            "start": 87.06,
+            "end": 87.22,
+            "probability": 0.995
+        },
+        {
+            "word": "a",
+            "start": 87.22,
+            "end": 87.34,
+            "probability": 1.0
+        },
+        {
+            "word": "תְנַאי,",
+            "start": 87.34,
+            "end": 87.74,
+            "probability": 0.874
+        },
+        {
+            "word": "whose",
+            "start": 87.88,
+            "end": 87.96,
+            "probability": 0.906
+        },
+        {
+            "word": "it",
+            "start": 87.96,
+            "end": 88.12,
+            "probability": 1.0
+        },
+        {
+            "word": "should",
+            "start": 88.12,
+            "end": 88.26,
+            "probability": 1.0
+        },
+        {
+            "word": "be,",
+            "start": 88.26,
+            "end": 88.48,
+            "probability": 1.0
+        },
+        {
+            "word": "but",
+            "start": 88.72,
+            "end": 89.14,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 89.14,
+            "end": 89.24,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 89.24,
+            "end": 89.44,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 89.44,
+            "end": 89.52,
+            "probability": 1.0
+        },
+        {
+            "word": "together",
+            "start": 89.52,
+            "end": 89.88,
+            "probability": 1.0
+        },
+        {
+            "word": "for",
+            "start": 89.88,
+            "end": 90.12,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 90.12,
+            "end": 90.22,
+            "probability": 1.0
+        },
+        {
+            "word": "potential",
+            "start": 90.22,
+            "end": 90.5,
+            "probability": 0.982
+        },
+        {
+            "word": "נּוסר.",
+            "start": 90.5,
+            "end": 91.04,
+            "probability": 0.71
+        },
+        {
+            "word": "And",
+            "start": 91.8,
+            "end": 92.24,
+            "probability": 1.0
+        },
+        {
+            "word": "רַב",
+            "start": 92.24,
+            "end": 92.42,
+            "probability": 1.0
+        },
+        {
+            "word": "אִיוֹתֵי",
+            "start": 92.42,
+            "end": 92.8,
+            "probability": 0.841
+        },
+        {
+            "word": "אוֹמֵר,",
+            "start": 92.8,
+            "end": 93.12,
+            "probability": 1.0
+        },
+        {
+            "word": "no,",
+            "start": 93.22,
+            "end": 93.38,
+            "probability": 1.0
+        },
+        {
+            "word": "כָּל",
+            "start": 93.62,
+            "end": 93.9,
+            "probability": 0.956
+        },
+        {
+            "word": "חַתָּת",
+            "start": 93.9,
+            "end": 94.36,
+            "probability": 0.933
+        },
+        {
+            "word": "שֶׁהִיוֹא",
+            "start": 94.36,
+            "end": 94.94,
+            "probability": 0.889
+        },
+        {
+            "word": "עַל",
+            "start": 94.94,
+            "end": 95.22,
+            "probability": 0.986
+        },
+        {
+            "word": "חֵית,",
+            "start": 95.22,
+            "end": 95.66,
+            "probability": 0.906
+        },
+        {
+            "word": "any",
+            "start": 96.08,
+            "end": 96.46,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת",
+            "start": 96.46,
+            "end": 96.9,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 96.9,
+            "end": 97.04,
+            "probability": 1.0
+        },
+        {
+            "word": "comes",
+            "start": 97.04,
+            "end": 97.22,
+            "probability": 1.0
+        },
+        {
+            "word": "for",
+            "start": 97.22,
+            "end": 97.4,
+            "probability": 0.974
+        },
+        {
+            "word": "a",
+            "start": 97.4,
+            "end": 97.54,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵית,",
+            "start": 97.54,
+            "end": 97.96,
+            "probability": 1.0
+        },
+        {
+            "word": "אֵין",
+            "start": 98.66,
+            "end": 99.12,
+            "probability": 1.0
+        },
+        {
+            "word": "שְׁנַיִם",
+            "start": 99.12,
+            "end": 100.0,
+            "probability": 0.897
+        },
+        {
+            "word": "מְבִיאֵיהּ",
+            "start": 100.0,
+            "end": 100.48,
+            "probability": 0.779
+        },
+        {
+            "word": "נּוסר.",
+            "start": 100.48,
+            "end": 100.9,
+            "probability": 0.347
+        },
+        {
+            "word": "You",
+            "start": 100.96,
+            "end": 101.1,
+            "probability": 1.0
+        },
+        {
+            "word": "can't",
+            "start": 101.1,
+            "end": 101.4,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 101.4,
+            "end": 101.58,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 101.58,
+            "end": 101.7,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּשׁוּטְפוּת",
+            "start": 101.7,
+            "end": 102.42,
+            "probability": 0.866
+        },
+        {
+            "word": "and",
+            "start": 102.42,
+            "end": 102.5,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 102.5,
+            "end": 102.64,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 102.64,
+            "end": 102.84,
+            "probability": 1.0
+        },
+        {
+            "word": "whole",
+            "start": 102.84,
+            "end": 103.0,
+            "probability": 1.0
+        },
+        {
+            "word": "thing.",
+            "start": 103.0,
+            "end": 103.32,
+            "probability": 1.0
+        },
+        {
+            "word": "You",
+            "start": 103.6,
+            "end": 103.96,
+            "probability": 1.0
+        },
+        {
+            "word": "can't",
+            "start": 103.96,
+            "end": 104.38,
+            "probability": 0.999
+        },
+        {
+            "word": "bring",
+            "start": 104.38,
+            "end": 104.62,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 104.62,
+            "end": 104.82,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת",
+            "start": 104.82,
+            "end": 105.28,
+            "probability": 0.996
+        },
+        {
+            "word": "unless",
+            "start": 105.28,
+            "end": 105.52,
+            "probability": 0.884
+        },
+        {
+            "word": "you",
+            "start": 105.52,
+            "end": 105.82,
+            "probability": 1.0
+        },
+        {
+            "word": "know",
+            "start": 105.82,
+            "end": 106.04,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּוְדָּאוֹת",
+            "start": 106.04,
+            "end": 106.84,
+            "probability": 0.884
+        },
+        {
+            "word": "you",
+            "start": 106.84,
+            "end": 106.94,
+            "probability": 1.0
+        },
+        {
+            "word": "need",
+            "start": 106.94,
+            "end": 107.1,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 107.1,
+            "end": 107.24,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 107.24,
+            "end": 107.48,
+            "probability": 1.0
+        },
+        {
+            "word": "it.",
+            "start": 107.48,
+            "end": 107.68,
+            "probability": 1.0
+        },
+        {
+            "word": "So",
+            "start": 107.88,
+            "end": 108.28,
+            "probability": 1.0
+        },
+        {
+            "word": "therefore,",
+            "start": 108.28,
+            "end": 108.52,
+            "probability": 0.982
+        },
+        {
+            "word": "they",
+            "start": 108.62,
+            "end": 108.76,
+            "probability": 1.0
+        },
+        {
+            "word": "can't",
+            "start": 108.76,
+            "end": 109.08,
+            "probability": 0.976
+        },
+        {
+            "word": "bring",
+            "start": 109.08,
+            "end": 109.26,
+            "probability": 1.0
+        },
+        {
+            "word": "it.",
+            "start": 109.26,
+            "end": 109.44,
+            "probability": 1.0
+        },
+        {
+            "word": "Everyone",
+            "start": 109.64,
+            "end": 109.96,
+            "probability": 0.999
+        },
+        {
+            "word": "brings",
+            "start": 109.96,
+            "end": 110.16,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 110.16,
+            "end": 110.28,
+            "probability": 0.785
+        },
+        {
+            "word": "נּשְׁם",
+            "start": 110.28,
+            "end": 110.52,
+            "probability": 0.561
+        },
+        {
+            "word": "טָלְאי",
+            "start": 110.52,
+            "end": 110.92,
+            "probability": 0.985
+        },
+        {
+            "word": "from",
+            "start": 110.92,
+            "end": 111.38,
+            "probability": 0.978
+        },
+        {
+            "word": "eating",
+            "start": 111.38,
+            "end": 111.68,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 111.68,
+            "end": 111.84,
+            "probability": 1.0
+        },
+        {
+            "word": "possible",
+            "start": 111.84,
+            "end": 112.14,
+            "probability": 1.0
+        },
+        {
+            "word": "נּוסר,",
+            "start": 112.14,
+            "end": 112.7,
+            "probability": 0.856
+        },
+        {
+            "word": "but",
+            "start": 112.94,
+            "end": 113.3,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 113.3,
+            "end": 113.44,
+            "probability": 1.0
+        },
+        {
+            "word": "don't",
+            "start": 113.44,
+            "end": 113.74,
+            "probability": 0.505
+        },
+        {
+            "word": "bring",
+            "start": 113.74,
+            "end": 114.06,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 114.06,
+            "end": 114.66,
+            "probability": 1.0
+        },
+        {
+            "word": "extra",
+            "start": 114.66,
+            "end": 115.26,
+            "probability": 1.0
+        },
+        {
+            "word": "חַתָּת.",
+            "start": 115.26,
+            "end": 116.4,
+            "probability": 0.882
+        },
+        {
+            "word": "And",
+            "start": 116.56,
+            "end": 116.92,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 116.92,
+            "end": 117.02,
+            "probability": 1.0
+        },
+        {
+            "word": "reason",
+            "start": 117.02,
+            "end": 117.26,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 117.26,
+            "end": 117.42,
+            "probability": 0.983
+        },
+        {
+            "word": "is,",
+            "start": 117.42,
+            "end": 117.76,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 117.9,
+            "end": 118.7,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 118.7,
+            "end": 118.84,
+            "probability": 1.0
+        },
+        {
+            "word": "says,",
+            "start": 118.84,
+            "end": 119.28,
+            "probability": 1.0
+        },
+        {
+            "word": "שֶׁהִוָה",
+            "start": 119.44,
+            "end": 119.96,
+            "probability": 0.87
+        },
+        {
+            "word": "עַל",
+            "start": 119.96,
+            "end": 120.08,
+            "probability": 0.976
+        },
+        {
+            "word": "חֵית,",
+            "start": 120.08,
+            "end": 120.5,
+            "probability": 0.77
+        },
+        {
+            "word": "is,",
+            "start": 120.62,
+            "end": 120.86,
+            "probability": 1.0
+        },
+        {
+            "word": "as",
+            "start": 120.98,
+            "end": 121.2,
+            "probability": 0.386
+        },
+        {
+            "word": "parenthetically,",
+            "start": 121.2,
+            "end": 121.74,
+            "probability": 0.556
+        },
+        {
+            "word": "but,",
+            "start": 121.96,
+            "end": 122.08,
+            "probability": 0.999
+        },
+        {
+            "word": "because",
+            "start": 122.34,
+            "end": 122.52,
+            "probability": 0.974
+        },
+        {
+            "word": "רַבִּי",
+            "start": 122.52,
+            "end": 122.74,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹסִי",
+            "start": 122.74,
+            "end": 123.1,
+            "probability": 0.975
+        },
+        {
+            "word": "is",
+            "start": 123.1,
+            "end": 123.46,
+            "probability": 1.0
+        },
+        {
+            "word": "לְאַפּוּקֵה",
+            "start": 123.46,
+            "end": 124.48,
+            "probability": 0.925
+        },
+        {
+            "word": "over",
+            "start": 124.48,
+            "end": 124.62,
+            "probability": 0.675
+        },
+        {
+            "word": "here,",
+            "start": 124.62,
+            "end": 124.8,
+            "probability": 1.0
+        },
+        {
+            "word": "הַחַתָּת",
+            "start": 124.88,
+            "end": 125.28,
+            "probability": 0.994
+        },
+        {
+            "word": "יוֹלֶדֶת,",
+            "start": 125.28,
+            "end": 125.72,
+            "probability": 1.0
+        },
+        {
+            "word": "he's",
+            "start": 125.74,
+            "end": 125.9,
+            "probability": 1.0
+        },
+        {
+            "word": "coming",
+            "start": 125.9,
+            "end": 126.1,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 126.1,
+            "end": 126.3,
+            "probability": 1.0
+        },
+        {
+            "word": "exclude",
+            "start": 126.3,
+            "end": 126.72,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 126.72,
+            "end": 126.86,
+            "probability": 1.0
+        },
+        {
+            "word": "case",
+            "start": 126.86,
+            "end": 127.04,
+            "probability": 1.0
+        },
+        {
+            "word": "of",
+            "start": 127.04,
+            "end": 127.2,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 127.2,
+            "end": 127.28,
+            "probability": 0.859
+        },
+        {
+            "word": "חַתָּת",
+            "start": 127.28,
+            "end": 127.62,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹלֶדֶת,",
+            "start": 127.62,
+            "end": 128.08,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 128.08,
+            "end": 128.22,
+            "probability": 1.0
+        },
+        {
+            "word": "woman",
+            "start": 128.22,
+            "end": 128.54,
+            "probability": 1.0
+        },
+        {
+            "word": "who",
+            "start": 128.54,
+            "end": 129.18,
+            "probability": 1.0
+        },
+        {
+            "word": "gave",
+            "start": 129.18,
+            "end": 129.36,
+            "probability": 1.0
+        },
+        {
+            "word": "birth,",
+            "start": 129.36,
+            "end": 129.64,
+            "probability": 1.0
+        },
+        {
+            "word": "that's",
+            "start": 129.74,
+            "end": 129.96,
+            "probability": 1.0
+        },
+        {
+            "word": "obviously",
+            "start": 129.96,
+            "end": 130.26,
+            "probability": 1.0
+        },
+        {
+            "word": "not",
+            "start": 130.26,
+            "end": 130.5,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 130.5,
+            "end": 130.64,
+            "probability": 1.0
+        },
+        {
+            "word": "חֵית.",
+            "start": 130.64,
+            "end": 130.88,
+            "probability": 1.0
+        },
+        {
+            "word": "In",
+            "start": 131.02,
+            "end": 131.32,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 131.32,
+            "end": 131.46,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 131.46,
+            "end": 131.68,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 131.72,
+            "end": 131.96,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹסִי",
+            "start": 131.96,
+            "end": 132.22,
+            "probability": 1.0
+        },
+        {
+            "word": "holds,",
+            "start": 132.22,
+            "end": 132.54,
+            "probability": 0.999
+        },
+        {
+            "word": "they",
+            "start": 132.76,
+            "end": 133.06,
+            "probability": 1.0
+        },
+        {
+            "word": "can",
+            "start": 133.06,
+            "end": 133.22,
+            "probability": 1.0
+        },
+        {
+            "word": "both",
+            "start": 133.22,
+            "end": 133.48,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 133.48,
+            "end": 133.74,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 133.74,
+            "end": 133.92,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּשֻׁתְפִת",
+            "start": 133.92,
+            "end": 134.5,
+            "probability": 0.961
+        },
+        {
+            "word": "and",
+            "start": 134.5,
+            "end": 134.64,
+            "probability": 0.987
+        },
+        {
+            "word": "הְצּנַאי.",
+            "start": 134.64,
+            "end": 135.1,
+            "probability": 0.727
+        },
+        {
+            "word": "Okay",
+            "start": 135.46,
+            "end": 135.74,
+            "probability": 0.998
+        },
+        {
+            "word": "פֶּרֶק",
+            "start": 135.74,
+            "end": 136.36,
+            "probability": 0.954
+        },
+        {
+            "word": "בָּבִ,",
+            "start": 136.36,
+            "end": 136.86,
+            "probability": 0.892
+        },
+        {
+            "word": "הַמֵּבִיא",
+            "start": 137.42,
+            "end": 138.06,
+            "probability": 0.97
+        },
+        {
+            "word": "אָשּׁוּם",
+            "start": 138.06,
+            "end": 138.4,
+            "probability": 0.915
+        },
+        {
+            "word": "טָלוֹי",
+            "start": 138.4,
+            "end": 139.12,
+            "probability": 0.826
+        },
+        {
+            "word": "וְנְאָדֶת",
+            "start": 139.12,
+            "end": 140.02,
+            "probability": 0.877
+        },
+        {
+            "word": "לֹא",
+            "start": 140.02,
+            "end": 140.18,
+            "probability": 0.979
+        },
+        {
+            "word": "שֶׁלֹּת",
+            "start": 140.18,
+            "end": 140.68,
+            "probability": 0.91
+        },
+        {
+            "word": "חָתָּם,",
+            "start": 140.68,
+            "end": 141.38,
+            "probability": 0.882
+        },
+        {
+            "word": "if",
+            "start": 141.46,
+            "end": 141.64,
+            "probability": 0.959
+        },
+        {
+            "word": "you",
+            "start": 141.64,
+            "end": 141.72,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 141.72,
+            "end": 141.92,
+            "probability": 1.0
+        },
+        {
+            "word": "your",
+            "start": 141.92,
+            "end": 142.04,
+            "probability": 0.993
+        },
+        {
+            "word": "נָשֻׁוּם",
+            "start": 142.04,
+            "end": 142.38,
+            "probability": 0.911
+        },
+        {
+            "word": "טָלוֹי,",
+            "start": 142.38,
+            "end": 142.8,
+            "probability": 0.991
+        },
+        {
+            "word": "and",
+            "start": 142.98,
+            "end": 143.32,
+            "probability": 1.0
+        },
+        {
+            "word": "then",
+            "start": 143.32,
+            "end": 143.56,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 143.56,
+            "end": 144.14,
+            "probability": 0.998
+        },
+        {
+            "word": "realize",
+            "start": 144.14,
+            "end": 144.56,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 144.56,
+            "end": 145.04,
+            "probability": 1.0
+        },
+        {
+            "word": "was",
+            "start": 145.04,
+            "end": 145.18,
+            "probability": 1.0
+        },
+        {
+            "word": "known",
+            "start": 145.18,
+            "end": 145.38,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 145.38,
+            "end": 145.6,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 145.6,
+            "end": 145.84,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 145.84,
+            "end": 146.4,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 146.4,
+            "end": 146.6,
+            "probability": 1.0
+        },
+        {
+            "word": "didn't",
+            "start": 146.6,
+            "end": 146.82,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 146.82,
+            "end": 146.98,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 146.98,
+            "end": 147.1,
+            "probability": 1.0
+        },
+        {
+            "word": "עֲבֵי",
+            "start": 147.1,
+            "end": 147.36,
+            "probability": 0.792
+        },
+        {
+            "word": "רָה,",
+            "start": 147.36,
+            "end": 147.6,
+            "probability": 0.875
+        },
+        {
+            "word": "so",
+            "start": 147.68,
+            "end": 148.02,
+            "probability": 1.0
+        },
+        {
+            "word": "what",
+            "start": 148.02,
+            "end": 148.14,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 148.14,
+            "end": 148.2,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 148.2,
+            "end": 148.28,
+            "probability": 1.0
+        },
+        {
+            "word": "do?",
+            "start": 148.28,
+            "end": 148.58,
+            "probability": 1.0
+        },
+        {
+            "word": "אִם",
+            "start": 149.3,
+            "end": 149.54,
+            "probability": 0.998
+        },
+        {
+            "word": "עַד",
+            "start": 149.54,
+            "end": 149.78,
+            "probability": 0.981
+        },
+        {
+            "word": "שֶׁלֹּא",
+            "start": 149.78,
+            "end": 150.26,
+            "probability": 0.999
+        },
+        {
+            "word": "נִשְׁחַט,",
+            "start": 150.26,
+            "end": 150.96,
+            "probability": 0.998
+        },
+        {
+            "word": "if",
+            "start": 151.2,
+            "end": 151.68,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 151.68,
+            "end": 152.06,
+            "probability": 1.0
+        },
+        {
+            "word": "realized",
+            "start": 152.06,
+            "end": 152.54,
+            "probability": 0.948
+        },
+        {
+            "word": "before",
+            "start": 152.54,
+            "end": 152.96,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 152.96,
+            "end": 153.26,
+            "probability": 1.0
+        },
+        {
+            "word": "was",
+            "start": 153.26,
+            "end": 153.38,
+            "probability": 1.0
+        },
+        {
+            "word": "שָׁחַטed,",
+            "start": 153.38,
+            "end": 153.88,
+            "probability": 0.973
+        },
+        {
+            "word": "יּצֵי",
+            "start": 154.36,
+            "end": 154.76,
+            "probability": 0.737
+        },
+        {
+            "word": "וְיּרַא",
+            "start": 154.76,
+            "end": 155.08,
+            "probability": 0.809
+        },
+        {
+            "word": "וּעֲעִ",
+            "start": 155.08,
+            "end": 165.72,
+            "probability": 0.723
+        },
+        {
+            "word": "it's",
+            "start": 165.72,
+            "end": 165.72,
+            "probability": 0.485
+        },
+        {
+            "word": "the",
+            "start": 165.72,
+            "end": 165.74,
+            "probability": 0.994
+        },
+        {
+            "word": "assumption",
+            "start": 165.74,
+            "end": 166.14,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 166.14,
+            "end": 166.44,
+            "probability": 0.839
+        },
+        {
+            "word": "needed",
+            "start": 166.44,
+            "end": 166.68,
+            "probability": 0.999
+        },
+        {
+            "word": "it",
+            "start": 166.68,
+            "end": 166.86,
+            "probability": 0.998
+        },
+        {
+            "word": "for",
+            "start": 166.86,
+            "end": 167.02,
+            "probability": 1.0
+        },
+        {
+            "word": "an",
+            "start": 167.02,
+            "end": 167.2,
+            "probability": 0.999
+        },
+        {
+            "word": "אָשֵׁם",
+            "start": 167.2,
+            "end": 167.52,
+            "probability": 0.972
+        },
+        {
+            "word": "תָּלֵי.",
+            "start": 167.52,
+            "end": 167.96,
+            "probability": 0.899
+        },
+        {
+            "word": "If",
+            "start": 168.08,
+            "end": 168.34,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 168.34,
+            "end": 168.42,
+            "probability": 1.0
+        },
+        {
+            "word": "don't",
+            "start": 168.42,
+            "end": 168.56,
+            "probability": 1.0
+        },
+        {
+            "word": "need",
+            "start": 168.56,
+            "end": 168.72,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 168.72,
+            "end": 168.86,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 168.98,
+            "end": 169.6,
+            "probability": 0.995
+        },
+        {
+            "word": "comes",
+            "start": 169.6,
+            "end": 169.86,
+            "probability": 1.0
+        },
+        {
+            "word": "out,",
+            "start": 169.86,
+            "end": 170.12,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 170.42,
+            "end": 170.62,
+            "probability": 0.807
+        },
+        {
+            "word": "never",
+            "start": 170.62,
+            "end": 170.8,
+            "probability": 1.0
+        },
+        {
+            "word": "had",
+            "start": 170.8,
+            "end": 171.0,
+            "probability": 1.0
+        },
+        {
+            "word": "real",
+            "start": 171.0,
+            "end": 171.22,
+            "probability": 1.0
+        },
+        {
+            "word": "קְדוּשָׁה,",
+            "start": 171.22,
+            "end": 171.74,
+            "probability": 0.939
+        },
+        {
+            "word": "this",
+            "start": 171.9,
+            "end": 172.24,
+            "probability": 0.953
+        },
+        {
+            "word": "is",
+            "start": 172.24,
+            "end": 172.42,
+            "probability": 1.0
+        },
+        {
+            "word": "דְּבַר",
+            "start": 172.42,
+            "end": 172.72,
+            "probability": 0.828
+        },
+        {
+            "word": "אָבִי",
+            "start": 172.72,
+            "end": 172.98,
+            "probability": 0.974
+        },
+        {
+            "word": "מֵי,",
+            "start": 172.98,
+            "end": 173.12,
+            "probability": 0.985
+        },
+        {
+            "word": "according",
+            "start": 173.16,
+            "end": 173.4,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 173.4,
+            "end": 173.58,
+            "probability": 1.0
+        },
+        {
+            "word": "him,",
+            "start": 173.58,
+            "end": 173.8,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 174.48,
+            "end": 174.66,
+            "probability": 1.0
+        },
+        {
+            "word": "שִׁיטָה",
+            "start": 174.66,
+            "end": 174.98,
+            "probability": 0.96
+        },
+        {
+            "word": "here",
+            "start": 174.98,
+            "end": 175.12,
+            "probability": 0.422
+        },
+        {
+            "word": "holds",
+            "start": 175.12,
+            "end": 175.88,
+            "probability": 0.798
+        },
+        {
+            "word": "that",
+            "start": 175.88,
+            "end": 176.84,
+            "probability": 0.269
+        },
+        {
+            "word": "therefore",
+            "start": 176.84,
+            "end": 177.18,
+            "probability": 0.636
+        },
+        {
+            "word": "the",
+            "start": 177.18,
+            "end": 177.36,
+            "probability": 0.994
+        },
+        {
+            "word": "whole",
+            "start": 177.36,
+            "end": 177.5,
+            "probability": 1.0
+        },
+        {
+            "word": "thing's",
+            "start": 177.5,
+            "end": 177.94,
+            "probability": 0.971
+        },
+        {
+            "word": "bottom",
+            "start": 177.94,
+            "end": 178.44,
+            "probability": 0.794
+        },
+        {
+            "word": "מְבוּטָל,",
+            "start": 178.44,
+            "end": 179.04,
+            "probability": 0.934
+        },
+        {
+            "word": "נוֹל",
+            "start": 179.1,
+            "end": 179.26,
+            "probability": 0.808
+        },
+        {
+            "word": "and",
+            "start": 179.26,
+            "end": 179.38,
+            "probability": 0.998
+        },
+        {
+            "word": "void,",
+            "start": 179.38,
+            "end": 179.62,
+            "probability": 1.0
+        },
+        {
+            "word": "there's",
+            "start": 179.74,
+            "end": 179.86,
+            "probability": 1.0
+        },
+        {
+            "word": "no",
+            "start": 179.86,
+            "end": 179.98,
+            "probability": 1.0
+        },
+        {
+            "word": "קְדוּשָׁה",
+            "start": 179.98,
+            "end": 180.52,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 180.52,
+            "end": 180.72,
+            "probability": 0.999
+        },
+        {
+            "word": "you're",
+            "start": 180.72,
+            "end": 180.9,
+            "probability": 1.0
+        },
+        {
+            "word": "okay.",
+            "start": 180.9,
+            "end": 181.16,
+            "probability": 1.0
+        },
+        {
+            "word": "But",
+            "start": 181.62,
+            "end": 182.02,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 182.02,
+            "end": 182.14,
+            "probability": 1.0
+        },
+        {
+            "word": "חֲכָמִים",
+            "start": 182.14,
+            "end": 182.56,
+            "probability": 0.999
+        },
+        {
+            "word": "disagree,",
+            "start": 182.56,
+            "end": 182.9,
+            "probability": 0.994
+        },
+        {
+            "word": "וְחֲכָמִים",
+            "start": 183.06,
+            "end": 183.72,
+            "probability": 0.999
+        },
+        {
+            "word": "אּמְרִים,",
+            "start": 183.72,
+            "end": 184.14,
+            "probability": 0.9
+        },
+        {
+            "word": "no,",
+            "start": 184.22,
+            "end": 184.4,
+            "probability": 1.0
+        },
+        {
+            "word": "as",
+            "start": 184.9,
+            "end": 185.26,
+            "probability": 1.0
+        },
+        {
+            "word": "we",
+            "start": 185.26,
+            "end": 185.34,
+            "probability": 1.0
+        },
+        {
+            "word": "had",
+            "start": 185.34,
+            "end": 185.48,
+            "probability": 0.944
+        },
+        {
+            "word": "this",
+            "start": 185.48,
+            "end": 185.6,
+            "probability": 1.0
+        },
+        {
+            "word": "raised",
+            "start": 185.6,
+            "end": 185.8,
+            "probability": 0.985
+        },
+        {
+            "word": "many",
+            "start": 185.8,
+            "end": 186.0,
+            "probability": 1.0
+        },
+        {
+            "word": "times,",
+            "start": 186.0,
+            "end": 186.36,
+            "probability": 1.0
+        },
+        {
+            "word": "what",
+            "start": 186.54,
+            "end": 186.68,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 186.68,
+            "end": 186.74,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 186.74,
+            "end": 186.84,
+            "probability": 1.0
+        },
+        {
+            "word": "do?",
+            "start": 186.84,
+            "end": 187.12,
+            "probability": 1.0
+        },
+        {
+            "word": "יְרַא",
+            "start": 187.64,
+            "end": 188.04,
+            "probability": 0.83
+        },
+        {
+            "word": "עֲצֵי",
+            "start": 188.04,
+            "end": 188.34,
+            "probability": 0.615
+        },
+        {
+            "word": "יְסּטּי",
+            "start": 188.34,
+            "end": 188.94,
+            "probability": 0.54
+        },
+        {
+            "word": "no,",
+            "start": 188.94,
+            "end": 189.26,
+            "probability": 0.001
+        },
+        {
+            "word": "you",
+            "start": 189.4,
+            "end": 189.48,
+            "probability": 1.0
+        },
+        {
+            "word": "have",
+            "start": 189.48,
+            "end": 189.6,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 189.6,
+            "end": 189.68,
+            "probability": 1.0
+        },
+        {
+            "word": "let",
+            "start": 189.68,
+            "end": 189.84,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 189.84,
+            "end": 189.92,
+            "probability": 1.0
+        },
+        {
+            "word": "graze",
+            "start": 189.92,
+            "end": 190.48,
+            "probability": 0.703
+        },
+        {
+            "word": "until",
+            "start": 190.48,
+            "end": 190.72,
+            "probability": 0.976
+        },
+        {
+            "word": "it",
+            "start": 190.72,
+            "end": 190.8,
+            "probability": 1.0
+        },
+        {
+            "word": "gets",
+            "start": 190.8,
+            "end": 190.94,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 190.94,
+            "end": 191.12,
+            "probability": 0.996
+        },
+        {
+            "word": "מוּם,",
+            "start": 191.12,
+            "end": 191.44,
+            "probability": 0.957
+        },
+        {
+            "word": "that",
+            "start": 191.58,
+            "end": 192.3,
+            "probability": 1.0
+        },
+        {
+            "word": "blemish,",
+            "start": 192.3,
+            "end": 192.78,
+            "probability": 0.916
+        },
+        {
+            "word": "which",
+            "start": 192.96,
+            "end": 193.32,
+            "probability": 1.0
+        },
+        {
+            "word": "will",
+            "start": 193.32,
+            "end": 193.42,
+            "probability": 0.476
+        },
+        {
+            "word": "פַּסוּל",
+            "start": 193.42,
+            "end": 193.82,
+            "probability": 0.742
+        },
+        {
+            "word": "it",
+            "start": 193.82,
+            "end": 193.9,
+            "probability": 1.0
+        },
+        {
+            "word": "from",
+            "start": 193.9,
+            "end": 194.0,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 194.0,
+            "end": 194.16,
+            "probability": 1.0
+        },
+        {
+            "word": "קָרְבָּן,",
+            "start": 194.16,
+            "end": 194.58,
+            "probability": 0.922
+        },
+        {
+            "word": "וְיִיא",
+            "start": 194.74,
+            "end": 195.06,
+            "probability": 0.94
+        },
+        {
+            "word": "מָכֵר,",
+            "start": 195.06,
+            "end": 195.44,
+            "probability": 0.889
+        },
+        {
+            "word": "וְיִּפְלוּ",
+            "start": 195.52,
+            "end": 195.9,
+            "probability": 0.926
+        },
+        {
+            "word": "דָּמָא",
+            "start": 195.9,
+            "end": 196.22,
+            "probability": 0.968
+        },
+        {
+            "word": "וְלִנְדָּבָה,",
+            "start": 196.22,
+            "end": 196.9,
+            "probability": 0.929
+        },
+        {
+            "word": "and",
+            "start": 196.92,
+            "end": 197.02,
+            "probability": 0.944
+        },
+        {
+            "word": "you",
+            "start": 197.02,
+            "end": 197.1,
+            "probability": 1.0
+        },
+        {
+            "word": "sell",
+            "start": 197.1,
+            "end": 197.38,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 197.38,
+            "end": 197.5,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 197.86,
+            "end": 198.26,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 198.26,
+            "end": 198.38,
+            "probability": 1.0
+        },
+        {
+            "word": "money",
+            "start": 198.38,
+            "end": 198.7,
+            "probability": 1.0
+        },
+        {
+            "word": "goes",
+            "start": 198.7,
+            "end": 199.74,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 199.74,
+            "end": 199.92,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 199.92,
+            "end": 199.98,
+            "probability": 1.0
+        },
+        {
+            "word": "בֵּית",
+            "start": 199.98,
+            "end": 200.16,
+            "probability": 1.0
+        },
+        {
+            "word": "הַמִּקְדָּשׁ",
+            "start": 200.16,
+            "end": 200.64,
+            "probability": 0.993
+        },
+        {
+            "word": "for,",
+            "start": 200.64,
+            "end": 200.84,
+            "probability": 1.0
+        },
+        {
+            "word": "donated",
+            "start": 201.78,
+            "end": 202.52,
+            "probability": 0.799
+        },
+        {
+            "word": "types",
+            "start": 202.52,
+            "end": 202.82,
+            "probability": 0.679
+        },
+        {
+            "word": "of",
+            "start": 202.82,
+            "end": 202.94,
+            "probability": 0.91
+        },
+        {
+            "word": "קָרְבָנוּת.",
+            "start": 202.94,
+            "end": 203.56,
+            "probability": 0.912
+        },
+        {
+            "word": "רַבִּי",
+            "start": 204.46,
+            "end": 204.9,
+            "probability": 1.0
+        },
+        {
+            "word": "יְלִיְזִר",
+            "start": 204.9,
+            "end": 205.36,
+            "probability": 0.762
+        },
+        {
+            "word": "אוֹמֵר,",
+            "start": 205.36,
+            "end": 205.84,
+            "probability": 1.0
+        },
+        {
+            "word": "יִקְרְבָן,",
+            "start": 205.92,
+            "end": 206.5,
+            "probability": 0.755
+        },
+        {
+            "word": "no,",
+            "start": 206.54,
+            "end": 206.74,
+            "probability": 0.992
+        },
+        {
+            "word": "רַבִּי",
+            "start": 207.5,
+            "end": 207.86,
+            "probability": 1.0
+        },
+        {
+            "word": "י",
+            "start": 207.86,
+            "end": 207.94,
+            "probability": 1.0
+        },
+        {
+            "word": "יְלִי",
+            "start": 207.94,
+            "end": 208.12,
+            "probability": 0.656
+        },
+        {
+            "word": "יְלֵזֶר",
+            "start": 208.12,
+            "end": 208.28,
+            "probability": 0.714
+        },
+        {
+            "word": "says,",
+            "start": 208.28,
+            "end": 208.46,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 208.58,
+            "end": 208.6,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 208.6,
+            "end": 209.08,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 209.08,
+            "end": 209.36,
+            "probability": 1.0
+        },
+        {
+            "word": "קָרְבָּן,",
+            "start": 209.36,
+            "end": 210.04,
+            "probability": 0.993
+        },
+        {
+            "word": "שֶׁאִם",
+            "start": 210.92,
+            "end": 211.46,
+            "probability": 0.999
+        },
+        {
+            "word": "אֵינוּ",
+            "start": 211.46,
+            "end": 211.78,
+            "probability": 0.875
+        },
+        {
+            "word": "בְּאַחֵד",
+            "start": 211.78,
+            "end": 212.48,
+            "probability": 0.979
+        },
+        {
+            "word": "זֶה,",
+            "start": 212.48,
+            "end": 212.9,
+            "probability": 0.985
+        },
+        {
+            "word": "הֲרֵי",
+            "start": 213.24,
+            "end": 213.64,
+            "probability": 0.969
+        },
+        {
+            "word": "הוּא",
+            "start": 213.64,
+            "end": 213.94,
+            "probability": 0.968
+        },
+        {
+            "word": "בְּאַחֵד",
+            "start": 213.94,
+            "end": 214.68,
+            "probability": 0.999
+        },
+        {
+            "word": "אַחֵר,",
+            "start": 214.68,
+            "end": 215.24,
+            "probability": 0.948
+        },
+        {
+            "word": "a",
+            "start": 215.36,
+            "end": 215.52,
+            "probability": 0.988
+        },
+        {
+            "word": "little",
+            "start": 215.52,
+            "end": 215.52,
+            "probability": 1.0
+        },
+        {
+            "word": "bit",
+            "start": 215.52,
+            "end": 215.62,
+            "probability": 1.0
+        },
+        {
+            "word": "depressing,",
+            "start": 215.62,
+            "end": 215.94,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 216.52,
+            "end": 216.76,
+            "probability": 1.0
+        },
+        {
+            "word": "יְלִזְזֶר",
+            "start": 216.76,
+            "end": 217.06,
+            "probability": 0.841
+        },
+        {
+            "word": "says,",
+            "start": 217.06,
+            "end": 217.38,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 217.74,
+            "end": 218.66,
+            "probability": 1.0
+        },
+        {
+            "word": "even",
+            "start": 218.66,
+            "end": 218.92,
+            "probability": 1.0
+        },
+        {
+            "word": "though,",
+            "start": 218.92,
+            "end": 219.26,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 219.44,
+            "end": 219.82,
+            "probability": 1.0
+        },
+        {
+            "word": "don't",
+            "start": 219.82,
+            "end": 219.98,
+            "probability": 1.0
+        },
+        {
+            "word": "have",
+            "start": 219.98,
+            "end": 220.18,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 220.18,
+            "end": 220.34,
+            "probability": 1.0
+        },
+        {
+            "word": "bring",
+            "start": 220.34,
+            "end": 220.5,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 220.5,
+            "end": 220.62,
+            "probability": 1.0
+        },
+        {
+            "word": "אָשּׁם",
+            "start": 220.62,
+            "end": 220.88,
+            "probability": 0.906
+        },
+        {
+            "word": "טוֹלְאי",
+            "start": 220.88,
+            "end": 221.34,
+            "probability": 0.932
+        },
+        {
+            "word": "for",
+            "start": 221.34,
+            "end": 221.8,
+            "probability": 0.831
+        },
+        {
+            "word": "the",
+            "start": 221.8,
+            "end": 221.96,
+            "probability": 1.0
+        },
+        {
+            "word": "עֲבֵירָה",
+            "start": 221.96,
+            "end": 222.48,
+            "probability": 0.973
+        },
+        {
+            "word": "which",
+            "start": 222.48,
+            "end": 222.8,
+            "probability": 0.997
+        },
+        {
+            "word": "you",
+            "start": 222.8,
+            "end": 223.62,
+            "probability": 1.0
+        },
+        {
+            "word": "set",
+            "start": 223.62,
+            "end": 224.4,
+            "probability": 0.845
+        },
+        {
+            "word": "aside",
+            "start": 224.4,
+            "end": 224.68,
+            "probability": 0.999
+        },
+        {
+            "word": "it",
+            "start": 224.68,
+            "end": 224.84,
+            "probability": 0.653
+        },
+        {
+            "word": "for",
+            "start": 224.84,
+            "end": 224.94,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 224.94,
+            "end": 225.08,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 225.08,
+            "end": 225.14,
+            "probability": 1.0
+        },
+        {
+            "word": "first",
+            "start": 225.14,
+            "end": 225.36,
+            "probability": 1.0
+        },
+        {
+            "word": "place,",
+            "start": 225.36,
+            "end": 225.7,
+            "probability": 1.0
+        },
+        {
+            "word": "but,",
+            "start": 226.5,
+            "end": 226.78,
+            "probability": 0.992
+        },
+        {
+            "word": "you",
+            "start": 226.94,
+            "end": 227.82,
+            "probability": 1.0
+        },
+        {
+            "word": "can",
+            "start": 227.82,
+            "end": 227.94,
+            "probability": 1.0
+        },
+        {
+            "word": "assume",
+            "start": 227.94,
+            "end": 228.18,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 228.18,
+            "end": 228.32,
+            "probability": 1.0
+        },
+        {
+            "word": "did",
+            "start": 228.32,
+            "end": 228.48,
+            "probability": 1.0
+        },
+        {
+            "word": "some",
+            "start": 228.48,
+            "end": 228.64,
+            "probability": 1.0
+        },
+        {
+            "word": "other",
+            "start": 228.64,
+            "end": 228.92,
+            "probability": 1.0
+        },
+        {
+            "word": "עֲבֵירָה,",
+            "start": 228.92,
+            "end": 229.48,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 229.58,
+            "end": 229.82,
+            "probability": 1.0
+        },
+        {
+            "word": "it'll",
+            "start": 229.82,
+            "end": 229.96,
+            "probability": 0.883
+        },
+        {
+            "word": "go",
+            "start": 229.96,
+            "end": 230.08,
+            "probability": 1.0
+        },
+        {
+            "word": "for",
+            "start": 230.08,
+            "end": 230.24,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 230.24,
+            "end": 230.42,
+            "probability": 1.0
+        },
+        {
+            "word": "one,",
+            "start": 230.42,
+            "end": 230.64,
+            "probability": 1.0
+        },
+        {
+            "word": "okay,",
+            "start": 231.08,
+            "end": 231.3,
+            "probability": 1.0
+        },
+        {
+            "word": "אִם",
+            "start": 231.8,
+            "end": 232.08,
+            "probability": 0.81
+        },
+        {
+            "word": "שֶׁנ�",
+            "start": 232.08,
+            "end": 237.14,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 237.14,
+            "end": 237.28,
+            "probability": 0.824
+        },
+        {
+            "word": "the",
+            "start": 237.28,
+            "end": 237.42,
+            "probability": 1.0
+        },
+        {
+            "word": "עֲבֵירָה",
+            "start": 237.42,
+            "end": 237.8,
+            "probability": 0.915
+        },
+        {
+            "word": "after",
+            "start": 237.8,
+            "end": 238.16,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 238.16,
+            "end": 238.34,
+            "probability": 1.0
+        },
+        {
+            "word": "שְׁחִיטָה,",
+            "start": 238.34,
+            "end": 239.14,
+            "probability": 0.999
+        },
+        {
+            "word": "הַדָּם",
+            "start": 239.32,
+            "end": 240.0,
+            "probability": 0.993
+        },
+        {
+            "word": "יִשְׁפֵּךְ,",
+            "start": 240.0,
+            "end": 240.92,
+            "probability": 0.92
+        },
+        {
+            "word": "וְהַבָּסוֹר",
+            "start": 240.92,
+            "end": 241.48,
+            "probability": 0.977
+        },
+        {
+            "word": "יֵצֶר",
+            "start": 241.48,
+            "end": 241.82,
+            "probability": 0.899
+        },
+        {
+            "word": "לְבֵית",
+            "start": 241.82,
+            "end": 242.14,
+            "probability": 0.98
+        },
+        {
+            "word": "הַשְׂרֵפָה,",
+            "start": 242.14,
+            "end": 242.76,
+            "probability": 0.985
+        },
+        {
+            "word": "when",
+            "start": 242.9,
+            "end": 243.18,
+            "probability": 0.915
+        },
+        {
+            "word": "you",
+            "start": 243.18,
+            "end": 243.24,
+            "probability": 1.0
+        },
+        {
+            "word": "have",
+            "start": 243.24,
+            "end": 243.34,
+            "probability": 0.999
+        },
+        {
+            "word": "to",
+            "start": 243.34,
+            "end": 243.4,
+            "probability": 1.0
+        },
+        {
+            "word": "pour",
+            "start": 243.4,
+            "end": 243.58,
+            "probability": 1.0
+        },
+        {
+            "word": "out",
+            "start": 243.58,
+            "end": 243.68,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 243.68,
+            "end": 243.82,
+            "probability": 1.0
+        },
+        {
+            "word": "blood,",
+            "start": 243.82,
+            "end": 244.02,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 244.3,
+            "end": 244.64,
+            "probability": 1.0
+        },
+        {
+            "word": "can't",
+            "start": 244.64,
+            "end": 244.86,
+            "probability": 1.0
+        },
+        {
+            "word": "use",
+            "start": 244.86,
+            "end": 245.08,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 245.08,
+            "end": 245.26,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 245.52,
+            "end": 245.66,
+            "probability": 0.882
+        },
+        {
+            "word": "הַבָּשׂר",
+            "start": 245.66,
+            "end": 246.22,
+            "probability": 0.906
+        },
+        {
+            "word": "goes",
+            "start": 246.22,
+            "end": 246.48,
+            "probability": 1.0
+        },
+        {
+            "word": "out",
+            "start": 246.48,
+            "end": 246.7,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 246.7,
+            "end": 246.86,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 246.86,
+            "end": 246.92,
+            "probability": 1.0
+        },
+        {
+            "word": "בֵּית",
+            "start": 246.92,
+            "end": 247.14,
+            "probability": 1.0
+        },
+        {
+            "word": "הַשְׂרֵיפָה,",
+            "start": 247.14,
+            "end": 247.6,
+            "probability": 0.928
+        },
+        {
+            "word": "where",
+            "start": 247.66,
+            "end": 247.74,
+            "probability": 0.626
+        },
+        {
+            "word": "they're",
+            "start": 247.74,
+            "end": 247.86,
+            "probability": 1.0
+        },
+        {
+            "word": "gonna",
+            "start": 247.86,
+            "end": 247.94,
+            "probability": 1.0
+        },
+        {
+            "word": "burn",
+            "start": 247.94,
+            "end": 248.2,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 248.2,
+            "end": 248.34,
+            "probability": 1.0
+        },
+        {
+            "word": "let's",
+            "start": 249.28,
+            "end": 249.56,
+            "probability": 1.0
+        },
+        {
+            "word": "say,",
+            "start": 249.56,
+            "end": 249.78,
+            "probability": 1.0
+        },
+        {
+            "word": "though",
+            "start": 250.0,
+            "end": 250.18,
+            "probability": 0.995
+        },
+        {
+            "word": "נִזְרַק",
+            "start": 250.18,
+            "end": 250.62,
+            "probability": 0.979
+        },
+        {
+            "word": "הַדָּם,",
+            "start": 250.62,
+            "end": 251.04,
+            "probability": 0.975
+        },
+        {
+            "word": "let's",
+            "start": 251.24,
+            "end": 251.72,
+            "probability": 1.0
+        },
+        {
+            "word": "say",
+            "start": 251.72,
+            "end": 251.86,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 251.86,
+            "end": 252.02,
+            "probability": 0.948
+        },
+        {
+            "word": "went",
+            "start": 252.02,
+            "end": 252.04,
+            "probability": 1.0
+        },
+        {
+            "word": "even",
+            "start": 252.04,
+            "end": 252.22,
+            "probability": 1.0
+        },
+        {
+            "word": "further,",
+            "start": 252.22,
+            "end": 252.56,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 252.72,
+            "end": 252.82,
+            "probability": 1.0
+        },
+        {
+            "word": "already",
+            "start": 252.82,
+            "end": 253.16,
+            "probability": 1.0
+        },
+        {
+            "word": "sprinkled",
+            "start": 253.16,
+            "end": 253.96,
+            "probability": 0.998
+        },
+        {
+            "word": "the",
+            "start": 253.96,
+            "end": 254.08,
+            "probability": 1.0
+        },
+        {
+            "word": "blood,",
+            "start": 254.08,
+            "end": 254.24,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 254.38,
+            "end": 254.46,
+            "probability": 1.0
+        },
+        {
+            "word": "זְרִיקַת",
+            "start": 254.46,
+            "end": 254.86,
+            "probability": 0.998
+        },
+        {
+            "word": "הַדָּם",
+            "start": 254.86,
+            "end": 255.38,
+            "probability": 0.999
+        },
+        {
+            "word": "on",
+            "start": 255.38,
+            "end": 255.48,
+            "probability": 0.995
+        },
+        {
+            "word": "the",
+            "start": 255.48,
+            "end": 255.58,
+            "probability": 0.932
+        },
+        {
+            "word": "מִזְּבֵחַ",
+            "start": 255.58,
+            "end": 256.2,
+            "probability": 0.895
+        },
+        {
+            "word": "already",
+            "start": 256.2,
+            "end": 256.38,
+            "probability": 1.0
+        },
+        {
+            "word": "happened,",
+            "start": 256.38,
+            "end": 256.74,
+            "probability": 1.0
+        },
+        {
+            "word": "so",
+            "start": 256.98,
+            "end": 257.5,
+            "probability": 1.0
+        },
+        {
+            "word": "then,",
+            "start": 257.5,
+            "end": 257.86,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 258.02,
+            "end": 258.14,
+            "probability": 1.0
+        },
+        {
+            "word": "קָרְבָּן's",
+            "start": 258.14,
+            "end": 258.52,
+            "probability": 0.972
+        },
+        {
+            "word": "okay,",
+            "start": 258.52,
+            "end": 258.76,
+            "probability": 0.999
+        },
+        {
+            "word": "הַבָּשׂר",
+            "start": 259.6,
+            "end": 260.3,
+            "probability": 0.809
+        },
+        {
+            "word": "יֵא",
+            "start": 260.3,
+            "end": 260.66,
+            "probability": 0.772
+        },
+        {
+            "word": "אָכֶל,",
+            "start": 260.66,
+            "end": 261.2,
+            "probability": 0.792
+        },
+        {
+            "word": "the",
+            "start": 261.3,
+            "end": 261.44,
+            "probability": 1.0
+        },
+        {
+            "word": "flesh",
+            "start": 261.44,
+            "end": 261.68,
+            "probability": 0.959
+        },
+        {
+            "word": "gets",
+            "start": 261.68,
+            "end": 262.06,
+            "probability": 1.0
+        },
+        {
+            "word": "eaten,",
+            "start": 262.06,
+            "end": 262.3,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 262.7,
+            "end": 263.18,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 263.18,
+            "end": 263.34,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 263.34,
+            "end": 263.6,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 263.62,
+            "end": 263.78,
+            "probability": 1.0
+        },
+        {
+            "word": "gonna",
+            "start": 263.78,
+            "end": 263.92,
+            "probability": 1.0
+        },
+        {
+            "word": "be",
+            "start": 263.92,
+            "end": 264.1,
+            "probability": 0.996
+        },
+        {
+            "word": "okay,",
+            "start": 264.1,
+            "end": 264.32,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 264.48,
+            "end": 264.58,
+            "probability": 1.0
+        },
+        {
+            "word": "reason",
+            "start": 264.58,
+            "end": 264.82,
+            "probability": 1.0
+        },
+        {
+            "word": "is,",
+            "start": 264.82,
+            "end": 265.22,
+            "probability": 1.0
+        },
+        {
+            "word": "is",
+            "start": 265.56,
+            "end": 265.76,
+            "probability": 1.0
+        },
+        {
+            "word": "because",
+            "start": 265.76,
+            "end": 265.96,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 265.96,
+            "end": 266.1,
+            "probability": 0.992
+        },
+        {
+            "word": "פָּסוּק",
+            "start": 266.1,
+            "end": 266.42,
+            "probability": 1.0
+        },
+        {
+            "word": "says,",
+            "start": 266.42,
+            "end": 266.74,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּהוּא",
+            "start": 266.88,
+            "end": 267.2,
+            "probability": 0.83
+        },
+        {
+            "word": "לֹא",
+            "start": 267.2,
+            "end": 267.26,
+            "probability": 0.998
+        },
+        {
+            "word": "יָדָה",
+            "start": 267.26,
+            "end": 267.66,
+            "probability": 0.982
+        },
+        {
+            "word": "וְנִיחַחְ",
+            "start": 267.66,
+            "end": 268.3,
+            "probability": 0.783
+        },
+        {
+            "word": "לוֹ,",
+            "start": 268.3,
+            "end": 268.5,
+            "probability": 0.843
+        },
+        {
+            "word": "that",
+            "start": 268.88,
+            "end": 269.08,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 269.08,
+            "end": 269.18,
+            "probability": 1.0
+        },
+        {
+            "word": "talks",
+            "start": 269.18,
+            "end": 269.38,
+            "probability": 1.0
+        },
+        {
+            "word": "about,",
+            "start": 269.38,
+            "end": 269.74,
+            "probability": 1.0
+        },
+        {
+            "word": "בְּשַׁ",
+            "start": 269.88,
+            "end": 270.32,
+            "probability": 0.994
+        },
+        {
+            "word": "'ס",
+            "start": 270.32,
+            "end": 270.5,
+            "probability": 0.509
+        },
+        {
+            "word": "סְלִיחָה",
+            "start": 270.5,
+            "end": 271.22,
+            "probability": 0.982
+        },
+        {
+            "word": "לֹא",
+            "start": 271.22,
+            "end": 271.5,
+            "probability": 1.0
+        },
+        {
+            "word": "תְהֵיא",
+            "start": 271.5,
+            "end": 271.8,
+            "probability": 0.895
+        },
+        {
+            "word": "יְדִיּיהָה,",
+            "start": 271.8,
+            "end": 272.2,
+            "probability": 0.766
+        },
+        {
+            "word": "that",
+            "start": 272.5,
+            "end": 272.66,
+            "probability": 1.0
+        },
+        {
+            "word": "when",
+            "start": 272.66,
+            "end": 272.82,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 272.82,
+            "end": 272.92,
+            "probability": 1.0
+        },
+        {
+            "word": "get",
+            "start": 272.92,
+            "end": 273.08,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 273.08,
+            "end": 273.34,
+            "probability": 1.0
+        },
+        {
+            "word": "סְלִיחָה,",
+            "start": 273.34,
+            "end": 273.98,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 274.06,
+            "end": 274.28,
+            "probability": 1.0
+        },
+        {
+            "word": "atonement,",
+            "start": 274.28,
+            "end": 274.88,
+            "probability": 0.989
+        },
+        {
+            "word": "it",
+            "start": 275.4,
+            "end": 275.56,
+            "probability": 1.0
+        },
+        {
+            "word": "has",
+            "start": 275.56,
+            "end": 275.76,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 275.76,
+            "end": 275.88,
+            "probability": 1.0
+        },
+        {
+            "word": "be",
+            "start": 275.88,
+            "end": 276.06,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 276.06,
+            "end": 276.24,
+            "probability": 1.0
+        },
+        {
+            "word": "at",
+            "start": 276.24,
+            "end": 276.38,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 276.38,
+            "end": 276.64,
+            "probability": 1.0
+        },
+        {
+            "word": "time,",
+            "start": 276.64,
+            "end": 277.0,
+            "probability": 1.0
+        },
+        {
+            "word": "there",
+            "start": 277.34,
+            "end": 278.0,
+            "probability": 1.0
+        },
+        {
+            "word": "was",
+            "start": 278.0,
+            "end": 278.1,
+            "probability": 1.0
+        },
+        {
+            "word": "no",
+            "start": 278.1,
+            "end": 278.24,
+            "probability": 1.0
+        },
+        {
+            "word": "יְד�",
+            "start": 278.24,
+            "end": 278.54,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 278.54,
+            "end": 278.76,
+            "probability": 0.027
+        },
+        {
+            "word": "didn't",
+            "start": 278.76,
+            "end": 278.94,
+            "probability": 0.966
+        },
+        {
+            "word": "know",
+            "start": 278.94,
+            "end": 279.1,
+            "probability": 1.0
+        },
+        {
+            "word": "about",
+            "start": 279.1,
+            "end": 279.34,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 279.34,
+            "end": 279.52,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 279.68,
+            "end": 280.0,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 280.0,
+            "end": 280.26,
+            "probability": 1.0
+        },
+        {
+            "word": "time",
+            "start": 280.26,
+            "end": 280.74,
+            "probability": 1.0
+        },
+        {
+            "word": "where",
+            "start": 280.74,
+            "end": 280.98,
+            "probability": 0.972
+        },
+        {
+            "word": "you",
+            "start": 280.98,
+            "end": 281.06,
+            "probability": 1.0
+        },
+        {
+            "word": "get",
+            "start": 281.06,
+            "end": 281.22,
+            "probability": 1.0
+        },
+        {
+            "word": "סְלִיחָה",
+            "start": 281.22,
+            "end": 281.72,
+            "probability": 0.973
+        },
+        {
+            "word": "unforgiven,",
+            "start": 281.72,
+            "end": 282.3,
+            "probability": 0.925
+        },
+        {
+            "word": "is",
+            "start": 282.44,
+            "end": 282.64,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 282.64,
+            "end": 282.76,
+            "probability": 1.0
+        },
+        {
+            "word": "time",
+            "start": 282.76,
+            "end": 282.98,
+            "probability": 1.0
+        },
+        {
+            "word": "of",
+            "start": 282.98,
+            "end": 283.14,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 283.14,
+            "end": 283.22,
+            "probability": 1.0
+        },
+        {
+            "word": "זְרִיקַת",
+            "start": 283.22,
+            "end": 283.66,
+            "probability": 1.0
+        },
+        {
+            "word": "אַדָּם,",
+            "start": 283.66,
+            "end": 283.92,
+            "probability": 0.997
+        },
+        {
+            "word": "when",
+            "start": 283.96,
+            "end": 284.04,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 284.04,
+            "end": 284.14,
+            "probability": 1.0
+        },
+        {
+            "word": "blood",
+            "start": 284.14,
+            "end": 284.34,
+            "probability": 1.0
+        },
+        {
+            "word": "is",
+            "start": 284.34,
+            "end": 284.52,
+            "probability": 1.0
+        },
+        {
+            "word": "sprinkled",
+            "start": 284.52,
+            "end": 284.98,
+            "probability": 0.993
+        },
+        {
+            "word": "on",
+            "start": 284.98,
+            "end": 285.12,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 285.12,
+            "end": 285.2,
+            "probability": 1.0
+        },
+        {
+            "word": "מִזְבֵחַ,",
+            "start": 285.2,
+            "end": 285.82,
+            "probability": 0.772
+        },
+        {
+            "word": "and",
+            "start": 286.04,
+            "end": 286.3,
+            "probability": 1.0
+        },
+        {
+            "word": "at",
+            "start": 286.3,
+            "end": 286.42,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 286.42,
+            "end": 286.56,
+            "probability": 1.0
+        },
+        {
+            "word": "point",
+            "start": 286.56,
+            "end": 286.78,
+            "probability": 1.0
+        },
+        {
+            "word": "is",
+            "start": 286.78,
+            "end": 286.94,
+            "probability": 1.0
+        },
+        {
+            "word": "when",
+            "start": 286.94,
+            "end": 287.08,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 287.08,
+            "end": 287.24,
+            "probability": 1.0
+        },
+        {
+            "word": "תּוֹלֵף,",
+            "start": 287.24,
+            "end": 287.62,
+            "probability": 0.86
+        },
+        {
+            "word": "and",
+            "start": 287.9,
+            "end": 288.36,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 288.36,
+            "end": 289.5,
+            "probability": 0.363
+        },
+        {
+            "word": "guy",
+            "start": 289.5,
+            "end": 289.68,
+            "probability": 1.0
+        },
+        {
+            "word": "over",
+            "start": 289.68,
+            "end": 289.88,
+            "probability": 1.0
+        },
+        {
+            "word": "here,",
+            "start": 289.88,
+            "end": 290.16,
+            "probability": 1.0
+        },
+        {
+            "word": "when",
+            "start": 290.42,
+            "end": 290.72,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 290.72,
+            "end": 290.82,
+            "probability": 1.0
+        },
+        {
+            "word": "sprinkled",
+            "start": 290.82,
+            "end": 291.2,
+            "probability": 0.97
+        },
+        {
+            "word": "the",
+            "start": 291.2,
+            "end": 291.3,
+            "probability": 1.0
+        },
+        {
+            "word": "blood,",
+            "start": 291.3,
+            "end": 291.52,
+            "probability": 1.0
+        },
+        {
+            "word": "he",
+            "start": 291.88,
+            "end": 292.54,
+            "probability": 1.0
+        },
+        {
+            "word": "was",
+            "start": 292.54,
+            "end": 293.7,
+            "probability": 1.0
+        },
+        {
+            "word": "not",
+            "start": 293.7,
+            "end": 295.02,
+            "probability": 1.0
+        },
+        {
+            "word": "sure",
+            "start": 295.02,
+            "end": 295.6,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 295.6,
+            "end": 296.28,
+            "probability": 1.0
+        },
+        {
+            "word": "he",
+            "start": 296.28,
+            "end": 296.38,
+            "probability": 1.0
+        },
+        {
+            "word": "did",
+            "start": 296.38,
+            "end": 296.56,
+            "probability": 0.998
+        },
+        {
+            "word": "an",
+            "start": 296.56,
+            "end": 296.66,
+            "probability": 0.428
+        },
+        {
+            "word": "עֲבֵירָה,",
+            "start": 296.66,
+            "end": 297.04,
+            "probability": 0.883
+        },
+        {
+            "word": "when",
+            "start": 297.04,
+            "end": 297.26,
+            "probability": 1.0
+        },
+        {
+            "word": "they",
+            "start": 297.26,
+            "end": 297.4,
+            "probability": 1.0
+        },
+        {
+            "word": "did",
+            "start": 297.4,
+            "end": 297.58,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 297.58,
+            "end": 297.7,
+            "probability": 1.0
+        },
+        {
+            "word": "זְרִיקַת",
+            "start": 297.7,
+            "end": 298.08,
+            "probability": 1.0
+        },
+        {
+            "word": "אַדָּם,",
+            "start": 298.08,
+            "end": 298.42,
+            "probability": 1.0
+        },
+        {
+            "word": "so",
+            "start": 298.52,
+            "end": 298.9,
+            "probability": 1.0
+        },
+        {
+            "word": "therefore,",
+            "start": 298.9,
+            "end": 299.18,
+            "probability": 1.0
+        },
+        {
+            "word": "there's",
+            "start": 299.36,
+            "end": 299.52,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 299.52,
+            "end": 299.62,
+            "probability": 1.0
+        },
+        {
+            "word": "כְפָּרָה,",
+            "start": 299.62,
+            "end": 300.18,
+            "probability": 0.844
+        },
+        {
+            "word": "and",
+            "start": 300.32,
+            "end": 300.7,
+            "probability": 1.0
+        },
+        {
+            "word": "therefore,",
+            "start": 300.7,
+            "end": 301.06,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 301.5,
+            "end": 301.82,
+            "probability": 1.0
+        },
+        {
+            "word": "קָרְבָן's",
+            "start": 301.82,
+            "end": 302.26,
+            "probability": 0.858
+        },
+        {
+            "word": "כָּשׁר,",
+            "start": 302.26,
+            "end": 302.72,
+            "probability": 0.794
+        },
+        {
+            "word": "and",
+            "start": 302.84,
+            "end": 302.98,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 302.98,
+            "end": 303.1,
+            "probability": 1.0
+        },
+        {
+            "word": "כּהֲנִים",
+            "start": 303.1,
+            "end": 303.48,
+            "probability": 0.794
+        },
+        {
+            "word": "can",
+            "start": 303.48,
+            "end": 303.6,
+            "probability": 1.0
+        },
+        {
+            "word": "eat",
+            "start": 303.6,
+            "end": 303.72,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 303.72,
+            "end": 303.84,
+            "probability": 1.0
+        },
+        {
+            "word": "flesh,",
+            "start": 303.84,
+            "end": 304.12,
+            "probability": 0.835
+        },
+        {
+            "word": "רַבִּי",
+            "start": 304.92,
+            "end": 305.24,
+            "probability": 1.0
+        },
+        {
+            "word": "יו�",
+            "start": 305.24,
+            "end": 305.36,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 305.36,
+            "end": 305.36,
+            "probability": 0.98
+        },
+        {
+            "word": "אוֹמֵר,",
+            "start": 305.36,
+            "end": 306.14,
+            "probability": 0.857
+        },
+        {
+            "word": "אֲפִילוּ",
+            "start": 306.22,
+            "end": 306.9,
+            "probability": 0.85
+        },
+        {
+            "word": "אַדָּם",
+            "start": 306.9,
+            "end": 307.2,
+            "probability": 0.987
+        },
+        {
+            "word": "בְּכֹת,",
+            "start": 307.2,
+            "end": 307.84,
+            "probability": 0.922
+        },
+        {
+            "word": "יִזְרֵיק",
+            "start": 308.04,
+            "end": 309.1,
+            "probability": 0.812
+        },
+        {
+            "word": "וְהַבָּתָּר",
+            "start": 309.1,
+            "end": 309.8,
+            "probability": 0.953
+        },
+        {
+            "word": "יֵא",
+            "start": 309.8,
+            "end": 310.06,
+            "probability": 0.973
+        },
+        {
+            "word": "אָכֶל.",
+            "start": 310.06,
+            "end": 310.52,
+            "probability": 0.94
+        },
+        {
+            "word": "רַבִּי",
+            "start": 310.74,
+            "end": 311.06,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹסְי",
+            "start": 311.06,
+            "end": 311.3,
+            "probability": 0.838
+        },
+        {
+            "word": "says,",
+            "start": 311.3,
+            "end": 311.72,
+            "probability": 0.989
+        },
+        {
+            "word": "even",
+            "start": 312.26,
+            "end": 312.58,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 312.58,
+            "end": 312.98,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 312.98,
+            "end": 313.14,
+            "probability": 0.893
+        },
+        {
+            "word": "realize",
+            "start": 313.14,
+            "end": 313.46,
+            "probability": 0.984
+        },
+        {
+            "word": "what",
+            "start": 313.46,
+            "end": 313.64,
+            "probability": 1.0
+        },
+        {
+            "word": "happened,",
+            "start": 313.64,
+            "end": 314.06,
+            "probability": 1.0
+        },
+        {
+            "word": "when",
+            "start": 314.24,
+            "end": 314.38,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 314.38,
+            "end": 314.5,
+            "probability": 1.0
+        },
+        {
+            "word": "blood's",
+            "start": 314.5,
+            "end": 314.84,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 314.84,
+            "end": 314.92,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 314.92,
+            "end": 315.02,
+            "probability": 1.0
+        },
+        {
+            "word": "כּוֹס,",
+            "start": 315.02,
+            "end": 315.32,
+            "probability": 0.818
+        },
+        {
+            "word": "meaning,",
+            "start": 315.42,
+            "end": 315.68,
+            "probability": 1.0
+        },
+        {
+            "word": "after",
+            "start": 315.96,
+            "end": 316.56,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 316.56,
+            "end": 316.7,
+            "probability": 1.0
+        },
+        {
+            "word": "did",
+            "start": 316.7,
+            "end": 316.86,
+            "probability": 1.0
+        },
+        {
+            "word": "קַבָּלָה,",
+            "start": 316.86,
+            "end": 317.32,
+            "probability": 0.997
+        },
+        {
+            "word": "you",
+            "start": 317.38,
+            "end": 317.46,
+            "probability": 1.0
+        },
+        {
+            "word": "got",
+            "start": 317.46,
+            "end": 317.96,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 317.96,
+            "end": 318.12,
+            "probability": 1.0
+        },
+        {
+            "word": "blood",
+            "start": 318.12,
+            "end": 318.42,
+            "probability": 1.0
+        },
+        {
+            "word": "from",
+            "start": 318.42,
+            "end": 318.64,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 318.64,
+            "end": 318.76,
+            "probability": 1.0
+        },
+        {
+            "word": "שְׁחִיטָה,",
+            "start": 318.76,
+            "end": 319.24,
+            "probability": 0.995
+        },
+        {
+            "word": "before",
+            "start": 319.38,
+            "end": 319.92,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 319.92,
+            "end": 320.98,
+            "probability": 1.0
+        },
+        {
+            "word": "זְרִיקָה",
+            "start": 320.98,
+            "end": 321.38,
+            "probability": 0.999
+        },
+        {
+            "word": "onto",
+            "start": 321.38,
+            "end": 321.64,
+            "probability": 0.169
+        },
+        {
+            "word": "the",
+            "start": 321.64,
+            "end": 321.76,
+            "probability": 1.0
+        },
+        {
+            "word": "מִזְבֵחַ,",
+            "start": 321.76,
+            "end": 322.5,
+            "probability": 0.904
+        },
+        {
+            "word": "still,",
+            "start": 322.82,
+            "end": 323.18,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 323.54,
+            "end": 324.58,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 324.58,
+            "end": 324.76,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 324.76,
+            "end": 325.06,
+            "probability": 1.0
+        },
+        {
+            "word": "sorry,",
+            "start": 325.34,
+            "end": 325.68,
+            "probability": 0.998
+        },
+        {
+            "word": "in",
+            "start": 325.78,
+            "end": 325.88,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 325.88,
+            "end": 325.98,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 325.98,
+            "end": 326.14,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 326.2,
+            "end": 326.4,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹסְיּי",
+            "start": 326.4,
+            "end": 326.68,
+            "probability": 0.73
+        },
+        {
+            "word": "says",
+            "start": 326.68,
+            "end": 326.98,
+            "probability": 1.0
+        },
+        {
+            "word": "then",
+            "start": 326.98,
+            "end": 327.56,
+            "probability": 0.995
+        },
+        {
+            "word": "the",
+            "start": 327.56,
+            "end": 328.5,
+            "probability": 1.0
+        },
+        {
+            "word": "blood",
+            "start": 328.5,
+            "end": 328.72,
+            "probability": 1.0
+        },
+        {
+            "word": "is,",
+            "start": 328.72,
+            "end": 329.0,
+            "probability": 1.0
+        },
+        {
+            "word": "יִזְרֵיק",
+            "start": 329.1,
+            "end": 329.68,
+            "probability": 0.666
+        },
+        {
+            "word": "וְהַבָּתָר",
+            "start": 329.68,
+            "end": 330.82,
+            "probability": 0.954
+        },
+        {
+            "word": "יֵא",
+            "start": 330.82,
+            "end": 331.02,
+            "probability": 0.988
+        },
+        {
+            "word": "אָכֶל.",
+            "start": 331.02,
+            "end": 331.42,
+            "probability": 0.926
+        },
+        {
+            "word": "You",
+            "start": 331.5,
+            "end": 331.82,
+            "probability": 1.0
+        },
+        {
+            "word": "are",
+            "start": 331.82,
+            "end": 332.12,
+            "probability": 1.0
+        },
+        {
+            "word": "זְרֵיק",
+            "start": 332.12,
+            "end": 332.62,
+            "probability": 0.874
+        },
+        {
+            "word": "the",
+            "start": 332.62,
+            "end": 332.76,
+            "probability": 1.0
+        },
+        {
+            "word": "blood",
+            "start": 332.76,
+            "end": 332.92,
+            "probability": 1.0
+        },
+        {
+            "word": "on",
+            "start": 332.92,
+            "end": 333.08,
+            "probability": 0.995
+        },
+        {
+            "word": "the",
+            "start": 333.08,
+            "end": 333.14,
+            "probability": 1.0
+        },
+        {
+            "word": "מִזְבֵח,",
+            "start": 333.14,
+            "end": 333.54,
+            "probability": 0.907
+        },
+        {
+            "word": "meaning",
+            "start": 333.8,
+            "end": 334.16,
+            "probability": 1.0
+        },
+        {
+            "word": "even",
+            "start": 334.16,
+            "end": 334.46,
+            "probability": 0.996
+        },
+        {
+            "word": "in",
+            "start": 334.46,
+            "end": 334.64,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 334.64,
+            "end": 334.78,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 334.78,
+            "end": 335.02,
+            "probability": 1.0
+        },
+        {
+            "word": "sorry,",
+            "start": 335.26,
+            "end": 335.6,
+            "probability": 1.0
+        },
+        {
+            "word": "I",
+            "start": 335.64,
+            "end": 335.68,
+            "probability": 0.977
+        },
+        {
+            "word": "misspoke",
+            "start": 335.68,
+            "end": 335.88,
+            "probability": 0.756
+        },
+        {
+            "word": "before,",
+            "start": 335.88,
+            "end": 336.12,
+            "probability": 0.993
+        },
+        {
+            "word": "meaning",
+            "start": 336.26,
+            "end": 336.42,
+            "probability": 1.0
+        },
+        {
+            "word": "even",
+            "start": 336.42,
+            "end": 336.72,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 336.72,
+            "end": 336.86,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 336.86,
+            "end": 337.0,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 337.0,
+            "end": 337.2,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 337.32,
+            "end": 337.64,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 337.64,
+            "end": 337.7,
+            "probability": 1.0
+        },
+        {
+            "word": "want",
+            "start": 337.7,
+            "end": 337.84,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 337.84,
+            "end": 337.92,
+            "probability": 1.0
+        },
+        {
+            "word": "call",
+            "start": 337.92,
+            "end": 338.08,
+            "probability": 1.0
+        },
+        {
+            "word": "it,",
+            "start": 338.08,
+            "end": 338.2,
+            "probability": 1.0
+        },
+        {
+            "word": "he's",
+            "start": 338.28,
+            "end": 338.32,
+            "probability": 1.0
+        },
+        {
+            "word": "more",
+            "start": 338.32,
+            "end": 338.5,
+            "probability": 1.0
+        },
+        {
+            "word": "lenient,",
+            "start": 338.5,
+            "end": 338.82,
+            "probability": 0.991
+        },
+        {
+            "word": "that",
+            "start": 339.32,
+            "end": 339.62,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 339.62,
+            "end": 339.94,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 339.94,
+            "end": 340.16,
+            "probability": 1.0
+        },
+        {
+            "word": "case,",
+            "start": 340.16,
+            "end": 340.4,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 340.52,
+            "end": 340.66,
+            "probability": 1.0
+        },
+        {
+            "word": "still",
+            "start": 340.66,
+            "end": 340.84,
+            "probability": 1.0
+        },
+        {
+            "word": "okay,",
+            "start": 340.84,
+            "end": 341.16,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 341.36,
+            "end": 341.68,
+            "probability": 1.0
+        },
+        {
+            "word": "you",
+            "start": 341.68,
+            "end": 341.76,
+            "probability": 1.0
+        },
+        {
+            "word": "eat",
+            "start": 341.76,
+            "end": 341.9,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 341.9,
+            "end": 342.04,
+            "probability": 1.0
+        },
+        {
+            "word": "meat,",
+            "start": 342.04,
+            "end": 342.26,
+            "probability": 1.0
+        },
+        {
+            "word": "because",
+            "start": 342.54,
+            "end": 342.82,
+            "probability": 1.0
+        },
+        {
+            "word": "as",
+            "start": 342.82,
+            "end": 343.04,
+            "probability": 1.0
+        },
+        {
+            "word": "soon",
+            "start": 343.04,
+            "end": 343.26,
+            "probability": 1.0
+        },
+        {
+            "word": "as",
+            "start": 343.26,
+            "end": 343.7,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 343.7,
+            "end": 344.0,
+            "probability": 1.0
+        },
+        {
+            "word": "דָּם",
+            "start": 344.0,
+            "end": 344.62,
+            "probability": 0.999
+        },
+        {
+            "word": "is",
+            "start": 344.62,
+            "end": 344.9,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 344.9,
+            "end": 345.34,
+            "probability": 1.0
+        },
+        {
+            "word": "this",
+            "start": 345.34,
+            "end": 345.88,
+            "probability": 1.0
+        },
+        {
+            "word": "כְּלִי,",
+            "start": 345.88,
+            "end": 346.4,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 346.74,
+            "end": 347.14,
+            "probability": 1.0
+        },
+        {
+            "word": "considered",
+            "start": 347.14,
+            "end": 347.64,
+            "probability": 1.0
+        },
+        {
+            "word": "as",
+            "start": 347.64,
+            "end": 348.16,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 348.16,
+            "end": 348.28,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 348.28,
+            "end": 348.44,
+            "probability": 1.0
+        },
+        {
+            "word": "already",
+            "start": 348.44,
+            "end": 348.74,
+            "probability": 1.0
+        },
+        {
+            "word": "נִזְרֶךְ",
+            "start": 348.74,
+            "end": 349.24,
+            "probability": 0.917
+        },
+        {
+            "word": "on",
+            "start": 349.24,
+            "end": 349.32,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 349.32,
+            "end": 349.4,
+            "probability": 1.0
+        },
+        {
+            "word": "מִזְבֵחַ,",
+            "start": 349.4,
+            "end": 350.12,
+            "probability": 0.915
+        },
+        {
+            "word": "and",
+            "start": 350.22,
+            "end": 350.52,
+            "probability": 1.0
+        },
+        {
+            "word": "therefore,",
+            "start": 350.52,
+            "end": 350.9,
+            "probability": 1.0
+        },
+        {
+            "word": "if",
+            "start": 351.26,
+            "end": 351.42,
+            "probability": 1.0
+        },
+        {
+            "word": "he",
+            "start": 351.42,
+            "end": 351.48,
+            "probability": 1.0
+        },
+        {
+            "word": "finds",
+            "start": 351.48,
+            "end": 351.72,
+            "probability": 1.0
+        },
+        {
+            "word": "out",
+            "start": 351.72,
+            "end": 351.86,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 351.86,
+            "end": 351.96,
+            "probability": 1.0
+        },
+        {
+            "word": "little",
+            "start": 351.96,
+            "end": 352.12,
+            "probability": 1.0
+        },
+        {
+            "word": "bit",
+            "start": 352.12,
+            "end": 352.3,
+            "probability": 1.0
+        },
+        {
+            "word": "earlier,",
+            "start": 352.3,
+            "end": 352.66,
+            "probability": 1.0
+        },
+        {
+            "word": "once",
+            "start": 353.08,
+            "end": 353.5,
+            "probability": 1.0
+        },
+        {
+            "word": "it's",
+            "start": 353.5,
+            "end": 353.66,
+            "probability": 1.0
+        },
+        {
+            "word": "already",
+            "start": 353.66,
+            "end": 353.88,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 353.88,
+            "end": 354.08,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 354.08,
+            "end": 354.18,
+            "probability": 1.0
+        },
+        {
+            "word": "cup,",
+            "start": 354.18,
+            "end": 354.42,
+            "probability": 1.0
+        },
+        {
+            "word": "that's",
+            "start": 354.56,
+            "end": 354.94,
+            "probability": 1.0
+        },
+        {
+            "word": "good",
+            "start": 354.94,
+            "end": 355.16,
+            "probability": 1.0
+        },
+        {
+            "word": "enough,",
+            "start": 355.16,
+            "end": 355.48,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 355.82,
+            "end": 356.16,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 356.16,
+            "end": 356.26,
+            "probability": 1.0
+        },
+        {
+            "word": "קָרְבָן",
+            "start": 356.26,
+            "end": 356.62,
+            "probability": 0.963
+        },
+        {
+            "word": "is",
+            "start": 356.62,
+            "end": 356.72,
+            "probability": 0.347
+        },
+        {
+            "word": "gonna",
+            "start": 356.72,
+            "end": 356.82,
+            "probability": 0.999
+        },
+        {
+            "word": "be",
+            "start": 356.82,
+            "end": 356.96,
+            "probability": 0.739
+        },
+        {
+            "word": "because",
+            "start": 356.98,
+            "end": 357.22,
+            "probability": 0.152
+        },
+        {
+            "word": "it",
+            "start": 357.22,
+            "end": 357.58,
+            "probability": 0.989
+        },
+        {
+            "word": "has",
+            "start": 357.58,
+            "end": 358.52,
+            "probability": 0.967
+        },
+        {
+            "word": "to",
+            "start": 358.52,
+            "end": 358.66,
+            "probability": 1.0
+        },
+        {
+            "word": "do",
+            "start": 358.66,
+            "end": 358.76,
+            "probability": 1.0
+        },
+        {
+            "word": "with",
+            "start": 358.76,
+            "end": 358.88,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 358.88,
+            "end": 358.96,
+            "probability": 1.0
+        },
+        {
+            "word": "שִׁיטָה",
+            "start": 358.96,
+            "end": 359.3,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 359.3,
+            "end": 359.58,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹסִי",
+            "start": 359.58,
+            "end": 359.84,
+            "probability": 0.983
+        },
+        {
+            "word": "has,",
+            "start": 359.84,
+            "end": 360.16,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 360.32,
+            "end": 360.38,
+            "probability": 1.0
+        },
+        {
+            "word": "כְּלִישׁרֶת",
+            "start": 360.38,
+            "end": 361.08,
+            "probability": 0.98
+        },
+        {
+            "word": "is",
+            "start": 361.08,
+            "end": 361.22,
+            "probability": 1.0
+        },
+        {
+            "word": "מְקַדְשֶׁן",
+            "start": 361.22,
+            "end": 362.08,
+            "probability": 0.947
+        },
+        {
+            "word": "אֶת",
+            "start": 362.08,
+            "end": 362.68,
+            "probability": 0.997
+        },
+        {
+            "word": "הַפְּתּוּ",
+            "start": 362.68,
+            "end": 363.18,
+            "probability": 0.844
+        },
+        {
+            "word": "לִקָרֵב,",
+            "start": 363.18,
+            "end": 363.76,
+            "probability": 0.976
+        },
+        {
+            "word": "that",
+            "start": 363.76,
+            "end": 363.88,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 363.88,
+            "end": 364.0,
+            "probability": 1.0
+        },
+        {
+            "word": "כְּלִישׁרֶת,",
+            "start": 364.0,
+            "end": 364.62,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 364.66,
+            "end": 364.92,
+            "probability": 1.0
+        },
+        {
+            "word": "holy",
+            "start": 364.92,
+            "end": 365.84,
+            "probability": 0.981
+        },
+        {
+            "word": "vessel",
+            "start": 365.84,
+            "end": 366.14,
+            "probability": 1.0
+        },
+        {
+            "word": "that",
+            "start": 366.14,
+            "end": 366.36,
+            "probability": 1.0
+        },
+        {
+            "word": "we're",
+            "start": 366.36,
+            "end": 366.48,
+            "probability": 1.0
+        },
+        {
+            "word": "using",
+            "start": 366.48,
+            "end": 366.76,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 366.76,
+            "end": 366.94,
+            "probability": 1.0
+        },
+        {
+            "word": "catch",
+            "start": 366.94,
+            "end": 367.2,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 367.2,
+            "end": 367.34,
+            "probability": 1.0
+        },
+        {
+            "word": "blood,",
+            "start": 367.34,
+            "end": 367.52,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 367.84,
+            "end": 368.1,
+            "probability": 1.0
+        },
+        {
+            "word": "can",
+            "start": 368.1,
+            "end": 368.22,
+            "probability": 1.0
+        },
+        {
+            "word": "actually",
+            "start": 368.22,
+            "end": 368.76,
+            "probability": 1.0
+        },
+        {
+            "word": "be",
+            "start": 368.76,
+            "end": 369.24,
+            "probability": 1.0
+        },
+        {
+            "word": "מְקַדֵּשׁ",
+            "start": 369.24,
+            "end": 369.78,
+            "probability": 0.968
+        },
+        {
+            "word": "something",
+            "start": 369.78,
+            "end": 370.06,
+            "probability": 0.873
+        },
+        {
+            "word": "that",
+            "start": 370.06,
+            "end": 370.3,
+            "probability": 1.0
+        },
+        {
+            "word": "normally",
+            "start": 370.3,
+            "end": 370.7,
+            "probability": 1.0
+        },
+        {
+            "word": "would",
+            "start": 370.7,
+            "end": 370.86,
+            "probability": 1.0
+        },
+        {
+            "word": "have",
+            "start": 370.86,
+            "end": 370.96,
+            "probability": 0.999
+        },
+        {
+            "word": "been",
+            "start": 370.96,
+            "end": 371.08,
+            "probability": 1.0
+        },
+        {
+            "word": "a",
+            "start": 371.08,
+            "end": 371.2,
+            "probability": 1.0
+        },
+        {
+            "word": "problem,",
+            "start": 371.2,
+            "end": 371.52,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 371.86,
+            "end": 372.44,
+            "probability": 1.0
+        },
+        {
+            "word": "כּוּלָּא",
+            "start": 372.44,
+            "end": 372.98,
+            "probability": 0.741
+        },
+        {
+            "word": "עוֹמֵדְלִי",
+            "start": 372.98,
+            "end": 373.24,
+            "probability": 0.891
+        },
+        {
+            "word": "לְזּרֵיק",
+            "start": 373.24,
+            "end": 373.6,
+            "probability": 0.668
+        },
+        {
+            "word": "כְזָרֵק",
+            "start": 373.6,
+            "end": 374.04,
+            "probability": 0.688
+        },
+        {
+            "word": "דָּמִי,",
+            "start": 374.04,
+            "end": 374.38,
+            "probability": 0.887
+        },
+        {
+            "word": "that's",
+            "start": 374.48,
+            "end": 374.68,
+            "probability": 1.0
+        },
+        {
+            "word": "something",
+            "start": 374.68,
+            "end": 374.9,
+            "probability": 1.0
+        },
+        {
+            "word": "that's",
+            "start": 374.9,
+            "end": 375.34,
+            "probability": 1.0
+        },
+        {
+            "word": "potentially",
+            "start": 375.34,
+            "end": 375.9,
+            "probability": 1.0
+        },
+        {
+            "word": "on",
+            "start": 375.9,
+            "end": 376.38,
+            "probability": 1.0
+        },
+        {
+            "word": "the,",
+            "start": 376.38,
+            "end": 376.5,
+            "probability": 0.983
+        },
+        {
+            "word": "you",
+            "start": 376.76,
+            "end": 376.94,
+            "probability": 1.0
+        },
+        {
+            "word": "know",
+            "start": 376.94,
+            "end": 377.06,
+            "probability": 1.0
+        },
+        {
+            "word": "on",
+            "start": 377.06,
+            "end": 377.44,
+            "probability": 0.969
+        },
+        {
+            "word": "deck",
+            "start": 377.44,
+            "end": 377.6,
+            "probability": 1.0
+        },
+        {
+            "word": "to",
+            "start": 377.6,
+            "end": 377.8,
+            "probability": 0.297
+        },
+        {
+            "word": "be",
+            "start": 377.8,
+            "end": 377.96,
+            "probability": 1.0
+        },
+        {
+            "word": "thrown",
+            "start": 377.96,
+            "end": 378.68,
+            "probability": 1.0
+        },
+        {
+            "word": "on",
+            "start": 378.68,
+            "end": 378.82,
+            "probability": 0.963
+        },
+        {
+            "word": "the",
+            "start": 378.82,
+            "end": 378.94,
+            "probability": 1.0
+        },
+        {
+            "word": "מִסְבֵּח",
+            "start": 378.94,
+            "end": 379.32,
+            "probability": 0.93
+        },
+        {
+            "word": "as",
+            "start": 379.32,
+            "end": 379.46,
+            "probability": 0.997
+        },
+        {
+            "word": "if",
+            "start": 379.46,
+            "end": 379.94,
+            "probability": 1.0
+        },
+        {
+            "word": "it",
+            "start": 379.94,
+            "end": 380.04,
+            "probability": 1.0
+        },
+        {
+            "word": "already",
+            "start": 380.04,
+            "end": 380.2,
+            "probability": 0.995
+        },
+        {
+            "word": "was,",
+            "start": 380.2,
+            "end": 380.68,
+            "probability": 1.0
+        },
+        {
+            "word": "and",
+            "start": 380.84,
+            "end": 381.38,
+            "probability": 1.0
+        },
+        {
+            "word": "putting",
+            "start": 381.38,
+            "end": 381.62,
+            "probability": 1.0
+        },
+        {
+            "word": "those",
+            "start": 381.62,
+            "end": 381.78,
+            "probability": 1.0
+        },
+        {
+            "word": "things",
+            "start": 381.78,
+            "end": 381.96,
+            "probability": 1.0
+        },
+        {
+            "word": "together,",
+            "start": 381.96,
+            "end": 382.28,
+            "probability": 1.0
+        },
+        {
+            "word": "that's",
+            "start": 382.74,
+            "end": 383.72,
+            "probability": 1.0
+        },
+        {
+            "word": "רַבִּי",
+            "start": 383.72,
+            "end": 383.98,
+            "probability": 1.0
+        },
+        {
+            "word": "יוֹשִׁי",
+            "start": 383.98,
+            "end": 384.26,
+            "probability": 0.997
+        },
+        {
+            "word": "שִׁיטָה,",
+            "start": 384.26,
+            "end": 384.56,
+            "probability": 0.996
+        },
+        {
+            "word": "that",
+            "start": 384.62,
+            "end": 384.7,
+            "probability": 1.0
+        },
+        {
+            "word": "even",
+            "start": 384.7,
+            "end": 384.92,
+            "probability": 1.0
+        },
+        {
+            "word": "in",
+            "start": 384.92,
+            "end": 385.08,
+            "probability": 1.0
+        },
+        {
+            "word": "the",
+            "start": 385.08,
+            "end": 385.26,
+            "probability": 1.0
+        },
+        {
+            "word": "כּוֹת,",
+            "start": 385.26,
+            "end": 385.62,
+            "probability": 0.946
+        },
+        {
+            "word": "you",
+            "start": 385.8,
+            "end": 386.06,
+            "probability": 1.0
+        },
+        {
+            "word": "can",
+            "start": 386.06,
+            "end": 386.2,
+            "probability": 1.0
+        },
+        {
+            "word": "be",
+            "start": 386.2,
+            "end": 386.52,
+            "probability": 1.0
+        },
+        {
+            "word": "זָרִיק",
+            "start": 386.52,
+            "end": 387.16,
+            "probability": 0.994
+        },
+        {
+            "word": "the",
+            "start": 387.16,
+            "end": 387.42,
+            "probability": 0.09
+        },
+        {
+            "word": "דָּם,",
+            "start": 387.42,
+            "end": 387.86,
+            "probability": 0.955
+        },
+        {
+            "word": "וְהַבָּת",
+            "start": 387.92,
+            "end": 388.36,
+            "probability": 0.924
+        },
+        {
+            "word": "רוֹגֵי",
+            "start": 388.36,
+            "end": 388.62,
+            "probability": 0.974
+        },
+        {
+            "word": "אוֹכֵל.",
+            "start": 388.62,
+            "end": 389.04,
+            "probability": 0.958
+        }
+    ]
+}
