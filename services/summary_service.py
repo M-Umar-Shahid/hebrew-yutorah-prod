@@ -228,7 +228,6 @@ class GeminiSummaryGenerator:
                         "text": response_text,
                         "input_tokens": usage.get("promptTokenCount", 0),
                         "output_tokens": usage.get("candidatesTokenCount", 0),
-                        "thought_tokens": usage.get("thoughtsTokenCount", 0)
                     }
                 except json.JSONDecodeError:
                     # Return raw text so caller can decide whether to retry
@@ -238,7 +237,6 @@ class GeminiSummaryGenerator:
                         "text": response_text,
                         "input_tokens": usage.get("promptTokenCount", 0),
                         "output_tokens": usage.get("candidatesTokenCount", 0),
-                        "thought_tokens": usage.get("thoughtsTokenCount", 0)
                     }
 
             except requests.exceptions.Timeout:
@@ -495,7 +493,6 @@ class GeminiSummaryGenerator:
                 # Update metrics
                 result["input_tokens"] += chapters_result.get("input_tokens", 0)
                 result["output_tokens"] += chapters_result.get("output_tokens", 0)
-                result["thought_tokens"] += chapters_result.get("thought_tokens", 0)
             
             # Resolve timestamps for the combined result and return
             if isinstance(transcription_data, list):
@@ -543,6 +540,160 @@ class GeminiSummaryGenerator:
             return result
         elif result and not result.get("_parse_failed"):
             logger.info(f"{shiur_id}: Summary generated (fallback text mode) using {self.model}")
+            return result
+        else:
+            logger.error(f"{shiur_id}: Summary generation failed")
+            return None
+
+class OpenAISummaryGenerator(GeminiSummaryGenerator):
+    """Generates shiur summaries and chapters using the OpenAI API."""
+
+    def __init__(self, api_key: str):
+        if not api_key:
+            raise ValueError("OpenAI API key is required")
+        self.api_key = api_key
+        self.base_url = "https://api.openai.com/v1/chat/completions"
+        self.headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        self.model = settings.SUMMARY_MODEL
+
+    def _call_openai(self, prompt: str) -> Optional[Dict[str, Any]]:
+        """Call OpenAI API. Returns dict with parsed JSON and usage metadata."""
+        model = self.model
+        
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "You are a helpful scholar assistant."},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.2,
+            "response_format": {"type": "json_object"}
+        }
+        
+        if "o1" in model or "o3" in model:
+            payload.pop("temperature", None)
+
+        max_retries = 3
+        base_timeout = 180
+        retriable_codes = [429, 500, 502, 503, 504]
+
+        for attempt in range(max_retries):
+            timeout = base_timeout * (2 ** attempt)
+            try:
+                logger.trace(f"Summary: Calling OpenAI {model} (attempt {attempt+1}/{max_retries}, timeout {timeout}s)")
+                resp = requests.post(self.base_url, headers=self.headers, json=payload, timeout=timeout)
+
+                if resp.status_code in retriable_codes:
+                    wait = (2 ** attempt) * 2
+                    if attempt < max_retries - 1:
+                        logger.warning(f"Summary: HTTP {resp.status_code}, retrying in {wait}s...")
+                        time.sleep(wait)
+                        continue
+                    else:
+                        logger.error(f"Summary: HTTP {resp.status_code} after {max_retries} attempts")
+                        return None
+
+                resp.raise_for_status()
+                data = resp.json()
+
+                choice = data.get("choices", [])[0]
+                response_text = choice.get("message", {}).get("content", "").strip()
+                usage = data.get("usage", {})
+                
+                # Reasoning tokens
+
+                try:
+                    parsed_json = json.loads(response_text)
+                    return {
+                        "data": parsed_json,
+                        "text": response_text,
+                        "input_tokens": usage.get("prompt_tokens", 0),
+                        "output_tokens": usage.get("completion_tokens", 0),
+                    }
+                except json.JSONDecodeError:
+                    logger.warning(f"Summary: JSON parse failed on attempt {attempt+1}. Raw: {response_text[:300]}...")
+                    return {
+                        "_parse_failed": True,
+                        "text": response_text,
+                        "input_tokens": usage.get("prompt_tokens", 0),
+                        "output_tokens": usage.get("completion_tokens", 0),
+                    }
+
+            except Exception as e:
+                logger.error(f"Summary: Unexpected error: {e}")
+                if attempt < max_retries - 1:
+                    time.sleep((2 ** attempt) * 2)
+                    continue
+                return None
+
+        return None
+
+    def generate(self, transcription_data: Any, shiur_id: Any) -> Optional[Dict[str, Any]]:
+        """
+        Generate a summary and (optionally) chapters from transcription data using OpenAI.
+        """
+        if isinstance(transcription_data, list):
+            transcript_text = self._extract_text(transcription_data)
+            duration = self._get_duration(transcription_data)
+        elif isinstance(transcription_data, str):
+            transcript_text = transcription_data
+            duration = None
+        else:
+            logger.error(f"{shiur_id}: Unsupported transcription data type: {type(transcription_data)}")
+            return None
+
+        if not transcript_text.strip():
+            logger.warning(f"{shiur_id}: Transcript is empty, skipping summary generation")
+            return None
+
+        long_shiur = duration is not None and duration > SPLIT_CALL_THRESHOLD_SECONDS
+        force_split = settings.FORCE_SPLIT_SUMMARY_CHAPTERS
+
+        if long_shiur or force_split:
+            # 1. Summary Call
+            summary_prompt = LONG_SHIUR_SUMMARY_PROMPT.format(transcript=transcript_text)
+            summary_result = self._call_openai(summary_prompt)
+            
+            if not summary_result or "data" not in summary_result:
+                logger.error(f"{shiur_id}: Split summary call failed")
+                return None
+            
+            # 2. Chapters Call
+            chapters_prompt = LONG_SHIUR_CHAPTERS_PROMPT.format(transcript=transcript_text)
+            chapters_result = self._call_openai(chapters_prompt)
+            
+            if not chapters_result or "data" not in chapters_result:
+                logger.error(f"{shiur_id}: Split chapters call failed")
+                result = summary_result
+            else:
+                result = summary_result
+                result["data"]["chapters"] = chapters_result["data"].get("chapters", [])
+                result["input_tokens"] += chapters_result.get("input_tokens", 0)
+                result["output_tokens"] += chapters_result.get("output_tokens", 0)
+            
+            if isinstance(transcription_data, list):
+                result["data"] = self._resolve_chapters_timestamps(result["data"], transcription_data)
+            
+            return result
+        else:
+            chosen_prompt = SUMMARY_PROMPT.format(transcript=transcript_text)
+
+        logger.info(f"{shiur_id}: Generating summary using {self.model} ({len(transcript_text)} chars)")
+        result = self._call_openai(chosen_prompt)
+
+        if result and result.get("_parse_failed"):
+            logger.warning(f"{shiur_id}: JSON parse failed on first attempt. Retrying with strict prompt...")
+            strict_prompt = STRICT_JSON_PROMPT.format(transcript=transcript_text)
+            retry_result = self._call_openai(strict_prompt)
+            if retry_result and not retry_result.get("_parse_failed"):
+                result = retry_result
+
+        if result and "data" in result:
+            if isinstance(transcription_data, list):
+                result["data"] = self._resolve_chapters_timestamps(result["data"], transcription_data)
             return result
         else:
             logger.error(f"{shiur_id}: Summary generation failed")

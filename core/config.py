@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     # Gemini Configuration
     GEMINI_API_KEY: str
+    OPENAI_API_KEY: str
 
     OLD_SHIUR_MODEL: str
     

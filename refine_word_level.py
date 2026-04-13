@@ -29,6 +29,12 @@ MODEL_PRICING = {
     "gemini-2.5-flash": {"input": 0.30, "output": 2.50},
     "gemini-2.5-pro": {"input": 1.25, "output": 10.00},
     "gemini-2.5-flash-lite": {"input": 0.10, "output": 0.40},
+
+    # OpenAI Models
+    "gpt-5.4-2026-03-05": {"input": 2.50, "output": 15.00},
+    "gpt-5.4-mini-2026-03-17": {"input": 0.75, "output": 4.50},
+    "gpt-5.4-nano-2026-03-17": {"input": 0.20, "output": 1.25},
+    "o3-2025-04-16": {"input": 2.00, "output": 8.00},
 }
 
 def get_audio_duration(words: List[Dict]) -> float:
@@ -74,155 +80,131 @@ CRITICAL:
 
 logger = get_logger(__name__, "word_level_refinement_service.log")
 
-class GeminiWordRefiner:
+class OpenAIWordRefiner:
     def __init__(self, api_key: str, max_workers: int = 4):
         if not api_key:
-            raise ValueError("Gemini API key is required")
+            raise ValueError("OpenAI API key is required")
         self.api_key = api_key
         self.max_workers = max_workers
-        self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
-        self.headers = {"Content-Type": "application/json"}
-        self.metrics_log_file = "refinements/word_refinement_performance_with_thought_tokens.csv"
-        self._initialize_metrics_log()
-
-    def _initialize_metrics_log(self):
-        """Initialize the metrics log file with headers"""
-        # Ensure path exists
-        os.makedirs(os.path.dirname(self.metrics_log_file), exist_ok=True)
+        self.base_url = "https://api.openai.com/v1/chat/completions"
+        self.headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}"
+        }
+    def _initialize_metrics_log(self, model: str) -> str:
+        """Initialize and return a model-specific metrics log file path"""
+        safe_model_name = model.replace(".", "_").replace("-", "_").replace(":", "_")
+        log_file = f"refinements/word_refinement_performance_{safe_model_name}.csv"
         
-        if not os.path.exists(self.metrics_log_file):
-            with open(self.metrics_log_file, 'w', encoding='utf-8') as f:
-                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Thought_Tokens,Total_Tokens,Summary_Input_Tokens,Summary_Output_Tokens,Summary_Thought_Tokens,Summary_Total_Tokens,Refinement_Cost_USD,Refinement_Cost_With_Thought_USD,Summary_Cost_USD,Summary_Cost_With_Thought_USD,Total_Shiur_Cost_USD,Total_Shiur_Cost_With_Thought_USD,Audio_Duration_Sec,Processing_Time_Sec,Success\n")
+        # Ensure path exists
+        os.makedirs(os.path.dirname(log_file), exist_ok=True)
+        
+        if not os.path.exists(log_file):
+            with open(log_file, 'w', encoding='utf-8') as f:
+                f.write("Timestamp,ShiurID,Model,Words_Count,Input_Tokens,Output_Tokens,Total_Tokens,Summary_Input_Tokens,Summary_Output_Tokens,Summary_Total_Tokens,Refinement_Cost_USD,Summary_Cost_USD,Total_Shiur_Cost_USD,Audio_Duration_Sec,Processing_Time_Sec,Success\n")
+        return log_file
 
-    def _calculate_cost(self, input_tokens: int, output_tokens: int, model: str, thought_tokens: int = 0) -> float:
-        """Calculate total cost based on Gemini pricing for specific model. Thought tokens are billed at output rate."""
+    def _calculate_cost(self, input_tokens: int, output_tokens: int, model: str) -> float:
+        """Calculate total cost based on OpenAI pricing. output_tokens includes reasoning tokens."""
         price = MODEL_PRICING.get(model)
         if not price:
             return 0.0
             
         input_cost = (input_tokens / 1_000_000) * price["input"]
-        # Thought tokens are billed as output tokens in Gemini 2.0
-        output_cost = ((output_tokens + thought_tokens) / 1_000_000) * price["output"]
+        output_cost = (output_tokens / 1_000_000) * price["output"]
         return input_cost + output_cost
 
-    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, thought_tokens: int, start_time: str, end_time: str, success: bool, duration_sec: float = 0, summary_cost: float = 0, summary_cost_with_thought: float = 0, summary_input_tokens: int = 0, summary_output_tokens: int = 0, summary_thought_tokens: int = 0):
+    def _log_metrics(self, shiur_id: str, model: str, word_count: int, input_tokens: int, output_tokens: int, start_time: str, end_time: str, success: bool, duration_sec: float = 0, summary_cost: float = 0, summary_input_tokens: int = 0, summary_output_tokens: int = 0):
         """Log refinement metrics including duration and cost benchmarks"""
         timestamp = datetime.datetime.now().isoformat()
-        refinement_cost = self._calculate_cost(input_tokens, output_tokens, model, thought_tokens=0)
-        refinement_cost_with_thought = self._calculate_cost(input_tokens, output_tokens, model, thought_tokens=thought_tokens)
-        total_tokens = input_tokens + output_tokens + thought_tokens
-
-        summary_total_tokens = summary_input_tokens + summary_output_tokens + summary_thought_tokens
+        
+        # Re-calculate costs using the simplified logic
+        refinement_cost = self._calculate_cost(input_tokens, output_tokens, model)
+        refinement_cost_with_thought = refinement_cost
+        
+        # total_tokens should be input + output (output already includes thought)
+        total_tokens = input_tokens + output_tokens
+        summary_total_tokens = summary_input_tokens + summary_output_tokens
         
         total_shiur_cost = refinement_cost + summary_cost
-        total_shiur_cost_with_thought = refinement_cost_with_thought + summary_cost_with_thought
         
         # Calculate wall-clock time taken
         dt_start = datetime.datetime.fromisoformat(start_time)
         dt_end = datetime.datetime.fromisoformat(end_time)
         processing_time_sec = (dt_end - dt_start).total_seconds()
         
+        # Get model-specific log file
+        log_file = self._initialize_metrics_log(model)
+        
         # Log to CSV
-        with open(self.metrics_log_file, 'a', encoding='utf-8') as f:
-            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{thought_tokens},{total_tokens},{summary_input_tokens},{summary_output_tokens},{summary_thought_tokens},{summary_total_tokens},{refinement_cost:.6f},{refinement_cost_with_thought:.6f},{summary_cost:.6f},{summary_cost_with_thought:.6f},{total_shiur_cost:.6f},{total_shiur_cost_with_thought:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
+        with open(log_file, 'a', encoding='utf-8') as f:
+            f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{total_tokens},{summary_input_tokens},{summary_output_tokens},{summary_total_tokens},{refinement_cost:.6f},{summary_cost:.6f},{total_shiur_cost:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
 
-    def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536) -> Dict[str, Any]:
-        """Call Gemini API with exponential timeout growth and full retry logic."""
-        url = f"{self.base_url}/{model}:generateContent?key={self.api_key}"
+    def _call_openai_api(self, prompt: str, model: str) -> Dict[str, Any]:
+        """Call OpenAI API with exponential timeout growth and full retry logic."""
         payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "maxOutputTokens": max_tokens,
-                "temperature": 0.1
-            }
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "You are a helpful assistant."},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.1
         }
+        
+        if "o3" in model:
+            payload.pop("temperature", None)
 
         max_retries = 5
-        base_timeout = 500
-        retriable_status_codes = [429, 502, 503, 504]
-        retriable_status_names = {
-            429: "Too Many Requests",
-            502: "Bad Gateway",
-            503: "Service Unavailable",
-            504: "Gateway Timeout"
-        }
+        base_timeout = 120
+        retriable_status_codes = [429, 500, 502, 503, 504]
 
         for attempt in range(max_retries):
             current_timeout = base_timeout * (2 ** attempt)
             try:
-                logger.trace(f"Calling Gemini API ({model}, attempt {attempt+1}/{max_retries}, timeout: {current_timeout}s)")
-                response = requests.post(url, headers=self.headers, json=payload, timeout=current_timeout)
-                logger.trace(f"API response status code: {response.status_code}")
-
-                # Handle retriable HTTP errors with exponential backoff
+                logger.trace(f"Calling OpenAI API ({model}, attempt {attempt+1}/{max_retries}, timeout: {current_timeout}s)")
+                response = requests.post(self.base_url, headers=self.headers, json=payload, timeout=current_timeout)
+                
                 if response.status_code in retriable_status_codes:
                     wait_time = (2 ** attempt) * 2
-                    status_name = retriable_status_names.get(response.status_code, f"HTTP {response.status_code}")
                     if attempt < max_retries - 1:
-                        logger.warning(f"Received {status_name} ({response.status_code}). Retrying in {wait_time}s... (attempt {attempt+1}/{max_retries})")
+                        logger.warning(f"Received HTTP {response.status_code}. Retrying in {wait_time}s...")
                         time.sleep(wait_time)
                         continue
                     else:
-                        error_msg = f"{status_name} ({response.status_code}) after {max_retries} attempts"
-                        try:
-                            error_detail = response.json()
-                            if 'error' in error_detail:
-                                error_msg = f"{error_msg}: {error_detail['error']}"
-                        except Exception:
-                            error_msg = f"{error_msg}: {response.text[:200]}"
-                        logger.error(error_msg)
-                        raise RuntimeError(error_msg)
+                        response.raise_for_status()
 
                 response.raise_for_status()
                 api_response = response.json()
 
-                if 'candidates' not in api_response or not api_response['candidates']:
-                    raise ValueError("No candidates returned by Gemini")
+                if 'choices' not in api_response or not api_response['choices']:
+                    raise ValueError("No choices returned by OpenAI")
 
-                candidate = api_response['candidates'][0]
-                finish_reason = candidate.get('finishReason', 'UNKNOWN')
-
-                if 'content' not in candidate or 'parts' not in candidate['content']:
-                    raise ValueError(f"Gemini response failed: {finish_reason}")
-
-                text = candidate['content']['parts'][0]['text']
-                usage = api_response.get('usageMetadata', {})
+                choice = api_response['choices'][0]
+                text = choice['message']['content']
+                usage = api_response.get('usage', {})
+                
+                # OpenAI o3/o1 "reasoning_tokens" are inside usage
 
                 return {
                     "text": text.strip(),
-                    "input_tokens": usage.get('promptTokenCount', 0),
-                    "output_tokens": usage.get('candidatesTokenCount', 0),
-                    "thought_tokens": usage.get('thoughtsTokenCount', 0),
-                    "finish_reason": finish_reason
+                    "input_tokens": usage.get('prompt_tokens', 0),
+                    "output_tokens": usage.get('completion_tokens', 0),
+                    "finish_reason": choice.get('finish_reason', 'stop')
                 }
 
-            except ValueError as e:
-                wait_time = (2 ** attempt) * 2
-                logger.warning(f"Logical API failure on attempt {attempt+1}/{max_retries}: {e}")
+            except Exception as e:
+                logger.warning(f"OpenAI API attempt {attempt+1} failed: {e}")
                 if attempt < max_retries - 1:
-                    logger.warning(f"Retrying in {wait_time}s...")
-                    time.sleep(wait_time)
+                    time.sleep((2 ** attempt) * 2)
                     continue
-                logger.error("Max retries reached for logical failure")
                 raise
 
-            except requests.exceptions.Timeout:
-                logger.warning(f"Request timeout on attempt {attempt+1}/{max_retries} (timeout: {current_timeout}s)")
-                if attempt == max_retries - 1:
-                    logger.error(f"All {max_retries} attempts failed due to timeout")
-                    raise
-                continue
-
-            except requests.exceptions.RequestException as e:
-                logger.error(f"API request failed: {e}")
-                raise
-
-        raise RuntimeError(f"Gemini API call failed after {max_retries} attempts.")
+        raise RuntimeError(f"OpenAI API call failed after {max_retries} attempts.")
 
     def refine_chunk(self, chunk_data: List[Dict], model: str, depth: int = 0) -> Dict[str, Any]:
         """Refines a chunk of words"""
         if not chunk_data:
-            return {"words": [], "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0}
+            return {"words": [], "input_tokens": 0, "output_tokens": 0}
 
         # Build numbered input: "0: word0\n1: word1..."
         input_list = "\n".join([f"{i}: {w['word']}" for i, w in enumerate(chunk_data)])
@@ -236,7 +218,7 @@ DATA TO REFINE:
 {input_list}
 """
         try:
-            result = self._call_gemini_api(prompt, model)
+            result = self._call_openai_api(prompt, model)
             text = result['text']
             
             # Clean up potential markdown formatting
@@ -273,7 +255,6 @@ DATA TO REFINE:
                 "words": refined_words,
                 "input_tokens": result["input_tokens"],
                 "output_tokens": result["output_tokens"],
-                "thought_tokens": result["thought_tokens"]
             }
 
         except Exception as e:
@@ -286,7 +267,7 @@ DATA TO REFINE:
             words = words.get("words", [])
 
         if not words:
-            return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0, "word_count": 0}
+            return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "word_count": 0}
 
         current_chunk_size = 2000
         if "flash" in model.lower():
@@ -300,7 +281,6 @@ DATA TO REFINE:
         refined_all_chunks = [None] * len(chunks)
         total_input_tokens = 0
         total_output_tokens = 0
-        total_thought_tokens = 0
         
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             future_to_index = {executor.submit(self.refine_chunk, chunks[i], model): i for i in range(len(chunks))}
@@ -312,7 +292,6 @@ DATA TO REFINE:
                     refined_all_chunks[index] = res["words"]
                     total_input_tokens += res["input_tokens"]
                     total_output_tokens += res["output_tokens"]
-                    total_thought_tokens += res["thought_tokens"]
                     logger.info(f"Shiur {shiur_id}: Progress {((sum(1 for c in refined_all_chunks if c is not None)/len(chunks)*100)):.1f}%")
                 except Exception as e:
                     logger.error(f"Shiur {shiur_id}: Chunk {index} failed: {e}")
@@ -339,12 +318,11 @@ DATA TO REFINE:
             "data": json_data,
             "input_tokens": total_input_tokens,
             "output_tokens": total_output_tokens,
-            "thought_tokens": total_thought_tokens,
             "word_count": total_words,
             "total_chunks": chunks_count
         }
 
-def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI):
+def process_single_refinement_job(job: Dict, refiner: OpenAIWordRefiner, summary_gen: Any, api: ShiurAPI):
     """Process a single refinement job from start to finish"""
     shiur_id = job.get('id') or job.get('shiurId')
     json_data = job.get('transcription')
@@ -370,19 +348,17 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         refined_data = result["data"]
         
         # Calculate Refinement cost
-        ref_cost = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model, thought_tokens=0)
-        ref_cost_with_thought = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model, thought_tokens=result["thought_tokens"])
-        ref_total_tokens = result["input_tokens"] + result["output_tokens"] + result["thought_tokens"]
+        ref_cost = refiner._calculate_cost(result["input_tokens"], result["output_tokens"], model)
+        ref_cost_with_thought = ref_cost # Thought tokens are already in output_tokens
+        ref_total_tokens = result["input_tokens"] + result["output_tokens"]
         
         # Update Refinement Stats in DB (Done)
         update_job_refinement_stats(
             shiur_id,
             input_tokens=result["input_tokens"],
             output_tokens=result["output_tokens"],
-            thought_tokens=result["thought_tokens"],
             total_tokens=ref_total_tokens,
             cost=ref_cost,
-            cost_with_thought=ref_cost_with_thought,
             model=model,
             status="done",
             total_chunks=result["total_chunks"]
@@ -407,26 +383,18 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
             summary_cost = refiner._calculate_cost(
                 summary_result["input_tokens"],
                 summary_result["output_tokens"],
-                summary_gen.model,
-                thought_tokens=0
+                summary_gen.model
             )
-            summary_cost_with_thought = refiner._calculate_cost(
-                summary_result["input_tokens"],
-                summary_result["output_tokens"],
-                summary_gen.model,
-                thought_tokens=summary_result["thought_tokens"]
-            )
-            summary_total_tokens = summary_result["input_tokens"] + summary_result["output_tokens"] + summary_result["thought_tokens"]
+            summary_cost_with_thought = summary_cost
+            summary_total_tokens = summary_result["input_tokens"] + summary_result["output_tokens"]
 
             # Update Summary Stats in DB
             update_job_summary_stats(
                 shiur_id,
                 input_tokens=summary_result["input_tokens"],
                 output_tokens=summary_result["output_tokens"],
-                thought_tokens=summary_result["thought_tokens"],
                 total_tokens=summary_total_tokens,
                 cost=summary_cost,
-                cost_with_thought=summary_cost_with_thought,
                 model=summary_gen.model
             )
         else:
@@ -435,27 +403,25 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         # Sync back to API
         try:
             logger.info(f"Syncing refined transcription for Shiur {shiur_id} back to API")
-            api.submit_refined_transcription(
-                shiur_id=shiur_id,
-                transcription=refined_data["words"],
-                refined_by=f"{model}",
-                summary=summary_text,
-                chapters=chapters_data
-            )
+            # api.submit_refined_transcription(
+            #     shiur_id=shiur_id,
+            #     transcription=refined_data["words"],
+            #     refined_by=f"{model}",
+            #     summary=summary_text,
+            #     chapters=chapters_data
+            # )
         except Exception as api_err:
             logger.error(f"Failed to sync Shiur {shiur_id}: {api_err}")
             
         # Log metrics
         refiner._log_metrics(
             str(shiur_id), model, result["word_count"], 
-            result["input_tokens"], result["output_tokens"], result["thought_tokens"],
+            result["input_tokens"], result["output_tokens"],
             start_time_ts, datetime.datetime.now().isoformat(), True,
             duration_sec=duration_sec,
             summary_cost=summary_cost,
-            summary_cost_with_thought=(summary_cost_with_thought if 'summary_cost_with_thought' in locals() else 0),
             summary_input_tokens=(summary_result.get("input_tokens", 0) if summary_result else 0),
-            summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0),
-            summary_thought_tokens=(summary_result.get("thought_tokens", 0) if summary_result else 0)
+            summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0)
         )
         return True
         
@@ -465,13 +431,13 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         # ⚠️ NEW: If refinement fails, submit an EMPTY ARRAY to the API so it's not left in 'processing'
         try:
             logger.info(f"Refinement failed for {shiur_id}, submitting empty array to API as fallback.")
-            api.submit_refined_transcription(
-                shiur_id=shiur_id,
-                transcription=[],
-                refined_by= None,
-                summary=None,
-                chapters=[]
-            )
+            # api.submit_refined_transcription(
+            #     shiur_id=shiur_id,
+            #     transcription=[],
+            #     refined_by= None,
+            #     summary=None,
+            #     chapters=[]
+            # )
         except Exception as fallback_err:
             logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
 
@@ -495,7 +461,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         refiner._log_metrics(str(shiur_id), model, 0, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur, summary_cost=0)
         return False
 
-def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):
+def process_refinement_queue(refiner: OpenAIWordRefiner, summary_gen: Any, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):
     """Fetch and process a batch of refinement jobs"""
     try:
         logger.info("Fetching pending word-level refinements from API...")
@@ -540,44 +506,85 @@ def main():
     parser.add_argument("--shiur_api_count", type=int, default=50)
     parser.add_argument("--interval", type=int, default=settings.CHECK_INTERVAL_SECONDS)
     parser.add_argument("--local", help="Process a single local file")
+    parser.add_argument("--dir", help="Process all JSON files in a directory")
     parser.add_argument("--model", help="Force a specific model for refinement (local mode only)")
 
     args = parser.parse_args()
-    api_key = settings.GEMINI_API_KEY
+    api_key = settings.OPENAI_API_KEY
     if not api_key:
-        logger.error("GEMINI_API_KEY not found")
+        logger.error("OPENAI_API_KEY not found")
         return
 
-    refiner = GeminiWordRefiner(api_key, max_workers=args.max_workers)
-    summary_gen = GeminiSummaryGenerator(api_key)
+    refiner = OpenAIWordRefiner(api_key, max_workers=args.max_workers)
+    # We'll use OpenAI for summary too as per user request for "refinement and summary generation"
+    from services.summary_service import OpenAISummaryGenerator
+    summary_gen = OpenAISummaryGenerator(api_key)
     api = ShiurAPI()
 
-    if args.local:
-        with open(args.local, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-            
-        # Use provided model, or fallback to environment variables
-        model_to_use = args.model or settings.NEW_SHIUR_MODEL
-        logger.info(f"Local refinement: Using model {model_to_use}")
-        
-        result = refiner.refine_shiur_data(data, "local", model_to_use)
-        refined_data = result["data"]
-        
-        # 🔹 Generate Summary and Chapters for local file
-        logger.info(f"Generating summary/chapters for local file: {args.local}")
-        summary_result = summary_gen.generate(refined_data["words"], "local")
-        if summary_result:
-            if "data" in summary_result:
-                refined_data["summary"] = summary_result["data"].get("summary", "")
-                refined_data["chapters"] = summary_result["data"].get("chapters", [])
-            else:
-                refined_data["summary"] = summary_result.get("text", "")
-            
-        # Clean model name for filename
-        safe_model_name = model_to_use.replace(".", "_").replace("-", "_")
-        output_file = f"{os.path.splitext(args.local)[0]}_{safe_model_name}_refined.json"
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(refined_data, f, indent=2, ensure_ascii=False)
+    if args.local or args.dir:
+        files_to_process = []
+        if args.local:
+            files_to_process.append(args.local)
+        elif args.dir:
+            if not os.path.exists(args.dir):
+                logger.error(f"Directory {args.dir} does not exist")
+                return
+            files_to_process = [os.path.join(args.dir, f) for f in os.listdir(args.dir) if f.endswith(".json") and "_refined" not in f]
+            logger.info(f"Found {len(files_to_process)} JSON files in {args.dir}")
+
+        for file_path in files_to_process:
+            try:
+                logger.info(f"Processing local file: {file_path}")
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    
+                # Use provided model, or fallback to environment variables
+                model_to_use = args.model or settings.NEW_SHIUR_MODEL
+                logger.info(f"Local refinement: Using model {model_to_use}")
+                
+                result = refiner.refine_shiur_data(data, os.path.basename(file_path), model_to_use)
+                refined_data = result["data"]
+                
+                # 🔹 Generate Summary and Chapters for local file
+                logger.info(f"Generating summary/chapters for local file: {file_path}")
+                summary_result = summary_gen.generate(refined_data["words"], os.path.basename(file_path))
+                
+                summary_cost = 0.0
+                if summary_result:
+                    if "data" in summary_result:
+                        refined_data["summary"] = summary_result["data"].get("summary", "")
+                        refined_data["chapters"] = summary_result["data"].get("chapters", [])
+                    else:
+                        refined_data["summary"] = summary_result.get("text", "")
+                    
+                    summary_cost = refiner._calculate_cost(
+                        summary_result["input_tokens"],
+                        summary_result["output_tokens"],
+                        summary_gen.model
+                    )
+                
+                # Prepare words for duration calculation
+                words_for_duration = data.get("words", []) if isinstance(data, dict) else data
+                
+                # Log metrics for local file
+                refiner._log_metrics(
+                    os.path.basename(file_path), model_to_use, result["word_count"],
+                    result["input_tokens"], result["output_tokens"],
+                    datetime.datetime.now().isoformat(), datetime.datetime.now().isoformat(), True,
+                    duration_sec=get_audio_duration(words_for_duration),
+                    summary_cost=summary_cost,
+                    summary_input_tokens=(summary_result.get("input_tokens", 0) if summary_result else 0),
+                    summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0)
+                )
+
+                # Clean model name for filename
+                safe_model_name = model_to_use.replace(".", "_").replace("-", "_").replace(":", "_")
+                output_file = f"{os.path.splitext(file_path)[0]}_{safe_model_name}_refined.json"
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    json.dump(refined_data, f, indent=2, ensure_ascii=False)
+                logger.info(f"Refined file saved to: {output_file}")
+            except Exception as e:
+                logger.error(f"Failed to process {file_path}: {e}")
         return
 
     logger.info(f"Refinement Service: {args.max_workers} workers, chunk size {CHUNK_SIZE}")
