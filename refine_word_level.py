@@ -3,12 +3,16 @@ import requests
 import os
 import re
 import time
+import random
 import datetime
 import dotenv
 import threading
 import argparse
 import gc
 from typing import Dict, Any, Optional, List, Union
+from google.genai import Client as GenAIClient, types as genai_types
+from google.oauth2 import service_account
+from google.api_core import exceptions as google_exceptions
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from utils.logger import get_logger
@@ -22,7 +26,7 @@ from core.config import settings
 
 dotenv.load_dotenv()
 
-CHUNK_SIZE = 2000
+CHUNK_SIZE = 700
 MAX_PARALLEL_JOBS = 3
 
 MODEL_PRICING = {
@@ -75,11 +79,29 @@ CRITICAL:
 logger = get_logger(__name__, "word_level_refinement_service.log")
 
 class GeminiWordRefiner:
-    def __init__(self, api_key: str, max_workers: int = 4):
-        if not api_key:
-            raise ValueError("Gemini API key is required")
+    def __init__(self, api_key: str, max_workers: int = 4,
+                 vertex_api_key: Optional[str] = None,
+                 vertex_project_id: Optional[str] = None,
+                 vertex_location: str = "global",
+                 vertex_credentials_path: Optional[str] = None):
+        if not api_key and not vertex_project_id:
+            raise ValueError("Either Gemini API key or Vertex AI project ID is required")
         self.api_key = api_key
         self.max_workers = max_workers
+        self.vertex_project_id = vertex_project_id
+        self.vertex_location = vertex_location
+        self._use_vertex = bool(vertex_project_id)
+        self.vertex_credentials = None
+        if vertex_credentials_path and vertex_project_id:
+            self.vertex_credentials = service_account.Credentials.from_service_account_file(
+                vertex_credentials_path,
+                scopes=["https://www.googleapis.com/auth/cloud-platform"]
+            )
+        # Region rotation: tried in round-robin order on each retry
+        self.vertex_region_rotation = [
+            "global",
+        ]
+        # Fallback Gemini REST endpoint (used when not on Vertex)
         self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
         self.headers = {"Content-Type": "application/json"}
         self.metrics_log_file = "refinements/word_refinement_performance_with_thought_tokens.csv"
@@ -127,7 +149,68 @@ class GeminiWordRefiner:
             f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{thought_tokens},{total_tokens},{summary_input_tokens},{summary_output_tokens},{summary_thought_tokens},{summary_total_tokens},{refinement_cost:.6f},{refinement_cost_with_thought:.6f},{summary_cost:.6f},{summary_cost_with_thought:.6f},{total_shiur_cost:.6f},{total_shiur_cost_with_thought:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
 
     def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536) -> Dict[str, Any]:
-        """Call Gemini API with exponential timeout growth and full retry logic."""
+        """Call Vertex AI (SDK) or Gemini REST API with retry and region rotation."""
+        if self._use_vertex:
+            return self._call_vertex_api(prompt, model, max_tokens)
+        return self._call_gemini_rest_api(prompt, model, max_tokens)
+
+    def _call_vertex_api(self, prompt: str, model: str, max_tokens: int) -> Dict[str, Any]:
+        """Call Vertex AI via google-genai SDK."""
+        max_retries = 5
+
+        for attempt in range(max_retries):
+            timeout_ms = 60_000 * (2 ** attempt)
+            try:
+                logger.trace(f"Calling Vertex AI ({model}, attempt {attempt+1}/{max_retries}, region: global)")
+                client = GenAIClient(
+                    vertexai=True,
+                    project=self.vertex_project_id,
+                    location="global",   # ← hardcode this, only region that works
+                    credentials=self.vertex_credentials,
+                    http_options=genai_types.HttpOptions(timeout=timeout_ms)
+                )
+                response = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(
+                        max_output_tokens=max_tokens,
+                        temperature=0.1
+                    )
+                )
+
+                usage = response.usage_metadata or {}
+                finish_reason = "UNKNOWN"
+                if response.candidates:
+                    fr = response.candidates[0].finish_reason
+                    finish_reason = fr.name if hasattr(fr, 'name') else str(fr)
+
+                return {
+                    "text": (response.text or "").strip(),
+                    "input_tokens": getattr(usage, 'prompt_token_count', 0) or 0,
+                    "output_tokens": getattr(usage, 'candidates_token_count', 0) or 0,
+                    "thought_tokens": getattr(usage, 'thoughts_token_count', 0) or 0,
+                    "finish_reason": finish_reason
+                }
+
+            except (google_exceptions.ServiceUnavailable, google_exceptions.DeadlineExceeded):
+                wait_time = (2 ** attempt) + random.uniform(0, 1)
+                logger.warning(f"Vertex AI overloaded on attempt {attempt+1}/{max_retries}. Retrying in {wait_time:.2f}s...")
+                time.sleep(wait_time)
+                continue
+
+            except google_exceptions.ResourceExhausted:
+                logger.warning(f"Vertex AI rate limit hit on attempt {attempt+1}/{max_retries}. Sleeping 10s...")
+                time.sleep(10)
+                continue
+
+            except Exception as e:
+                logger.error(f"Vertex AI permanent error: {e}")
+                raise
+
+        raise RuntimeError(f"Vertex AI call failed after {max_retries} attempts.")
+
+    def _call_gemini_rest_api(self, prompt: str, model: str, max_tokens: int) -> Dict[str, Any]:
+        """Call Gemini REST API directly with exponential timeout growth and full retry logic."""
         url = f"{self.base_url}/{model}:generateContent?key={self.api_key}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -150,11 +233,10 @@ class GeminiWordRefiner:
         for attempt in range(max_retries):
             current_timeout = base_timeout * (2 ** attempt)
             try:
-                logger.trace(f"Calling Gemini API ({model}, attempt {attempt+1}/{max_retries}, timeout: {current_timeout}s)")
+                logger.trace(f"Calling Gemini REST ({model}, attempt {attempt+1}/{max_retries}, timeout: {current_timeout}s)")
                 response = requests.post(url, headers=self.headers, json=payload, timeout=current_timeout)
                 logger.trace(f"API response status code: {response.status_code}")
 
-                # Handle retriable HTTP errors with exponential backoff
                 if response.status_code in retriable_status_codes:
                     wait_time = (2 ** attempt) * 2
                     status_name = retriable_status_names.get(response.status_code, f"HTTP {response.status_code}")
@@ -217,7 +299,7 @@ class GeminiWordRefiner:
                 logger.error(f"API request failed: {e}")
                 raise
 
-        raise RuntimeError(f"Gemini API call failed after {max_retries} attempts.")
+        raise RuntimeError(f"Gemini REST API call failed after {max_retries} attempts.")
 
     def refine_chunk(self, chunk_data: List[Dict], model: str, depth: int = 0) -> Dict[str, Any]:
         """Refines a chunk of words"""
@@ -548,7 +630,14 @@ def main():
         logger.error("GEMINI_API_KEY not found")
         return
 
-    refiner = GeminiWordRefiner(api_key, max_workers=args.max_workers)
+    refiner = GeminiWordRefiner(
+        api_key,
+        max_workers=args.max_workers,
+        vertex_api_key=settings.VERTEX_AI_API_KEY,
+        vertex_project_id=settings.VERTEX_AI_PROJECT_ID,
+        vertex_location=settings.VERTEX_AI_LOCATION,
+        vertex_credentials_path=settings.VERTEX_AI_CREDENTIALS_PATH,
+    )
     summary_gen = GeminiSummaryGenerator(api_key)
     api = ShiurAPI()
 

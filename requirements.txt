@@ -81,6 +81,8 @@ python-dotenv==1.2.1
 PyYAML==6.0.3
 RapidFuzz==3.14.3
 regex==2026.1.15
+google-genai>=1.0.0
+google-api-core>=2.15.0
 requests==2.32.5
 rich==14.3.2
 safetensors==0.7.0

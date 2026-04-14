@@ -1,6 +1,7 @@
 /venv
 .env
 __pycache__
+*.log
 /inbox
 /inbox2
 /transcriptions
@@ -8,3 +9,4 @@ stt_whisper_timestamps.log
 /refinements
 .vscode/
 /output
+/credentials.json

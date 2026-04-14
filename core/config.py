@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     # Gemini Configuration
     GEMINI_API_KEY: str
 
+    # Vertex AI Configuration
+    VERTEX_AI_API_KEY: Optional[str] = None
+    VERTEX_AI_PROJECT_ID: Optional[str] = None
+    VERTEX_AI_LOCATION: str = "us-central1"
+    VERTEX_AI_CREDENTIALS_PATH: Optional[str] = None
+
     OLD_SHIUR_MODEL: str
     
     NEW_SHIUR_MODEL: str
@@ -38,5 +44,6 @@ class Settings(BaseSettings):
     NEW_SHIURIM_PERCENTAGE: float = 1
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()
