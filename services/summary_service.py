@@ -1,15 +1,18 @@
-import os
-import re
-import time
-import requests
+import bisect
 import dotenv
 from typing import Dict, List, Any, Optional
-import json
-import bisect
 from rapidfuzz import fuzz
-
+import re
 from utils.logger import get_logger
 from core.config import settings
+from services.refinement_service import RefinementService
+from prompts.refinement_promts import (
+    SUMMARY_PROMPT,
+    SUMMARY_ONLY_PROMPT,
+    STRICT_JSON_PROMPT,
+    LONG_SHIUR_SUMMARY_PROMPT,
+    LONG_SHIUR_CHAPTERS_PROMPT
+)
 dotenv.load_dotenv()
 
 logger = get_logger(__name__, "word_level_refinement_service.log")
@@ -17,136 +20,21 @@ logger = get_logger(__name__, "word_level_refinement_service.log")
 MIN_CHAPTER_DURATION_SECONDS = 300
 SPLIT_CALL_THRESHOLD_SECONDS = 8000
 
-SUMMARY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a Torah lecture (shiur).
-
-YOUR TASK:
-Analyze the transcript and generate a comprehensive summary and a detailed chapter breakdown in JSON format.
-The transcript is word-level output, so it may contain transcription errors. Use your deep knowledge of Torah to correct for these in your summary and chapter titles.
-
-OUTPUT FORMAT:
-Return ONLY a JSON object with the following structure:
-{{
-  "summary": "A clear, fluent English summary of the overall shiur (2-4 paragraphs). Identify core concepts, sources, and practical lessons. Do not use markdown headers or bullet points in this field.",
-  "chapters": [
-    {{
-      "title": "Concise Chapter Title",
-      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. This will be used as an anchor. Don't even change a sigle character from the original trascript.",
-      "summary": "A brief summary of what is discussed in this specific chapter."
-    }}
-  ]
-}}
-
-GUIDELINES:
-- Identification: Identify core Torah concepts and sources (Gemara, Rishonim, Acharonim).
-- Chapters: Create chapters one or more depending on content. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter with the opening sentence as starting_sentence.
-- Starting Sentence: Ensure the 'starting_sentence' is copied verbatim (or as close as possible) from the transcript at the point where the topic shifts.
-- Language: Use scholarly English appropriate for a Torah audience.
-- JSON: Ensure the output is valid, parsable JSON. No conversational filler or markdown blocks outside the JSON.
-
-TRANSCRIPT:
-{transcript}
-"""
-
-SUMMARY_ONLY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the transcript of a short Torah lecture (shiur).
-
-YOUR TASK:
-Generate a concise summary. This shiur is too short for chapter extraction, so return ONLY a summary.
-
-OUTPUT FORMAT:
-Return ONLY a JSON object:
-{{
-  "summary": "A clear, fluent English summary of the shiur (1-2 paragraphs). Identify key concepts and sources.",
-  "chapters": []
-}}
-
-TRANSCRIPT:
-{transcript}
-"""
-
-STRICT_JSON_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a Torah lecture (shiur).
-
-CRITICAL INSTRUCTION: Your entire response MUST be a single, valid JSON object and nothing else.
-Do NOT include markdown code fences, backticks, comments, or any text outside the JSON.
-
-Required JSON structure:
-{{
-  "summary": "2-4 paragraph English summary of the shiur.",
-  "chapters": [
-    {{
-      "title": "Chapter title",
-      "starting_sentence": "Verbatim fragment from the transcript where this topic begins. Don't even change a sigle character from the original trascript.",
-      "summary": "Brief summary of this chapter."
-    }}
-  ]
-}}
-
-Return 1 or more chapters. If there are no meaningful topic shifts, return a single chapter.
-
-TRANSCRIPT:
-{transcript}
-"""
-
-LONG_SHIUR_SUMMARY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a long Torah lecture (shiur).
-
-YOUR TASK:
-Generate a deep, comprehensive summary of the overall shiur. Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Rishonim, Acharonim), and practical conclusions.
-
-OUTPUT FORMAT:
-Return ONLY a JSON object:
-{{
-  "summary": "A clear, fluent English summary (3-5 paragraphs). Do not use markdown headers or bullet points in this field.",
-  "chapters": []
-}}
-
-TRANSCRIPT:
-{transcript}
-"""
-
-LONG_SHIUR_CHAPTERS_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a long Torah lecture (shiur).
-
-YOUR TASK:
-Generate an exhaustive, detailed chapter breakdown for this long lecture. 
-Identify ALL significant topic shifts, shifts in sources, or shifts in the focus of the discussion.
-Because this is a very long lecture, provide granular chapters to ensure the listener can navigate efficiently.
-
-OUTPUT FORMAT:
-Return ONLY a JSON object:
-{{
-  "summary": "",
-  "chapters": [
-    {{
-      "title": "Concise Chapter Title",
-      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. Don't even change a sigle character from the original trascript.",
-      "summary": "A brief summary of what is discussed in this specific chapter."
-    }}
-  ]
-}}
-
-TRANSCRIPT:
-{transcript}
-"""
-
-
 class GeminiSummaryGenerator:
-    """Generates shiur summaries and chapters using the Gemini API."""
+    """Generates shiur summaries and chapters via Vertex AI or the Gemini REST API."""
 
-    def __init__(self, api_key: str):
-        if not api_key:
-            raise ValueError("Gemini API key is required")
-        self.api_key = api_key
-        self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
-        self.headers = {"Content-Type": "application/json"}
+    def __init__(
+        self,
+        api_key: str = "",
+        vertex_project_id: Optional[str] = None,
+        vertex_credentials_path: Optional[str] = None,
+    ):
         self.model = settings.SUMMARY_MODEL
+        self.client = RefinementService(
+            api_key=api_key,
+            vertex_project_id=vertex_project_id,
+            vertex_credentials_path=vertex_credentials_path,
+        )
 
     def _extract_text(self, words: List[Dict[str, Any]]) -> str:
         """Flatten word-level transcription data to plain text."""
@@ -171,89 +59,24 @@ class GeminiSummaryGenerator:
             return 0.0
 
     def _call_gemini(self, prompt: str, max_tokens: int = 65536) -> Optional[Dict[str, Any]]:
-        """Call Gemini API. Returns dict with parsed JSON and usage metadata."""
-        model = self.model
-        url = f"{self.base_url}/{model}:generateContent?key={self.api_key}"
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "maxOutputTokens": max_tokens,
-                "temperature": 0.2,
-                "responseMimeType": "application/json"
-            }
-        }
-
-        max_retries = 3
-        base_timeout = 120
-        retriable_codes = [429, 502, 503, 504]
-
-        for attempt in range(max_retries):
-            timeout = base_timeout * (2 ** attempt)
-            try:
-                logger.trace(f"Summary: Calling Gemini {model} (attempt {attempt+1}/{max_retries}, timeout {timeout}s)")
-                resp = requests.post(url, headers=self.headers, json=payload, timeout=timeout)
-
-                if resp.status_code in retriable_codes:
-                    wait = (2 ** attempt) * 2
-                    if attempt < max_retries - 1:
-                        logger.warning(f"Summary: HTTP {resp.status_code}, retrying in {wait}s...")
-                        time.sleep(wait)
-                        continue
-                    else:
-                        logger.error(f"Summary: HTTP {resp.status_code} after {max_retries} attempts")
-                        return None
-
-                resp.raise_for_status()
-                data = resp.json()
-
-                candidates = data.get("candidates", [])
-                if not candidates:
-                    logger.error("Summary: No candidates returned by Gemini")
-                    return None
-
-                candidate = candidates[0]
-                content = candidate.get("content", {})
-                parts = content.get("parts", [])
-                if not parts:
-                    logger.error(f"Summary: Empty content. finishReason={candidate.get('finishReason')}")
-                    return None
-
-                response_text = parts[0].get("text", "").strip()
-                usage = data.get("usageMetadata", {})
-
-                try:
-                    parsed_json = json.loads(response_text)
-                    return {
-                        "data": parsed_json,
-                        "text": response_text,
-                        "input_tokens": usage.get("promptTokenCount", 0),
-                        "output_tokens": usage.get("candidatesTokenCount", 0),
-                        "thought_tokens": usage.get("thoughtsTokenCount", 0)
-                    }
-                except json.JSONDecodeError:
-                    # Return raw text so caller can decide whether to retry
-                    logger.warning(f"Summary: JSON parse failed on attempt {attempt+1}. Raw: {response_text[:300]}...")
-                    return {
-                        "_parse_failed": True,
-                        "text": response_text,
-                        "input_tokens": usage.get("promptTokenCount", 0),
-                        "output_tokens": usage.get("candidatesTokenCount", 0),
-                        "thought_tokens": usage.get("thoughtsTokenCount", 0)
-                    }
-
-            except requests.exceptions.Timeout:
-                logger.warning(f"Summary: Timeout on attempt {attempt+1}/{max_retries}")
-                if attempt == max_retries - 1:
-                    logger.error("Summary: All attempts timed out")
-                    return None
-            except requests.exceptions.RequestException as e:
-                logger.error(f"Summary: Request error: {e}")
-                return None
-            except Exception as e:
-                logger.error(f"Summary: Unexpected error: {e}")
-                return None
-
-        return None
+        """Call the model (Vertex or REST) and return a parsed-JSON result dict.
+        
+        Returns either:
+        - ``{"data": ..., "text": ..., "input_tokens": ..., ...}``  on success
+        - ``{"_parse_failed": True, "text": ..., ...}``             on JSON parse failure
+        - ``None``                                                   on hard failure
+        """
+        try:
+            return self.client.generate(
+                prompt,
+                model=self.model,
+                max_tokens=max_tokens,
+                temperature=0.2,
+                json_mode=False,
+            )
+        except Exception as e:
+            logger.error(f"Summary: model call failed – {e}")
+            return None
 
     def _resolve_chapters_timestamps(self, summary_data: Dict[str, Any], words: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
