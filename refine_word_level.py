@@ -25,13 +25,17 @@ MAX_PARALLEL_JOBS = 3
 
 def get_audio_duration(words: List[Dict]) -> float:
     """Calculate audio duration in seconds from word timestamps"""
-    if not words:
+    if not words or not isinstance(words, list):
         return 0.0
     try:
-        start = words[0].get('start', 0)
-        end = words[-1].get('end', 0)
+        first = words[0]
+        last = words[-1]
+        if not isinstance(first, dict) or not isinstance(last, dict):
+            return 0.0
+        start = first.get('start', 0)
+        end = last.get('end', 0)
         return max(0.0, float(end) - float(start))
-    except (ValueError, TypeError, IndexError):
+    except (ValueError, TypeError, IndexError, AttributeError):
         return 0.0
 
 
@@ -267,11 +271,13 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         summary_cost = 0.0
         
         if summary_result:
-            if "data" in summary_result:
+            if isinstance(summary_result, dict) and "data" in summary_result:
                 summary_text = summary_result["data"].get("summary", "")
                 chapters_data = summary_result["data"].get("chapters", [])
-            else:
+            elif isinstance(summary_result, dict):
                 summary_text = summary_result.get("text", "")
+            else:
+                summary_text = str(summary_result)
                 
             refined_data["summary"] = summary_text
             refined_data["chapters"] = chapters_data
@@ -466,11 +472,13 @@ def main():
                     summary_cost = 0.0
                     summary_cost_with_thought = 0.0
                     if summary_result:
-                        if "data" in summary_result:
+                        if isinstance(summary_result, dict) and "data" in summary_result:
                             refined_data["summary"] = summary_result["data"].get("summary", "")
                             refined_data["chapters"] = summary_result["data"].get("chapters", [])
-                        else:
+                        elif isinstance(summary_result, dict):
                             refined_data["summary"] = summary_result.get("text", "")
+                        else:
+                            refined_data["summary"] = str(summary_result)
                         
                         summary_cost = refiner._calculate_cost(
                             summary_result["input_tokens"],
@@ -482,7 +490,7 @@ def main():
                             summary_result["input_tokens"],
                             summary_result["output_tokens"],
                             summary_gen.model,
-                            thought_tokens=summary_result.get("thought_tokens", 0)
+                            thought_tokens=summary_result.get("thought_tokens", 0) if isinstance(summary_result, dict) else 0
                         )
                     
                     # Prepare words for duration calculation
@@ -496,9 +504,9 @@ def main():
                         duration_sec=get_audio_duration(words_for_duration),
                         summary_cost=summary_cost,
                         summary_cost_with_thought=summary_cost_with_thought,
-                        summary_input_tokens=(summary_result.get("input_tokens", 0) if summary_result else 0),
-                        summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0),
-                        summary_thought_tokens=(summary_result.get("thought_tokens", 0) if summary_result else 0)
+                        summary_input_tokens=(summary_result.get("input_tokens", 0) if isinstance(summary_result, dict) else 0),
+                        summary_output_tokens=(summary_result.get("output_tokens", 0) if isinstance(summary_result, dict) else 0),
+                        summary_thought_tokens=(summary_result.get("thought_tokens", 0) if isinstance(summary_result, dict) else 0)
                     )
 
                 # Clean model name for filename

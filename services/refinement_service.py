@@ -305,18 +305,30 @@ class RefinementService:
         - ``"data": <parsed>``  on success, or
         - ``"_parse_failed": True``  on failure.
         """
-        text = raw.get("text", "")
+        text = raw.get("text", "").strip()
+        if not text:
+            raw["_parse_failed"] = True
+            return raw
 
-        # Strip markdown code fences if the model added them
+        # 1. Strip markdown code fences if the model added them
         if "```" in text:
-            text = re.sub(r"```(?:json)?\n?(.*?)\n?```", r"\1", text, flags=re.DOTALL).strip()
+            text = re.sub(r"```(?:json)?\s*(.*?)\s*```", r"\1", text, flags=re.DOTALL).strip()
+
+        # 2. If it doesn't start with {, try to find the actual JSON object
+        # (Handles conversational filler like "Here is your JSON: { ... }")
+        if not text.startswith("{"):
+            start = text.find("{")
+            end = text.rfind("}")
+            if start != -1 and end != -1 and end > start:
+                text = text[start : end + 1]
 
         try:
-            raw["data"] = json.loads(text)
+            # 3. Use strict=False to allow literal control characters (like raw newlines) in strings
+            raw["data"] = json.loads(text, strict=False)
             raw["text"] = text
             return raw
-        except json.JSONDecodeError:
-            logger.warning(f"JSON parse failed. Preview: {text[:300]}…")
+        except json.JSONDecodeError as e:
+            logger.warning(f"JSON parse failed: {e}. Preview: {text[:300]}…")
             raw["_parse_failed"] = True
             raw["text"] = text
             return raw
