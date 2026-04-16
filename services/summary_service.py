@@ -17,7 +17,7 @@ dotenv.load_dotenv()
 
 logger = get_logger(__name__, "word_level_refinement_service.log")
 
-MIN_CHAPTER_DURATION_SECONDS = 300
+
 SPLIT_CALL_THRESHOLD_SECONDS = 8000
 
 class GeminiSummaryGenerator:
@@ -250,7 +250,6 @@ class GeminiSummaryGenerator:
         """
         Generate a summary and (optionally) chapters from transcription data.
 
-        - Skips chapter extraction for shiurim shorter than MIN_CHAPTER_DURATION_SECONDS.
         - Retries with a stricter prompt if the first response fails JSON parsing.
         - Logs the raw LLM response for manual inspection if all retries fail parsing.
         - The LLM may legitimately return a single chapter when there are no meaningful topic shifts.
@@ -276,18 +275,13 @@ class GeminiSummaryGenerator:
             logger.warning(f"{shiur_id}: Transcript is empty, skipping summary generation")
             return None
 
-        short_shiur = duration is not None and duration < MIN_CHAPTER_DURATION_SECONDS
         long_shiur = duration is not None and duration > SPLIT_CALL_THRESHOLD_SECONDS
+        force_split = settings.FORCE_SPLIT_SUMMARY_CHAPTERS
 
-        if short_shiur:
+        if long_shiur or force_split:
+            strategy_reason = "Long shiur" if long_shiur else "Forced split"
             logger.info(
-                f"{shiur_id}: Shiur is {duration:.0f}s (<{MIN_CHAPTER_DURATION_SECONDS}s threshold). "
-                f"Generating summary only (no chapters)."
-            )
-            chosen_prompt = SUMMARY_ONLY_PROMPT.format(transcript=transcript_text)
-        elif long_shiur:
-            logger.info(
-                f"{shiur_id}: Shiur is {duration:.0f}s (> {SPLIT_CALL_THRESHOLD_SECONDS}s threshold). "
+                f"{shiur_id}: {strategy_reason} ({duration:.0f}s). "
                 "Using split-call strategy (separate calls for summary and chapters)."
             )
             
@@ -301,7 +295,7 @@ class GeminiSummaryGenerator:
                 summary_result = self._call_gemini(STRICT_JSON_PROMPT.format(transcript=transcript_text))
             
             if not summary_result or "data" not in summary_result:
-                logger.error(f"{shiur_id}: Long shiur summary call failed")
+                logger.error(f"{shiur_id}: Split summary call failed")
                 return None
             
             # 2. Chapters Call
@@ -313,7 +307,7 @@ class GeminiSummaryGenerator:
                 chapters_result = self._call_gemini(STRICT_JSON_PROMPT.format(transcript=transcript_text))
             
             if not chapters_result or "data" not in chapters_result:
-                logger.error(f"{shiur_id}: Long shiur chapters call failed")
+                logger.error(f"{shiur_id}: Split chapters call failed")
                 # Fallback: keep summary result as is (it might have 0 chapters)
                 result = summary_result
             else:
@@ -338,7 +332,7 @@ class GeminiSummaryGenerator:
 
         logger.info(f"{shiur_id}: Generating summary using {self.model} ({len(transcript_text)} chars)")
 
-        # --- Standard/Short attempt ---
+        # --- Standard attempt ---
         result = self._call_gemini(chosen_prompt)
 
         # --- Retry with stricter prompt on JSON parse failure ---
@@ -362,7 +356,7 @@ class GeminiSummaryGenerator:
 
         if result and "data" in result:
             # Resolve timestamps for chapters (only meaningful when we have word-level data)
-            if isinstance(transcription_data, list) and not short_shiur:
+            if isinstance(transcription_data, list):
                 result["data"] = self._resolve_chapters_timestamps(result["data"], transcription_data)
 
             chapter_count = len(result["data"].get("chapters", []))
