@@ -34,6 +34,23 @@
             "envFile": "${workspaceFolder}/.env"
         },
         {
+            "name": "Refine Word Level Directory",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/refine_word_level.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--dir",
+                "cost_comparison",
+                "--model",
+                "gemini-3.1-flash-lite-preview",
+                "--max-workers",
+                "3",
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
             "name": "Generate Summary Local",
             "type": "debugpy",
             "request": "launch",

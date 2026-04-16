@@ -72,7 +72,7 @@ class GeminiSummaryGenerator:
                 model=self.model,
                 max_tokens=max_tokens,
                 temperature=0.2,
-                json_mode=False,
+                json_mode=True,
             )
         except Exception as e:
             logger.error(f"Summary: model call failed – {e}")

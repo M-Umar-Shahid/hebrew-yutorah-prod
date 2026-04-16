@@ -464,6 +464,7 @@ def main():
                     summary_result = summary_gen.generate(refined_data["words"], os.path.basename(file_path))
                     
                     summary_cost = 0.0
+                    summary_cost_with_thought = 0.0
                     if summary_result:
                         if "data" in summary_result:
                             refined_data["summary"] = summary_result["data"].get("summary", "")
@@ -474,7 +475,14 @@ def main():
                         summary_cost = refiner._calculate_cost(
                             summary_result["input_tokens"],
                             summary_result["output_tokens"],
-                            summary_gen.model
+                            summary_gen.model,
+                            thought_tokens=0
+                        )
+                        summary_cost_with_thought = refiner._calculate_cost(
+                            summary_result["input_tokens"],
+                            summary_result["output_tokens"],
+                            summary_gen.model,
+                            thought_tokens=summary_result.get("thought_tokens", 0)
                         )
                     
                     # Prepare words for duration calculation
@@ -483,12 +491,14 @@ def main():
                     # Log metrics for local file
                     refiner._log_metrics(
                         os.path.basename(file_path), model_to_use, result["word_count"],
-                        result["input_tokens"], result["output_tokens"],
+                        result["input_tokens"], result["output_tokens"], result["thought_tokens"],
                         datetime.datetime.now().isoformat(), datetime.datetime.now().isoformat(), True,
                         duration_sec=get_audio_duration(words_for_duration),
                         summary_cost=summary_cost,
+                        summary_cost_with_thought=summary_cost_with_thought,
                         summary_input_tokens=(summary_result.get("input_tokens", 0) if summary_result else 0),
-                        summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0)
+                        summary_output_tokens=(summary_result.get("output_tokens", 0) if summary_result else 0),
+                        summary_thought_tokens=(summary_result.get("thought_tokens", 0) if summary_result else 0)
                     )
 
                 # Clean model name for filename
