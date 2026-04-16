@@ -106,17 +106,58 @@ class RefinementService:
         max_tokens: int = 65536,
         temperature: float = 0.1,
         json_mode: bool = False,
+        use_flex: bool = True,
+        fallback_model: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Call the model and return a normalised result dict.
 
-        If `json_mode=True` the response is parsed as JSON; on failure the
-        dict will contain ``"_parse_failed": True`` instead of ``"data"``.
+        If `json_mode=True` the response is parsed as JSON.
+        
+        If `use_flex=True` (Vertex only), it uses the cost-effective Flex tier.
+        On 429/Resource Exhausted, it auto-falls back to the Standard tier 
+        for the same model. If that still fails, it tries the `fallback_model`.
         """
-        if self._use_vertex:
-            raw = self._call_vertex(prompt, model, max_tokens, temperature, json_mode)
-        else:
-            raw = self._call_rest(prompt, model, max_tokens, temperature, json_mode)
+        def _exec_call(m, s_type):
+            if self._use_vertex:
+                return self._call_vertex(prompt, m, max_tokens, temperature, json_mode, service_type=s_type)
+            return self._call_rest(prompt, m, max_tokens, temperature, json_mode)
+
+        # 1. Attempt Primary Model (preferably in Flex mode)
+        primary_service = "flex" if use_flex and self._use_vertex else "standard"
+        try:
+            raw = _exec_call(model, primary_service)
+            raw["used_model"] = model
+            raw["used_service"] = primary_service
+        except Exception as e:
+            err_str = str(e).upper()
+            is_quota = "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "QUOTA" in err_str
+            
+            if not is_quota:
+                raise
+
+            # 2. Fallback to Standard tier for SAME model if Flex was used
+            if use_flex and primary_service == "flex":
+                logger.warning(f"Flex tier for {model} at capacity. Falling back to Standard tier...")
+                try:
+                    raw = _exec_call(model, "standard")
+                    raw["used_model"] = model
+                    raw["used_service"] = "standard"
+                except Exception as e2:
+                    if not fallback_model or not is_quota: raise 
+                    # Proceed to case 3 (fallback model)
+                    is_quota = True 
+                else:
+                    return self._parse_json(raw) if json_mode else raw
+
+            # 3. Fallback to a different Model (Standard tier)
+            if fallback_model and is_quota:
+                logger.warning(f"Primary model {model} completely at capacity. Falling back to {fallback_model}...")
+                raw = _exec_call(fallback_model, "standard")
+                raw["used_model"] = fallback_model
+                raw["used_service"] = "standard"
+            else:
+                raise
 
         if json_mode:
             return self._parse_json(raw)
@@ -131,22 +172,35 @@ class RefinementService:
         max_tokens: int,
         temperature: float,
         json_mode: bool,
+        service_type: str = "standard",
     ) -> Dict[str, Any]:
-        max_retries = 5
+        # Flex tier is latency-tolerant; Standard is for real-time.
+        is_flex = (service_type == "flex")
+        base_timeout_ms = 300_000 if is_flex else 120_000
+        max_retries = 2 if is_flex else 5 # Lower retries for flex to trigger standard fallback faster
 
         for attempt in range(max_retries):
-            timeout_ms = 180_000 * (2 ** attempt)
+            timeout_ms = base_timeout_ms * (2 ** attempt)
             try:
                 logger.trace(
-                    f"Vertex AI: calling {model} "
+                    f"Vertex AI ({service_type}): calling {model} "
                     f"(attempt {attempt+1}/{max_retries}, timeout {timeout_ms}ms)"
                 )
+                
+                hdrs = {}
+                if is_flex:
+                    # Google header for Flex PayGo tier
+                    hdrs["X-Vertex-AI-LLM-Request-Type"] = "flex"
+
                 client = GenAIClient(
                     vertexai=True,
                     project=self.vertex_project_id,
                     location=self.vertex_location,
                     credentials=self.vertex_credentials,
-                    http_options=genai_types.HttpOptions(timeout=timeout_ms),
+                    http_options=genai_types.HttpOptions(
+                        timeout=timeout_ms,
+                        headers=hdrs if hdrs else None
+                    ),
                 )
                 cfg = genai_types.GenerateContentConfig(
                     max_output_tokens=max_tokens,
@@ -225,12 +279,13 @@ class RefinementService:
             "generationConfig": gen_config,
         }
 
+        # REST API (Generative Language) doesn't use the Vertex 'flex' service type concept
+        base_timeout_sec = 180
         max_retries = 5
-        base_timeout = 500
         retriable = {429, 502, 503, 504}
 
         for attempt in range(max_retries):
-            timeout = base_timeout * (2 ** attempt)
+            timeout = base_timeout_sec * (2 ** attempt)
             try:
                 logger.trace(
                     f"Gemini REST: calling {model} "
