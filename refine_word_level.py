@@ -338,20 +338,27 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         return True
         
     except Exception as e:
+        error_msg = str(e).upper()
+        is_rate_limit = "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg
+        
         logger.error(f"Error processing Shiur {shiur_id}: {str(e)}")
         
-        # ⚠️ NEW: If refinement fails, submit an EMPTY ARRAY to the API so it's not left in 'processing'
-        try:
-            logger.info(f"Refinement failed for {shiur_id}, submitting empty array to API as fallback.")
-            api.submit_refined_transcription(
-                shiur_id=shiur_id,
-                transcription=[],
-                refined_by= None,
-                summary=None,
-                chapters=[]
-            )
-        except Exception as fallback_err:
-            logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
+        # If it's a rate limit, don't submit an empty array so it can be retried later
+        if is_rate_limit:
+            logger.warning(f"Rate limit hit for Shiur {shiur_id}. Skipping fallback submission to allow retry.")
+        else:
+            # ⚠️ For other errors, submit an EMPTY ARRAY to the API so it's not left in 'processing'
+            try:
+                logger.info(f"Refinement failed for {shiur_id}, submitting empty array to API as fallback.")
+                api.submit_refined_transcription(
+                    shiur_id=shiur_id,
+                    transcription=[],
+                    refined_by= None,
+                    summary=None,
+                    chapters=[]
+                )
+            except Exception as fallback_err:
+                logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
 
         # Update Refinement Stats in DB (Error)
         error_info = str(e)

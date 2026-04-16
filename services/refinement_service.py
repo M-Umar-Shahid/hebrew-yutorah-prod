@@ -10,7 +10,6 @@ calculation live in exactly one place.
 """
 
 import json
-import random
 import re
 import time
 import requests
@@ -133,7 +132,6 @@ class RefinementService:
         json_mode: bool,
     ) -> Dict[str, Any]:
         max_retries = 5
-
         for attempt in range(max_retries):
             timeout_ms = 180_000 * (2 ** attempt)
             try:
@@ -179,25 +177,27 @@ class RefinementService:
                 # Catch 429s specifically if they come as ClientError (often from the new SDK)
                 error_msg = str(e)
                 if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg:
-                    wait = (2 ** attempt) * 5 + random.uniform(0, 1) # Longer wait for rate limits
-                    logger.warning(f"Vertex AI rate-limited (attempt {attempt+1}/{max_retries}). Sleeping {wait:.2f}s…")
-                    time.sleep(wait)
-                    continue
+                    wait = 20 * (2 ** attempt)
+                    if attempt < max_retries - 1:
+                        logger.warning(f"Vertex AI rate-limited (attempt {attempt+1}/{max_retries}). Sleeping {wait}s…")
+                        time.sleep(wait)
+                        continue
+                    raise
                 
                 # Other retriable errors
-                wait = (2 ** attempt) + random.uniform(0, 1)
-                logger.warning(f"Vertex AI error (attempt {attempt+1}/{max_retries}): {e}. Retrying in {wait:.2f}s…")
-                time.sleep(wait)
-                continue
+                wait = (2 ** attempt)
+                if attempt < max_retries - 1:
+                    logger.warning(f"Vertex AI error (attempt {attempt+1}/{max_retries}): {e}. Retrying in {wait}s…")
+                    time.sleep(wait)
+                    continue
+                raise
 
-            except google_exceptions.ResourceExhausted:
-                wait = (2 ** attempt) * 5 + random.uniform(0, 1)
-                logger.warning(f"Vertex AI rate-limited (attempt {attempt+1}/{max_retries}). Sleeping {wait:.2f}s…")
-                time.sleep(wait)
-                continue
-
-            except Exception as e:
-                logger.error(f"Vertex AI permanent error: {e}")
+            except google_exceptions.ResourceExhausted as e:
+                wait = 20 * (2 ** attempt)
+                if attempt < max_retries - 1:
+                    logger.warning(f"Vertex AI rate-limited (attempt {attempt+1}/{max_retries}). Sleeping {wait}s…")
+                    time.sleep(wait)
+                    continue
                 raise
 
         raise RuntimeError(f"Vertex AI call failed after {max_retries} attempts.")
@@ -244,9 +244,13 @@ class RefinementService:
                 )
 
                 if resp.status_code in retriable:
-                    wait = (2 ** attempt) * 2
+                    if resp.status_code == 429:
+                        wait = 20 * (2 ** attempt)
+                    else:
+                        wait = (2 ** attempt) * 2
+                    
                     if attempt < max_retries - 1:
-                        logger.warning(f"Gemini REST HTTP {resp.status_code}. Retrying in {wait}s…")
+                        logger.warning(f"Gemini REST HTTP {resp.status_code}. Retrying in {wait:.2f}s…")
                         time.sleep(wait)
                         continue
                     raise RuntimeError(f"HTTP {resp.status_code} after {max_retries} attempts")
