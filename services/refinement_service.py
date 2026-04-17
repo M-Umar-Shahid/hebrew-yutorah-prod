@@ -332,6 +332,19 @@ class RefinementService:
             raw["text"] = text
             return raw
         except json.JSONDecodeError as e:
+            # Heuristic fix for unescaped internal double quotes (common in Hebrew: Gershayim)
+            # Match " between Hebrew characters and escape it.
+            fixed_text = re.sub(r'([\u0590-\u05FF])"([\u0590-\u05FF])', r'\1\"\2', text)
+            
+            if fixed_text != text:
+                try:
+                    raw["data"] = json.loads(fixed_text, strict=False)
+                    raw["text"] = fixed_text
+                    logger.info("JSON parse succeeded after Hebrew quote heuristic fix.")
+                    return raw
+                except json.JSONDecodeError:
+                    pass
+
             logger.warning(f"JSON parse failed: {e}. Preview: {text[:300]}…")
             raw["_parse_failed"] = True
             raw["text"] = text

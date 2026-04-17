@@ -55,7 +55,8 @@ GUIDELINES:
 - Chapters: Create chapters one or more depending on content. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter with the opening sentence as starting_sentence.
 - Starting Sentence: Ensure the 'starting_sentence' is copied verbatim (or as close as possible) from the transcript at the point where the topic shifts.
 - Language: Use scholarly English appropriate for a Torah audience.
-- JSON: Ensure the output is valid, parsable JSON. No conversational filler or markdown blocks outside the JSON.
+- JSON: Ensure the output is valid, parsable JSON. Be extremely careful to escape internal double quotes (") in Hebrew text (e.g. write 'חז\"ל' not 'חז"ל').
+- Formatting: No conversational filler or markdown blocks outside the JSON.
 
 TRANSCRIPT:
 {transcript}
@@ -75,6 +76,9 @@ Return ONLY a JSON object:
   "chapters": []
 }}
 
+GUIDELINES:
+- JSON: Ensure the output is valid, parsable JSON. Escape internal double quotes in Hebrew text.
+
 TRANSCRIPT:
 {transcript}
 """
@@ -85,6 +89,7 @@ You will receive the full transcript of a Torah lecture (shiur).
 
 CRITICAL INSTRUCTION: Your entire response MUST be a single, valid JSON object and nothing else.
 Do NOT include markdown code fences, backticks, comments, or any text outside the JSON.
+BE CAREFUL with Hebrew double quotes (Gershayim) - they MUST be escaped with a backslash (e.g. \"חז\\\"ל\") or JSON parsing will fail.
 
 Required JSON structure:
 {{
@@ -118,6 +123,9 @@ Return ONLY a JSON object:
   "chapters": []
 }}
 
+GUIDELINES:
+- JSON: Ensure valid JSON. Escape Hebrew double quotes.
+
 TRANSCRIPT:
 {transcript}
 """
@@ -143,6 +151,9 @@ Return ONLY a JSON object:
     }}
   ]
 }}
+
+GUIDELINES:
+- JSON: Ensure valid JSON. Escape Hebrew double quotes.
 
 TRANSCRIPT:
 {transcript}
