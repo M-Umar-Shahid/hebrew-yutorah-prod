@@ -163,7 +163,7 @@ DATA TO REFINE:
         if isinstance(words, dict):
             words = words.get("words", [])
 
-        if not words:
+        if not words or (isinstance(words, list) and all(w.get('word') is None for w in words if isinstance(w, dict))):
             return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0, "word_count": 0}
 
         current_chunk_size = 4000
@@ -237,6 +237,34 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
     logger.info(f"Starting word-level refinement for Shiur {shiur_id} using {model}")
     start_time_ts = datetime.datetime.now().isoformat()
     
+    if isinstance(json_data, list) and len(json_data) > 0:
+        if all(w.get('word') is None for w in json_data if isinstance(w, dict)):
+            logger.warning(f"Shiur {shiur_id}: All words in transcription are null. Skipping processing and marking as refined with empty transcription.")
+            try:
+                api.submit_refined_transcription(
+                    shiur_id=shiur_id,
+                    transcription=[],
+                    refined_by="",
+                    summary="",
+                    chapters=[]
+                )
+                # Update DB stats as skipped
+                update_job_refinement_stats(
+                    shiur_id,
+                    status="empty_transcription",
+                    model=model
+                )
+                
+                refiner._log_metrics(
+                    str(shiur_id), model, 0, 0, 0, 0, 
+                    start_time_ts, datetime.datetime.now().isoformat(), True,
+                    duration_sec=0
+                )
+                return True
+            except Exception as api_err:
+                logger.error(f"Failed to skip Shiur {shiur_id} with empty submission: {api_err}")
+                return False
+
     try:
         # Calculate duration
         duration_sec = get_audio_duration(json_data)
