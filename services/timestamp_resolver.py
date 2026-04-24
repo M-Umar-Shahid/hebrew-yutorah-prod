@@ -49,7 +49,7 @@ def _find_in_index(sentence: str, full_text_norm: str) -> int:
                     found_pos = alignment.dest_start
         if found_pos == -1 and len(clean_sent.split()) >= 8:
             alignment = fuzz.partial_ratio_alignment(clean_sent, full_text_norm)
-            if alignment:
+            if alignment and alignment.score >= 60:
                 found_pos = alignment.dest_start
                 logger.debug(f"Best-effort match (score={alignment.score:.0f}) for: '{sentence[:60]}'")
     return found_pos
@@ -88,8 +88,8 @@ def resolve_chapters_timestamps(summary_data: Dict[str, Any], words: List[Dict[s
     for chap in chapters:
         w_idx = chap.get("_word_idx")
         if w_idx is not None:
-            if w_idx < last_found_idx:
-                logger.debug(f"Discarding backwards match for chapter '{chap.get('title')}'")
+            if w_idx <= last_found_idx:
+                logger.debug(f"Discarding non-advancing match (word_idx={w_idx}) for chapter '{chap.get('title')}'")
                 chap["_word_idx"] = None
             else:
                 last_found_idx = w_idx
@@ -140,7 +140,17 @@ def resolve_chapters_timestamps(summary_data: Dict[str, Any], words: List[Dict[s
                     words[target_end_word_idx].get("end", words[target_end_word_idx].get("start", 0))
                 )
             else:
-                chapter["end_seconds"] = chapter["start_seconds"]
+                # next chapter maps to the same word; look ahead for the first chapter
+                # that advances past curr_w so we can compute a real end time.
+                lookahead_end = None
+                for j in range(i + 2, len(chapters)):
+                    future_w = chapters[j]["_word_idx"]
+                    if future_w > curr_w:
+                        lookahead_end = float(
+                            words[future_w - 1].get("end", words[future_w - 1].get("start", 0))
+                        )
+                        break
+                chapter["end_seconds"] = lookahead_end if lookahead_end is not None else chapter["start_seconds"]
         else:
             chapter["end_seconds"] = total_duration
 
