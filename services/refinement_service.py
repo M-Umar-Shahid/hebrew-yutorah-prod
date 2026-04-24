@@ -165,8 +165,16 @@ class RefinementService:
                     fr = response.candidates[0].finish_reason
                     finish_reason = fr.name if hasattr(fr, "name") else str(fr)
 
+                text = ""
+                if response.candidates and response.candidates[0].content:
+                    text = "".join(
+                        part.text
+                        for part in response.candidates[0].content.parts
+                        if getattr(part, "text", None) and not getattr(part, "thought", False)
+                    ).strip()
+
                 return {
-                    "text": (response.text or "").strip(),
+                    "text": text,
                     "input_tokens":  getattr(usage, "prompt_token_count",     0) or 0,
                     "output_tokens": getattr(usage, "candidates_token_count", 0) or 0,
                     "thought_tokens":getattr(usage, "thoughts_token_count",   0) or 0,

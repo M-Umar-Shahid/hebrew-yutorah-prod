@@ -16,76 +16,138 @@ CORRECTION CRITERIA:
 3. If a word is already correct, do NOT include it in your output.
 
 OUTPUT FORMAT:
-Return ONLY the indices and the corrected versions for the segments you changed. 
+Return ONLY the indices and the corrected versions for the segments you changed.
 Format: 'INDEX: CORRECTED_WORD' (one per line).
 Example output:
 42: מָקוֹם
 500: תּוֹסָפוֹת
 
-CRITICAL: 
-- Return ONLY the segments that need correction. 
+CRITICAL:
+- Return ONLY the segments that need correction.
 - If no correction is needed for a segment, stay silent about it.
 - NEVER add comments, headers, or markdown blocks.
 - Maximum accuracy for Torah, Talmud, and Halakha is required.
 """
 
 SUMMARY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a Torah lecture (shiur).
+You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
+Analyze the provided shiur transcript and metadata to generate educational resources.
+Accuracy in Torah concepts and faithful representation of the speaker's intent are paramount.
+
+**Shiur Information:**
+* **Title:** {shiur_title}
+* **Teacher:** {shiur_teachers}
+* **Length:** {shiur_length}
+* **Date:** {shiur_date}
+* **Description:** {shiur_description}
 
 YOUR TASK:
-Analyze the transcript and generate a comprehensive summary and a detailed chapter breakdown in JSON format.
-The transcript is word-level output, so it may contain transcription errors. Use your deep knowledge of Torah to correct for these in your summary and chapter titles.
+Analyze the transcript and generate a comprehensive summary, a detailed chapter breakdown, and a quiz — all in a single JSON object.
+The transcript is word-level output and may contain transcription errors. Use your deep knowledge of Torah to correct for these.
 
 OUTPUT FORMAT:
 Return ONLY a JSON object with the following structure:
 {{
-  "summary": "A clear, fluent English summary of the overall shiur (2-4 paragraphs). Identify core concepts, sources, and practical lessons. Do not use markdown headers or bullet points in this field.",
+  "summary": "A clear, fluent English summary of the overall shiur (2-4 paragraphs). Identify core concepts, sources, and practical lessons. Do not use markdown headers or bullet points.",
   "chapters": [
     {{
       "title": "Concise Chapter Title",
-      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. This will be used as an anchor. Don't even change a sigle character from the original trascript.",
-      "summary": "A brief summary of what is discussed in this specific chapter."
+      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this topic begins. Do not change a single character from the original transcript.",
+      "summary": "A brief summary of this chapter."
     }}
-  ]
+  ],
+  "quiz": {{
+    "ReviewQuestions": [
+      {{
+        "Question": "A specific question testing retention of a key point.",
+        "WrongAnswer1": "First plausible wrong answer.",
+        "WrongAnswer2": "Second plausible wrong answer.",
+        "WrongAnswer3": "Third plausible wrong answer.",
+        "CorrectAnswer": "The correct answer, written out in full.",
+        "answer_sentence": "The exact sentence verbatim from the transcript where the correct answer is discussed. Do not change a single character."
+      }}
+    ],
+    "DiscussionQuestions": [
+      {{
+        "Question": "An open-ended question suitable for Shabbos table or group discussion.",
+        "answer_sentence": "The exact sentence verbatim from the transcript most relevant to this question. Do not change a single character."
+      }}
+    ]
+  }}
 }}
 
 GUIDELINES:
-- Identification: Identify core Torah concepts and sources (Gemara, Rishonim, Acharonim).
-- Chapters: Create chapters one or more depending on content. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter with the opening sentence as starting_sentence.
-- Starting Sentence: Ensure the 'starting_sentence' is copied verbatim (or as close as possible) from the transcript at the point where the topic shifts.
-- Language: Use scholarly English appropriate for a Torah audience.
-- JSON: Ensure the output is valid, parsable JSON. Be extremely careful to escape internal double quotes (") in Hebrew text (e.g. write 'חז\"ל' not 'חז"ל').
-- Formatting: No conversational filler or markdown blocks outside the JSON.
+- Style: Write all summaries as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", "in this lesson", or any similar narration.
+- Chapters: Create one or more chapters. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter.
+- Starting Sentence: Copy verbatim from the transcript at the point where the topic shifts.
+- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers written in full) and CorrectAnswer (the correct answer written in full). Do not use option letters.
+- answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor. Do not add a Timestamp field; it will be added automatically.
+- DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
+- JSON: Ensure valid, parsable JSON. Escape internal double quotes in Hebrew text (e.g. write 'חז\"ל').
+- Formatting: No markdown blocks or text outside the JSON.
 
 TRANSCRIPT:
 {transcript}
 """
 
 SUMMARY_ONLY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the transcript of a short Torah lecture (shiur).
+You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
+
+**Shiur Information:**
+* **Title:** {shiur_title}
+* **Teacher:** {shiur_teachers}
+* **Length:** {shiur_length}
+* **Date:** {shiur_date}
+* **Description:** {shiur_description}
 
 YOUR TASK:
-Generate a concise summary. This shiur is too short for chapter extraction, so return ONLY a summary.
+Generate a concise summary and a quiz. This shiur is too short for chapter extraction.
 
 OUTPUT FORMAT:
 Return ONLY a JSON object:
 {{
   "summary": "A clear, fluent English summary of the shiur (1-2 paragraphs). Identify key concepts and sources.",
-  "chapters": []
+  "chapters": [],
+  "quiz": {{
+    "ReviewQuestions": [
+      {{
+        "Question": "A specific question testing retention of a key point.",
+        "WrongAnswer1": "First plausible wrong answer.",
+        "WrongAnswer2": "Second plausible wrong answer.",
+        "WrongAnswer3": "Third plausible wrong answer.",
+        "CorrectAnswer": "The correct answer, written out in full.",
+        "answer_sentence": "The exact sentence verbatim from the transcript where the correct answer is discussed. Do not change a single character."
+      }}
+    ],
+    "DiscussionQuestions": [
+      {{
+        "Question": "An open-ended question suitable for Shabbos table or group discussion.",
+        "answer_sentence": "The exact sentence verbatim from the transcript most relevant to this question. Do not change a single character."
+      }}
+    ]
+  }}
 }}
 
 GUIDELINES:
-- JSON: Ensure the output is valid, parsable JSON. Escape internal double quotes in Hebrew text.
+- Style: Write as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", or any similar narration.
+- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
+- answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
+- DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
+- JSON: Ensure valid, parsable JSON. Escape internal double quotes in Hebrew text.
 
 TRANSCRIPT:
 {transcript}
 """
 
 STRICT_JSON_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a Torah lecture (shiur).
+You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
+
+**Shiur Information:**
+* **Title:** {shiur_title}
+* **Teacher:** {shiur_teachers}
+* **Length:** {shiur_length}
+* **Date:** {shiur_date}
+* **Description:** {shiur_description}
 
 CRITICAL INSTRUCTION: Your entire response MUST be a single, valid JSON object and nothing else.
 Do NOT include markdown code fences, backticks, comments, or any text outside the JSON.
@@ -93,37 +155,86 @@ BE CAREFUL with Hebrew double quotes (Gershayim) - they MUST be escaped with a b
 
 Required JSON structure:
 {{
-  "summary": "2-4 paragraph English summary of the shiur.",
+  "summary": "2-4 paragraph English summary. Write as direct statements of fact — do NOT use phrases like 'this shiur discusses' or 'the lecturer speaks about'.",
   "chapters": [
     {{
       "title": "Chapter title",
-      "starting_sentence": "Verbatim fragment from the transcript where this topic begins. Don't even change a sigle character from the original trascript.",
-      "summary": "Brief summary of this chapter."
+      "starting_sentence": "Verbatim fragment from the transcript where this topic begins. Do not change a single character.",
+      "summary": "Brief summary of this chapter. Direct statements of fact only."
     }}
-  ]
+  ],
+  "quiz": {{
+    "ReviewQuestions": [
+      {{
+        "Question": "A specific question testing retention of a key point.",
+        "WrongAnswer1": "First plausible wrong answer.",
+        "WrongAnswer2": "Second plausible wrong answer.",
+        "WrongAnswer3": "Third plausible wrong answer.",
+        "CorrectAnswer": "The correct answer, written out in full.",
+        "answer_sentence": "Verbatim sentence from the transcript where the correct answer is discussed."
+      }}
+    ],
+    "DiscussionQuestions": [
+      {{
+        "Question": "Open-ended discussion question.",
+        "answer_sentence": "Verbatim sentence from the transcript most relevant to this question."
+      }}
+    ]
+  }}
 }}
 
 Return 1 or more chapters. If there are no meaningful topic shifts, return a single chapter.
+ReviewQuestions: Create exactly {num_review_questions} questions with WrongAnswer1/2/3 and CorrectAnswer written in full.
+DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
 
 TRANSCRIPT:
 {transcript}
 """
 
 LONG_SHIUR_SUMMARY_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a long Torah lecture (shiur).
+You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
+
+**Shiur Information:**
+* **Title:** {shiur_title}
+* **Teacher:** {shiur_teachers}
+* **Length:** {shiur_length}
+* **Date:** {shiur_date}
+* **Description:** {shiur_description}
 
 YOUR TASK:
-Generate a deep, comprehensive summary of the overall shiur. Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Rishonim, Acharonim), and practical conclusions.
+Generate a deep, comprehensive summary and a quiz in a single JSON object.
+Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Rishonim, Acharonim), and practical conclusions.
 
 OUTPUT FORMAT:
 Return ONLY a JSON object:
 {{
-  "summary": "A clear, fluent English summary (3-5 paragraphs). Do not use markdown headers or bullet points in this field.",
-  "chapters": []
+  "summary": "A clear, fluent English summary (3-5 paragraphs). Do not use markdown headers or bullet points.",
+  "chapters": [],
+  "quiz": {{
+    "ReviewQuestions": [
+      {{
+        "Question": "A specific question testing retention of a key point.",
+        "WrongAnswer1": "First plausible wrong answer.",
+        "WrongAnswer2": "Second plausible wrong answer.",
+        "WrongAnswer3": "Third plausible wrong answer.",
+        "CorrectAnswer": "The correct answer, written out in full.",
+        "answer_sentence": "The exact sentence verbatim from the transcript where the correct answer is discussed. Do not change a single character."
+      }}
+    ],
+    "DiscussionQuestions": [
+      {{
+        "Question": "An open-ended question suitable for Shabbos table or group discussion.",
+        "answer_sentence": "The exact sentence verbatim from the transcript most relevant to this question. Do not change a single character."
+      }}
+    ]
+  }}
 }}
 
 GUIDELINES:
+- Style: Write as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", "in this lesson", or any similar narration.
+- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
+- answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
+- DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
 - JSON: Ensure valid JSON. Escape Hebrew double quotes.
 
 TRANSCRIPT:
@@ -131,11 +242,14 @@ TRANSCRIPT:
 """
 
 LONG_SHIUR_CHAPTERS_PROMPT = """\
-You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
-You will receive the full transcript of a long Torah lecture (shiur).
+You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
+
+**Shiur Information:**
+* **Title:** {shiur_title}
+* **Teacher:** {shiur_teachers}
 
 YOUR TASK:
-Generate an exhaustive, detailed chapter breakdown for this long lecture. 
+Generate an exhaustive, detailed chapter breakdown for this long lecture.
 Identify ALL significant topic shifts, shifts in sources, or shifts in the focus of the discussion.
 Because this is a very long lecture, provide granular chapters to ensure the listener can navigate efficiently.
 
@@ -146,13 +260,14 @@ Return ONLY a JSON object:
   "chapters": [
     {{
       "title": "Concise Chapter Title",
-      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. Don't even change a sigle character from the original trascript.",
-      "summary": "A brief summary of what is discussed in this specific chapter."
+      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. Do not change a single character from the original transcript.",
+      "summary": "A brief summary of this chapter. Direct statements of fact only."
     }}
   ]
 }}
 
 GUIDELINES:
+- Style: Write chapter summaries as direct statements of fact. Do NOT use phrases like "this section discusses", "the speaker explains", or any similar narration.
 - JSON: Ensure valid JSON. Escape Hebrew double quotes.
 
 TRANSCRIPT:

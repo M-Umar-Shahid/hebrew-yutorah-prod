@@ -20,7 +20,6 @@ from services.refinement_service import RefinementService, calculate_cost
 
 dotenv.load_dotenv()
 
-CHUNK_SIZE = 4000
 MAX_PARALLEL_JOBS = 3
 
 def get_audio_duration(words: List[Dict]) -> float:
@@ -233,7 +232,17 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
     model = settings.NEW_SHIUR_MODEL
     if not is_new:
         model = settings.OLD_SHIUR_MODEL
-        
+
+    shiur_details = {}
+    try:
+        shiur_details = api.get_shiur_details(shiur_id)
+        logger.info(
+            f"Fetched shiur details for {shiur_id}: "
+            f"title='{shiur_details.get('shiur_title', '')}', "
+        )
+    except Exception as e:
+        logger.warning(f"Could not fetch shiur details for {shiur_id}: {e}. Proceeding without metadata.")
+
     logger.info(f"Starting word-level refinement for Shiur {shiur_id} using {model}")
     start_time_ts = datetime.datetime.now().isoformat()
     
@@ -292,16 +301,18 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
             total_chunks=result["total_chunks"]
         )
         
-        logger.info(f"Generating summary and chapters for Shiur {shiur_id}")
-        summary_result = summary_gen.generate(refined_data["words"], str(shiur_id))
+        logger.info(f"Generating summary, chapters, and quiz for Shiur {shiur_id}")
+        summary_result = summary_gen.generate(refined_data["words"], str(shiur_id),shiur_details=shiur_details)
         summary_text = ""
         chapters_data = []
+        quiz_data = None
         summary_cost = 0.0
-        
+
         if summary_result:
             if isinstance(summary_result, dict) and "data" in summary_result:
                 summary_text = summary_result["data"].get("summary", "")
                 chapters_data = summary_result["data"].get("chapters", [])
+                quiz_data = summary_result["data"].get("quiz")
             elif isinstance(summary_result, dict):
                 summary_text = summary_result.get("text", "")
             else:
@@ -346,7 +357,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 transcription=refined_data["words"],
                 refined_by=f"{model}",
                 summary=summary_text,
-                chapters=chapters_data
+                chapters=chapters_data,
+                quiz=quiz_data,
             )
         except Exception as api_err:
             logger.error(f"Failed to sync Shiur {shiur_id}: {api_err}")
@@ -500,9 +512,29 @@ def main():
                 refined_data = result["data"]
                 
                 if not args.nosummary:
-                    # 🔹 Generate Summary and Chapters for local file
-                    logger.info(f"Generating summary/chapters for local file: {file_path}")
-                    summary_result = summary_gen.generate(refined_data["words"], os.path.basename(file_path))
+                    # Extract shiur ID from filename (e.g. "1170819_..." or "refined_1149224-...")
+                    _basename = re.sub(r'^refined_', '', os.path.basename(file_path))
+                    _id_match = re.match(r'^(\d+)', _basename)
+                    local_shiur_id = _id_match.group(1) if _id_match else None
+
+                    local_shiur_details = {}
+                    if local_shiur_id:
+                        try:
+                            local_shiur_details = api.get_shiur_details(local_shiur_id)
+                            logger.info(
+                                f"Fetched shiur details for {local_shiur_id}: "
+                                f"title='{local_shiur_details.get('shiur_title', '')}', "
+                            )
+                        except Exception as e:
+                            logger.warning(f"Could not fetch shiur details for {local_shiur_id}: {e}.")
+
+                    # 🔹 Generate Summary, Chapters, and Quiz for local file
+                    logger.info(f"Generating summary/chapters/quiz for local file: {file_path}")
+                    summary_result = summary_gen.generate(
+                        refined_data["words"],
+                        os.path.basename(file_path),
+                        shiur_details=local_shiur_details,
+                    )
                     
                     summary_cost = 0.0
                     summary_cost_with_thought = 0.0
@@ -510,6 +542,7 @@ def main():
                         if isinstance(summary_result, dict) and "data" in summary_result:
                             refined_data["summary"] = summary_result["data"].get("summary", "")
                             refined_data["chapters"] = summary_result["data"].get("chapters", [])
+                            refined_data["quiz"] = summary_result["data"].get("quiz", [])
                         elif isinstance(summary_result, dict):
                             refined_data["summary"] = summary_result.get("text", "")
                         else:
@@ -555,7 +588,7 @@ def main():
         return
 
 
-    logger.info(f"Refinement Service: {args.max_workers} workers, chunk size {CHUNK_SIZE}")
+    logger.info(f"Refinement Service: {args.max_workers} workers")
     while True:
         try:
             processed = process_refinement_queue(refiner, summary_gen, api, parallel_jobs=args.max_workers, fetch_count=args.shiur_api_count)

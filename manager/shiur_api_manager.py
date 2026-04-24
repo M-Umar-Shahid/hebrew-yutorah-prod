@@ -179,6 +179,45 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to complete shiur (JSON): {str(e)}")
 
+    def get_shiur_details(self, shiur_id: Union[str, int]) -> Dict:
+        """
+        Fetch shiur metadata from the public YUTorah API.
+
+        Returns a dict with keys: shiur_title, shiur_teachers, shiur_length,
+        shiur_date, shiur_description.
+        Returns an empty dict on any failure so the caller can proceed without metadata.
+        """
+        public_base = "https://public-api.yutorah.org"
+        try:
+            token_resp = requests.get(f"{public_base}/login/guestToken", timeout=10)
+            if token_resp.status_code == 200 and token_resp.text.strip():
+                user_uuid = token_resp.json().get("UserUUID", "")
+            auth_headers = {"Authorization": f"Bearer {user_uuid}"}
+
+            details_resp = requests.get(
+                f"{public_base}/shiur/details",
+                params={"shiurID": shiur_id},
+                headers=auth_headers,
+                timeout=15,
+            )
+            details_resp.raise_for_status()
+            data = details_resp.json()
+
+            teachers = ", ".join(
+                t.get("teacherName", "") for t in data.get("shiurTeachers", [])
+            )
+            raw_length = (data.get("shiurLength") or "").split(".")[0]
+
+            return {
+                "shiur_title": data.get("shiurTitle", ""),
+                "shiur_teachers": teachers,
+                "shiur_length": raw_length,
+                "shiur_date": (data.get("shiurDate") or "").split("T")[0],
+                "shiur_description": data.get("shiurDescription", ""),
+            }
+        except Exception:
+            return {}
+
     def submit_refined_transcription(
         self,
         shiur_id: Union[str, int],
