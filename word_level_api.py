@@ -201,8 +201,8 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
 # ----------------- Main loop -----------------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Word-level transcription service")
-    parser.add_argument('--max-workers', type=int, default=4)
-    parser.add_argument('--shiur-api-count', type=int, default=10)
+    parser.add_argument('--max_workers', type=int, default=4)
+    parser.add_argument('--shiur_api_count', type=int, default=10)
     args = parser.parse_args()
 
     while True:

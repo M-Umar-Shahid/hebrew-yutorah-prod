@@ -77,7 +77,7 @@ Return ONLY a JSON object with the following structure:
 }}
 
 GUIDELINES:
-- Style: Write all summaries as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", "in this lesson", or any similar narration.
+- Style: Write all summaries as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "This talk", "In this shiur", "The Rabbi", "The speaker", or any other meta-description of what the shiur does. Do not use phrases like "explores", "discusses", "covers", "examines", "delves into", "addresses", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
 - Chapters: Create one or more chapters. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter.
 - Starting Sentence: Copy verbatim from the transcript at the point where the topic shifts.
 - ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers written in full) and CorrectAnswer (the correct answer written in full). Do not use option letters.
@@ -129,7 +129,7 @@ Return ONLY a JSON object:
 }}
 
 GUIDELINES:
-- Style: Write as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", or any similar narration.
+- Style: Write as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "In this shiur", "The Rabbi", "The speaker", or any meta-description. Do not use words like "explores", "discusses", "covers", "examines", "delves into", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
 - ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
 - answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
 - DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
@@ -155,7 +155,7 @@ BE CAREFUL with Hebrew double quotes (Gershayim) - they MUST be escaped with a b
 
 Required JSON structure:
 {{
-  "summary": "2-4 paragraph English summary. Write as direct statements of fact — do NOT use phrases like 'this shiur discusses' or 'the lecturer speaks about'.",
+  "summary": "2-4 paragraph English summary. Write as direct statements of fact — begin immediately with the content. NEVER open with 'This shiur', 'This lecture', 'The Rabbi', 'The speaker', or any meta-description. Do not use words like 'explores', 'discusses', 'covers', 'examines', or any similar narration framing.",
   "chapters": [
     {{
       "title": "Chapter title",
@@ -231,7 +231,7 @@ Return ONLY a JSON object:
 }}
 
 GUIDELINES:
-- Style: Write as direct statements of fact. Do NOT use phrases like "this shiur discusses", "the lecturer speaks about", "the Rabbi explains", "in this lesson", or any similar narration.
+- Style: Write as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "In this shiur", "The Rabbi", "The speaker", or any meta-description. Do not use words like "explores", "discusses", "covers", "examines", "delves into", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
 - ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
 - answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
 - DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
