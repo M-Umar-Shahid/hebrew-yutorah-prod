@@ -48,12 +48,12 @@ The transcript is word-level output and may contain transcription errors. Use yo
 OUTPUT FORMAT:
 Return ONLY a JSON object with the following structure:
 {{
-  "summary": "A clear, fluent English summary of the overall shiur (2-4 paragraphs). Identify core concepts, sources, and practical lessons. Do not use markdown headers or bullet points.",
+  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
   "chapters": [
     {{
       "title": "Concise Chapter Title",
       "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this topic begins. Do not change a single character from the original transcript.",
-      "summary": "A brief summary of this chapter."
+      "summary": "Direct statement of the key ruling, concept, or argument covered. NEVER open with 'This chapter', 'This section', 'The speaker', or any meta-description."
     }}
   ],
   "quiz": {{
@@ -90,55 +90,6 @@ TRANSCRIPT:
 {transcript}
 """
 
-SUMMARY_ONLY_PROMPT = """\
-You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
-
-**Shiur Information:**
-* **Title:** {shiur_title}
-* **Teacher:** {shiur_teachers}
-* **Length:** {shiur_length}
-* **Date:** {shiur_date}
-* **Description:** {shiur_description}
-
-YOUR TASK:
-Generate a concise summary and a quiz. This shiur is too short for chapter extraction.
-
-OUTPUT FORMAT:
-Return ONLY a JSON object:
-{{
-  "summary": "A clear, fluent English summary of the shiur (1-2 paragraphs). Identify key concepts and sources.",
-  "chapters": [],
-  "quiz": {{
-    "ReviewQuestions": [
-      {{
-        "Question": "A specific question testing retention of a key point.",
-        "WrongAnswer1": "First plausible wrong answer.",
-        "WrongAnswer2": "Second plausible wrong answer.",
-        "WrongAnswer3": "Third plausible wrong answer.",
-        "CorrectAnswer": "The correct answer, written out in full.",
-        "answer_sentence": "The exact sentence verbatim from the transcript where the correct answer is discussed. Do not change a single character."
-      }}
-    ],
-    "DiscussionQuestions": [
-      {{
-        "Question": "An open-ended question suitable for Shabbos table or group discussion.",
-        "answer_sentence": "The exact sentence verbatim from the transcript most relevant to this question. Do not change a single character."
-      }}
-    ]
-  }}
-}}
-
-GUIDELINES:
-- Style: Write as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "In this shiur", "The Rabbi", "The speaker", or any meta-description. Do not use words like "explores", "discusses", "covers", "examines", "delves into", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
-- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
-- answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
-- DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
-- JSON: Ensure valid, parsable JSON. Escape internal double quotes in Hebrew text.
-
-TRANSCRIPT:
-{transcript}
-"""
-
 STRICT_JSON_PROMPT = """\
 You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
 
@@ -155,12 +106,12 @@ BE CAREFUL with Hebrew double quotes (Gershayim) - they MUST be escaped with a b
 
 Required JSON structure:
 {{
-  "summary": "2-4 paragraph English summary. Write as direct statements of fact — begin immediately with the content. NEVER open with 'This shiur', 'This lecture', 'The Rabbi', 'The speaker', or any meta-description. Do not use words like 'explores', 'discusses', 'covers', 'examines', or any similar narration framing.",
+  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
   "chapters": [
     {{
       "title": "Chapter title",
       "starting_sentence": "Verbatim fragment from the transcript where this topic begins. Do not change a single character.",
-      "summary": "Brief summary of this chapter. Direct statements of fact only."
+      "summary": "Direct statement of the key ruling, concept, or argument. NEVER open with 'This chapter', 'This section', 'The speaker', or any meta-description."
     }}
   ],
   "quiz": {{
@@ -208,7 +159,7 @@ Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Ris
 OUTPUT FORMAT:
 Return ONLY a JSON object:
 {{
-  "summary": "A clear, fluent English summary (3-5 paragraphs). Do not use markdown headers or bullet points.",
+  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
   "chapters": [],
   "quiz": {{
     "ReviewQuestions": [
@@ -261,13 +212,13 @@ Return ONLY a JSON object:
     {{
       "title": "Concise Chapter Title",
       "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this specific topic begins. Do not change a single character from the original transcript.",
-      "summary": "A brief summary of this chapter. Direct statements of fact only."
+      "summary": "Direct statement of the key ruling, concept, or argument. NEVER open with 'This chapter', 'This section', 'The speaker', or any meta-description."
     }}
   ]
 }}
 
 GUIDELINES:
-- Style: Write chapter summaries as direct statements of fact. Do NOT use phrases like "this section discusses", "the speaker explains", or any similar narration.
+- Style: State facts directly. Your first word in every summary MUST be a Torah concept, name, or ruling — NEVER 'This', 'The speaker', 'The Rabbi', 'In this section'. NEVER use 'explores', 'discusses', 'covers', or any similar meta-verb.
 - JSON: Ensure valid JSON. Escape Hebrew double quotes.
 
 TRANSCRIPT:

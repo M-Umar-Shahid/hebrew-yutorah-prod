@@ -6,7 +6,6 @@ from services.refinement_service import RefinementService
 from services.timestamp_resolver import resolve_chapters_timestamps, resolve_quiz_timestamps
 from prompts.refinement_promts import (
     SUMMARY_PROMPT,
-    SUMMARY_ONLY_PROMPT,
     STRICT_JSON_PROMPT,
     LONG_SHIUR_SUMMARY_PROMPT,
     LONG_SHIUR_CHAPTERS_PROMPT

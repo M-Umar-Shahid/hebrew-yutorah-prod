@@ -161,6 +161,24 @@ def resolve_chapters_timestamps(summary_data: Dict[str, Any], words: List[Dict[s
             if field in chapter:
                 del chapter[field]
 
+    # Drop chapters that are too short — these are bad timestamp matches.
+    # Extend the previous chapter's end_seconds to absorb the dropped one.
+    MIN_CHAPTER_DURATION_SEC = 10.0
+    if len(chapters) > 1:
+        valid: list = []
+        for chap in chapters:
+            chap_duration = chap["end_seconds"] - chap["start_seconds"]
+            if chap_duration >= MIN_CHAPTER_DURATION_SEC:
+                valid.append(chap)
+            else:
+                logger.warning(
+                    f"Dropped degenerate chapter '{chap.get('title', '')}' "
+                    f"({chap_duration:.2f}s) — bad timestamp match"
+                )
+                if valid:
+                    valid[-1]["end_seconds"] = chap["end_seconds"]
+        summary_data["chapters"] = valid if valid else [chapters[0]]
+
     return summary_data
 
 

@@ -167,9 +167,10 @@ class RefinementService:
 
                 text = ""
                 if response.candidates and response.candidates[0].content:
+                    parts = response.candidates[0].content.parts or []
                     text = "".join(
                         part.text
-                        for part in response.candidates[0].content.parts
+                        for part in parts
                         if getattr(part, "text", None) and not getattr(part, "thought", False)
                     ).strip()
 
@@ -181,7 +182,7 @@ class RefinementService:
                     "finish_reason": finish_reason,
                 }
 
-            except (google_exceptions.ServiceUnavailable, google_exceptions.DeadlineExceeded, genai_errors.ClientError) as e:
+            except (google_exceptions.ServiceUnavailable, google_exceptions.DeadlineExceeded, genai_errors.ClientError, genai_errors.ServerError) as e:
                 # Catch 429s specifically if they come as ClientError (often from the new SDK)
                 error_msg = str(e)
                 if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg:
