@@ -30,9 +30,8 @@ CRITICAL:
 """
 
 SUMMARY_PROMPT = """\
-You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva University).
-Analyze the provided shiur transcript and metadata to generate educational resources.
-Accuracy in Torah concepts and faithful representation of the speaker's intent are paramount.
+You are a scholar and expert specializing in Jewish Torah, Halacha, Talmud, Hebrew, and Yiddish.
+You will receive the full transcript of a Torah lecture (shiur).
 
 **Shiur Information:**
 * **Title:** {shiur_title}
@@ -42,17 +41,17 @@ Accuracy in Torah concepts and faithful representation of the speaker's intent a
 * **Description:** {shiur_description}
 
 YOUR TASK:
-Analyze the transcript and generate a comprehensive summary, a detailed chapter breakdown, and a quiz — all in a single JSON object.
+Analyze the transcript and generate a concise summary, a detailed chapter breakdown, and a quiz — all in a single JSON object.
 The transcript is word-level output and may contain transcription errors. Use your deep knowledge of Torah to correct for these.
 
 OUTPUT FORMAT:
 Return ONLY a JSON object with the following structure:
 {{
-  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
+  "summary": "2-3 sentences that give a potential listener a feel for the shiur's topic and main point — enough to decide whether to listen, not a full summary. Start directly with the Torah content (a concept, source, ruling, or question from the transcript). NEVER open with 'This shiur', 'This lecture', 'The speaker', 'The Rabbi', or any meta-description. NEVER use 'explores', 'discusses', 'covers', 'examines', 'delves into', or similar verbs.",
   "chapters": [
     {{
       "title": "Concise Chapter Title",
-      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this topic begins. Do not change a single character from the original transcript.",
+      "starting_sentence": "The exact sentence (or a distinct fragment) from the transcript where this topic begins. This will be used as an anchor. Do not change a single character from the original transcript.",
       "summary": "Direct statement of the key ruling, concept, or argument covered. NEVER open with 'This chapter', 'This section', 'The speaker', or any meta-description."
     }}
   ],
@@ -77,10 +76,11 @@ Return ONLY a JSON object with the following structure:
 }}
 
 GUIDELINES:
-- Style: Write all summaries as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "This talk", "In this shiur", "The Rabbi", "The speaker", or any other meta-description of what the shiur does. Do not use phrases like "explores", "discusses", "covers", "examines", "delves into", "addresses", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
+- Summary style: Write 2-3 sentences that give a potential listener a feel for the shiur's topic and main point — enough to decide whether to listen, not a full summary. Start directly with the Torah content (a concept, source, ruling, or question from the transcript). NEVER open with "This shiur", "This lecture", "The speaker", "The Rabbi", or any meta-description of what the shiur does. NEVER use "explores", "discusses", "covers", "examines", "delves into", or similar verbs.
+- Chapter summary style: Write as a direct statement of fact. NEVER open with "This chapter", "This section", "The speaker", or any meta-description.
 - Chapters: Create one or more chapters. If the shiur covers a single topic with no meaningful transitions, return exactly 1 chapter.
 - Starting Sentence: Copy verbatim from the transcript at the point where the topic shifts.
-- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers written in full) and CorrectAnswer (the correct answer written in full). Do not use option letters.
+- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers written in full) and CorrectAnswer (the correct answer written in full). Do not use option letters. CRITICAL: Every wrong answer MUST be factually different from the CorrectAnswer and different from each other — never duplicate the correct answer as a wrong answer.
 - answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor. Do not add a Timestamp field; it will be added automatically.
 - DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
 - JSON: Ensure valid, parsable JSON. Escape internal double quotes in Hebrew text (e.g. write 'חז\"ל').
@@ -106,7 +106,7 @@ BE CAREFUL with Hebrew double quotes (Gershayim) - they MUST be escaped with a b
 
 Required JSON structure:
 {{
-  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
+  "summary": "2-3 sentences that give a potential listener a feel for the shiur's topic and main point — enough to decide whether to listen, not a full summary. Start directly with the Torah content (a concept, source, ruling, or question from the transcript). NEVER open with 'This shiur', 'This lecture', 'The speaker', 'The Rabbi', or any meta-description. NEVER use 'explores', 'discusses', 'covers', 'examines', 'delves into', or similar verbs.",
   "chapters": [
     {{
       "title": "Chapter title",
@@ -135,7 +135,7 @@ Required JSON structure:
 }}
 
 Return 1 or more chapters. If there are no meaningful topic shifts, return a single chapter.
-ReviewQuestions: Create exactly {num_review_questions} questions with WrongAnswer1/2/3 and CorrectAnswer written in full.
+ReviewQuestions: Create exactly {num_review_questions} questions with WrongAnswer1/2/3 and CorrectAnswer written in full. CRITICAL: Every wrong answer MUST be factually different from the CorrectAnswer and different from each other — never duplicate the correct answer as a wrong answer.
 DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
 
 TRANSCRIPT:
@@ -153,13 +153,13 @@ You are an expert Torah educational assistant for YUTorah (RIETS / Yeshiva Unive
 * **Description:** {shiur_description}
 
 YOUR TASK:
-Generate a deep, comprehensive summary and a quiz in a single JSON object.
-Focus on the progression of ideas, core concepts, sources mentioned (Gemara, Rishonim, Acharonim), and practical conclusions.
+Generate a brief overview summary and a quiz in a single JSON object.
+The summary should help a listener decide whether to listen — not substitute for listening.
 
 OUTPUT FORMAT:
 Return ONLY a JSON object:
 {{
-  "summary": "Maximum 3 sentences. Each sentence must cover a distinct major topic from the transcript — pack every key ruling, concept, and source into those 3 sentences so nothing is omitted. Your first word MUST be a Torah concept, name, or ruling — NEVER 'This', 'The Rabbi', 'The speaker', 'In this'. NEVER use 'explores', 'discusses', 'covers', 'examines', or any similar meta-verb. State facts directly.",
+  "summary": "2-3 sentences that give a potential listener a feel for the shiur's topic and main point — enough to decide whether to listen, not a full summary. Start directly with the Torah content (a concept, source, ruling, or question from the transcript). NEVER open with 'This shiur', 'This lecture', 'The speaker', 'The Rabbi', or any meta-description. NEVER use 'explores', 'discusses', 'covers', 'examines', 'delves into', or similar verbs.",
   "chapters": [],
   "quiz": {{
     "ReviewQuestions": [
@@ -182,8 +182,8 @@ Return ONLY a JSON object:
 }}
 
 GUIDELINES:
-- Style: Write as direct statements of fact. Begin immediately with the content — NEVER open with "This shiur", "This lecture", "This lesson", "In this shiur", "The Rabbi", "The speaker", or any meta-description. Do not use words like "explores", "discusses", "covers", "examines", "delves into", or any similar narration framing. Jump straight to the ideas, sources, and conclusions.
-- ReviewQuestions: Create exactly {num_review_questions} questions. Each has WrongAnswer1, WrongAnswer2, WrongAnswer3 (plausible wrong answers) and CorrectAnswer (correct answer), all written out in full.
+- Summary style: Write 2-3 sentences that give a potential listener a feel for the shiur's topic and main point — enough to decide whether to listen, not a full summary. Start directly with the Torah content (a concept, source, ruling, or question from the transcript). NEVER open with "This shiur", "This lecture", "The speaker", "The Rabbi", or any meta-description of what the shiur does. NEVER use "explores", "discusses", "covers", "examines", "delves into", or similar verbs.
+- ReviewQuestions: Create exactly {num_review_questions} questions with WrongAnswer1/2/3 and CorrectAnswer written in full. CRITICAL: Every wrong answer MUST be factually different from the CorrectAnswer and different from each other — never duplicate the correct answer as a wrong answer.
 - answer_sentence: Copied verbatim from the transcript — used internally as a timestamp anchor.
 - DiscussionQuestions: Based on the transcript content, if the shiur is primarily Halacha or Gemara leave this array empty. Otherwise create exactly 3 open-ended questions for Shabbos Table or group discussion.
 - JSON: Ensure valid JSON. Escape Hebrew double quotes.
