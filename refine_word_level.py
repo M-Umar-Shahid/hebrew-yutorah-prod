@@ -308,16 +308,18 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         quiz_data = None
         summary_cost = 0.0
 
+        level_tag = None
         if summary_result:
             if isinstance(summary_result, dict) and "data" in summary_result:
                 summary_text = summary_result["data"].get("summary", "")
                 chapters_data = summary_result["data"].get("chapters", [])
                 quiz_data = summary_result["data"].get("quiz")
+                level_tag = summary_result["data"].get("level_tag")
             elif isinstance(summary_result, dict):
                 summary_text = summary_result.get("text", "")
             else:
                 summary_text = str(summary_result)
-                
+
             refined_data["summary"] = summary_text
             refined_data["chapters"] = chapters_data
             

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from utils.logger import get_logger
 from services.summary_service import GeminiSummaryGenerator
+from manager.shiur_api_manager import ShiurAPI
 from core.config import settings
 
 logger = get_logger(__name__, "local_summary_generation.log")
@@ -22,7 +23,7 @@ if _gemini_api_key:
 else:
     logger.error("GEMINI_API_KEY not set — cannot generate summaries.")
 
-def process_single_file(input_filepath: str, output_filepath: str):
+def process_single_file(input_filepath: str, output_filepath: str, api: ShiurAPI = None):
     """Process a single transcription file to generate a summary."""
     filename = os.path.basename(input_filepath)
     # Extract audio_id from filename, assuming format like {audio_id}_transcript.json
@@ -48,27 +49,28 @@ def process_single_file(input_filepath: str, output_filepath: str):
             logger.warning(f"{audio_id}: No words found in {filename}")
             return (audio_id, False, 0)
             
+        shiur_details = {}
+        if api and audio_id:
+            try:
+                shiur_details = api.get_shiur_details(audio_id)
+                logger.info(f"{audio_id}: Fetched shiur details — title='{shiur_details.get('shiur_title', '')}'")
+            except Exception as e:
+                logger.warning(f"{audio_id}: Could not fetch shiur details: {e}. Proceeding without metadata.")
+
         if summary_generator:
-            summary_result = summary_generator.generate(words, audio_id)
+            summary_result = summary_generator.generate(words, audio_id, shiur_details=shiur_details)
             if summary_result:
                 if "data" in summary_result:
-                    summary_text = summary_result["data"].get("summary", "")
-                    chapters = summary_result["data"].get("chapters", [])
+                    llm_data = summary_result["data"]
                 else:
-                    summary_text = summary_result.get("text", "")
-                    chapters = []
+                    llm_data = {"summary": summary_result.get("text", "")}
 
-                # Add summary and chapters to the data
-                if isinstance(transcription_data, dict):
-                    transcription_data["summary"] = summary_text
-                    transcription_data["chapters"] = chapters
-                elif isinstance(transcription_data, list):
-                    # If it's a list, we have to wrap it in a dict to add the metadata
-                    transcription_data = {
-                        "words": transcription_data,
-                        "summary": summary_text,
-                        "chapters": chapters
-                    }
+                # Merge all LLM fields into the output
+                if isinstance(transcription_data, list):
+                    transcription_data = {"words": transcription_data}
+
+                for key, value in llm_data.items():
+                    transcription_data[key] = value
                 
                 # Save the updated data
                 os.makedirs(os.path.dirname(output_filepath), exist_ok=True)
@@ -112,7 +114,9 @@ def main():
         return
 
     os.makedirs(output_dir, exist_ok=True)
-    
+
+    api = ShiurAPI()
+
     success_count = 0
     failure_count = 0
     total_time = 0
@@ -122,7 +126,7 @@ def main():
         for filename in json_files:
             input_filepath = os.path.join(input_dir, filename)
             output_filepath = os.path.join(output_dir, filename)
-            futures.append(executor.submit(process_single_file, input_filepath, output_filepath))
+            futures.append(executor.submit(process_single_file, input_filepath, output_filepath, api))
             
         for future in as_completed(futures):
             try:
