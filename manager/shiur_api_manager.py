@@ -189,6 +189,7 @@ class ShiurAPI:
         """
         public_base = "https://public-api.yutorah.org"
         try:
+            user_uuid = ""
             token_resp = requests.get(f"{public_base}/login/guestToken", timeout=10)
             if token_resp.status_code == 200 and token_resp.text.strip():
                 user_uuid = token_resp.json().get("UserUUID", "")
@@ -208,12 +209,17 @@ class ShiurAPI:
             )
             raw_length = (data.get("shiurLength") or "").split(".")[0]
 
+            raw_url = data.get("shiurURL") or data.get("downloadURL", "")
+            if raw_url and not raw_url.startswith("http"):
+                raw_url = f"https://shiurim.yutorah.net{raw_url}"
+
             return {
                 "shiur_title": data.get("shiurTitle", ""),
                 "shiur_teachers": teachers,
                 "shiur_length": raw_length,
                 "shiur_date": (data.get("shiurDate") or "").split("T")[0],
                 "shiur_description": data.get("shiurDescription", ""),
+                "shiur_url": raw_url,
             }
         except Exception:
             return {}

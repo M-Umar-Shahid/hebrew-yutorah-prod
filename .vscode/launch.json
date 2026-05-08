@@ -42,9 +42,9 @@
             "justMyCode": true,
             "args": [
                 "--dir",
-                "cost_comparison",
+                "test-dir",
                 "--model",
-                "gemini-3.1-flash-lite-preview",
+                "gemini-2.5-pro",
                 "--max-workers",
                 "3",
             ],
@@ -63,6 +63,18 @@
                 "--output-dir",
                 "summaries"
             ],
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "name": "Gemini Transcription – Fetch Pending",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_gemini_transcription.py",
+            "args": [
+                "--pending"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true,
             "envFile": "${workspaceFolder}/.env"
         }
     ]
