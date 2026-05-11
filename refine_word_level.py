@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import re
@@ -10,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from utils.logger import get_logger
 from manager.shiur_api_manager import ShiurAPI
 from services.summary_service import GeminiSummaryGenerator
-from prompts.refinement_promts import REFINEMENT_PROMPT
+from prompts.refinement_promts import REFINEMENT_PROMPT, REFINEMENT_PROMPT_WITH_AUDIO
 from services.db_service import (
     update_job_refinement_stats,
     update_job_summary_stats
@@ -92,20 +93,24 @@ class GeminiWordRefiner:
         with open(self.metrics_log_file, 'a', encoding='utf-8') as f:
             f.write(f"{timestamp},{shiur_id},{model},{word_count},{input_tokens},{output_tokens},{thought_tokens},{total_tokens},{summary_input_tokens},{summary_output_tokens},{summary_thought_tokens},{summary_total_tokens},{refinement_cost:.6f},{refinement_cost_with_thought:.6f},{summary_cost:.6f},{summary_cost_with_thought:.6f},{total_shiur_cost:.6f},{total_shiur_cost_with_thought:.6f},{duration_sec:.2f},{processing_time_sec:.2f},{success}\n")
 
-    def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536) -> Dict[str, Any]:
+    def _call_gemini_api(self, prompt: str, model: str, max_tokens: int = 65536,
+                         audio_bytes: Optional[bytes] = None, audio_mime_type: str = "audio/mpeg") -> Dict[str, Any]:
         """Delegate to the shared RefinementService (handles Vertex or REST automatically)."""
-        return self.client.generate(prompt, model, max_tokens=max_tokens, temperature=0.1)
+        return self.client.generate(prompt, model, max_tokens=max_tokens, temperature=0.1,
+                                    audio_bytes=audio_bytes, audio_mime_type=audio_mime_type)
 
-    def refine_chunk(self, chunk_data: List[Dict], model: str, depth: int = 0) -> Dict[str, Any]:
+    def refine_chunk(self, chunk_data: List[Dict], model: str, depth: int = 0,
+                     audio_bytes: Optional[bytes] = None, audio_mime_type: str = "audio/mpeg") -> Dict[str, Any]:
         """Refines a chunk of words"""
         if not chunk_data:
             return {"words": [], "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0}
 
         # Build numbered input: "0: word0\n1: word1..."
         input_list = "\n".join([f"{i}: {w['word']}" for i, w in enumerate(chunk_data)])
-        
+
+        base_prompt = REFINEMENT_PROMPT_WITH_AUDIO if audio_bytes else REFINEMENT_PROMPT
         prompt = f"""
-{REFINEMENT_PROMPT}
+{base_prompt}
 
 Total words in this block: {len(chunk_data)}. Indices 0 to {len(chunk_data)-1}.
 
@@ -113,7 +118,7 @@ DATA TO REFINE:
 {input_list}
 """
         try:
-            result = self._call_gemini_api(prompt, model)
+            result = self._call_gemini_api(prompt, model, audio_bytes=audio_bytes, audio_mime_type=audio_mime_type)
             text = result['text']
             
             # Clean up potential markdown formatting
@@ -157,13 +162,34 @@ DATA TO REFINE:
             logger.error(f"Refinement error: {e}")
             raise
 
-    def refine_shiur_data(self, words: Union[List[Dict[str, Any]], Dict[str, Any]], shiur_id: str, model: str) -> Dict[str, Any]:
+    def refine_shiur_data(self, words: Union[List[Dict[str, Any]], Dict[str, Any]], shiur_id: str, model: str,
+                          use_audio: bool = False) -> Dict[str, Any]:
         """Process complete shiur data (list of words or dict with words key)"""
         if isinstance(words, dict):
             words = words.get("words", [])
 
         if not words or (isinstance(words, list) and all(w.get('word') is None for w in words if isinstance(w, dict))):
             return {"data": {"words": []}, "input_tokens": 0, "output_tokens": 0, "thought_tokens": 0, "word_count": 0}
+
+        # Download audio once; each chunk will receive only its own time slice
+        local_audio_path = None
+        if use_audio:
+            try:
+                api = ShiurAPI()
+                details = api.get_shiur_details(shiur_id)
+                audio_url = details.get("shiur_url", "")
+                if audio_url:
+                    local_audio_path = _download_audio(audio_url, str(shiur_id))
+                    if local_audio_path and os.path.exists(local_audio_path):
+                        size_mb = os.path.getsize(local_audio_path) / 1024 / 1024
+                        logger.info(f"Shiur {shiur_id}: Audio ready for per-chunk slicing ({size_mb:.1f} MB)")
+                    else:
+                        logger.warning(f"Shiur {shiur_id}: Audio download failed, proceeding without audio.")
+                        local_audio_path = None
+                else:
+                    logger.warning(f"Shiur {shiur_id}: No audio URL found, proceeding without audio.")
+            except Exception as e:
+                logger.warning(f"Shiur {shiur_id}: Could not load audio ({e}), proceeding without audio.")
 
         current_chunk_size = 4000
 
@@ -176,9 +202,18 @@ DATA TO REFINE:
         total_input_tokens = 0
         total_output_tokens = 0
         total_thought_tokens = 0
-        
+
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
-            future_to_index = {executor.submit(self.refine_chunk, chunks[i], model): i for i in range(len(chunks))}
+            future_to_index = {}
+            for i, chunk in enumerate(chunks):
+                chunk_audio = None
+                if local_audio_path:
+                    start_sec = chunk[0].get("start", 0.0)
+                    end_sec   = chunk[-1].get("end", 0.0)
+                    chunk_audio = _slice_audio(local_audio_path, start_sec, end_sec)
+                    if chunk_audio:
+                        logger.info(f"Shiur {shiur_id}: Chunk {i} audio slice {start_sec:.1f}s–{end_sec:.1f}s ({len(chunk_audio)/1024:.0f} KB)")
+                future_to_index[executor.submit(self.refine_chunk, chunk, model, 0, chunk_audio, "audio/mpeg")] = i
             
             for future in as_completed(future_to_index):
                 index = future_to_index[future]
@@ -219,7 +254,56 @@ DATA TO REFINE:
             "total_chunks": chunks_count
         }
 
-def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI):
+def _download_audio(url: str, shiur_id: str) -> Optional[str]:
+    """Download audio to inbox/ and return local path, or None on failure."""
+    try:
+        from urllib.parse import urlparse
+        os.makedirs("inbox", exist_ok=True)
+        filename = os.path.basename(urlparse(url).path) or f"audio_{shiur_id}.mp3"
+        filepath = os.path.join("inbox", filename)
+        if os.path.exists(filepath):
+            return filepath
+        resp = requests.get(url, stream=True, timeout=300)
+        resp.raise_for_status()
+        with open(filepath, "wb") as fh:
+            for chunk in resp.iter_content(chunk_size=8192):
+                if chunk:
+                    fh.write(chunk)
+        return filepath
+    except Exception as e:
+        logger.warning(f"Audio download failed for shiur {shiur_id}: {e}")
+        return None
+
+
+def _slice_audio(audio_path: str, start_sec: float, end_sec: float,
+                 context_sec: float = 0.5) -> Optional[bytes]:
+    """
+    Extract the audio segment [start_sec, end_sec] (plus a small context
+    buffer on each side) and return it as MP3 bytes.
+    Returns None if pydub/ffmpeg is unavailable or slicing fails.
+    """
+    try:
+        from pydub import AudioSegment
+        AudioSegment.converter = "/usr/local/bin/ffmpeg"
+        AudioSegment.ffprobe = "/usr/local/bin/ffprobe"
+    except ImportError:
+        logger.warning("pydub not installed — sending full audio instead of slice. Run: pip install pydub")
+        return None
+    try:
+        audio    = AudioSegment.from_file(audio_path)
+        start_ms = max(0, int((start_sec - context_sec) * 1000))
+        end_ms   = min(len(audio), int((end_sec + context_sec) * 1000))
+        sliced   = audio[start_ms:end_ms]
+        buf      = io.BytesIO()
+        sliced.export(buf, format="mp3")
+        return buf.getvalue()
+    except Exception as e:
+        logger.warning(f"Audio slicing failed ({start_sec:.1f}s–{end_sec:.1f}s): {e}")
+        return None
+
+
+def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator,
+                                   api: ShiurAPI, use_audio: bool = False):
     """Process a single refinement job from start to finish"""
     shiur_id = job.get('id') or job.get('shiurId')
     json_data = job.get('transcription')
@@ -278,8 +362,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         # Calculate duration
         duration_sec = get_audio_duration(json_data)
 
-        # Refine!
-        result = refiner.refine_shiur_data(json_data, str(shiur_id), model)
+        # Refine! (audio download handled inside refine_shiur_data when use_audio=True)
+        result = refiner.refine_shiur_data(json_data, str(shiur_id), model, use_audio=use_audio)
         refined_data = result["data"]
         
         # Calculate Refinement cost
@@ -422,7 +506,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         refiner._log_metrics(str(shiur_id), model, 0, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur, summary_cost=0)
         return False
 
-def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):
+def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI,
+                             parallel_jobs: int = 1, fetch_count: int = 100, use_audio: bool = False):
     """Fetch and process a batch of refinement jobs"""
     try:
         logger.info("Fetching pending word-level refinements from API...")
@@ -452,7 +537,7 @@ def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSumm
 
         processed_count = 0
         with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
-            futures = [executor.submit(process_single_refinement_job, job, refiner, summary_gen, api) for job in word_level_jobs]
+            futures = [executor.submit(process_single_refinement_job, job, refiner, summary_gen, api, use_audio) for job in word_level_jobs]
             for future in as_completed(futures):
                 if future.result(): processed_count += 1
                     
@@ -469,6 +554,7 @@ def main():
     parser.add_argument("--dir", help="Process a directory of local files")
     parser.add_argument("--model", help="Model to use")
     parser.add_argument("--nosummary", action="store_true", help="Skip summary generation")
+    parser.add_argument("--with-audio", action="store_true", help="Download audio and send it alongside the transcript to Gemini for grounded refinement")
 
     args = parser.parse_args()
     api_key = settings.GEMINI_API_KEY
@@ -510,7 +596,10 @@ def main():
                 model_to_use = args.model or settings.NEW_SHIUR_MODEL
                 logger.info(f"Local refinement: Using model {model_to_use}")
                 
-                result = refiner.refine_shiur_data(data, os.path.basename(file_path), model_to_use)
+                _basename = re.sub(r'^refined_', '', os.path.basename(file_path))
+                _id_match = re.match(r'^(\d+)', _basename)
+                local_shiur_id = _id_match.group(1) if _id_match else os.path.basename(file_path)
+                result = refiner.refine_shiur_data(data, local_shiur_id, model_to_use, use_audio=args.with_audio)
                 refined_data = result["data"]
                 
                 if not args.nosummary:
@@ -593,7 +682,7 @@ def main():
     logger.info(f"Refinement Service: {args.max_workers} workers")
     while True:
         try:
-            processed = process_refinement_queue(refiner, summary_gen, api, parallel_jobs=args.max_workers, fetch_count=args.shiur_api_count)
+            processed = process_refinement_queue(refiner, summary_gen, api, parallel_jobs=args.max_workers, fetch_count=args.shiur_api_count, use_audio=args.with_audio)
             if processed == 0:
                 time.sleep(args.interval)
             else:

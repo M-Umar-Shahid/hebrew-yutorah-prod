@@ -45,9 +45,10 @@ MODEL_PRICING = {
     "thinking_output": 3.00,  # $/M tokens
 }
 
-SAMPLES_DIR = "samples"
-AUDIO_DIR   = "inbox"
-CSV_PATH    = os.path.join(SAMPLES_DIR, "transcription_performance.csv")
+SAMPLES_DIR   = "samples"
+AUDIO_DIR     = "inbox"
+CSV_PATH      = os.path.join(SAMPLES_DIR, "transcription_performance.csv")
+OUTPUT_SUFFIX = "gemini_flash_transcription"
 
 CSV_HEADERS = [
     "Timestamp", "ShiurID", "Model",
@@ -313,7 +314,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
         },
     }
 
-    out_file = os.path.join(SAMPLES_DIR, f"{shiur_id}_gemini_flash_transcription.json")
+    out_file = os.path.join(SAMPLES_DIR, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
     os.makedirs(SAMPLES_DIR, exist_ok=True)
     with open(out_file, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=2)
@@ -407,7 +408,7 @@ def run_batch(samples_dir: str, skip_existing: bool):
     success_count = fail_count = 0
 
     for i, shiur_id in enumerate(ids, 1):
-        out_file = os.path.join(samples_dir, f"{shiur_id}_gemini_flash_transcription.json")
+        out_file = os.path.join(samples_dir, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
         if skip_existing and os.path.exists(out_file):
             print(f"[{i}/{len(ids)}] {shiur_id} — already transcribed, skipping.")
             continue
@@ -483,7 +484,7 @@ def run_extract(directory: str):
     """
     json_files = sorted(
         f for f in os.listdir(directory)
-        if f.endswith("_gemini_flash_transcription.json")
+        if f.endswith(f"_{OUTPUT_SUFFIX}.json")
     )
     if not json_files:
         print(f"No transcription JSON files found in {directory}/")
@@ -525,7 +526,7 @@ def run_extract(directory: str):
         ]
         transcript_lines = [f"[{s['timestamp']}] {s['text']}" for s in segments]
 
-        txt_path = json_path.replace("_gemini_flash_transcription.json", "_transcript.txt")
+        txt_path = json_path.replace(f"_{OUTPUT_SUFFIX}.json", "_transcript.txt")
         with open(txt_path, "w", encoding="utf-8") as fh:
             fh.write("\n".join(header_lines + transcript_lines) + "\n")
 
@@ -537,26 +538,117 @@ def run_extract(directory: str):
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
+def run_id_list(ids: list, samples_dir: str, skip_existing: bool):
+    """Transcribe an explicit list of shiur IDs, same reporting as --batch."""
+    init_csv()
+    client = build_vertex_client()
+
+    print(f"Transcribing {len(ids)} shiur(s): {ids}\n")
+
+    total_cost = 0.0
+    total_time = 0.0
+    success_count = fail_count = 0
+
+    for i, shiur_id in enumerate(ids, 1):
+        out_file = os.path.join(samples_dir, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
+        if skip_existing and os.path.exists(out_file):
+            print(f"[{i}/{len(ids)}] {shiur_id} — already transcribed, skipping.")
+            continue
+
+        print(f"\n[{i}/{len(ids)}] Shiur {shiur_id}")
+        try:
+            details = get_shiur_info(shiur_id)
+            print(f"  {details.get('shiur_title', '')} | {details.get('shiur_teachers', '')} | {details.get('shiur_length', '')}")
+
+            result, proc_time, segments = _run_transcription(client, shiur_id, details)
+
+            costs = result["cost"]
+            usage = result["usage"]
+            declared_secs = length_str_to_seconds(details.get("shiur_length", "0:00"))
+
+            append_csv_row({
+                "Timestamp":                 datetime.datetime.now().isoformat(),
+                "ShiurID":                   shiur_id,
+                "Model":                     MODEL,
+                "Input_Tokens":              usage["input_tokens"],
+                "Output_Tokens":             usage["output_tokens"],
+                "Thought_Tokens":            usage["thought_tokens"],
+                "Total_Tokens":              usage["total_tokens"],
+                "Input_Cost_USD":            f"{costs['input_cost']:.6f}",
+                "Output_Cost_USD":           f"{costs['output_cost']:.6f}",
+                "Thought_Cost_USD":          f"{costs['thought_cost']:.6f}",
+                "Total_Cost_USD":            f"{costs['total']:.6f}",
+                "Audio_Length_Declared_Sec": declared_secs,
+                "Total_Time_Sec":            f"{proc_time:.2f}",
+                "Segments_Count":            len(segments),
+                "Success":                   True,
+                "Error":                     "",
+            })
+
+            total_cost += costs["total"]
+            total_time += proc_time
+            success_count += 1
+            print(f"  Time: {proc_time:.1f}s | ${costs['total']:.4f} | {len(segments)} segments")
+
+        except Exception as e:
+            fail_count += 1
+            print(f"  FAILED: {e}")
+            append_csv_row({
+                "Timestamp": datetime.datetime.now().isoformat(),
+                "ShiurID":   shiur_id,
+                "Model":     MODEL,
+                "Success":   False,
+                "Error":     str(e),
+            })
+
+        if i < len(ids):
+            time.sleep(2)
+
+    print("\n" + "=" * 65)
+    print("SUMMARY")
+    print("=" * 65)
+    print(f"  Total shiurim  : {len(ids)}")
+    print(f"  Succeeded      : {success_count}")
+    print(f"  Failed         : {fail_count}")
+    print(f"  Total cost     : ${total_cost:.4f}")
+    print(f"  Total time     : {total_time:.1f}s ({total_time/60:.1f} min)")
+    print(f"  Cost log       : {CSV_PATH}")
+    print("=" * 65)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Transcribe YuTorah Shiurim via Vertex AI Gemini")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--shiur-id", type=int,     help="Transcribe a single shiur by ID")
-    mode.add_argument("--pending",  action="store_true", help="Transcribe next pending shiur from queue")
-    mode.add_argument("--batch",    action="store_true", help="Batch-transcribe all IDs found in samples dir")
-    mode.add_argument("--extract",  action="store_true", help="Extract/repair transcripts from existing JSON files")
+    mode.add_argument("--shiur-id",  type=int,      help="Transcribe a single shiur by ID")
+    mode.add_argument("--shiur-ids", type=int, nargs="+", metavar="ID",
+                      help="Transcribe a list of shiur IDs (space-separated)")
+    mode.add_argument("--ids-file",  type=str,      help="Path to a text file with one shiur ID per line")
+    mode.add_argument("--pending",   action="store_true", help="Transcribe next pending shiur from queue")
+    mode.add_argument("--batch",     action="store_true", help="Batch-transcribe all IDs found in samples dir")
+    mode.add_argument("--extract",   action="store_true", help="Extract/repair transcripts from existing JSON files")
 
     parser.add_argument("--dir",          default=SAMPLES_DIR,
-                        help=f"Directory for --extract or --batch (default: {SAMPLES_DIR})")
-    parser.add_argument("--samples-dir",  default=SAMPLES_DIR,
-                        help=argparse.SUPPRESS)
+                        help=f"Output directory (default: {SAMPLES_DIR})")
+    parser.add_argument("--samples-dir",  default=SAMPLES_DIR, help=argparse.SUPPRESS)
     parser.add_argument("--skip-existing", action="store_true",
-                        help="Skip shiurim that already have a transcription JSON (batch only)")
+                        help="Skip shiurim that already have a transcription JSON")
     args = parser.parse_args()
 
+    out_dir = args.dir or args.samples_dir
+
     if args.extract:
-        run_extract(args.dir)
+        run_extract(out_dir)
     elif args.batch:
-        run_batch(args.dir or args.samples_dir, args.skip_existing)
+        run_batch(out_dir, args.skip_existing)
+    elif args.shiur_ids:
+        run_id_list(args.shiur_ids, out_dir, args.skip_existing)
+    elif args.ids_file:
+        with open(args.ids_file, "r", encoding="utf-8") as fh:
+            ids = [int(line.strip()) for line in fh if line.strip().isdigit()]
+        if not ids:
+            print(f"No valid IDs found in {args.ids_file}")
+            return
+        run_id_list(ids, out_dir, args.skip_existing)
     elif args.pending:
         print("Fetching next pending shiur …")
         shiur_id, details = get_pending_shiur_info()

@@ -38,8 +38,9 @@ from manager.shiur_api_manager import ShiurAPI
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
-OPENAI_API_KEY      = os.environ.get("OPENAI_API_KEY", "")
-LOCAL_WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "openai/whisper-large-v3-turbo")
+OPENAI_API_KEY        = os.environ.get("OPENAI_API_KEY", "")
+LOCAL_WHISPER_MODEL   = os.environ.get("WHISPER_MODEL", "openai/whisper-large-v3-turbo")
+FINETUNED_MODEL_PATH  = os.environ.get("FINETUNED_WHISPER_PATH", "/home/nofal/v10_word_level/whisper-large-turbo-finetuned-ct2")
 
 SAMPLES_DIR = "samples"
 AUDIO_DIR   = "inbox"
@@ -296,22 +297,107 @@ def transcribe_hf_local(audio_path: str) -> dict:
     }
 
 
+# ── Backend 3: Fine-tuned faster-whisper (CTranslate2) ───────────────────────
+
+_fw_model = None
+
+
+def get_fw_model():
+    global _fw_model
+    if _fw_model is not None:
+        return _fw_model
+
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        raise RuntimeError("faster-whisper not installed. Run: pip install faster-whisper")
+
+    if not os.path.isdir(FINETUNED_MODEL_PATH):
+        raise RuntimeError(
+            f"Fine-tuned model not found at '{FINETUNED_MODEL_PATH}'. "
+            "Set FINETUNED_WHISPER_PATH in .env to override."
+        )
+
+    import torch
+    device       = "cuda" if torch.cuda.is_available() else "cpu"
+    compute_type = "float16" if device == "cuda" else "int8"
+    print(f"  Loading fine-tuned faster-whisper from {FINETUNED_MODEL_PATH} on {device} …")
+
+    _fw_model = WhisperModel(
+        FINETUNED_MODEL_PATH,
+        device=device,
+        compute_type=compute_type,
+        local_files_only=True,
+    )
+    return _fw_model
+
+
+def transcribe_finetuned(audio_path: str) -> dict:
+    """Fine-tuned faster-whisper (CTranslate2) with word-level timestamps."""
+    model = get_fw_model()
+    size_mb = os.path.getsize(audio_path) / 1024 / 1024
+    print(f"  Transcribing with fine-tuned model ({size_mb:.1f} MB) …")
+
+    segments_iter, info = model.transcribe(audio_path, word_timestamps=True, beam_size=5)
+
+    word_timestamps = []
+    for seg in segments_iter:
+        if seg.words:
+            for w in seg.words:
+                word_timestamps.append({
+                    "word":  w.word.strip(),
+                    "start": round(w.start, 3),
+                    "end":   round(w.end, 3),
+                    "probability": round(w.probability, 3),
+                })
+
+    audio_duration = float(getattr(info, "duration", None) or
+                           (word_timestamps[-1]["end"] if word_timestamps else 0.0))
+
+    segments = group_words_into_segments(word_timestamps)
+
+    return {
+        "model":              FINETUNED_MODEL_PATH,
+        "backend":            "finetuned_faster_whisper",
+        "transcript":         segments,
+        "word_timestamps":    word_timestamps,
+        "audio_duration_sec": audio_duration,
+        "cost":               {"total": 0.0},
+    }
+
+
 # ── Core run (single shiur) ───────────────────────────────────────────────────
+
+def _suffix_for(backend: str) -> str:
+    return {"openai_api": "whisper_api_word",
+            "local_huggingface": "whisper_local_word",
+            "finetuned_faster_whisper": "whisper_finetuned_word"}[backend]
+
+
+def _model_name_for(backend: str) -> str:
+    return {"openai_api": "whisper-1",
+            "local_huggingface": LOCAL_WHISPER_MODEL,
+            "finetuned_faster_whisper": FINETUNED_MODEL_PATH}[backend]
+
+
+def _transcribe(backend: str, audio_path: str) -> dict:
+    if backend == "openai_api":
+        return transcribe_openai_api(audio_path)
+    if backend == "local_huggingface":
+        return transcribe_hf_local(audio_path)
+    return transcribe_finetuned(audio_path)
+
 
 def run_single(shiur_id: int, details: dict, backend: str):
     init_csv()
     print_header(shiur_id, details, backend)
     proc_start = time.time()
-    model_name = "whisper-1" if backend == "openai_api" else LOCAL_WHISPER_MODEL
-    suffix     = "whisper_api_word" if backend == "openai_api" else "whisper_local_word"
+    model_name = _model_name_for(backend)
+    suffix     = _suffix_for(backend)
 
     try:
         audio_path = download_audio(details["shiur_url"], shiur_id)
-
-        if backend == "openai_api":
-            info = transcribe_openai_api(audio_path)
-        else:
-            info = transcribe_hf_local(audio_path)
+        info = _transcribe(backend, audio_path)
 
         proc_time = time.time() - proc_start
         result = {
@@ -387,8 +473,8 @@ def run_single(shiur_id: int, details: dict, backend: str):
 
 def run_batch(backend: str, samples_dir: str, skip_existing: bool):
     init_csv()
-    suffix     = "whisper_api_word" if backend == "openai_api" else "whisper_local_word"
-    model_name = "whisper-1" if backend == "openai_api" else LOCAL_WHISPER_MODEL
+    suffix     = _suffix_for(backend)
+    model_name = _model_name_for(backend)
 
     ids = extract_ids_from_samples(samples_dir)
     if not ids:
@@ -399,6 +485,8 @@ def run_batch(backend: str, samples_dir: str, skip_existing: bool):
 
     if backend == "local_huggingface":
         get_hf_pipeline()
+    elif backend == "finetuned_faster_whisper":
+        get_fw_model()
 
     total_cost = total_time = 0.0
     success_count = fail_count = 0
@@ -415,11 +503,7 @@ def run_batch(backend: str, samples_dir: str, skip_existing: bool):
         try:
             details    = get_shiur_info(shiur_id)
             audio_path = download_audio(details["shiur_url"], shiur_id)
-
-            if backend == "openai_api":
-                info = transcribe_openai_api(audio_path)
-            else:
-                info = transcribe_hf_local(audio_path)
+            info       = _transcribe(backend, audio_path)
 
             proc_time = time.time() - proc_start
             result = {
@@ -483,6 +567,100 @@ def run_batch(backend: str, samples_dir: str, skip_existing: bool):
     print("=" * 65)
 
 
+# ── ID-list mode ─────────────────────────────────────────────────────────────
+
+def run_id_list(backend: str, ids: list, samples_dir: str, skip_existing: bool):
+    """Transcribe an explicit list of shiur IDs, same reporting as --batch."""
+    init_csv()
+    suffix     = _suffix_for(backend)
+    model_name = _model_name_for(backend)
+
+    print(f"Transcribing {len(ids)} shiur(s): {ids}\n")
+
+    if backend == "local_huggingface":
+        get_hf_pipeline()
+    elif backend == "finetuned_faster_whisper":
+        get_fw_model()
+
+    total_cost = total_time = 0.0
+    success_count = fail_count = 0
+
+    for i, shiur_id in enumerate(ids, 1):
+        out_file = os.path.join(samples_dir, f"{shiur_id}_{suffix}.json")
+        if skip_existing and os.path.exists(out_file):
+            print(f"[{i}/{len(ids)}] {shiur_id} — skipping (already exists).")
+            continue
+
+        print(f"\n[{i}/{len(ids)}] Shiur {shiur_id}")
+        proc_start = time.time()
+
+        try:
+            details    = get_shiur_info(shiur_id)
+            audio_path = download_audio(details["shiur_url"], shiur_id)
+            info       = _transcribe(backend, audio_path)
+
+            proc_time = time.time() - proc_start
+            result = {
+                "shiur_id": shiur_id,
+                "shiur": {
+                    "id":      shiur_id,
+                    "title":   details.get("shiur_title", ""),
+                    "teacher": details.get("shiur_teachers", ""),
+                    "length":  details.get("shiur_length", ""),
+                    "date":    details.get("shiur_date", ""),
+                },
+                **info,
+                "timing": {"total_time_sec": round(proc_time, 2)},
+            }
+            save_result(result, suffix)
+
+            append_csv_row({
+                "Timestamp":          datetime.datetime.now().isoformat(),
+                "ShiurID":            shiur_id,
+                "Model":              info["model"],
+                "Backend":            backend,
+                "Audio_Duration_Sec": f"{info['audio_duration_sec']:.1f}",
+                "Total_Time_Sec":     f"{proc_time:.2f}",
+                "Cost_USD":           f"{info['cost']['total']:.6f}",
+                "Segments_Count":     len(info["transcript"]),
+                "Word_Count":         len(info["word_timestamps"]),
+                "Success":            True,
+                "Error":              "",
+            })
+
+            total_cost += info["cost"]["total"]
+            total_time += proc_time
+            success_count += 1
+            print(f"  Time: {proc_time:.1f}s | ${info['cost']['total']:.4f} | "
+                  f"{len(info['transcript'])} segments | {len(info['word_timestamps'])} words")
+
+        except Exception as e:
+            fail_count += 1
+            print(f"  FAILED: {e}")
+            append_csv_row({
+                "Timestamp": datetime.datetime.now().isoformat(),
+                "ShiurID":   shiur_id,
+                "Model":     model_name,
+                "Backend":   backend,
+                "Success":   False,
+                "Error":     str(e),
+            })
+
+        if i < len(ids) and backend == "openai_api":
+            time.sleep(1)
+
+    print("\n" + "=" * 65)
+    print("SUMMARY")
+    print("=" * 65)
+    print(f"  Total shiurim  : {len(ids)}")
+    print(f"  Succeeded      : {success_count}")
+    print(f"  Failed         : {fail_count}")
+    print(f"  Total cost     : ${total_cost:.4f}")
+    print(f"  Total time     : {total_time:.1f}s ({total_time/60:.1f} min)")
+    print(f"  Cost log       : {CSV_PATH}")
+    print("=" * 65)
+
+
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 def main():
@@ -491,26 +669,46 @@ def main():
     )
 
     backend = parser.add_mutually_exclusive_group(required=True)
-    backend.add_argument("--whisper-api",   action="store_true",
+    backend.add_argument("--whisper-api",       action="store_true",
                          help="OpenAI Whisper-1 cloud API (word-level)")
-    backend.add_argument("--whisper-local", action="store_true",
+    backend.add_argument("--whisper-local",     action="store_true",
                          help="Local HuggingFace Whisper model (word-level)")
+    backend.add_argument("--whisper-finetuned", action="store_true",
+                         help=f"Fine-tuned faster-whisper CTranslate2 model (FINETUNED_WHISPER_PATH or default {FINETUNED_MODEL_PATH})")
 
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--shiur-id", type=int, help="Transcribe a single shiur by ID")
-    mode.add_argument("--batch",    action="store_true",
+    mode.add_argument("--shiur-id",  type=int, help="Transcribe a single shiur by ID")
+    mode.add_argument("--shiur-ids", type=int, nargs="+", metavar="ID",
+                      help="Transcribe a list of shiur IDs (space-separated)")
+    mode.add_argument("--ids-file",  type=str,
+                      help="Path to a text file with one shiur ID per line")
+    mode.add_argument("--batch",     action="store_true",
                       help="Batch-transcribe all IDs found in samples dir")
 
     parser.add_argument("--dir",           default=SAMPLES_DIR,
-                        help=f"Directory to scan for sample IDs (default: {SAMPLES_DIR})")
+                        help=f"Output directory (default: {SAMPLES_DIR})")
     parser.add_argument("--skip-existing", action="store_true",
-                        help="Skip shiurim that already have a transcription JSON (batch only)")
+                        help="Skip shiurim that already have a transcription JSON")
 
     args    = parser.parse_args()
-    backend = "openai_api" if args.whisper_api else "local_huggingface"
+    if args.whisper_api:
+        backend = "openai_api"
+    elif args.whisper_local:
+        backend = "local_huggingface"
+    else:
+        backend = "finetuned_faster_whisper"
 
     if args.batch:
         run_batch(backend, args.dir, args.skip_existing)
+    elif args.shiur_ids:
+        run_id_list(backend, args.shiur_ids, args.dir, args.skip_existing)
+    elif args.ids_file:
+        with open(args.ids_file, "r", encoding="utf-8") as fh:
+            ids = [int(line.strip()) for line in fh if line.strip().isdigit()]
+        if not ids:
+            print(f"No valid IDs found in {args.ids_file}")
+            return
+        run_id_list(backend, ids, args.dir, args.skip_existing)
     else:
         details = get_shiur_info(args.shiur_id)
         run_single(args.shiur_id, details, backend)

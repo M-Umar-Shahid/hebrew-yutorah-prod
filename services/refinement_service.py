@@ -105,6 +105,8 @@ class RefinementService:
         max_tokens: int = 65536,
         temperature: float = 0.1,
         json_mode: bool = False,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
     ) -> Dict[str, Any]:
         """
         Call the model and return a normalised result dict.
@@ -113,9 +115,9 @@ class RefinementService:
         dict will contain ``"_parse_failed": True`` instead of ``"data"``.
         """
         if self._use_vertex:
-            raw = self._call_vertex(prompt, model, max_tokens, temperature, json_mode)
+            raw = self._call_vertex(prompt, model, max_tokens, temperature, json_mode, audio_bytes, audio_mime_type)
         else:
-            raw = self._call_rest(prompt, model, max_tokens, temperature, json_mode)
+            raw = self._call_rest(prompt, model, max_tokens, temperature, json_mode, audio_bytes, audio_mime_type)
 
         if json_mode:
             return self._parse_json(raw)
@@ -130,6 +132,8 @@ class RefinementService:
         max_tokens: int,
         temperature: float,
         json_mode: bool,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
     ) -> Dict[str, Any]:
         max_retries = 5
         for attempt in range(max_retries):
@@ -153,9 +157,17 @@ class RefinementService:
                 if json_mode:
                     cfg.response_mime_type = "application/json"
 
+                if audio_bytes:
+                    contents = [genai_types.Content(role="user", parts=[
+                        genai_types.Part(inline_data=genai_types.Blob(mime_type=audio_mime_type, data=audio_bytes)),
+                        genai_types.Part(text=prompt),
+                    ])]
+                else:
+                    contents = prompt
+
                 response = client.models.generate_content(
                     model=model,
-                    contents=prompt,
+                    contents=contents,
                     config=cfg,
                 )
 
@@ -220,7 +232,10 @@ class RefinementService:
         max_tokens: int,
         temperature: float,
         json_mode: bool,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
     ) -> Dict[str, Any]:
+        import base64
         url = f"{self._REST_BASE}/{model}:generateContent?key={self.api_key}"
         gen_config: Dict[str, Any] = {
             "maxOutputTokens": max_tokens,
@@ -229,8 +244,16 @@ class RefinementService:
         if json_mode:
             gen_config["responseMimeType"] = "application/json"
 
+        if audio_bytes:
+            parts = [
+                {"inlineData": {"mimeType": audio_mime_type, "data": base64.b64encode(audio_bytes).decode("utf-8")}},
+                {"text": prompt},
+            ]
+        else:
+            parts = [{"text": prompt}]
+
         payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
+            "contents": [{"role": "user", "parts": parts}],
             "generationConfig": gen_config,
         }
 

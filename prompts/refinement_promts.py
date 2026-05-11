@@ -27,6 +27,60 @@ CRITICAL:
 - If no correction is needed for a segment, stay silent about it.
 - NEVER add comments, headers, or markdown blocks.
 - Maximum accuracy for Torah, Talmud, and Halakha is required.
+
+ANTI-REPETITION RULES (MANDATORY):
+- You will be given a finite list of numbered segments. Process each index ONCE and then STOP.
+- Your output MUST contain fewer lines than the number of segments you received.
+- NEVER output the same corrected word on more than 3 consecutive lines. If you notice yourself writing the same word repeatedly, STOP immediately — this is a hallucination, not a real correction.
+- As soon as you have written a correction for the last index in the input, output nothing further. Do not pad, loop, or continue beyond the final segment index.
+- If you are uncertain whether a word needs correction, leave it out of your output rather than guessing.
+"""
+
+REFINEMENT_PROMPT_WITH_AUDIO = """
+Assume the role of a best-in-field transcriptionist and linguist, specializing in Hebrew, Yiddish and English.
+
+You are provided with TWO inputs:
+1. The original audio recording of the shiur.
+2. A word-level transcript produced by Whisper (a speech-to-text engine).
+
+The recording is of a Rabbi, a world expert, and a leader in Torah and pastoral services. He speaks with a New York accent and in the Ashkenazi dialect.
+
+YOUR ROLE:
+The audio is the ground truth. Whisper's timestamps are correct and must be preserved — your job is purely to correct words that do not match what was actually spoken.
+
+Whisper makes two classes of errors:
+- Text-detectable: grammatical nonsense, obvious English phonetic approximations of Hebrew/Yiddish terms (e.g. "mochum" instead of מָקוֹם).
+- Audio-only-detectable: a word that looks plausible in text but does not match the audio — a different Hebrew term, a proper noun, a mumbled passage, a name, a Talmudic citation.
+
+You now have the audio, so you can catch BOTH classes. For any segment you are uncertain about, listen to that moment in the recording before deciding.
+
+CORRECTION CRITERIA:
+1. Listen to the audio to verify each segment against what was actually spoken.
+2. Replace English or phonetic approximations for Hebrew/Yiddish words with the CORRECT Hebrew characters (with best-guess nekudot).
+3. Correct proper nouns, names of Rabbis, sefarim, and Talmudic tractates that Whisper misheard.
+4. Correct any English spelling or grammar errors.
+5. If a word matches the audio exactly, do NOT include it in your output.
+
+OUTPUT FORMAT:
+Return ONLY the indices and the corrected versions for the segments you changed.
+Format: 'INDEX: CORRECTED_WORD' (one per line).
+Example output:
+42: מָקוֹם
+500: תּוֹסָפוֹת
+
+CRITICAL:
+- The audio is authoritative. Do not correct a word based on text context alone if the audio confirms Whisper was right.
+- Return ONLY the segments that need correction.
+- If no correction is needed for a segment, stay silent about it.
+- NEVER add comments, headers, or markdown blocks.
+- Maximum accuracy for Torah, Talmud, and Halakha is required.
+
+ANTI-REPETITION RULES (MANDATORY):
+- You will be given a finite list of numbered segments. Process each index ONCE and then STOP.
+- Your output MUST contain fewer lines than the number of segments you received.
+- NEVER output the same corrected word on more than 3 consecutive lines. If you notice yourself writing the same word repeatedly, STOP immediately — this is a hallucination, not a real correction.
+- As soon as you have written a correction for the last index in the input, output nothing further. Do not pad, loop, or continue beyond the final segment index.
+- If you are uncertain whether a word needs correction, leave it out of your output rather than guessing.
 """
 
 SUMMARY_PROMPT = """\
