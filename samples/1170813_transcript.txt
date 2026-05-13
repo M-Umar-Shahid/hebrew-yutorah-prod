@@ -1,0 +1,40 @@
+Title   : Working in Healthcare on Ḥol HaMoed Pt. 2
+Teacher :  Scott Sandor
+Length  : 00:04:52
+Date    : 2026-03-25
+Model   : gemini-3-flash-preview
+=================================================================
+
+[00:00] So now that we've discussed more broadly the nature of the Issur Melacha on Chol HaMoed, I think it's important to turn our attention to a different discourse in Chazal, which addresses Refuah, which addresses actions necessary for healing directly.
+[00:18] Now we've discussed previously months ago we spoke about, you know, on Shabbos that there's an Issur Melacha of course, but there's also an Issur Refuah.
+[00:28] So does that apply, and there are of course exceptions to that rule of course, life-saving danger.
+[00:33] But does that apply as well to Chol HaMoed?
+[00:38] So if we take a look at one of the earliest sources of this discussion, specifically Refuah on Chol HaMoed, the Tosefta in Moed Katan Perek Beis, Tosefta is a compilation of Braisos that essentially didn't get included in the Gemara.
+[00:56] So the Tosefta tells us the following, that מקיזין דם לבהמה חיה ולעופות.
+[01:03] That one can bloodlet for animals, for, you know, different types of animals, domesticated, undomesticated, for birds as well, ואין מונעין רפואה מן הבהמה במועד.
+[01:13] That one is allowed to perform Refuah for animals on Chol HaMoed.
+[01:18] Now of course back then, much more popular to own animals, and also back then, they believed that bloodletting was a medical necessity.
+[01:28] Of course now we know that that's different, but leaving that aside, according to this Tosefta, there's no mention about performing Refuah for human beings, it just mentions animals.
+[01:41] So are we left to conclude that performing Refuah for animals is permissible but not for human beings?
+[01:48] So there's different understandings, and also that same Tosefta, it's important to note that same Tosefta also mentions that one can create potions, I guess to drink for medicinal purposes on Chol HaMoed.
+[02:04] So the Meiri is of the opinion that we can draw a Kal Vachomer from here, that just as it's permissible for one to perform Refuah for animals on Chol HaMoed, so all the more so Kal Vachomer that one can perform Refuah for human beings as well.
+[02:24] That's what the Meiri maintains, important Rishon, also has a beautiful commentary on Gemaras as well, they're pretty easy to read.
+[02:37] The Rambam also brings down that in Hilchos Yom Tov Perek Ches, that all Melachos that are necessary for human beings, any drinks that even though these are not drinks that are traditionally drinks that people who are healthy have, even if they're like medicinal drinks, any actions of Refuah would be Mutar on Chol HaMoed.
+[03:03] And that is the opinion of the Rif and the Rosh as well, and that is the opinion of the Shulchan Aruch, that's what the Shulchan Aruch brings down in Siman Taf-Kuf-Lamed-Beis, he codifies that there, כל רפואה מותר בחול המועד.
+[03:21] Um, now it's interesting to note that in contrast to this Tosefta, the Yerushalmi, which is also an extremely authoritative source in Pesachim, actually changes the terminology of the Tosefta and he writes, the Yerushalmi writes over there, מקיזין דם לאדם ולבהמה.
+[03:41] That one can bloodlet not just for human beings, but also for animals.
+[03:46] So for both of them.
+[03:51] So the Yerushalmi is much more direct, it's much more specific when it says that this Hakazas Dam, this action of Refuah applies not just to animals but also to human beings, and we perform Refuah ואין מונעין רפואה מאדם ובהמה במועד.
+[04:11] That we can perform actions of Refuah for animals and human beings as well.
+[04:16] And just thinking back to the basics of Hilchos Chol HaMoed that we discussed in the first segment, how do we categorize this action of Refuah on Chol HaMoed?
+[04:26] Is it something that, you know, is it something that could be in the context of Davar Aveid?
+[04:33] That seems to be the opinion of the Meiri, that if one doesn't perform this action of Refuah, it's going to incur a monetary loss.
+[04:41] It's going to incur a significant loss if you don't diagnose this disease now, if you don't treat this illness now, it's going to get worse, and perhaps it would, of course it might even cause a monetary loss on the patient's end because they're going to have to pay for that treatment if it gets worse.
+[04:56] But just from a mental health perspective as well, or from the patient's perspective as well, it's going to lead to a loss, it's going to cause more suffering later on, which would be prohibited, and that would be considered according to the Meiri as well as the Nishmas Adam, who's an important Acharon much later than Meiri.
+[05:18] But they both agree that this would be in the category of Davar Aveid, which would be Mutar on Chol HaMoed.
+[05:31] Another interesting perspective is that of the Pri Megadim, who holds that this is actually L'Tzorech HaMoed.
+[05:38] To perform this diagnosis, to perform this treatment right now would be L'Tzorech HaMoed, would be necessary for the Moed because that's an immediate necessity.
+[05:46] To treat that illness, to diagnose that illness, to figure out what's going on with the patient's picture, with the picture of the patient, that would be treatment of the patient on Chol HaMoed, which would be permissible because it's an immediate necessity.
+[06:01] So just bearing all of these ideas in mind, for those working in healthcare, hopefully we should take these perspectives into mind and think about how the importance of Refuah on Chol HaMoed, that it applies also on Chol HaMoed, and that we should be Zocheh to be proficient in our learning of Halacha.
+[06:21] And also לשמור וללמוד וללמד, and to act as well when it comes to our performance of Melacha on Chol HaMoed where it's appropriate.
+[06:33] In the meantime, have a wonderful Chag Sameach.

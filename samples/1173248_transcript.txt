@@ -1,0 +1,7 @@
+Title   : Talmud Torah for Life - Rav Zvi Sobolofsky - Aseh Lecha Rav #3
+Teacher : Rabbi Zvi Sobolofsky, Rabbi Jordan Auerbach
+Length  : 00:33:14
+Date    : 2026-04-20
+Model   : gemini-3-flash-preview
+=================================================================
+

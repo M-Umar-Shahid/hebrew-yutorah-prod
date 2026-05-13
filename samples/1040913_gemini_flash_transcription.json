@@ -1,0 +1,29 @@
+{
+  "shiur_id": 1040913,
+  "shiur": {
+    "id": 1040913,
+    "title": "Kinot LIVE 2022",
+    "teacher": "Rabbi Yehoshua Grunstein",
+    "length": "04:42:49",
+    "date": "2022-08-07"
+  },
+  "model": "gemini-3-flash-preview",
+  "backend": "vertex_ai",
+  "raw_transcript": "",
+  "transcript": [],
+  "usage": {
+    "input_tokens": 424472,
+    "output_tokens": 2621,
+    "thought_tokens": 62911,
+    "total_tokens": 490004
+  },
+  "cost": {
+    "input_cost": 0.212236,
+    "output_cost": 0.007863,
+    "thought_cost": 0.18873299999999998,
+    "total": 0.408832
+  },
+  "timing": {
+    "total_time_sec": 486.48
+  }
+}

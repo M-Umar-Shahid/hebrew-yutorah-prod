@@ -1,0 +1,8197 @@
+{
+  "shiur_id": 1065428,
+  "shiur": {
+    "id": 1065428,
+    "title": "שיעור מחשבה- אגדות של מסכת ברכות #9- לא היה אדם שהודה להקב\"ה עד שבאה לאה- הכרת הטוב גם במצבים מורכבים",
+    "teacher": "Rabbi Moshe Taragin",
+    "length": "00:06:33",
+    "date": "2023-05-16"
+  },
+  "alignment": {
+    "gemini_model": "gemini-3-flash-preview",
+    "whisper_backend": "whisper_api",
+    "stats": {
+      "total_words": 651,
+      "aligned": 545,
+      "interpolated": 71,
+      "gemini_only": 35,
+      "aligned_pct": 83.7
+    }
+  },
+  "words": [
+    {
+      "word": "הגמרא",
+      "start": 1.38,
+      "end": 1.98,
+      "source": "aligned"
+    },
+    {
+      "word": "מדברת",
+      "start": 1.98,
+      "end": 2.58,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 2.58,
+      "end": 2.88,
+      "source": "aligned"
+    },
+    {
+      "word": "הודאתה",
+      "start": 2.88,
+      "end": 3.46,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 3.46,
+      "end": 3.46,
+      "source": "interpolated"
+    },
+    {
+      "word": "לאה.",
+      "start": 3.46,
+      "end": 3.46,
+      "source": "interpolated"
+    },
+    {
+      "word": "גמרא",
+      "start": 4.92,
+      "end": 5.1,
+      "source": "aligned"
+    },
+    {
+      "word": "בברכות",
+      "start": 5.1,
+      "end": 5.48,
+      "source": "aligned"
+    },
+    {
+      "word": "דף",
+      "start": 5.52,
+      "end": 5.68,
+      "source": "aligned"
+    },
+    {
+      "word": "ז",
+      "start": 5.68,
+      "end": 5.86,
+      "source": "aligned"
+    },
+    {
+      "word": "עמוד",
+      "start": 5.86,
+      "end": 6.3,
+      "source": "aligned"
+    },
+    {
+      "word": "ב:",
+      "start": 6.3,
+      "end": 7.24,
+      "source": "interpolated"
+    },
+    {
+      "word": "\"מיום",
+      "start": 7.24,
+      "end": 7.28,
+      "source": "aligned"
+    },
+    {
+      "word": "שברא",
+      "start": 7.28,
+      "end": 7.68,
+      "source": "aligned"
+    },
+    {
+      "word": "הקדוש",
+      "start": 7.68,
+      "end": 8.0,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 8.0,
+      "end": 8.3,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא",
+      "start": 8.3,
+      "end": 8.4,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 8.4,
+      "end": 8.58,
+      "source": "aligned"
+    },
+    {
+      "word": "עולמו",
+      "start": 8.58,
+      "end": 8.88,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 9.72,
+      "end": 9.72,
+      "source": "aligned"
+    },
+    {
+      "word": "היה",
+      "start": 9.72,
+      "end": 9.94,
+      "source": "aligned"
+    },
+    {
+      "word": "אדם",
+      "start": 9.94,
+      "end": 10.22,
+      "source": "aligned"
+    },
+    {
+      "word": "שהודה",
+      "start": 10.22,
+      "end": 10.84,
+      "source": "aligned"
+    },
+    {
+      "word": "שהודה",
+      "start": 11.08,
+      "end": 11.46,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 11.6,
+      "end": 11.9,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 11.9,
+      "end": 12.18,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא",
+      "start": 12.18,
+      "end": 12.28,
+      "source": "aligned"
+    },
+    {
+      "word": "עד",
+      "start": 12.28,
+      "end": 12.38,
+      "source": "aligned"
+    },
+    {
+      "word": "שבאה",
+      "start": 12.38,
+      "end": 12.7,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה",
+      "start": 12.7,
+      "end": 13.0,
+      "source": "aligned"
+    },
+    {
+      "word": "והודתה",
+      "start": 13.0,
+      "end": 13.64,
+      "source": "aligned"
+    },
+    {
+      "word": "לו,",
+      "start": 13.64,
+      "end": 14.52,
+      "source": "interpolated"
+    },
+    {
+      "word": "שנאמר",
+      "start": 14.52,
+      "end": 14.78,
+      "source": "aligned"
+    },
+    {
+      "word": "הפעם",
+      "start": 14.78,
+      "end": 15.08,
+      "source": "aligned"
+    },
+    {
+      "word": "אודה",
+      "start": 15.08,
+      "end": 15.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "את",
+      "start": 15.08,
+      "end": 15.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "ה'\".",
+      "start": 15.08,
+      "end": 15.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "לאה",
+      "start": 17.2,
+      "end": 17.2,
+      "source": "aligned"
+    },
+    {
+      "word": "הייתה",
+      "start": 17.2,
+      "end": 17.4,
+      "source": "aligned"
+    },
+    {
+      "word": "הראשונה",
+      "start": 17.4,
+      "end": 18.0,
+      "source": "aligned"
+    },
+    {
+      "word": "לתת",
+      "start": 18.0,
+      "end": 18.52,
+      "source": "aligned"
+    },
+    {
+      "word": "תודה",
+      "start": 18.52,
+      "end": 19.4,
+      "source": "aligned"
+    },
+    {
+      "word": "והודאה,",
+      "start": 19.96,
+      "end": 20.4,
+      "source": "aligned"
+    },
+    {
+      "word": "להכיר",
+      "start": 21.36,
+      "end": 21.6,
+      "source": "aligned"
+    },
+    {
+      "word": "טוב.",
+      "start": 21.6,
+      "end": 21.9,
+      "source": "aligned"
+    },
+    {
+      "word": "וכמובן",
+      "start": 22.76,
+      "end": 23.4,
+      "source": "aligned"
+    },
+    {
+      "word": "קשה",
+      "start": 23.4,
+      "end": 23.78,
+      "source": "aligned"
+    },
+    {
+      "word": "להאמין",
+      "start": 23.78,
+      "end": 24.26,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 24.26,
+      "end": 24.62,
+      "source": "aligned"
+    },
+    {
+      "word": "הגמרא",
+      "start": 24.62,
+      "end": 25.02,
+      "source": "aligned"
+    },
+    {
+      "word": "כפשוטה,",
+      "start": 25.02,
+      "end": 26.42,
+      "source": "aligned"
+    },
+    {
+      "word": "שבמשך",
+      "start": 27.52,
+      "end": 28.16,
+      "source": "aligned"
+    },
+    {
+      "word": "אלפיים",
+      "start": 28.16,
+      "end": 28.5,
+      "source": "aligned"
+    },
+    {
+      "word": "שנה",
+      "start": 28.5,
+      "end": 28.84,
+      "source": "aligned"
+    },
+    {
+      "word": "פחות",
+      "start": 29.0,
+      "end": 29.22,
+      "source": "aligned"
+    },
+    {
+      "word": "או",
+      "start": 29.22,
+      "end": 29.4,
+      "source": "aligned"
+    },
+    {
+      "word": "יותר",
+      "start": 29.4,
+      "end": 29.66,
+      "source": "aligned"
+    },
+    {
+      "word": "מאז",
+      "start": 29.9,
+      "end": 30.24,
+      "source": "aligned"
+    },
+    {
+      "word": "שלאה",
+      "start": 30.24,
+      "end": 31.12,
+      "source": "aligned"
+    },
+    {
+      "word": "הייתה",
+      "start": 31.12,
+      "end": 32.88,
+      "source": "aligned"
+    },
+    {
+      "word": "אמא",
+      "start": 32.88,
+      "end": 33.04,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 33.04,
+      "end": 33.52,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה,",
+      "start": 33.52,
+      "end": 33.52,
+      "source": "aligned"
+    },
+    {
+      "word": "שמאז",
+      "start": 33.94,
+      "end": 34.22,
+      "source": "aligned"
+    },
+    {
+      "word": "שלאה",
+      "start": 34.22,
+      "end": 34.34,
+      "source": "aligned"
+    },
+    {
+      "word": "הודתה",
+      "start": 34.34,
+      "end": 35.28,
+      "source": "aligned"
+    },
+    {
+      "word": "קראה",
+      "start": 35.28,
+      "end": 35.6,
+      "source": "aligned"
+    },
+    {
+      "word": "שם",
+      "start": 35.6,
+      "end": 35.6,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה,",
+      "start": 35.6,
+      "end": 35.98,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 36.82,
+      "end": 36.82,
+      "source": "aligned"
+    },
+    {
+      "word": "היה",
+      "start": 36.82,
+      "end": 36.94,
+      "source": "aligned"
+    },
+    {
+      "word": "אף",
+      "start": 36.94,
+      "end": 37.16,
+      "source": "aligned"
+    },
+    {
+      "word": "אחד",
+      "start": 37.16,
+      "end": 37.36,
+      "source": "aligned"
+    },
+    {
+      "word": "שהודה",
+      "start": 37.36,
+      "end": 37.66,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 37.66,
+      "end": 37.74,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 37.74,
+      "end": 37.74,
+      "source": "interpolated"
+    },
+    {
+      "word": "הוא?",
+      "start": 37.74,
+      "end": 38.08,
+      "source": "aligned"
+    },
+    {
+      "word": "הרי",
+      "start": 38.36,
+      "end": 38.44,
+      "source": "aligned"
+    },
+    {
+      "word": "נח",
+      "start": 38.54,
+      "end": 38.82,
+      "source": "aligned"
+    },
+    {
+      "word": "הביא",
+      "start": 38.82,
+      "end": 39.08,
+      "source": "aligned"
+    },
+    {
+      "word": "קרבנות,",
+      "start": 39.08,
+      "end": 39.68,
+      "source": "aligned"
+    },
+    {
+      "word": "קין",
+      "start": 40.54,
+      "end": 40.82,
+      "source": "aligned"
+    },
+    {
+      "word": "והבל,",
+      "start": 40.82,
+      "end": 41.14,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 41.6,
+      "end": 41.82,
+      "source": "aligned"
+    },
+    {
+      "word": "אחד",
+      "start": 41.82,
+      "end": 42.48,
+      "source": "aligned"
+    },
+    {
+      "word": "מהם",
+      "start": 42.56,
+      "end": 43.2,
+      "source": "aligned"
+    },
+    {
+      "word": "הביא",
+      "start": 43.2,
+      "end": 43.42,
+      "source": "aligned"
+    },
+    {
+      "word": "קרבנות.",
+      "start": 43.42,
+      "end": 44.04,
+      "source": "aligned"
+    },
+    {
+      "word": "אברהם",
+      "start": 44.88,
+      "end": 45.2,
+      "source": "aligned"
+    },
+    {
+      "word": "בטח",
+      "start": 45.2,
+      "end": 45.54,
+      "source": "aligned"
+    },
+    {
+      "word": "נתן",
+      "start": 45.54,
+      "end": 45.98,
+      "source": "aligned"
+    },
+    {
+      "word": "תודה",
+      "start": 45.98,
+      "end": 46.34,
+      "source": "aligned"
+    },
+    {
+      "word": "והודאה",
+      "start": 46.48,
+      "end": 46.68,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 46.92,
+      "end": 47.06,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 47.06,
+      "end": 47.28,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא,",
+      "start": 47.28,
+      "end": 47.38,
+      "source": "aligned"
+    },
+    {
+      "word": "יצחק,",
+      "start": 47.38,
+      "end": 47.84,
+      "source": "aligned"
+    },
+    {
+      "word": "יעקב...",
+      "start": 47.84,
+      "end": 48.22,
+      "source": "aligned"
+    },
+    {
+      "word": "ודווקא",
+      "start": 50.0,
+      "end": 50.02,
+      "source": "interpolated"
+    },
+    {
+      "word": "זו",
+      "start": 50.02,
+      "end": 50.04,
+      "source": "interpolated"
+    },
+    {
+      "word": "לאה",
+      "start": 50.04,
+      "end": 50.42,
+      "source": "aligned"
+    },
+    {
+      "word": "שהיא",
+      "start": 50.42,
+      "end": 50.66,
+      "source": "aligned"
+    },
+    {
+      "word": "הראשונה",
+      "start": 50.66,
+      "end": 51.14,
+      "source": "aligned"
+    },
+    {
+      "word": "להודות",
+      "start": 51.14,
+      "end": 51.52,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 51.52,
+      "end": 51.96,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 51.96,
+      "end": 52.24,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא.",
+      "start": 52.24,
+      "end": 52.3,
+      "source": "aligned"
+    },
+    {
+      "word": "וכנראה",
+      "start": 55.0,
+      "end": 55.168,
+      "source": "interpolated"
+    },
+    {
+      "word": "שיש",
+      "start": 55.168,
+      "end": 55.336,
+      "source": "interpolated"
+    },
+    {
+      "word": "פה",
+      "start": 55.336,
+      "end": 55.504,
+      "source": "interpolated"
+    },
+    {
+      "word": "אמירה",
+      "start": 55.504,
+      "end": 55.672,
+      "source": "interpolated"
+    },
+    {
+      "word": "אחרת,",
+      "start": 55.672,
+      "end": 55.84,
+      "source": "interpolated"
+    },
+    {
+      "word": "ומשהו",
+      "start": 55.84,
+      "end": 56.76,
+      "source": "aligned"
+    },
+    {
+      "word": "מיוחד",
+      "start": 56.76,
+      "end": 57.24,
+      "source": "aligned"
+    },
+    {
+      "word": "בהודאתה",
+      "start": 57.24,
+      "end": 59.22,
+      "source": "aligned"
+    },
+    {
+      "word": "ובהכרת",
+      "start": 59.46,
+      "end": 60.46,
+      "source": "aligned"
+    },
+    {
+      "word": "הטוב",
+      "start": 60.46,
+      "end": 60.92,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 60.92,
+      "end": 61.7,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה.",
+      "start": 61.7,
+      "end": 61.78,
+      "source": "aligned"
+    },
+    {
+      "word": "לפעמים",
+      "start": 63.38,
+      "end": 63.78,
+      "source": "aligned"
+    },
+    {
+      "word": "בחיים,",
+      "start": 63.78,
+      "end": 64.32,
+      "source": "aligned"
+    },
+    {
+      "word": "לפעמים",
+      "start": 65.02,
+      "end": 65.2,
+      "source": "aligned"
+    },
+    {
+      "word": "נדירים,",
+      "start": 65.2,
+      "end": 65.76,
+      "source": "aligned"
+    },
+    {
+      "word": "הכל",
+      "start": 66.16,
+      "end": 66.26,
+      "source": "aligned"
+    },
+    {
+      "word": "טוב,",
+      "start": 66.26,
+      "end": 66.52,
+      "source": "aligned"
+    },
+    {
+      "word": "הכל",
+      "start": 66.64,
+      "end": 66.82,
+      "source": "aligned"
+    },
+    {
+      "word": "חלק,",
+      "start": 66.82,
+      "end": 67.28,
+      "source": "aligned"
+    },
+    {
+      "word": "הכל",
+      "start": 67.56,
+      "end": 67.8,
+      "source": "aligned"
+    },
+    {
+      "word": "כמו",
+      "start": 68.12,
+      "end": 68.12,
+      "source": "aligned"
+    },
+    {
+      "word": "שאומרים",
+      "start": 68.12,
+      "end": 68.4,
+      "source": "aligned"
+    },
+    {
+      "word": "אצלנו",
+      "start": 68.58,
+      "end": 68.86,
+      "source": "aligned"
+    },
+    {
+      "word": "סבבה.",
+      "start": 70.74,
+      "end": 71.38,
+      "source": "aligned"
+    },
+    {
+      "word": "ובמצבים",
+      "start": 72.0,
+      "end": 72.02,
+      "source": "interpolated"
+    },
+    {
+      "word": "כאלו",
+      "start": 72.02,
+      "end": 72.04,
+      "source": "interpolated"
+    },
+    {
+      "word": "מאוד",
+      "start": 72.04,
+      "end": 72.06,
+      "source": "interpolated"
+    },
+    {
+      "word": "קל",
+      "start": 72.06,
+      "end": 72.36,
+      "source": "aligned"
+    },
+    {
+      "word": "להודות",
+      "start": 72.36,
+      "end": 73.42,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 73.42,
+      "end": 73.86,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 73.86,
+      "end": 74.18,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא",
+      "start": 74.18,
+      "end": 74.32,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 74.32,
+      "end": 74.44,
+      "source": "interpolated"
+    },
+    {
+      "word": "כל",
+      "start": 74.44,
+      "end": 74.74,
+      "source": "aligned"
+    },
+    {
+      "word": "הטוב",
+      "start": 74.74,
+      "end": 75.1,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 75.62,
+      "end": 75.8,
+      "source": "aligned"
+    },
+    {
+      "word": "נותן",
+      "start": 75.8,
+      "end": 76.12,
+      "source": "aligned"
+    },
+    {
+      "word": "לנו,",
+      "start": 76.12,
+      "end": 76.4,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 76.56,
+      "end": 76.74,
+      "source": "aligned"
+    },
+    {
+      "word": "שופע",
+      "start": 76.74,
+      "end": 77.08,
+      "source": "aligned"
+    },
+    {
+      "word": "לנו.",
+      "start": 77.08,
+      "end": 77.38,
+      "source": "aligned"
+    },
+    {
+      "word": "לפעמים",
+      "start": 81.0,
+      "end": 81.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "לצערנו",
+      "start": 81.08,
+      "end": 81.16,
+      "source": "interpolated"
+    },
+    {
+      "word": "אנחנו",
+      "start": 81.16,
+      "end": 81.24,
+      "source": "interpolated"
+    },
+    {
+      "word": "סובלים",
+      "start": 81.24,
+      "end": 81.72,
+      "source": "aligned"
+    },
+    {
+      "word": "טרגדיות",
+      "start": 81.72,
+      "end": 82.42,
+      "source": "aligned"
+    },
+    {
+      "word": "ואז",
+      "start": 82.9,
+      "end": 82.92,
+      "source": "aligned"
+    },
+    {
+      "word": "אנחנו",
+      "start": 82.92,
+      "end": 83.28,
+      "source": "aligned"
+    },
+    {
+      "word": "צריכים",
+      "start": 83.28,
+      "end": 83.58,
+      "source": "aligned"
+    },
+    {
+      "word": "להתאמץ,",
+      "start": 83.58,
+      "end": 84.1,
+      "source": "aligned"
+    },
+    {
+      "word": "להתחזק,",
+      "start": 84.2,
+      "end": 84.82,
+      "source": "aligned"
+    },
+    {
+      "word": "להתמודד,",
+      "start": 85.02,
+      "end": 86.06,
+      "source": "aligned"
+    },
+    {
+      "word": "ולפעמים",
+      "start": 86.4,
+      "end": 86.56,
+      "source": "aligned"
+    },
+    {
+      "word": "לשתוק,",
+      "start": 87.4,
+      "end": 87.7,
+      "source": "aligned"
+    },
+    {
+      "word": "כמו",
+      "start": 87.7,
+      "end": 88.76,
+      "source": "aligned"
+    },
+    {
+      "word": "החידה",
+      "start": 88.76,
+      "end": 89.34,
+      "source": "aligned"
+    },
+    {
+      "word": "האלוקית,",
+      "start": 89.34,
+      "end": 90.0,
+      "source": "aligned"
+    },
+    {
+      "word": "\"וידם",
+      "start": 90.1,
+      "end": 90.86,
+      "source": "aligned"
+    },
+    {
+      "word": "אהרן\",",
+      "start": 90.86,
+      "end": 91.46,
+      "source": "aligned"
+    },
+    {
+      "word": "ומברכים",
+      "start": 92.36,
+      "end": 93.18,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 93.18,
+      "end": 93.34,
+      "source": "aligned"
+    },
+    {
+      "word": "הקדוש",
+      "start": 93.34,
+      "end": 93.7,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 93.7,
+      "end": 94.08,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא.",
+      "start": 94.08,
+      "end": 94.8,
+      "source": "aligned"
+    },
+    {
+      "word": "אין",
+      "start": 95.06,
+      "end": 95.06,
+      "source": "aligned"
+    },
+    {
+      "word": "כאן",
+      "start": 95.06,
+      "end": 95.44,
+      "source": "aligned"
+    },
+    {
+      "word": "אמירת",
+      "start": 95.44,
+      "end": 96.1,
+      "source": "aligned"
+    },
+    {
+      "word": "תודה,",
+      "start": 96.1,
+      "end": 96.54,
+      "source": "aligned"
+    },
+    {
+      "word": "אבל",
+      "start": 96.66,
+      "end": 96.84,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 96.84,
+      "end": 97.0,
+      "source": "aligned"
+    },
+    {
+      "word": "כאן",
+      "start": 97.0,
+      "end": 97.26,
+      "source": "aligned"
+    },
+    {
+      "word": "קבלת",
+      "start": 97.26,
+      "end": 97.62,
+      "source": "aligned"
+    },
+    {
+      "word": "הדין.",
+      "start": 97.62,
+      "end": 97.84,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 102.08,
+      "end": 102.92,
+      "source": "aligned"
+    },
+    {
+      "word": "כאן",
+      "start": 102.92,
+      "end": 102.92,
+      "source": "interpolated"
+    },
+    {
+      "word": "מצב",
+      "start": 102.92,
+      "end": 103.7,
+      "source": "aligned"
+    },
+    {
+      "word": "יותר",
+      "start": 103.7,
+      "end": 104.2,
+      "source": "aligned"
+    },
+    {
+      "word": "שכיח",
+      "start": 104.44,
+      "end": 104.52,
+      "source": "aligned"
+    },
+    {
+      "word": "ויותר",
+      "start": 104.52,
+      "end": 104.98,
+      "source": "aligned"
+    },
+    {
+      "word": "נפוץ.",
+      "start": 104.98,
+      "end": 105.44,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 105.0,
+      "end": 105.147,
+      "source": "interpolated"
+    },
+    {
+      "word": "המצב",
+      "start": 105.147,
+      "end": 105.293,
+      "source": "interpolated"
+    },
+    {
+      "word": "שהכל",
+      "start": 105.293,
+      "end": 105.44,
+      "source": "interpolated"
+    },
+    {
+      "word": "הוא",
+      "start": 105.44,
+      "end": 105.88,
+      "source": "aligned"
+    },
+    {
+      "word": "טוב,",
+      "start": 105.88,
+      "end": 105.92,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 106.64,
+      "end": 106.74,
+      "source": "aligned"
+    },
+    {
+      "word": "המצב",
+      "start": 106.74,
+      "end": 107.16,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 107.16,
+      "end": 107.42,
+      "source": "aligned"
+    },
+    {
+      "word": "טרגדיות",
+      "start": 107.42,
+      "end": 107.92,
+      "source": "aligned"
+    },
+    {
+      "word": "חס",
+      "start": 108.14,
+      "end": 108.26,
+      "source": "aligned"
+    },
+    {
+      "word": "וחלילה,",
+      "start": 108.26,
+      "end": 108.9,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 109.32,
+      "end": 109.42,
+      "source": "aligned"
+    },
+    {
+      "word": "משברים,",
+      "start": 109.42,
+      "end": 110.06,
+      "source": "aligned"
+    },
+    {
+      "word": "אלא",
+      "start": 111.1,
+      "end": 111.18,
+      "source": "aligned"
+    },
+    {
+      "word": "מצב",
+      "start": 111.18,
+      "end": 111.62,
+      "source": "aligned"
+    },
+    {
+      "word": "שאדם",
+      "start": 111.62,
+      "end": 112.04,
+      "source": "aligned"
+    },
+    {
+      "word": "זוכה",
+      "start": 112.04,
+      "end": 112.38,
+      "source": "aligned"
+    },
+    {
+      "word": "למשהו,",
+      "start": 112.38,
+      "end": 113.1,
+      "source": "aligned"
+    },
+    {
+      "word": "מנצח,",
+      "start": 113.48,
+      "end": 114.16,
+      "source": "aligned"
+    },
+    {
+      "word": "משיג",
+      "start": 114.92,
+      "end": 115.14,
+      "source": "aligned"
+    },
+    {
+      "word": "משהו,",
+      "start": 115.14,
+      "end": 115.62,
+      "source": "aligned"
+    },
+    {
+      "word": "אבל",
+      "start": 116.62,
+      "end": 116.72,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 116.72,
+      "end": 116.86,
+      "source": "aligned"
+    },
+    {
+      "word": "הכל",
+      "start": 116.86,
+      "end": 117.04,
+      "source": "aligned"
+    },
+    {
+      "word": "מושלם.",
+      "start": 117.04,
+      "end": 117.5,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 118.56,
+      "end": 118.56,
+      "source": "aligned"
+    },
+    {
+      "word": "פה",
+      "start": 118.56,
+      "end": 119.04,
+      "source": "aligned"
+    },
+    {
+      "word": "מורכבות.",
+      "start": 119.04,
+      "end": 119.76,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 121.0,
+      "end": 121.58,
+      "source": "interpolated"
+    },
+    {
+      "word": "הצלחה",
+      "start": 121.58,
+      "end": 121.98,
+      "source": "aligned"
+    },
+    {
+      "word": "במידה",
+      "start": 121.98,
+      "end": 122.38,
+      "source": "aligned"
+    },
+    {
+      "word": "מסוימת",
+      "start": 122.38,
+      "end": 122.82,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 122.82,
+      "end": 123.1,
+      "source": "aligned"
+    },
+    {
+      "word": "הצלחה",
+      "start": 123.1,
+      "end": 123.58,
+      "source": "aligned"
+    },
+    {
+      "word": "ושל",
+      "start": 123.58,
+      "end": 123.9,
+      "source": "aligned"
+    },
+    {
+      "word": "הישג,",
+      "start": 123.9,
+      "end": 124.32,
+      "source": "aligned"
+    },
+    {
+      "word": "ולידו",
+      "start": 124.32,
+      "end": 125.7,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 125.7,
+      "end": 126.02,
+      "source": "aligned"
+    },
+    {
+      "word": "גם",
+      "start": 126.02,
+      "end": 126.32,
+      "source": "aligned"
+    },
+    {
+      "word": "תסכול",
+      "start": 126.32,
+      "end": 127.32,
+      "source": "aligned"
+    },
+    {
+      "word": "וחוסר",
+      "start": 127.32,
+      "end": 128.36,
+      "source": "aligned"
+    },
+    {
+      "word": "יכולת",
+      "start": 128.36,
+      "end": 129.06,
+      "source": "aligned"
+    },
+    {
+      "word": "וחסימות",
+      "start": 129.06,
+      "end": 130.04,
+      "source": "aligned"
+    },
+    {
+      "word": "ומגבלות.",
+      "start": 130.04,
+      "end": 132.2,
+      "source": "aligned"
+    },
+    {
+      "word": "זה",
+      "start": 136.16,
+      "end": 136.58,
+      "source": "aligned"
+    },
+    {
+      "word": "בדיוק",
+      "start": 136.58,
+      "end": 136.82,
+      "source": "aligned"
+    },
+    {
+      "word": "המצב",
+      "start": 138.12,
+      "end": 138.12,
+      "source": "aligned"
+    },
+    {
+      "word": "שבו",
+      "start": 138.12,
+      "end": 138.48,
+      "source": "aligned"
+    },
+    {
+      "word": "נתונה",
+      "start": 138.48,
+      "end": 138.98,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה.",
+      "start": 138.98,
+      "end": 140.28,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה",
+      "start": 140.0,
+      "end": 140.07,
+      "source": "interpolated"
+    },
+    {
+      "word": "כבר",
+      "start": 140.07,
+      "end": 140.14,
+      "source": "interpolated"
+    },
+    {
+      "word": "יודעת",
+      "start": 140.14,
+      "end": 140.21,
+      "source": "interpolated"
+    },
+    {
+      "word": "שלמרות",
+      "start": 140.21,
+      "end": 140.28,
+      "source": "interpolated"
+    },
+    {
+      "word": "שהיא",
+      "start": 140.28,
+      "end": 140.54,
+      "source": "aligned"
+    },
+    {
+      "word": "תוליד",
+      "start": 140.54,
+      "end": 141.32,
+      "source": "aligned"
+    },
+    {
+      "word": "ארבעה",
+      "start": 141.32,
+      "end": 142.16,
+      "source": "aligned"
+    },
+    {
+      "word": "בנים,",
+      "start": 142.16,
+      "end": 142.42,
+      "source": "aligned"
+    },
+    {
+      "word": "שמונה",
+      "start": 142.74,
+      "end": 143.12,
+      "source": "aligned"
+    },
+    {
+      "word": "בנים,",
+      "start": 143.12,
+      "end": 143.42,
+      "source": "aligned"
+    },
+    {
+      "word": "חמישה",
+      "start": 143.42,
+      "end": 143.74,
+      "source": "interpolated"
+    },
+    {
+      "word": "עשר",
+      "start": 143.74,
+      "end": 144.24,
+      "source": "aligned"
+    },
+    {
+      "word": "בנים,",
+      "start": 144.24,
+      "end": 144.6,
+      "source": "aligned"
+    },
+    {
+      "word": "שמונים",
+      "start": 144.76,
+      "end": 145.24,
+      "source": "aligned"
+    },
+    {
+      "word": "בנים,",
+      "start": 145.24,
+      "end": 145.74,
+      "source": "aligned"
+    },
+    {
+      "word": "זה",
+      "start": 147.0,
+      "end": 147.32,
+      "source": "aligned"
+    },
+    {
+      "word": "שום",
+      "start": 147.32,
+      "end": 147.5,
+      "source": "aligned"
+    },
+    {
+      "word": "דבר",
+      "start": 147.5,
+      "end": 147.78,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 147.78,
+      "end": 148.02,
+      "source": "aligned"
+    },
+    {
+      "word": "ישנה",
+      "start": 148.02,
+      "end": 148.54,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 148.54,
+      "end": 149.4,
+      "source": "aligned"
+    },
+    {
+      "word": "מעמדה",
+      "start": 149.4,
+      "end": 149.92,
+      "source": "aligned"
+    },
+    {
+      "word": "במשפחה.",
+      "start": 149.92,
+      "end": 150.78,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 155.74,
+      "end": 156.44,
+      "source": "aligned"
+    },
+    {
+      "word": "תוכל",
+      "start": 156.88,
+      "end": 157.44,
+      "source": "aligned"
+    },
+    {
+      "word": "להיות",
+      "start": 157.44,
+      "end": 157.52,
+      "source": "aligned"
+    },
+    {
+      "word": "האמא",
+      "start": 157.52,
+      "end": 157.68,
+      "source": "aligned"
+    },
+    {
+      "word": "הכי",
+      "start": 157.68,
+      "end": 157.9,
+      "source": "aligned"
+    },
+    {
+      "word": "הכי",
+      "start": 157.9,
+      "end": 158.56,
+      "source": "aligned"
+    },
+    {
+      "word": "טובה",
+      "start": 158.56,
+      "end": 158.96,
+      "source": "aligned"
+    },
+    {
+      "word": "והכי",
+      "start": 159.24,
+      "end": 159.38,
+      "source": "aligned"
+    },
+    {
+      "word": "אלופה,",
+      "start": 159.38,
+      "end": 159.8,
+      "source": "aligned"
+    },
+    {
+      "word": "אבל",
+      "start": 160.64,
+      "end": 161.02,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 161.02,
+      "end": 161.54,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 161.54,
+      "end": 161.88,
+      "source": "aligned"
+    },
+    {
+      "word": "תהיה",
+      "start": 161.88,
+      "end": 162.44,
+      "source": "aligned"
+    },
+    {
+      "word": "האישה",
+      "start": 164.54,
+      "end": 165.16,
+      "source": "aligned"
+    },
+    {
+      "word": "האהובה",
+      "start": 165.16,
+      "end": 165.34,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 165.34,
+      "end": 165.6,
+      "source": "aligned"
+    },
+    {
+      "word": "יעקב",
+      "start": 165.6,
+      "end": 165.82,
+      "source": "aligned"
+    },
+    {
+      "word": "אבינו,",
+      "start": 165.82,
+      "end": 166.32,
+      "source": "aligned"
+    },
+    {
+      "word": "שאהבתו",
+      "start": 166.32,
+      "end": 166.56,
+      "source": "aligned"
+    },
+    {
+      "word": "מופנית",
+      "start": 166.56,
+      "end": 167.1,
+      "source": "aligned"
+    },
+    {
+      "word": "כלפי",
+      "start": 167.1,
+      "end": 167.1,
+      "source": "interpolated"
+    },
+    {
+      "word": "רחל.",
+      "start": 167.1,
+      "end": 167.78,
+      "source": "aligned"
+    },
+    {
+      "word": "ואין",
+      "start": 170.18,
+      "end": 171.04,
+      "source": "aligned"
+    },
+    {
+      "word": "לה",
+      "start": 171.04,
+      "end": 171.9,
+      "source": "aligned"
+    },
+    {
+      "word": "שום",
+      "start": 172.88,
+      "end": 173.2,
+      "source": "aligned"
+    },
+    {
+      "word": "דרך",
+      "start": 173.2,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "לשנות",
+      "start": 173.2,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "את",
+      "start": 173.2,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "המשוואה",
+      "start": 173.2,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "הזאת.",
+      "start": 173.2,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "במקום",
+      "start": 173.0,
+      "end": 173.067,
+      "source": "interpolated"
+    },
+    {
+      "word": "להתעצב,",
+      "start": 173.067,
+      "end": 173.133,
+      "source": "interpolated"
+    },
+    {
+      "word": "במקום",
+      "start": 173.133,
+      "end": 173.2,
+      "source": "interpolated"
+    },
+    {
+      "word": "להתאכזב,",
+      "start": 173.2,
+      "end": 174.12,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 175.26,
+      "end": 175.38,
+      "source": "aligned"
+    },
+    {
+      "word": "מתמקדת",
+      "start": 175.38,
+      "end": 176.38,
+      "source": "aligned"
+    },
+    {
+      "word": "במה",
+      "start": 176.38,
+      "end": 177.44,
+      "source": "aligned"
+    },
+    {
+      "word": "שהיא",
+      "start": 177.44,
+      "end": 177.68,
+      "source": "aligned"
+    },
+    {
+      "word": "יכולה,",
+      "start": 177.68,
+      "end": 178.24,
+      "source": "aligned"
+    },
+    {
+      "word": "במסלול",
+      "start": 178.24,
+      "end": 178.88,
+      "source": "aligned"
+    },
+    {
+      "word": "שלה,",
+      "start": 178.88,
+      "end": 180.0,
+      "source": "aligned"
+    },
+    {
+      "word": "בהישגים",
+      "start": 180.64,
+      "end": 181.08,
+      "source": "aligned"
+    },
+    {
+      "word": "שלה,",
+      "start": 181.08,
+      "end": 181.54,
+      "source": "aligned"
+    },
+    {
+      "word": "וביכולת",
+      "start": 182.7,
+      "end": 183.1,
+      "source": "aligned"
+    },
+    {
+      "word": "שלה",
+      "start": 183.1,
+      "end": 183.5,
+      "source": "aligned"
+    },
+    {
+      "word": "להתפתח",
+      "start": 183.5,
+      "end": 184.06,
+      "source": "aligned"
+    },
+    {
+      "word": "כאמא",
+      "start": 184.06,
+      "end": 185.04,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה,",
+      "start": 185.04,
+      "end": 185.58,
+      "source": "aligned"
+    },
+    {
+      "word": "גם",
+      "start": 186.32,
+      "end": 186.36,
+      "source": "aligned"
+    },
+    {
+      "word": "אם",
+      "start": 186.36,
+      "end": 186.54,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 186.54,
+      "end": 186.54,
+      "source": "interpolated"
+    },
+    {
+      "word": "לא",
+      "start": 186.54,
+      "end": 186.74,
+      "source": "aligned"
+    },
+    {
+      "word": "תהיה",
+      "start": 186.74,
+      "end": 187.2,
+      "source": "aligned"
+    },
+    {
+      "word": "אשתו",
+      "start": 187.2,
+      "end": 188.58,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 188.58,
+      "end": 189.06,
+      "source": "aligned"
+    },
+    {
+      "word": "יעקב",
+      "start": 189.06,
+      "end": 189.38,
+      "source": "aligned"
+    },
+    {
+      "word": "הכי",
+      "start": 189.38,
+      "end": 189.96,
+      "source": "aligned"
+    },
+    {
+      "word": "אהובה.",
+      "start": 189.96,
+      "end": 190.68,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 194.32,
+      "end": 195.08,
+      "source": "aligned"
+    },
+    {
+      "word": "תהיה",
+      "start": 195.08,
+      "end": 195.28,
+      "source": "interpolated"
+    },
+    {
+      "word": "עקרת",
+      "start": 195.28,
+      "end": 195.48,
+      "source": "interpolated"
+    },
+    {
+      "word": "הבית,",
+      "start": 195.48,
+      "end": 195.68,
+      "source": "interpolated"
+    },
+    {
+      "word": "והיא",
+      "start": 195.68,
+      "end": 195.88,
+      "source": "interpolated"
+    },
+    {
+      "word": "תנהל",
+      "start": 195.88,
+      "end": 196.8,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 196.8,
+      "end": 196.8,
+      "source": "interpolated"
+    },
+    {
+      "word": "החיים",
+      "start": 196.8,
+      "end": 197.12,
+      "source": "aligned"
+    },
+    {
+      "word": "הדומסטיים",
+      "start": 197.12,
+      "end": 197.84,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 197.84,
+      "end": 198.06,
+      "source": "aligned"
+    },
+    {
+      "word": "המשפחה,",
+      "start": 198.06,
+      "end": 198.52,
+      "source": "aligned"
+    },
+    {
+      "word": "מבט",
+      "start": 198.98,
+      "end": 199.4,
+      "source": "aligned"
+    },
+    {
+      "word": "מעמדה",
+      "start": 199.4,
+      "end": 200.58,
+      "source": "aligned"
+    },
+    {
+      "word": "במשפחה,",
+      "start": 200.58,
+      "end": 201.1,
+      "source": "aligned"
+    },
+    {
+      "word": "מבט",
+      "start": 201.22,
+      "end": 201.34,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 201.34,
+      "end": 201.56,
+      "source": "aligned"
+    },
+    {
+      "word": "הבנים,",
+      "start": 201.56,
+      "end": 201.94,
+      "source": "aligned"
+    },
+    {
+      "word": "כמובן",
+      "start": 202.12,
+      "end": 202.28,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 202.28,
+      "end": 202.44,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 202.44,
+      "end": 202.64,
+      "source": "aligned"
+    },
+    {
+      "word": "יודעת",
+      "start": 202.64,
+      "end": 202.88,
+      "source": "aligned"
+    },
+    {
+      "word": "שרחל",
+      "start": 202.88,
+      "end": 203.04,
+      "source": "aligned"
+    },
+    {
+      "word": "תמות",
+      "start": 203.2,
+      "end": 203.64,
+      "source": "aligned"
+    },
+    {
+      "word": "בגיל",
+      "start": 203.64,
+      "end": 204.8,
+      "source": "aligned"
+    },
+    {
+      "word": "צעיר.",
+      "start": 204.8,
+      "end": 205.34,
+      "source": "aligned"
+    },
+    {
+      "word": "במקום",
+      "start": 213.3,
+      "end": 213.68,
+      "source": "aligned"
+    },
+    {
+      "word": "לבקר,",
+      "start": 213.68,
+      "end": 214.2,
+      "source": "aligned"
+    },
+    {
+      "word": "במקום",
+      "start": 215.34,
+      "end": 215.78,
+      "source": "aligned"
+    },
+    {
+      "word": "להתלונן",
+      "start": 215.78,
+      "end": 216.28,
+      "source": "aligned"
+    },
+    {
+      "word": "ולהתאונן",
+      "start": 216.28,
+      "end": 216.68,
+      "source": "aligned"
+    },
+    {
+      "word": "ולבכות,",
+      "start": 218.0,
+      "end": 218.94,
+      "source": "aligned"
+    },
+    {
+      "word": "היא",
+      "start": 218.94,
+      "end": 219.88,
+      "source": "aligned"
+    },
+    {
+      "word": "מתמקדת",
+      "start": 219.88,
+      "end": 219.88,
+      "source": "interpolated"
+    },
+    {
+      "word": "בטוב",
+      "start": 219.88,
+      "end": 221.04,
+      "source": "aligned"
+    },
+    {
+      "word": "שיש",
+      "start": 221.04,
+      "end": 221.46,
+      "source": "aligned"
+    },
+    {
+      "word": "לה",
+      "start": 221.46,
+      "end": 221.84,
+      "source": "aligned"
+    },
+    {
+      "word": "ומודה",
+      "start": 222.7,
+      "end": 222.7,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 222.7,
+      "end": 223.06,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 223.06,
+      "end": 223.52,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא.",
+      "start": 223.52,
+      "end": 224.18,
+      "source": "aligned"
+    },
+    {
+      "word": "וכמובן",
+      "start": 224.0,
+      "end": 224.045,
+      "source": "interpolated"
+    },
+    {
+      "word": "הבן",
+      "start": 224.045,
+      "end": 224.09,
+      "source": "interpolated"
+    },
+    {
+      "word": "שלה,",
+      "start": 224.09,
+      "end": 224.135,
+      "source": "interpolated"
+    },
+    {
+      "word": "יהודה,",
+      "start": 224.135,
+      "end": 224.18,
+      "source": "interpolated"
+    },
+    {
+      "word": "יעניק",
+      "start": 224.18,
+      "end": 224.225,
+      "source": "interpolated"
+    },
+    {
+      "word": "משמעות",
+      "start": 224.225,
+      "end": 224.27,
+      "source": "interpolated"
+    },
+    {
+      "word": "נוספת",
+      "start": 224.27,
+      "end": 224.315,
+      "source": "interpolated"
+    },
+    {
+      "word": "משלימה,",
+      "start": 224.315,
+      "end": 224.36,
+      "source": "interpolated"
+    },
+    {
+      "word": "כי",
+      "start": 224.36,
+      "end": 224.84,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה",
+      "start": 224.84,
+      "end": 225.18,
+      "source": "aligned"
+    },
+    {
+      "word": "נקרא",
+      "start": 225.18,
+      "end": 225.66,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה",
+      "start": 225.66,
+      "end": 226.08,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 226.08,
+      "end": 226.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "בגלל,",
+      "start": 226.08,
+      "end": 226.08,
+      "source": "interpolated"
+    },
+    {
+      "word": "לא",
+      "start": 226.08,
+      "end": 226.34,
+      "source": "aligned"
+    },
+    {
+      "word": "רק",
+      "start": 226.34,
+      "end": 227.46,
+      "source": "aligned"
+    },
+    {
+      "word": "בגלל",
+      "start": 227.46,
+      "end": 228.0,
+      "source": "aligned"
+    },
+    {
+      "word": "שאמא",
+      "start": 228.0,
+      "end": 229.48,
+      "source": "aligned"
+    },
+    {
+      "word": "שלו",
+      "start": 229.48,
+      "end": 229.94,
+      "source": "aligned"
+    },
+    {
+      "word": "נתנה",
+      "start": 231.5,
+      "end": 231.8,
+      "source": "aligned"
+    },
+    {
+      "word": "תודה",
+      "start": 231.8,
+      "end": 232.12,
+      "source": "aligned"
+    },
+    {
+      "word": "להקדוש",
+      "start": 232.12,
+      "end": 232.58,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 232.58,
+      "end": 232.98,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא,",
+      "start": 232.98,
+      "end": 232.98,
+      "source": "interpolated"
+    },
+    {
+      "word": "אלא",
+      "start": 232.98,
+      "end": 233.1,
+      "source": "aligned"
+    },
+    {
+      "word": "בגלל",
+      "start": 233.1,
+      "end": 233.44,
+      "source": "aligned"
+    },
+    {
+      "word": "שיהודה",
+      "start": 233.44,
+      "end": 233.88,
+      "source": "aligned"
+    },
+    {
+      "word": "הודה,",
+      "start": 233.88,
+      "end": 234.34,
+      "source": "aligned"
+    },
+    {
+      "word": "\"צדקה",
+      "start": 236.52,
+      "end": 236.84,
+      "source": "aligned"
+    },
+    {
+      "word": "ממני\"",
+      "start": 237.2,
+      "end": 237.5,
+      "source": "aligned"
+    },
+    {
+      "word": "בפרשת",
+      "start": 237.5,
+      "end": 238.0,
+      "source": "aligned"
+    },
+    {
+      "word": "וישב.",
+      "start": 238.0,
+      "end": 238.56,
+      "source": "aligned"
+    },
+    {
+      "word": "וכמובן",
+      "start": 243.62,
+      "end": 244.32,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 245.28,
+      "end": 245.56,
+      "source": "aligned"
+    },
+    {
+      "word": "הצלבה",
+      "start": 246.88,
+      "end": 247.28,
+      "source": "aligned"
+    },
+    {
+      "word": "בין",
+      "start": 247.68,
+      "end": 248.46,
+      "source": "aligned"
+    },
+    {
+      "word": "הודאה",
+      "start": 248.8,
+      "end": 249.1,
+      "source": "aligned"
+    },
+    {
+      "word": "להודאה",
+      "start": 249.38,
+      "end": 249.82,
+      "source": "aligned"
+    },
+    {
+      "word": "ולתודה.",
+      "start": 249.82,
+      "end": 250.24,
+      "source": "aligned"
+    },
+    {
+      "word": "שאדם",
+      "start": 251.0,
+      "end": 251.24,
+      "source": "aligned"
+    },
+    {
+      "word": "מודה,",
+      "start": 251.24,
+      "end": 252.16,
+      "source": "aligned"
+    },
+    {
+      "word": "מקבל",
+      "start": 252.16,
+      "end": 252.92,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 253.62,
+      "end": 253.78,
+      "source": "aligned"
+    },
+    {
+      "word": "עצמו",
+      "start": 253.78,
+      "end": 254.28,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 254.28,
+      "end": 254.64,
+      "source": "aligned"
+    },
+    {
+      "word": "תפקידו",
+      "start": 254.64,
+      "end": 254.72,
+      "source": "aligned"
+    },
+    {
+      "word": "בחיים,",
+      "start": 254.72,
+      "end": 256.98,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 257.7,
+      "end": 257.82,
+      "source": "aligned"
+    },
+    {
+      "word": "מקומו",
+      "start": 257.82,
+      "end": 257.82,
+      "source": "interpolated"
+    },
+    {
+      "word": "בחיים.",
+      "start": 257.82,
+      "end": 258.48,
+      "source": "aligned"
+    },
+    {
+      "word": "והוא",
+      "start": 258.52,
+      "end": 258.62,
+      "source": "aligned"
+    },
+    {
+      "word": "גם",
+      "start": 259.7,
+      "end": 259.7,
+      "source": "aligned"
+    },
+    {
+      "word": "מקבל",
+      "start": 259.7,
+      "end": 260.08,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 260.08,
+      "end": 260.36,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 260.36,
+      "end": 260.64,
+      "source": "aligned"
+    },
+    {
+      "word": "השלילי,",
+      "start": 260.64,
+      "end": 261.04,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 261.04,
+      "end": 261.14,
+      "source": "aligned"
+    },
+    {
+      "word": "החסימות,",
+      "start": 261.14,
+      "end": 261.66,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 263.9,
+      "end": 263.92,
+      "source": "aligned"
+    },
+    {
+      "word": "הדברים",
+      "start": 264.3,
+      "end": 264.52,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 264.52,
+      "end": 264.64,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 264.82,
+      "end": 265.06,
+      "source": "aligned"
+    },
+    {
+      "word": "יכול",
+      "start": 265.58,
+      "end": 265.9,
+      "source": "aligned"
+    },
+    {
+      "word": "להשיג,",
+      "start": 265.9,
+      "end": 266.0,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 266.0,
+      "end": 266.38,
+      "source": "aligned"
+    },
+    {
+      "word": "החלומות",
+      "start": 266.46,
+      "end": 266.84,
+      "source": "aligned"
+    },
+    {
+      "word": "שלא",
+      "start": 266.84,
+      "end": 267.24,
+      "source": "aligned"
+    },
+    {
+      "word": "התממשו.",
+      "start": 267.24,
+      "end": 268.0,
+      "source": "aligned"
+    },
+    {
+      "word": "אבל",
+      "start": 268.8,
+      "end": 269.38,
+      "source": "aligned"
+    },
+    {
+      "word": "הקדוש",
+      "start": 269.38,
+      "end": 269.66,
+      "source": "aligned"
+    },
+    {
+      "word": "ברוך",
+      "start": 269.66,
+      "end": 269.96,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא",
+      "start": 269.96,
+      "end": 270.18,
+      "source": "aligned"
+    },
+    {
+      "word": "נותן",
+      "start": 270.18,
+      "end": 270.46,
+      "source": "aligned"
+    },
+    {
+      "word": "לו",
+      "start": 270.46,
+      "end": 270.84,
+      "source": "aligned"
+    },
+    {
+      "word": "מסלול",
+      "start": 270.84,
+      "end": 271.24,
+      "source": "aligned"
+    },
+    {
+      "word": "ונותן",
+      "start": 271.24,
+      "end": 271.52,
+      "source": "aligned"
+    },
+    {
+      "word": "לו",
+      "start": 271.52,
+      "end": 271.6,
+      "source": "aligned"
+    },
+    {
+      "word": "אפיק",
+      "start": 271.6,
+      "end": 272.82,
+      "source": "aligned"
+    },
+    {
+      "word": "ונותן",
+      "start": 272.82,
+      "end": 273.26,
+      "source": "aligned"
+    },
+    {
+      "word": "לו",
+      "start": 273.26,
+      "end": 273.46,
+      "source": "aligned"
+    },
+    {
+      "word": "דרך",
+      "start": 273.46,
+      "end": 274.04,
+      "source": "aligned"
+    },
+    {
+      "word": "להצליח",
+      "start": 274.78,
+      "end": 274.96,
+      "source": "aligned"
+    },
+    {
+      "word": "בשלו,",
+      "start": 274.96,
+      "end": 275.3,
+      "source": "aligned"
+    },
+    {
+      "word": "ולא",
+      "start": 275.3,
+      "end": 275.98,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 276.6,
+      "end": 276.78,
+      "source": "aligned"
+    },
+    {
+      "word": "הזמן",
+      "start": 276.78,
+      "end": 277.04,
+      "source": "aligned"
+    },
+    {
+      "word": "לפתוח",
+      "start": 277.04,
+      "end": 277.24,
+      "source": "aligned"
+    },
+    {
+      "word": "לעצמו",
+      "start": 277.24,
+      "end": 277.64,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 279.0,
+      "end": 279.2,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 279.62,
+      "end": 279.8,
+      "source": "aligned"
+    },
+    {
+      "word": "הדלתות",
+      "start": 279.8,
+      "end": 280.14,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 280.9,
+      "end": 281.4,
+      "source": "aligned"
+    },
+    {
+      "word": "שואף",
+      "start": 281.62,
+      "end": 281.86,
+      "source": "aligned"
+    },
+    {
+      "word": "אליהן.",
+      "start": 281.86,
+      "end": 282.1,
+      "source": "aligned"
+    },
+    {
+      "word": "אז",
+      "start": 282.1,
+      "end": 282.34,
+      "source": "aligned"
+    },
+    {
+      "word": "כשהוא",
+      "start": 283.16,
+      "end": 283.74,
+      "source": "aligned"
+    },
+    {
+      "word": "מתוודה,",
+      "start": 283.74,
+      "end": 284.06,
+      "source": "aligned"
+    },
+    {
+      "word": "אז",
+      "start": 284.06,
+      "end": 284.34,
+      "source": "aligned"
+    },
+    {
+      "word": "יותר",
+      "start": 284.34,
+      "end": 284.7,
+      "source": "aligned"
+    },
+    {
+      "word": "קל",
+      "start": 284.7,
+      "end": 285.26,
+      "source": "aligned"
+    },
+    {
+      "word": "להודות",
+      "start": 285.62,
+      "end": 286.78,
+      "source": "aligned"
+    },
+    {
+      "word": "להשם.",
+      "start": 286.78,
+      "end": 288.62,
+      "source": "aligned"
+    },
+    {
+      "word": "אז",
+      "start": 287.0,
+      "end": 288.62,
+      "source": "interpolated"
+    },
+    {
+      "word": "בסופו",
+      "start": 288.62,
+      "end": 290.02,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 290.02,
+      "end": 290.48,
+      "source": "aligned"
+    },
+    {
+      "word": "דבר,",
+      "start": 290.48,
+      "end": 290.92,
+      "source": "aligned"
+    },
+    {
+      "word": "האמירה",
+      "start": 290.92,
+      "end": 291.62,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 291.62,
+      "end": 293.38,
+      "source": "interpolated"
+    },
+    {
+      "word": "לאה",
+      "start": 293.38,
+      "end": 293.7,
+      "source": "aligned"
+    },
+    {
+      "word": "\"הפעם",
+      "start": 294.7,
+      "end": 295.34,
+      "source": "aligned"
+    },
+    {
+      "word": "אודה",
+      "start": 295.44,
+      "end": 295.64,
+      "source": "aligned"
+    },
+    {
+      "word": "את",
+      "start": 295.64,
+      "end": 295.64,
+      "source": "aligned"
+    },
+    {
+      "word": "ה'\"",
+      "start": 295.64,
+      "end": 295.84,
+      "source": "aligned"
+    },
+    {
+      "word": "והפעולה",
+      "start": 296.04,
+      "end": 296.24,
+      "source": "aligned"
+    },
+    {
+      "word": "מצד",
+      "start": 296.24,
+      "end": 296.36,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 296.36,
+      "end": 296.66,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה",
+      "start": 296.66,
+      "end": 297.0,
+      "source": "aligned"
+    },
+    {
+      "word": "\"צדקה",
+      "start": 298.12,
+      "end": 298.76,
+      "source": "aligned"
+    },
+    {
+      "word": "ממני\"",
+      "start": 298.76,
+      "end": 299.32,
+      "source": "aligned"
+    },
+    {
+      "word": "ביחד",
+      "start": 299.32,
+      "end": 299.32,
+      "source": "interpolated"
+    },
+    {
+      "word": "משתלבים",
+      "start": 299.32,
+      "end": 299.96,
+      "source": "aligned"
+    },
+    {
+      "word": "לייצר",
+      "start": 299.96,
+      "end": 300.28,
+      "source": "aligned"
+    },
+    {
+      "word": "שם",
+      "start": 300.36,
+      "end": 300.84,
+      "source": "aligned"
+    },
+    {
+      "word": "יהודה",
+      "start": 300.84,
+      "end": 301.46,
+      "source": "aligned"
+    },
+    {
+      "word": "אחת,",
+      "start": 301.46,
+      "end": 301.78,
+      "source": "aligned"
+    },
+    {
+      "word": "אחידה.",
+      "start": 301.78,
+      "end": 302.06,
+      "source": "aligned"
+    },
+    {
+      "word": "ויעקב",
+      "start": 302.06,
+      "end": 302.26,
+      "source": "aligned"
+    },
+    {
+      "word": "אומר,",
+      "start": 302.26,
+      "end": 302.52,
+      "source": "aligned"
+    },
+    {
+      "word": "\"יהודה",
+      "start": 302.52,
+      "end": 302.84,
+      "source": "aligned"
+    },
+    {
+      "word": "אתה",
+      "start": 303.98,
+      "end": 304.16,
+      "source": "aligned"
+    },
+    {
+      "word": "יודוך",
+      "start": 304.16,
+      "end": 304.72,
+      "source": "aligned"
+    },
+    {
+      "word": "אחיך\",",
+      "start": 304.72,
+      "end": 305.32,
+      "source": "aligned"
+    },
+    {
+      "word": "שהם",
+      "start": 305.32,
+      "end": 305.54,
+      "source": "aligned"
+    },
+    {
+      "word": "מודים",
+      "start": 305.54,
+      "end": 305.82,
+      "source": "aligned"
+    },
+    {
+      "word": "ומקבלים",
+      "start": 307.88,
+      "end": 308.5,
+      "source": "aligned"
+    },
+    {
+      "word": "אותו,",
+      "start": 308.5,
+      "end": 308.9,
+      "source": "aligned"
+    },
+    {
+      "word": "וגם",
+      "start": 309.74,
+      "end": 310.02,
+      "source": "aligned"
+    },
+    {
+      "word": "מודים",
+      "start": 310.02,
+      "end": 311.04,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 311.64,
+      "end": 311.66,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 311.66,
+      "end": 311.84,
+      "source": "aligned"
+    },
+    {
+      "word": "הטוב",
+      "start": 312.06,
+      "end": 312.7,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 312.84,
+      "end": 313.06,
+      "source": "aligned"
+    },
+    {
+      "word": "עושה",
+      "start": 313.2,
+      "end": 313.42,
+      "source": "aligned"
+    },
+    {
+      "word": "להם.",
+      "start": 313.42,
+      "end": 314.1,
+      "source": "aligned"
+    },
+    {
+      "word": "זאת",
+      "start": 314.1,
+      "end": 314.26,
+      "source": "aligned"
+    },
+    {
+      "word": "התודה",
+      "start": 314.54,
+      "end": 314.78,
+      "source": "aligned"
+    },
+    {
+      "word": "המיוחדת",
+      "start": 315.38,
+      "end": 317.18,
+      "source": "aligned"
+    },
+    {
+      "word": "של",
+      "start": 317.18,
+      "end": 317.56,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה.",
+      "start": 317.56,
+      "end": 318.08,
+      "source": "aligned"
+    },
+    {
+      "word": "יש",
+      "start": 318.22,
+      "end": 318.58,
+      "source": "aligned"
+    },
+    {
+      "word": "ערך",
+      "start": 318.82,
+      "end": 318.92,
+      "source": "aligned"
+    },
+    {
+      "word": "ליכולת",
+      "start": 318.92,
+      "end": 319.4,
+      "source": "aligned"
+    },
+    {
+      "word": "הזאת,",
+      "start": 319.4,
+      "end": 319.6,
+      "source": "aligned"
+    },
+    {
+      "word": "ערך",
+      "start": 319.6,
+      "end": 319.88,
+      "source": "aligned"
+    },
+    {
+      "word": "גם",
+      "start": 319.88,
+      "end": 320.34,
+      "source": "aligned"
+    },
+    {
+      "word": "דתי",
+      "start": 321.88,
+      "end": 322.7,
+      "source": "aligned"
+    },
+    {
+      "word": "וגם",
+      "start": 322.7,
+      "end": 323.52,
+      "source": "aligned"
+    },
+    {
+      "word": "התפתחותי.",
+      "start": 323.52,
+      "end": 324.3,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 324.3,
+      "end": 324.52,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 324.52,
+      "end": 325.34,
+      "source": "aligned"
+    },
+    {
+      "word": "הזמן",
+      "start": 325.34,
+      "end": 325.34,
+      "source": "interpolated"
+    },
+    {
+      "word": "לבקר",
+      "start": 325.34,
+      "end": 325.34,
+      "source": "interpolated"
+    },
+    {
+      "word": "ולא",
+      "start": 325.34,
+      "end": 325.88,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 325.88,
+      "end": 326.64,
+      "source": "aligned"
+    },
+    {
+      "word": "הזמן",
+      "start": 326.64,
+      "end": 327.12,
+      "source": "aligned"
+    },
+    {
+      "word": "לזלזל",
+      "start": 327.26,
+      "end": 327.44,
+      "source": "aligned"
+    },
+    {
+      "word": "ולא",
+      "start": 327.44,
+      "end": 327.78,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 327.78,
+      "end": 328.02,
+      "source": "aligned"
+    },
+    {
+      "word": "הזמן",
+      "start": 328.02,
+      "end": 328.4,
+      "source": "aligned"
+    },
+    {
+      "word": "להקטין",
+      "start": 328.4,
+      "end": 329.28,
+      "source": "aligned"
+    },
+    {
+      "word": "מצב",
+      "start": 329.28,
+      "end": 330.18,
+      "source": "aligned"
+    },
+    {
+      "word": "בגלל",
+      "start": 330.18,
+      "end": 331.98,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 332.56,
+      "end": 333.12,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 333.12,
+      "end": 333.8,
+      "source": "aligned"
+    },
+    {
+      "word": "מושלם.",
+      "start": 333.8,
+      "end": 334.0,
+      "source": "interpolated"
+    },
+    {
+      "word": "חז\"ל",
+      "start": 335.06,
+      "end": 335.18,
+      "source": "aligned"
+    },
+    {
+      "word": "מספרים",
+      "start": 335.18,
+      "end": 335.5,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 335.5,
+      "end": 336.0,
+      "source": "aligned"
+    },
+    {
+      "word": "חזקיה",
+      "start": 336.0,
+      "end": 336.42,
+      "source": "aligned"
+    },
+    {
+      "word": "המלך,",
+      "start": 336.74,
+      "end": 336.9,
+      "source": "aligned"
+    },
+    {
+      "word": "שפספס,",
+      "start": 338.38,
+      "end": 339.38,
+      "source": "aligned"
+    },
+    {
+      "word": "איבד,",
+      "start": 339.38,
+      "end": 339.78,
+      "source": "aligned"
+    },
+    {
+      "word": "ויתר",
+      "start": 340.1,
+      "end": 340.42,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 340.72,
+      "end": 340.86,
+      "source": "aligned"
+    },
+    {
+      "word": "היכולת",
+      "start": 340.86,
+      "end": 341.48,
+      "source": "aligned"
+    },
+    {
+      "word": "והפוטנציאל",
+      "start": 341.62,
+      "end": 342.08,
+      "source": "aligned"
+    },
+    {
+      "word": "המשיחי",
+      "start": 342.08,
+      "end": 342.4,
+      "source": "aligned"
+    },
+    {
+      "word": "שלו",
+      "start": 344.32,
+      "end": 344.42,
+      "source": "aligned"
+    },
+    {
+      "word": "בגלל",
+      "start": 344.42,
+      "end": 344.82,
+      "source": "aligned"
+    },
+    {
+      "word": "שלא",
+      "start": 344.82,
+      "end": 345.08,
+      "source": "aligned"
+    },
+    {
+      "word": "אמר",
+      "start": 345.08,
+      "end": 345.16,
+      "source": "aligned"
+    },
+    {
+      "word": "שירה",
+      "start": 345.16,
+      "end": 345.54,
+      "source": "aligned"
+    },
+    {
+      "word": "אחרי",
+      "start": 345.54,
+      "end": 346.2,
+      "source": "aligned"
+    },
+    {
+      "word": "ניצחונו",
+      "start": 347.3,
+      "end": 347.62,
+      "source": "aligned"
+    },
+    {
+      "word": "הניסי",
+      "start": 347.62,
+      "end": 348.22,
+      "source": "aligned"
+    },
+    {
+      "word": "שירושלים",
+      "start": 348.22,
+      "end": 348.88,
+      "source": "aligned"
+    },
+    {
+      "word": "ניצלה.",
+      "start": 348.88,
+      "end": 349.26,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 349.26,
+      "end": 349.4,
+      "source": "aligned"
+    },
+    {
+      "word": "ברור",
+      "start": 349.4,
+      "end": 349.98,
+      "source": "aligned"
+    },
+    {
+      "word": "לנו",
+      "start": 350.26,
+      "end": 350.52,
+      "source": "aligned"
+    },
+    {
+      "word": "למה",
+      "start": 350.52,
+      "end": 351.12,
+      "source": "aligned"
+    },
+    {
+      "word": "חזקיה",
+      "start": 351.12,
+      "end": 352.28,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 353.06,
+      "end": 353.14,
+      "source": "aligned"
+    },
+    {
+      "word": "אמר",
+      "start": 353.14,
+      "end": 353.57,
+      "source": "interpolated"
+    },
+    {
+      "word": "שירה.",
+      "start": 353.57,
+      "end": 354.0,
+      "source": "interpolated"
+    },
+    {
+      "word": "ייתכן",
+      "start": 354.26,
+      "end": 354.46,
+      "source": "aligned"
+    },
+    {
+      "word": "שכמו",
+      "start": 354.46,
+      "end": 354.84,
+      "source": "aligned"
+    },
+    {
+      "word": "תמיד",
+      "start": 354.84,
+      "end": 355.18,
+      "source": "aligned"
+    },
+    {
+      "word": "קשה",
+      "start": 355.18,
+      "end": 355.52,
+      "source": "aligned"
+    },
+    {
+      "word": "לראות",
+      "start": 355.52,
+      "end": 356.02,
+      "source": "aligned"
+    },
+    {
+      "word": "יד",
+      "start": 356.02,
+      "end": 356.3,
+      "source": "aligned"
+    },
+    {
+      "word": "השם",
+      "start": 357.14,
+      "end": 357.46,
+      "source": "aligned"
+    },
+    {
+      "word": "בהיסטוריה,",
+      "start": 357.46,
+      "end": 357.96,
+      "source": "aligned"
+    },
+    {
+      "word": "כפי",
+      "start": 357.96,
+      "end": 358.5,
+      "source": "aligned"
+    },
+    {
+      "word": "שרואים",
+      "start": 358.5,
+      "end": 359.3,
+      "source": "aligned"
+    },
+    {
+      "word": "היום.",
+      "start": 359.78,
+      "end": 360.08,
+      "source": "aligned"
+    },
+    {
+      "word": "ייתכן",
+      "start": 362.46,
+      "end": 362.88,
+      "source": "aligned"
+    },
+    {
+      "word": "גם",
+      "start": 364.24,
+      "end": 364.82,
+      "source": "aligned"
+    },
+    {
+      "word": "כן",
+      "start": 364.82,
+      "end": 365.06,
+      "source": "aligned"
+    },
+    {
+      "word": "שהוא",
+      "start": 365.06,
+      "end": 365.26,
+      "source": "aligned"
+    },
+    {
+      "word": "הסתכל",
+      "start": 365.26,
+      "end": 365.36,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 365.36,
+      "end": 365.84,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 366.5,
+      "end": 366.66,
+      "source": "aligned"
+    },
+    {
+      "word": "הצפון",
+      "start": 366.66,
+      "end": 367.4,
+      "source": "aligned"
+    },
+    {
+      "word": "שהושמד.",
+      "start": 367.96,
+      "end": 368.16,
+      "source": "aligned"
+    },
+    {
+      "word": "כל",
+      "start": 368.48,
+      "end": 368.66,
+      "source": "aligned"
+    },
+    {
+      "word": "הצפון",
+      "start": 368.66,
+      "end": 369.26,
+      "source": "aligned"
+    },
+    {
+      "word": "נכבש",
+      "start": 369.26,
+      "end": 369.7,
+      "source": "aligned"
+    },
+    {
+      "word": "על",
+      "start": 370.18,
+      "end": 371.12,
+      "source": "aligned"
+    },
+    {
+      "word": "ידי",
+      "start": 371.12,
+      "end": 371.56,
+      "source": "aligned"
+    },
+    {
+      "word": "סנחריב.",
+      "start": 371.56,
+      "end": 372.16,
+      "source": "aligned"
+    },
+    {
+      "word": "רק",
+      "start": 372.98,
+      "end": 373.18,
+      "source": "aligned"
+    },
+    {
+      "word": "ירושלים",
+      "start": 373.18,
+      "end": 373.52,
+      "source": "aligned"
+    },
+    {
+      "word": "ניצלה,",
+      "start": 373.88,
+      "end": 374.32,
+      "source": "aligned"
+    },
+    {
+      "word": "שרדה.",
+      "start": 374.32,
+      "end": 375.18,
+      "source": "aligned"
+    },
+    {
+      "word": "אז",
+      "start": 376.42,
+      "end": 376.52,
+      "source": "aligned"
+    },
+    {
+      "word": "הוא",
+      "start": 376.52,
+      "end": 376.8,
+      "source": "aligned"
+    },
+    {
+      "word": "חשב",
+      "start": 376.8,
+      "end": 377.0,
+      "source": "aligned"
+    },
+    {
+      "word": "שזה",
+      "start": 377.0,
+      "end": 377.36,
+      "source": "aligned"
+    },
+    {
+      "word": "ניצחון",
+      "start": 377.36,
+      "end": 377.56,
+      "source": "aligned"
+    },
+    {
+      "word": "פירוס,",
+      "start": 377.56,
+      "end": 378.02,
+      "source": "aligned"
+    },
+    {
+      "word": "שיש",
+      "start": 378.02,
+      "end": 378.32,
+      "source": "aligned"
+    },
+    {
+      "word": "יותר",
+      "start": 378.32,
+      "end": 378.72,
+      "source": "aligned"
+    },
+    {
+      "word": "רע",
+      "start": 378.72,
+      "end": 380.44,
+      "source": "aligned"
+    },
+    {
+      "word": "מטוב,",
+      "start": 381.98,
+      "end": 382.06,
+      "source": "aligned"
+    },
+    {
+      "word": "והיה",
+      "start": 382.06,
+      "end": 382.68,
+      "source": "aligned"
+    },
+    {
+      "word": "קשה",
+      "start": 382.68,
+      "end": 384.78,
+      "source": "aligned"
+    },
+    {
+      "word": "להגיד",
+      "start": 384.78,
+      "end": 385.82,
+      "source": "aligned"
+    },
+    {
+      "word": "שירה.",
+      "start": 385.82,
+      "end": 386.5,
+      "source": "aligned"
+    },
+    {
+      "word": "ודווקא",
+      "start": 386.0,
+      "end": 386.8,
+      "source": "interpolated"
+    },
+    {
+      "word": "בקטע",
+      "start": 386.8,
+      "end": 387.3,
+      "source": "aligned"
+    },
+    {
+      "word": "הזה",
+      "start": 387.3,
+      "end": 387.56,
+      "source": "aligned"
+    },
+    {
+      "word": "לאה",
+      "start": 387.56,
+      "end": 387.58,
+      "source": "aligned"
+    },
+    {
+      "word": "מצליחה",
+      "start": 387.58,
+      "end": 387.92,
+      "source": "aligned"
+    },
+    {
+      "word": "כשחזקיה",
+      "start": 387.92,
+      "end": 388.52,
+      "source": "aligned"
+    },
+    {
+      "word": "לא",
+      "start": 388.52,
+      "end": 390.26,
+      "source": "interpolated"
+    },
+    {
+      "word": "מצליח.",
+      "start": 390.26,
+      "end": 392.0,
+      "source": "interpolated"
+    },
+    {
+      "word": "היא",
+      "start": 392.0,
+      "end": 392.667,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יודעת",
+      "start": 392.667,
+      "end": 393.333,
+      "source": "gemini_only"
+    },
+    {
+      "word": "את",
+      "start": 393.333,
+      "end": 394.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "המורכבות",
+      "start": 394.0,
+      "end": 394.667,
+      "source": "gemini_only"
+    },
+    {
+      "word": "של",
+      "start": 394.667,
+      "end": 395.333,
+      "source": "gemini_only"
+    },
+    {
+      "word": "מצבה,",
+      "start": 395.333,
+      "end": 396.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "של",
+      "start": 396.0,
+      "end": 396.667,
+      "source": "gemini_only"
+    },
+    {
+      "word": "מעמדה",
+      "start": 396.667,
+      "end": 397.333,
+      "source": "gemini_only"
+    },
+    {
+      "word": "במשפחה.",
+      "start": 397.333,
+      "end": 398.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "היא",
+      "start": 398.0,
+      "end": 398.529,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יודעת",
+      "start": 398.529,
+      "end": 399.059,
+      "source": "gemini_only"
+    },
+    {
+      "word": "שגם",
+      "start": 399.059,
+      "end": 399.588,
+      "source": "gemini_only"
+    },
+    {
+      "word": "אם",
+      "start": 399.588,
+      "end": 400.118,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יבוא",
+      "start": 400.118,
+      "end": 400.647,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יהודה",
+      "start": 400.647,
+      "end": 401.176,
+      "source": "gemini_only"
+    },
+    {
+      "word": "ועוד",
+      "start": 401.176,
+      "end": 401.706,
+      "source": "gemini_only"
+    },
+    {
+      "word": "אחרים,",
+      "start": 401.706,
+      "end": 402.235,
+      "source": "gemini_only"
+    },
+    {
+      "word": "שום",
+      "start": 402.235,
+      "end": 402.765,
+      "source": "gemini_only"
+    },
+    {
+      "word": "דבר",
+      "start": 402.765,
+      "end": 403.294,
+      "source": "gemini_only"
+    },
+    {
+      "word": "לא",
+      "start": 403.294,
+      "end": 403.824,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יזיז",
+      "start": 403.824,
+      "end": 404.353,
+      "source": "gemini_only"
+    },
+    {
+      "word": "את",
+      "start": 404.353,
+      "end": 404.882,
+      "source": "gemini_only"
+    },
+    {
+      "word": "אהבתו",
+      "start": 404.882,
+      "end": 405.412,
+      "source": "gemini_only"
+    },
+    {
+      "word": "של",
+      "start": 405.412,
+      "end": 405.941,
+      "source": "gemini_only"
+    },
+    {
+      "word": "יעקב",
+      "start": 405.941,
+      "end": 406.471,
+      "source": "gemini_only"
+    },
+    {
+      "word": "לרחל.",
+      "start": 406.471,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "והיא",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "מתמקדת",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "באופקים,",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "באפיקים",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "שלה,",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "להתפתח",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "כאמא",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "של",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    },
+    {
+      "word": "המשפחה.",
+      "start": 407.0,
+      "end": 407.0,
+      "source": "gemini_only"
+    }
+  ],
+  "segments": [
+    {
+      "timestamp": "00:00",
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "text": "הגמרא מדברת על הודאתה של לאה.",
+      "words": [
+        {
+          "word": "הגמרא",
+          "start": 1.38,
+          "end": 1.98,
+          "source": "aligned"
+        },
+        {
+          "word": "מדברת",
+          "start": 1.98,
+          "end": 2.58,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 2.58,
+          "end": 2.88,
+          "source": "aligned"
+        },
+        {
+          "word": "הודאתה",
+          "start": 2.88,
+          "end": 3.46,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 3.46,
+          "end": 3.46,
+          "source": "interpolated"
+        },
+        {
+          "word": "לאה.",
+          "start": 3.46,
+          "end": 3.46,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:03",
+      "start_sec": 3.0,
+      "end_sec": 15.0,
+      "text": "גמרא בברכות דף ז עמוד ב: \"מיום שברא הקדוש ברוך הוא את עולמו לא היה אדם שהודה שהודה להקדוש ברוך הוא עד שבאה לאה והודתה לו, שנאמר הפעם אודה את ה'\".",
+      "words": [
+        {
+          "word": "גמרא",
+          "start": 4.92,
+          "end": 5.1,
+          "source": "aligned"
+        },
+        {
+          "word": "בברכות",
+          "start": 5.1,
+          "end": 5.48,
+          "source": "aligned"
+        },
+        {
+          "word": "דף",
+          "start": 5.52,
+          "end": 5.68,
+          "source": "aligned"
+        },
+        {
+          "word": "ז",
+          "start": 5.68,
+          "end": 5.86,
+          "source": "aligned"
+        },
+        {
+          "word": "עמוד",
+          "start": 5.86,
+          "end": 6.3,
+          "source": "aligned"
+        },
+        {
+          "word": "ב:",
+          "start": 6.3,
+          "end": 7.24,
+          "source": "interpolated"
+        },
+        {
+          "word": "\"מיום",
+          "start": 7.24,
+          "end": 7.28,
+          "source": "aligned"
+        },
+        {
+          "word": "שברא",
+          "start": 7.28,
+          "end": 7.68,
+          "source": "aligned"
+        },
+        {
+          "word": "הקדוש",
+          "start": 7.68,
+          "end": 8.0,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 8.0,
+          "end": 8.3,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא",
+          "start": 8.3,
+          "end": 8.4,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 8.4,
+          "end": 8.58,
+          "source": "aligned"
+        },
+        {
+          "word": "עולמו",
+          "start": 8.58,
+          "end": 8.88,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 9.72,
+          "end": 9.72,
+          "source": "aligned"
+        },
+        {
+          "word": "היה",
+          "start": 9.72,
+          "end": 9.94,
+          "source": "aligned"
+        },
+        {
+          "word": "אדם",
+          "start": 9.94,
+          "end": 10.22,
+          "source": "aligned"
+        },
+        {
+          "word": "שהודה",
+          "start": 10.22,
+          "end": 10.84,
+          "source": "aligned"
+        },
+        {
+          "word": "שהודה",
+          "start": 11.08,
+          "end": 11.46,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 11.6,
+          "end": 11.9,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 11.9,
+          "end": 12.18,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא",
+          "start": 12.18,
+          "end": 12.28,
+          "source": "aligned"
+        },
+        {
+          "word": "עד",
+          "start": 12.28,
+          "end": 12.38,
+          "source": "aligned"
+        },
+        {
+          "word": "שבאה",
+          "start": 12.38,
+          "end": 12.7,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה",
+          "start": 12.7,
+          "end": 13.0,
+          "source": "aligned"
+        },
+        {
+          "word": "והודתה",
+          "start": 13.0,
+          "end": 13.64,
+          "source": "aligned"
+        },
+        {
+          "word": "לו,",
+          "start": 13.64,
+          "end": 14.52,
+          "source": "interpolated"
+        },
+        {
+          "word": "שנאמר",
+          "start": 14.52,
+          "end": 14.78,
+          "source": "aligned"
+        },
+        {
+          "word": "הפעם",
+          "start": 14.78,
+          "end": 15.08,
+          "source": "aligned"
+        },
+        {
+          "word": "אודה",
+          "start": 15.08,
+          "end": 15.08,
+          "source": "interpolated"
+        },
+        {
+          "word": "את",
+          "start": 15.08,
+          "end": 15.08,
+          "source": "interpolated"
+        },
+        {
+          "word": "ה'\".",
+          "start": 15.08,
+          "end": 15.08,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:15",
+      "start_sec": 15.0,
+      "end_sec": 22.0,
+      "text": "לאה הייתה הראשונה לתת תודה והודאה, להכיר טוב.",
+      "words": [
+        {
+          "word": "לאה",
+          "start": 17.2,
+          "end": 17.2,
+          "source": "aligned"
+        },
+        {
+          "word": "הייתה",
+          "start": 17.2,
+          "end": 17.4,
+          "source": "aligned"
+        },
+        {
+          "word": "הראשונה",
+          "start": 17.4,
+          "end": 18.0,
+          "source": "aligned"
+        },
+        {
+          "word": "לתת",
+          "start": 18.0,
+          "end": 18.52,
+          "source": "aligned"
+        },
+        {
+          "word": "תודה",
+          "start": 18.52,
+          "end": 19.4,
+          "source": "aligned"
+        },
+        {
+          "word": "והודאה,",
+          "start": 19.96,
+          "end": 20.4,
+          "source": "aligned"
+        },
+        {
+          "word": "להכיר",
+          "start": 21.36,
+          "end": 21.6,
+          "source": "aligned"
+        },
+        {
+          "word": "טוב.",
+          "start": 21.6,
+          "end": 21.9,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:22",
+      "start_sec": 22.0,
+      "end_sec": 38.0,
+      "text": "וכמובן קשה להאמין את הגמרא כפשוטה, שבמשך אלפיים שנה פחות או יותר מאז שלאה הייתה אמא של יהודה, שמאז שלאה הודתה קראה שם יהודה, לא היה אף אחד שהודה להקדוש ברוך הוא?",
+      "words": [
+        {
+          "word": "וכמובן",
+          "start": 22.76,
+          "end": 23.4,
+          "source": "aligned"
+        },
+        {
+          "word": "קשה",
+          "start": 23.4,
+          "end": 23.78,
+          "source": "aligned"
+        },
+        {
+          "word": "להאמין",
+          "start": 23.78,
+          "end": 24.26,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 24.26,
+          "end": 24.62,
+          "source": "aligned"
+        },
+        {
+          "word": "הגמרא",
+          "start": 24.62,
+          "end": 25.02,
+          "source": "aligned"
+        },
+        {
+          "word": "כפשוטה,",
+          "start": 25.02,
+          "end": 26.42,
+          "source": "aligned"
+        },
+        {
+          "word": "שבמשך",
+          "start": 27.52,
+          "end": 28.16,
+          "source": "aligned"
+        },
+        {
+          "word": "אלפיים",
+          "start": 28.16,
+          "end": 28.5,
+          "source": "aligned"
+        },
+        {
+          "word": "שנה",
+          "start": 28.5,
+          "end": 28.84,
+          "source": "aligned"
+        },
+        {
+          "word": "פחות",
+          "start": 29.0,
+          "end": 29.22,
+          "source": "aligned"
+        },
+        {
+          "word": "או",
+          "start": 29.22,
+          "end": 29.4,
+          "source": "aligned"
+        },
+        {
+          "word": "יותר",
+          "start": 29.4,
+          "end": 29.66,
+          "source": "aligned"
+        },
+        {
+          "word": "מאז",
+          "start": 29.9,
+          "end": 30.24,
+          "source": "aligned"
+        },
+        {
+          "word": "שלאה",
+          "start": 30.24,
+          "end": 31.12,
+          "source": "aligned"
+        },
+        {
+          "word": "הייתה",
+          "start": 31.12,
+          "end": 32.88,
+          "source": "aligned"
+        },
+        {
+          "word": "אמא",
+          "start": 32.88,
+          "end": 33.04,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 33.04,
+          "end": 33.52,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה,",
+          "start": 33.52,
+          "end": 33.52,
+          "source": "aligned"
+        },
+        {
+          "word": "שמאז",
+          "start": 33.94,
+          "end": 34.22,
+          "source": "aligned"
+        },
+        {
+          "word": "שלאה",
+          "start": 34.22,
+          "end": 34.34,
+          "source": "aligned"
+        },
+        {
+          "word": "הודתה",
+          "start": 34.34,
+          "end": 35.28,
+          "source": "aligned"
+        },
+        {
+          "word": "קראה",
+          "start": 35.28,
+          "end": 35.6,
+          "source": "aligned"
+        },
+        {
+          "word": "שם",
+          "start": 35.6,
+          "end": 35.6,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה,",
+          "start": 35.6,
+          "end": 35.98,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 36.82,
+          "end": 36.82,
+          "source": "aligned"
+        },
+        {
+          "word": "היה",
+          "start": 36.82,
+          "end": 36.94,
+          "source": "aligned"
+        },
+        {
+          "word": "אף",
+          "start": 36.94,
+          "end": 37.16,
+          "source": "aligned"
+        },
+        {
+          "word": "אחד",
+          "start": 37.16,
+          "end": 37.36,
+          "source": "aligned"
+        },
+        {
+          "word": "שהודה",
+          "start": 37.36,
+          "end": 37.66,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 37.66,
+          "end": 37.74,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 37.74,
+          "end": 37.74,
+          "source": "interpolated"
+        },
+        {
+          "word": "הוא?",
+          "start": 37.74,
+          "end": 38.08,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:38",
+      "start_sec": 38.0,
+      "end_sec": 44.0,
+      "text": "הרי נח הביא קרבנות, קין והבל, כל אחד מהם הביא קרבנות.",
+      "words": [
+        {
+          "word": "הרי",
+          "start": 38.36,
+          "end": 38.44,
+          "source": "aligned"
+        },
+        {
+          "word": "נח",
+          "start": 38.54,
+          "end": 38.82,
+          "source": "aligned"
+        },
+        {
+          "word": "הביא",
+          "start": 38.82,
+          "end": 39.08,
+          "source": "aligned"
+        },
+        {
+          "word": "קרבנות,",
+          "start": 39.08,
+          "end": 39.68,
+          "source": "aligned"
+        },
+        {
+          "word": "קין",
+          "start": 40.54,
+          "end": 40.82,
+          "source": "aligned"
+        },
+        {
+          "word": "והבל,",
+          "start": 40.82,
+          "end": 41.14,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 41.6,
+          "end": 41.82,
+          "source": "aligned"
+        },
+        {
+          "word": "אחד",
+          "start": 41.82,
+          "end": 42.48,
+          "source": "aligned"
+        },
+        {
+          "word": "מהם",
+          "start": 42.56,
+          "end": 43.2,
+          "source": "aligned"
+        },
+        {
+          "word": "הביא",
+          "start": 43.2,
+          "end": 43.42,
+          "source": "aligned"
+        },
+        {
+          "word": "קרבנות.",
+          "start": 43.42,
+          "end": 44.04,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:44",
+      "start_sec": 44.0,
+      "end_sec": 50.0,
+      "text": "אברהם בטח נתן תודה והודאה להקדוש ברוך הוא, יצחק, יעקב...",
+      "words": [
+        {
+          "word": "אברהם",
+          "start": 44.88,
+          "end": 45.2,
+          "source": "aligned"
+        },
+        {
+          "word": "בטח",
+          "start": 45.2,
+          "end": 45.54,
+          "source": "aligned"
+        },
+        {
+          "word": "נתן",
+          "start": 45.54,
+          "end": 45.98,
+          "source": "aligned"
+        },
+        {
+          "word": "תודה",
+          "start": 45.98,
+          "end": 46.34,
+          "source": "aligned"
+        },
+        {
+          "word": "והודאה",
+          "start": 46.48,
+          "end": 46.68,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 46.92,
+          "end": 47.06,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 47.06,
+          "end": 47.28,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא,",
+          "start": 47.28,
+          "end": 47.38,
+          "source": "aligned"
+        },
+        {
+          "word": "יצחק,",
+          "start": 47.38,
+          "end": 47.84,
+          "source": "aligned"
+        },
+        {
+          "word": "יעקב...",
+          "start": 47.84,
+          "end": 48.22,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:50",
+      "start_sec": 50.0,
+      "end_sec": 55.0,
+      "text": "ודווקא זו לאה שהיא הראשונה להודות להקדוש ברוך הוא.",
+      "words": [
+        {
+          "word": "ודווקא",
+          "start": 50.0,
+          "end": 50.02,
+          "source": "interpolated"
+        },
+        {
+          "word": "זו",
+          "start": 50.02,
+          "end": 50.04,
+          "source": "interpolated"
+        },
+        {
+          "word": "לאה",
+          "start": 50.04,
+          "end": 50.42,
+          "source": "aligned"
+        },
+        {
+          "word": "שהיא",
+          "start": 50.42,
+          "end": 50.66,
+          "source": "aligned"
+        },
+        {
+          "word": "הראשונה",
+          "start": 50.66,
+          "end": 51.14,
+          "source": "aligned"
+        },
+        {
+          "word": "להודות",
+          "start": 51.14,
+          "end": 51.52,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 51.52,
+          "end": 51.96,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 51.96,
+          "end": 52.24,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא.",
+          "start": 52.24,
+          "end": 52.3,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "00:55",
+      "start_sec": 55.0,
+      "end_sec": 63.0,
+      "text": "וכנראה שיש פה אמירה אחרת, ומשהו מיוחד בהודאתה ובהכרת הטוב של לאה.",
+      "words": [
+        {
+          "word": "וכנראה",
+          "start": 55.0,
+          "end": 55.168,
+          "source": "interpolated"
+        },
+        {
+          "word": "שיש",
+          "start": 55.168,
+          "end": 55.336,
+          "source": "interpolated"
+        },
+        {
+          "word": "פה",
+          "start": 55.336,
+          "end": 55.504,
+          "source": "interpolated"
+        },
+        {
+          "word": "אמירה",
+          "start": 55.504,
+          "end": 55.672,
+          "source": "interpolated"
+        },
+        {
+          "word": "אחרת,",
+          "start": 55.672,
+          "end": 55.84,
+          "source": "interpolated"
+        },
+        {
+          "word": "ומשהו",
+          "start": 55.84,
+          "end": 56.76,
+          "source": "aligned"
+        },
+        {
+          "word": "מיוחד",
+          "start": 56.76,
+          "end": 57.24,
+          "source": "aligned"
+        },
+        {
+          "word": "בהודאתה",
+          "start": 57.24,
+          "end": 59.22,
+          "source": "aligned"
+        },
+        {
+          "word": "ובהכרת",
+          "start": 59.46,
+          "end": 60.46,
+          "source": "aligned"
+        },
+        {
+          "word": "הטוב",
+          "start": 60.46,
+          "end": 60.92,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 60.92,
+          "end": 61.7,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה.",
+          "start": 61.7,
+          "end": 61.78,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:03",
+      "start_sec": 63.0,
+      "end_sec": 72.0,
+      "text": "לפעמים בחיים, לפעמים נדירים, הכל טוב, הכל חלק, הכל כמו שאומרים אצלנו סבבה.",
+      "words": [
+        {
+          "word": "לפעמים",
+          "start": 63.38,
+          "end": 63.78,
+          "source": "aligned"
+        },
+        {
+          "word": "בחיים,",
+          "start": 63.78,
+          "end": 64.32,
+          "source": "aligned"
+        },
+        {
+          "word": "לפעמים",
+          "start": 65.02,
+          "end": 65.2,
+          "source": "aligned"
+        },
+        {
+          "word": "נדירים,",
+          "start": 65.2,
+          "end": 65.76,
+          "source": "aligned"
+        },
+        {
+          "word": "הכל",
+          "start": 66.16,
+          "end": 66.26,
+          "source": "aligned"
+        },
+        {
+          "word": "טוב,",
+          "start": 66.26,
+          "end": 66.52,
+          "source": "aligned"
+        },
+        {
+          "word": "הכל",
+          "start": 66.64,
+          "end": 66.82,
+          "source": "aligned"
+        },
+        {
+          "word": "חלק,",
+          "start": 66.82,
+          "end": 67.28,
+          "source": "aligned"
+        },
+        {
+          "word": "הכל",
+          "start": 67.56,
+          "end": 67.8,
+          "source": "aligned"
+        },
+        {
+          "word": "כמו",
+          "start": 68.12,
+          "end": 68.12,
+          "source": "aligned"
+        },
+        {
+          "word": "שאומרים",
+          "start": 68.12,
+          "end": 68.4,
+          "source": "aligned"
+        },
+        {
+          "word": "אצלנו",
+          "start": 68.58,
+          "end": 68.86,
+          "source": "aligned"
+        },
+        {
+          "word": "סבבה.",
+          "start": 70.74,
+          "end": 71.38,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:12",
+      "start_sec": 72.0,
+      "end_sec": 81.0,
+      "text": "ובמצבים כאלו מאוד קל להודות להקדוש ברוך הוא על כל הטוב שהוא נותן לנו, שהוא שופע לנו.",
+      "words": [
+        {
+          "word": "ובמצבים",
+          "start": 72.0,
+          "end": 72.02,
+          "source": "interpolated"
+        },
+        {
+          "word": "כאלו",
+          "start": 72.02,
+          "end": 72.04,
+          "source": "interpolated"
+        },
+        {
+          "word": "מאוד",
+          "start": 72.04,
+          "end": 72.06,
+          "source": "interpolated"
+        },
+        {
+          "word": "קל",
+          "start": 72.06,
+          "end": 72.36,
+          "source": "aligned"
+        },
+        {
+          "word": "להודות",
+          "start": 72.36,
+          "end": 73.42,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 73.42,
+          "end": 73.86,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 73.86,
+          "end": 74.18,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא",
+          "start": 74.18,
+          "end": 74.32,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 74.32,
+          "end": 74.44,
+          "source": "interpolated"
+        },
+        {
+          "word": "כל",
+          "start": 74.44,
+          "end": 74.74,
+          "source": "aligned"
+        },
+        {
+          "word": "הטוב",
+          "start": 74.74,
+          "end": 75.1,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 75.62,
+          "end": 75.8,
+          "source": "aligned"
+        },
+        {
+          "word": "נותן",
+          "start": 75.8,
+          "end": 76.12,
+          "source": "aligned"
+        },
+        {
+          "word": "לנו,",
+          "start": 76.12,
+          "end": 76.4,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 76.56,
+          "end": 76.74,
+          "source": "aligned"
+        },
+        {
+          "word": "שופע",
+          "start": 76.74,
+          "end": 77.08,
+          "source": "aligned"
+        },
+        {
+          "word": "לנו.",
+          "start": 77.08,
+          "end": 77.38,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:21",
+      "start_sec": 81.0,
+      "end_sec": 95.0,
+      "text": "לפעמים לצערנו אנחנו סובלים טרגדיות ואז אנחנו צריכים להתאמץ, להתחזק, להתמודד, ולפעמים לשתוק, כמו החידה האלוקית, \"וידם אהרן\", ומברכים את הקדוש ברוך הוא.",
+      "words": [
+        {
+          "word": "לפעמים",
+          "start": 81.0,
+          "end": 81.08,
+          "source": "interpolated"
+        },
+        {
+          "word": "לצערנו",
+          "start": 81.08,
+          "end": 81.16,
+          "source": "interpolated"
+        },
+        {
+          "word": "אנחנו",
+          "start": 81.16,
+          "end": 81.24,
+          "source": "interpolated"
+        },
+        {
+          "word": "סובלים",
+          "start": 81.24,
+          "end": 81.72,
+          "source": "aligned"
+        },
+        {
+          "word": "טרגדיות",
+          "start": 81.72,
+          "end": 82.42,
+          "source": "aligned"
+        },
+        {
+          "word": "ואז",
+          "start": 82.9,
+          "end": 82.92,
+          "source": "aligned"
+        },
+        {
+          "word": "אנחנו",
+          "start": 82.92,
+          "end": 83.28,
+          "source": "aligned"
+        },
+        {
+          "word": "צריכים",
+          "start": 83.28,
+          "end": 83.58,
+          "source": "aligned"
+        },
+        {
+          "word": "להתאמץ,",
+          "start": 83.58,
+          "end": 84.1,
+          "source": "aligned"
+        },
+        {
+          "word": "להתחזק,",
+          "start": 84.2,
+          "end": 84.82,
+          "source": "aligned"
+        },
+        {
+          "word": "להתמודד,",
+          "start": 85.02,
+          "end": 86.06,
+          "source": "aligned"
+        },
+        {
+          "word": "ולפעמים",
+          "start": 86.4,
+          "end": 86.56,
+          "source": "aligned"
+        },
+        {
+          "word": "לשתוק,",
+          "start": 87.4,
+          "end": 87.7,
+          "source": "aligned"
+        },
+        {
+          "word": "כמו",
+          "start": 87.7,
+          "end": 88.76,
+          "source": "aligned"
+        },
+        {
+          "word": "החידה",
+          "start": 88.76,
+          "end": 89.34,
+          "source": "aligned"
+        },
+        {
+          "word": "האלוקית,",
+          "start": 89.34,
+          "end": 90.0,
+          "source": "aligned"
+        },
+        {
+          "word": "\"וידם",
+          "start": 90.1,
+          "end": 90.86,
+          "source": "aligned"
+        },
+        {
+          "word": "אהרן\",",
+          "start": 90.86,
+          "end": 91.46,
+          "source": "aligned"
+        },
+        {
+          "word": "ומברכים",
+          "start": 92.36,
+          "end": 93.18,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 93.18,
+          "end": 93.34,
+          "source": "aligned"
+        },
+        {
+          "word": "הקדוש",
+          "start": 93.34,
+          "end": 93.7,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 93.7,
+          "end": 94.08,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא.",
+          "start": 94.08,
+          "end": 94.8,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:35",
+      "start_sec": 95.0,
+      "end_sec": 101.0,
+      "text": "אין כאן אמירת תודה, אבל יש כאן קבלת הדין.",
+      "words": [
+        {
+          "word": "אין",
+          "start": 95.06,
+          "end": 95.06,
+          "source": "aligned"
+        },
+        {
+          "word": "כאן",
+          "start": 95.06,
+          "end": 95.44,
+          "source": "aligned"
+        },
+        {
+          "word": "אמירת",
+          "start": 95.44,
+          "end": 96.1,
+          "source": "aligned"
+        },
+        {
+          "word": "תודה,",
+          "start": 96.1,
+          "end": 96.54,
+          "source": "aligned"
+        },
+        {
+          "word": "אבל",
+          "start": 96.66,
+          "end": 96.84,
+          "source": "aligned"
+        },
+        {
+          "word": "יש",
+          "start": 96.84,
+          "end": 97.0,
+          "source": "aligned"
+        },
+        {
+          "word": "כאן",
+          "start": 97.0,
+          "end": 97.26,
+          "source": "aligned"
+        },
+        {
+          "word": "קבלת",
+          "start": 97.26,
+          "end": 97.62,
+          "source": "aligned"
+        },
+        {
+          "word": "הדין.",
+          "start": 97.62,
+          "end": 97.84,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:41",
+      "start_sec": 101.0,
+      "end_sec": 105.0,
+      "text": "יש כאן מצב יותר שכיח ויותר נפוץ.",
+      "words": [
+        {
+          "word": "יש",
+          "start": 102.08,
+          "end": 102.92,
+          "source": "aligned"
+        },
+        {
+          "word": "כאן",
+          "start": 102.92,
+          "end": 102.92,
+          "source": "interpolated"
+        },
+        {
+          "word": "מצב",
+          "start": 102.92,
+          "end": 103.7,
+          "source": "aligned"
+        },
+        {
+          "word": "יותר",
+          "start": 103.7,
+          "end": 104.2,
+          "source": "aligned"
+        },
+        {
+          "word": "שכיח",
+          "start": 104.44,
+          "end": 104.52,
+          "source": "aligned"
+        },
+        {
+          "word": "ויותר",
+          "start": 104.52,
+          "end": 104.98,
+          "source": "aligned"
+        },
+        {
+          "word": "נפוץ.",
+          "start": 104.98,
+          "end": 105.44,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:45",
+      "start_sec": 105.0,
+      "end_sec": 118.0,
+      "text": "לא המצב שהכל הוא טוב, לא המצב של טרגדיות חס וחלילה, של משברים, אלא מצב שאדם זוכה למשהו, מנצח, משיג משהו, אבל לא הכל מושלם.",
+      "words": [
+        {
+          "word": "לא",
+          "start": 105.0,
+          "end": 105.147,
+          "source": "interpolated"
+        },
+        {
+          "word": "המצב",
+          "start": 105.147,
+          "end": 105.293,
+          "source": "interpolated"
+        },
+        {
+          "word": "שהכל",
+          "start": 105.293,
+          "end": 105.44,
+          "source": "interpolated"
+        },
+        {
+          "word": "הוא",
+          "start": 105.44,
+          "end": 105.88,
+          "source": "aligned"
+        },
+        {
+          "word": "טוב,",
+          "start": 105.88,
+          "end": 105.92,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 106.64,
+          "end": 106.74,
+          "source": "aligned"
+        },
+        {
+          "word": "המצב",
+          "start": 106.74,
+          "end": 107.16,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 107.16,
+          "end": 107.42,
+          "source": "aligned"
+        },
+        {
+          "word": "טרגדיות",
+          "start": 107.42,
+          "end": 107.92,
+          "source": "aligned"
+        },
+        {
+          "word": "חס",
+          "start": 108.14,
+          "end": 108.26,
+          "source": "aligned"
+        },
+        {
+          "word": "וחלילה,",
+          "start": 108.26,
+          "end": 108.9,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 109.32,
+          "end": 109.42,
+          "source": "aligned"
+        },
+        {
+          "word": "משברים,",
+          "start": 109.42,
+          "end": 110.06,
+          "source": "aligned"
+        },
+        {
+          "word": "אלא",
+          "start": 111.1,
+          "end": 111.18,
+          "source": "aligned"
+        },
+        {
+          "word": "מצב",
+          "start": 111.18,
+          "end": 111.62,
+          "source": "aligned"
+        },
+        {
+          "word": "שאדם",
+          "start": 111.62,
+          "end": 112.04,
+          "source": "aligned"
+        },
+        {
+          "word": "זוכה",
+          "start": 112.04,
+          "end": 112.38,
+          "source": "aligned"
+        },
+        {
+          "word": "למשהו,",
+          "start": 112.38,
+          "end": 113.1,
+          "source": "aligned"
+        },
+        {
+          "word": "מנצח,",
+          "start": 113.48,
+          "end": 114.16,
+          "source": "aligned"
+        },
+        {
+          "word": "משיג",
+          "start": 114.92,
+          "end": 115.14,
+          "source": "aligned"
+        },
+        {
+          "word": "משהו,",
+          "start": 115.14,
+          "end": 115.62,
+          "source": "aligned"
+        },
+        {
+          "word": "אבל",
+          "start": 116.62,
+          "end": 116.72,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 116.72,
+          "end": 116.86,
+          "source": "aligned"
+        },
+        {
+          "word": "הכל",
+          "start": 116.86,
+          "end": 117.04,
+          "source": "aligned"
+        },
+        {
+          "word": "מושלם.",
+          "start": 117.04,
+          "end": 117.5,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "01:58",
+      "start_sec": 118.0,
+      "end_sec": 121.0,
+      "text": "יש פה מורכבות.",
+      "words": [
+        {
+          "word": "יש",
+          "start": 118.56,
+          "end": 118.56,
+          "source": "aligned"
+        },
+        {
+          "word": "פה",
+          "start": 118.56,
+          "end": 119.04,
+          "source": "aligned"
+        },
+        {
+          "word": "מורכבות.",
+          "start": 119.04,
+          "end": 119.76,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:01",
+      "start_sec": 121.0,
+      "end_sec": 135.0,
+      "text": "יש הצלחה במידה מסוימת של הצלחה ושל הישג, ולידו יש גם תסכול וחוסר יכולת וחסימות ומגבלות.",
+      "words": [
+        {
+          "word": "יש",
+          "start": 121.0,
+          "end": 121.58,
+          "source": "interpolated"
+        },
+        {
+          "word": "הצלחה",
+          "start": 121.58,
+          "end": 121.98,
+          "source": "aligned"
+        },
+        {
+          "word": "במידה",
+          "start": 121.98,
+          "end": 122.38,
+          "source": "aligned"
+        },
+        {
+          "word": "מסוימת",
+          "start": 122.38,
+          "end": 122.82,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 122.82,
+          "end": 123.1,
+          "source": "aligned"
+        },
+        {
+          "word": "הצלחה",
+          "start": 123.1,
+          "end": 123.58,
+          "source": "aligned"
+        },
+        {
+          "word": "ושל",
+          "start": 123.58,
+          "end": 123.9,
+          "source": "aligned"
+        },
+        {
+          "word": "הישג,",
+          "start": 123.9,
+          "end": 124.32,
+          "source": "aligned"
+        },
+        {
+          "word": "ולידו",
+          "start": 124.32,
+          "end": 125.7,
+          "source": "aligned"
+        },
+        {
+          "word": "יש",
+          "start": 125.7,
+          "end": 126.02,
+          "source": "aligned"
+        },
+        {
+          "word": "גם",
+          "start": 126.02,
+          "end": 126.32,
+          "source": "aligned"
+        },
+        {
+          "word": "תסכול",
+          "start": 126.32,
+          "end": 127.32,
+          "source": "aligned"
+        },
+        {
+          "word": "וחוסר",
+          "start": 127.32,
+          "end": 128.36,
+          "source": "aligned"
+        },
+        {
+          "word": "יכולת",
+          "start": 128.36,
+          "end": 129.06,
+          "source": "aligned"
+        },
+        {
+          "word": "וחסימות",
+          "start": 129.06,
+          "end": 130.04,
+          "source": "aligned"
+        },
+        {
+          "word": "ומגבלות.",
+          "start": 130.04,
+          "end": 132.2,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:15",
+      "start_sec": 135.0,
+      "end_sec": 140.0,
+      "text": "זה בדיוק המצב שבו נתונה לאה.",
+      "words": [
+        {
+          "word": "זה",
+          "start": 136.16,
+          "end": 136.58,
+          "source": "aligned"
+        },
+        {
+          "word": "בדיוק",
+          "start": 136.58,
+          "end": 136.82,
+          "source": "aligned"
+        },
+        {
+          "word": "המצב",
+          "start": 138.12,
+          "end": 138.12,
+          "source": "aligned"
+        },
+        {
+          "word": "שבו",
+          "start": 138.12,
+          "end": 138.48,
+          "source": "aligned"
+        },
+        {
+          "word": "נתונה",
+          "start": 138.48,
+          "end": 138.98,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה.",
+          "start": 138.98,
+          "end": 140.28,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:20",
+      "start_sec": 140.0,
+      "end_sec": 155.0,
+      "text": "לאה כבר יודעת שלמרות שהיא תוליד ארבעה בנים, שמונה בנים, חמישה עשר בנים, שמונים בנים, זה שום דבר לא ישנה את מעמדה במשפחה.",
+      "words": [
+        {
+          "word": "לאה",
+          "start": 140.0,
+          "end": 140.07,
+          "source": "interpolated"
+        },
+        {
+          "word": "כבר",
+          "start": 140.07,
+          "end": 140.14,
+          "source": "interpolated"
+        },
+        {
+          "word": "יודעת",
+          "start": 140.14,
+          "end": 140.21,
+          "source": "interpolated"
+        },
+        {
+          "word": "שלמרות",
+          "start": 140.21,
+          "end": 140.28,
+          "source": "interpolated"
+        },
+        {
+          "word": "שהיא",
+          "start": 140.28,
+          "end": 140.54,
+          "source": "aligned"
+        },
+        {
+          "word": "תוליד",
+          "start": 140.54,
+          "end": 141.32,
+          "source": "aligned"
+        },
+        {
+          "word": "ארבעה",
+          "start": 141.32,
+          "end": 142.16,
+          "source": "aligned"
+        },
+        {
+          "word": "בנים,",
+          "start": 142.16,
+          "end": 142.42,
+          "source": "aligned"
+        },
+        {
+          "word": "שמונה",
+          "start": 142.74,
+          "end": 143.12,
+          "source": "aligned"
+        },
+        {
+          "word": "בנים,",
+          "start": 143.12,
+          "end": 143.42,
+          "source": "aligned"
+        },
+        {
+          "word": "חמישה",
+          "start": 143.42,
+          "end": 143.74,
+          "source": "interpolated"
+        },
+        {
+          "word": "עשר",
+          "start": 143.74,
+          "end": 144.24,
+          "source": "aligned"
+        },
+        {
+          "word": "בנים,",
+          "start": 144.24,
+          "end": 144.6,
+          "source": "aligned"
+        },
+        {
+          "word": "שמונים",
+          "start": 144.76,
+          "end": 145.24,
+          "source": "aligned"
+        },
+        {
+          "word": "בנים,",
+          "start": 145.24,
+          "end": 145.74,
+          "source": "aligned"
+        },
+        {
+          "word": "זה",
+          "start": 147.0,
+          "end": 147.32,
+          "source": "aligned"
+        },
+        {
+          "word": "שום",
+          "start": 147.32,
+          "end": 147.5,
+          "source": "aligned"
+        },
+        {
+          "word": "דבר",
+          "start": 147.5,
+          "end": 147.78,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 147.78,
+          "end": 148.02,
+          "source": "aligned"
+        },
+        {
+          "word": "ישנה",
+          "start": 148.02,
+          "end": 148.54,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 148.54,
+          "end": 149.4,
+          "source": "aligned"
+        },
+        {
+          "word": "מעמדה",
+          "start": 149.4,
+          "end": 149.92,
+          "source": "aligned"
+        },
+        {
+          "word": "במשפחה.",
+          "start": 149.92,
+          "end": 150.78,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:35",
+      "start_sec": 155.0,
+      "end_sec": 168.0,
+      "text": "היא תוכל להיות האמא הכי הכי טובה והכי אלופה, אבל היא לא תהיה האישה האהובה של יעקב אבינו, שאהבתו מופנית כלפי רחל.",
+      "words": [
+        {
+          "word": "היא",
+          "start": 155.74,
+          "end": 156.44,
+          "source": "aligned"
+        },
+        {
+          "word": "תוכל",
+          "start": 156.88,
+          "end": 157.44,
+          "source": "aligned"
+        },
+        {
+          "word": "להיות",
+          "start": 157.44,
+          "end": 157.52,
+          "source": "aligned"
+        },
+        {
+          "word": "האמא",
+          "start": 157.52,
+          "end": 157.68,
+          "source": "aligned"
+        },
+        {
+          "word": "הכי",
+          "start": 157.68,
+          "end": 157.9,
+          "source": "aligned"
+        },
+        {
+          "word": "הכי",
+          "start": 157.9,
+          "end": 158.56,
+          "source": "aligned"
+        },
+        {
+          "word": "טובה",
+          "start": 158.56,
+          "end": 158.96,
+          "source": "aligned"
+        },
+        {
+          "word": "והכי",
+          "start": 159.24,
+          "end": 159.38,
+          "source": "aligned"
+        },
+        {
+          "word": "אלופה,",
+          "start": 159.38,
+          "end": 159.8,
+          "source": "aligned"
+        },
+        {
+          "word": "אבל",
+          "start": 160.64,
+          "end": 161.02,
+          "source": "aligned"
+        },
+        {
+          "word": "היא",
+          "start": 161.02,
+          "end": 161.54,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 161.54,
+          "end": 161.88,
+          "source": "aligned"
+        },
+        {
+          "word": "תהיה",
+          "start": 161.88,
+          "end": 162.44,
+          "source": "aligned"
+        },
+        {
+          "word": "האישה",
+          "start": 164.54,
+          "end": 165.16,
+          "source": "aligned"
+        },
+        {
+          "word": "האהובה",
+          "start": 165.16,
+          "end": 165.34,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 165.34,
+          "end": 165.6,
+          "source": "aligned"
+        },
+        {
+          "word": "יעקב",
+          "start": 165.6,
+          "end": 165.82,
+          "source": "aligned"
+        },
+        {
+          "word": "אבינו,",
+          "start": 165.82,
+          "end": 166.32,
+          "source": "aligned"
+        },
+        {
+          "word": "שאהבתו",
+          "start": 166.32,
+          "end": 166.56,
+          "source": "aligned"
+        },
+        {
+          "word": "מופנית",
+          "start": 166.56,
+          "end": 167.1,
+          "source": "aligned"
+        },
+        {
+          "word": "כלפי",
+          "start": 167.1,
+          "end": 167.1,
+          "source": "interpolated"
+        },
+        {
+          "word": "רחל.",
+          "start": 167.1,
+          "end": 167.78,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:48",
+      "start_sec": 168.0,
+      "end_sec": 173.0,
+      "text": "ואין לה שום דרך לשנות את המשוואה הזאת.",
+      "words": [
+        {
+          "word": "ואין",
+          "start": 170.18,
+          "end": 171.04,
+          "source": "aligned"
+        },
+        {
+          "word": "לה",
+          "start": 171.04,
+          "end": 171.9,
+          "source": "aligned"
+        },
+        {
+          "word": "שום",
+          "start": 172.88,
+          "end": 173.2,
+          "source": "aligned"
+        },
+        {
+          "word": "דרך",
+          "start": 173.2,
+          "end": 173.2,
+          "source": "interpolated"
+        },
+        {
+          "word": "לשנות",
+          "start": 173.2,
+          "end": 173.2,
+          "source": "interpolated"
+        },
+        {
+          "word": "את",
+          "start": 173.2,
+          "end": 173.2,
+          "source": "interpolated"
+        },
+        {
+          "word": "המשוואה",
+          "start": 173.2,
+          "end": 173.2,
+          "source": "interpolated"
+        },
+        {
+          "word": "הזאת.",
+          "start": 173.2,
+          "end": 173.2,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "02:53",
+      "start_sec": 173.0,
+      "end_sec": 194.0,
+      "text": "במקום להתעצב, במקום להתאכזב, היא מתמקדת במה שהיא יכולה, במסלול שלה, בהישגים שלה, וביכולת שלה להתפתח כאמא לאה, גם אם היא לא תהיה אשתו של יעקב הכי אהובה.",
+      "words": [
+        {
+          "word": "במקום",
+          "start": 173.0,
+          "end": 173.067,
+          "source": "interpolated"
+        },
+        {
+          "word": "להתעצב,",
+          "start": 173.067,
+          "end": 173.133,
+          "source": "interpolated"
+        },
+        {
+          "word": "במקום",
+          "start": 173.133,
+          "end": 173.2,
+          "source": "interpolated"
+        },
+        {
+          "word": "להתאכזב,",
+          "start": 173.2,
+          "end": 174.12,
+          "source": "aligned"
+        },
+        {
+          "word": "היא",
+          "start": 175.26,
+          "end": 175.38,
+          "source": "aligned"
+        },
+        {
+          "word": "מתמקדת",
+          "start": 175.38,
+          "end": 176.38,
+          "source": "aligned"
+        },
+        {
+          "word": "במה",
+          "start": 176.38,
+          "end": 177.44,
+          "source": "aligned"
+        },
+        {
+          "word": "שהיא",
+          "start": 177.44,
+          "end": 177.68,
+          "source": "aligned"
+        },
+        {
+          "word": "יכולה,",
+          "start": 177.68,
+          "end": 178.24,
+          "source": "aligned"
+        },
+        {
+          "word": "במסלול",
+          "start": 178.24,
+          "end": 178.88,
+          "source": "aligned"
+        },
+        {
+          "word": "שלה,",
+          "start": 178.88,
+          "end": 180.0,
+          "source": "aligned"
+        },
+        {
+          "word": "בהישגים",
+          "start": 180.64,
+          "end": 181.08,
+          "source": "aligned"
+        },
+        {
+          "word": "שלה,",
+          "start": 181.08,
+          "end": 181.54,
+          "source": "aligned"
+        },
+        {
+          "word": "וביכולת",
+          "start": 182.7,
+          "end": 183.1,
+          "source": "aligned"
+        },
+        {
+          "word": "שלה",
+          "start": 183.1,
+          "end": 183.5,
+          "source": "aligned"
+        },
+        {
+          "word": "להתפתח",
+          "start": 183.5,
+          "end": 184.06,
+          "source": "aligned"
+        },
+        {
+          "word": "כאמא",
+          "start": 184.06,
+          "end": 185.04,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה,",
+          "start": 185.04,
+          "end": 185.58,
+          "source": "aligned"
+        },
+        {
+          "word": "גם",
+          "start": 186.32,
+          "end": 186.36,
+          "source": "aligned"
+        },
+        {
+          "word": "אם",
+          "start": 186.36,
+          "end": 186.54,
+          "source": "aligned"
+        },
+        {
+          "word": "היא",
+          "start": 186.54,
+          "end": 186.54,
+          "source": "interpolated"
+        },
+        {
+          "word": "לא",
+          "start": 186.54,
+          "end": 186.74,
+          "source": "aligned"
+        },
+        {
+          "word": "תהיה",
+          "start": 186.74,
+          "end": 187.2,
+          "source": "aligned"
+        },
+        {
+          "word": "אשתו",
+          "start": 187.2,
+          "end": 188.58,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 188.58,
+          "end": 189.06,
+          "source": "aligned"
+        },
+        {
+          "word": "יעקב",
+          "start": 189.06,
+          "end": 189.38,
+          "source": "aligned"
+        },
+        {
+          "word": "הכי",
+          "start": 189.38,
+          "end": 189.96,
+          "source": "aligned"
+        },
+        {
+          "word": "אהובה.",
+          "start": 189.96,
+          "end": 190.68,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "03:14",
+      "start_sec": 194.0,
+      "end_sec": 213.0,
+      "text": "היא תהיה עקרת הבית, והיא תנהל את החיים הדומסטיים של המשפחה, מבט מעמדה במשפחה, מבט על הבנים, כמובן היא לא יודעת שרחל תמות בגיל צעיר.",
+      "words": [
+        {
+          "word": "היא",
+          "start": 194.32,
+          "end": 195.08,
+          "source": "aligned"
+        },
+        {
+          "word": "תהיה",
+          "start": 195.08,
+          "end": 195.28,
+          "source": "interpolated"
+        },
+        {
+          "word": "עקרת",
+          "start": 195.28,
+          "end": 195.48,
+          "source": "interpolated"
+        },
+        {
+          "word": "הבית,",
+          "start": 195.48,
+          "end": 195.68,
+          "source": "interpolated"
+        },
+        {
+          "word": "והיא",
+          "start": 195.68,
+          "end": 195.88,
+          "source": "interpolated"
+        },
+        {
+          "word": "תנהל",
+          "start": 195.88,
+          "end": 196.8,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 196.8,
+          "end": 196.8,
+          "source": "interpolated"
+        },
+        {
+          "word": "החיים",
+          "start": 196.8,
+          "end": 197.12,
+          "source": "aligned"
+        },
+        {
+          "word": "הדומסטיים",
+          "start": 197.12,
+          "end": 197.84,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 197.84,
+          "end": 198.06,
+          "source": "aligned"
+        },
+        {
+          "word": "המשפחה,",
+          "start": 198.06,
+          "end": 198.52,
+          "source": "aligned"
+        },
+        {
+          "word": "מבט",
+          "start": 198.98,
+          "end": 199.4,
+          "source": "aligned"
+        },
+        {
+          "word": "מעמדה",
+          "start": 199.4,
+          "end": 200.58,
+          "source": "aligned"
+        },
+        {
+          "word": "במשפחה,",
+          "start": 200.58,
+          "end": 201.1,
+          "source": "aligned"
+        },
+        {
+          "word": "מבט",
+          "start": 201.22,
+          "end": 201.34,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 201.34,
+          "end": 201.56,
+          "source": "aligned"
+        },
+        {
+          "word": "הבנים,",
+          "start": 201.56,
+          "end": 201.94,
+          "source": "aligned"
+        },
+        {
+          "word": "כמובן",
+          "start": 202.12,
+          "end": 202.28,
+          "source": "aligned"
+        },
+        {
+          "word": "היא",
+          "start": 202.28,
+          "end": 202.44,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 202.44,
+          "end": 202.64,
+          "source": "aligned"
+        },
+        {
+          "word": "יודעת",
+          "start": 202.64,
+          "end": 202.88,
+          "source": "aligned"
+        },
+        {
+          "word": "שרחל",
+          "start": 202.88,
+          "end": 203.04,
+          "source": "aligned"
+        },
+        {
+          "word": "תמות",
+          "start": 203.2,
+          "end": 203.64,
+          "source": "aligned"
+        },
+        {
+          "word": "בגיל",
+          "start": 203.64,
+          "end": 204.8,
+          "source": "aligned"
+        },
+        {
+          "word": "צעיר.",
+          "start": 204.8,
+          "end": 205.34,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "03:33",
+      "start_sec": 213.0,
+      "end_sec": 224.0,
+      "text": "במקום לבקר, במקום להתלונן ולהתאונן ולבכות, היא מתמקדת בטוב שיש לה ומודה להקדוש ברוך הוא.",
+      "words": [
+        {
+          "word": "במקום",
+          "start": 213.3,
+          "end": 213.68,
+          "source": "aligned"
+        },
+        {
+          "word": "לבקר,",
+          "start": 213.68,
+          "end": 214.2,
+          "source": "aligned"
+        },
+        {
+          "word": "במקום",
+          "start": 215.34,
+          "end": 215.78,
+          "source": "aligned"
+        },
+        {
+          "word": "להתלונן",
+          "start": 215.78,
+          "end": 216.28,
+          "source": "aligned"
+        },
+        {
+          "word": "ולהתאונן",
+          "start": 216.28,
+          "end": 216.68,
+          "source": "aligned"
+        },
+        {
+          "word": "ולבכות,",
+          "start": 218.0,
+          "end": 218.94,
+          "source": "aligned"
+        },
+        {
+          "word": "היא",
+          "start": 218.94,
+          "end": 219.88,
+          "source": "aligned"
+        },
+        {
+          "word": "מתמקדת",
+          "start": 219.88,
+          "end": 219.88,
+          "source": "interpolated"
+        },
+        {
+          "word": "בטוב",
+          "start": 219.88,
+          "end": 221.04,
+          "source": "aligned"
+        },
+        {
+          "word": "שיש",
+          "start": 221.04,
+          "end": 221.46,
+          "source": "aligned"
+        },
+        {
+          "word": "לה",
+          "start": 221.46,
+          "end": 221.84,
+          "source": "aligned"
+        },
+        {
+          "word": "ומודה",
+          "start": 222.7,
+          "end": 222.7,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 222.7,
+          "end": 223.06,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 223.06,
+          "end": 223.52,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא.",
+          "start": 223.52,
+          "end": 224.18,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "03:44",
+      "start_sec": 224.0,
+      "end_sec": 243.0,
+      "text": "וכמובן הבן שלה, יהודה, יעניק משמעות נוספת משלימה, כי יהודה נקרא יהודה לא בגלל, לא רק בגלל שאמא שלו נתנה תודה להקדוש ברוך הוא, אלא בגלל שיהודה הודה, \"צדקה ממני\" בפרשת וישב.",
+      "words": [
+        {
+          "word": "וכמובן",
+          "start": 224.0,
+          "end": 224.045,
+          "source": "interpolated"
+        },
+        {
+          "word": "הבן",
+          "start": 224.045,
+          "end": 224.09,
+          "source": "interpolated"
+        },
+        {
+          "word": "שלה,",
+          "start": 224.09,
+          "end": 224.135,
+          "source": "interpolated"
+        },
+        {
+          "word": "יהודה,",
+          "start": 224.135,
+          "end": 224.18,
+          "source": "interpolated"
+        },
+        {
+          "word": "יעניק",
+          "start": 224.18,
+          "end": 224.225,
+          "source": "interpolated"
+        },
+        {
+          "word": "משמעות",
+          "start": 224.225,
+          "end": 224.27,
+          "source": "interpolated"
+        },
+        {
+          "word": "נוספת",
+          "start": 224.27,
+          "end": 224.315,
+          "source": "interpolated"
+        },
+        {
+          "word": "משלימה,",
+          "start": 224.315,
+          "end": 224.36,
+          "source": "interpolated"
+        },
+        {
+          "word": "כי",
+          "start": 224.36,
+          "end": 224.84,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה",
+          "start": 224.84,
+          "end": 225.18,
+          "source": "aligned"
+        },
+        {
+          "word": "נקרא",
+          "start": 225.18,
+          "end": 225.66,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה",
+          "start": 225.66,
+          "end": 226.08,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 226.08,
+          "end": 226.08,
+          "source": "interpolated"
+        },
+        {
+          "word": "בגלל,",
+          "start": 226.08,
+          "end": 226.08,
+          "source": "interpolated"
+        },
+        {
+          "word": "לא",
+          "start": 226.08,
+          "end": 226.34,
+          "source": "aligned"
+        },
+        {
+          "word": "רק",
+          "start": 226.34,
+          "end": 227.46,
+          "source": "aligned"
+        },
+        {
+          "word": "בגלל",
+          "start": 227.46,
+          "end": 228.0,
+          "source": "aligned"
+        },
+        {
+          "word": "שאמא",
+          "start": 228.0,
+          "end": 229.48,
+          "source": "aligned"
+        },
+        {
+          "word": "שלו",
+          "start": 229.48,
+          "end": 229.94,
+          "source": "aligned"
+        },
+        {
+          "word": "נתנה",
+          "start": 231.5,
+          "end": 231.8,
+          "source": "aligned"
+        },
+        {
+          "word": "תודה",
+          "start": 231.8,
+          "end": 232.12,
+          "source": "aligned"
+        },
+        {
+          "word": "להקדוש",
+          "start": 232.12,
+          "end": 232.58,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 232.58,
+          "end": 232.98,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא,",
+          "start": 232.98,
+          "end": 232.98,
+          "source": "interpolated"
+        },
+        {
+          "word": "אלא",
+          "start": 232.98,
+          "end": 233.1,
+          "source": "aligned"
+        },
+        {
+          "word": "בגלל",
+          "start": 233.1,
+          "end": 233.44,
+          "source": "aligned"
+        },
+        {
+          "word": "שיהודה",
+          "start": 233.44,
+          "end": 233.88,
+          "source": "aligned"
+        },
+        {
+          "word": "הודה,",
+          "start": 233.88,
+          "end": 234.34,
+          "source": "aligned"
+        },
+        {
+          "word": "\"צדקה",
+          "start": 236.52,
+          "end": 236.84,
+          "source": "aligned"
+        },
+        {
+          "word": "ממני\"",
+          "start": 237.2,
+          "end": 237.5,
+          "source": "aligned"
+        },
+        {
+          "word": "בפרשת",
+          "start": 237.5,
+          "end": 238.0,
+          "source": "aligned"
+        },
+        {
+          "word": "וישב.",
+          "start": 238.0,
+          "end": 238.56,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:03",
+      "start_sec": 243.0,
+      "end_sec": 250.0,
+      "text": "וכמובן יש הצלבה בין הודאה להודאה ולתודה.",
+      "words": [
+        {
+          "word": "וכמובן",
+          "start": 243.62,
+          "end": 244.32,
+          "source": "aligned"
+        },
+        {
+          "word": "יש",
+          "start": 245.28,
+          "end": 245.56,
+          "source": "aligned"
+        },
+        {
+          "word": "הצלבה",
+          "start": 246.88,
+          "end": 247.28,
+          "source": "aligned"
+        },
+        {
+          "word": "בין",
+          "start": 247.68,
+          "end": 248.46,
+          "source": "aligned"
+        },
+        {
+          "word": "הודאה",
+          "start": 248.8,
+          "end": 249.1,
+          "source": "aligned"
+        },
+        {
+          "word": "להודאה",
+          "start": 249.38,
+          "end": 249.82,
+          "source": "aligned"
+        },
+        {
+          "word": "ולתודה.",
+          "start": 249.82,
+          "end": 250.24,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:10",
+      "start_sec": 250.0,
+      "end_sec": 258.0,
+      "text": "שאדם מודה, מקבל על עצמו את תפקידו בחיים, את מקומו בחיים.",
+      "words": [
+        {
+          "word": "שאדם",
+          "start": 251.0,
+          "end": 251.24,
+          "source": "aligned"
+        },
+        {
+          "word": "מודה,",
+          "start": 251.24,
+          "end": 252.16,
+          "source": "aligned"
+        },
+        {
+          "word": "מקבל",
+          "start": 252.16,
+          "end": 252.92,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 253.62,
+          "end": 253.78,
+          "source": "aligned"
+        },
+        {
+          "word": "עצמו",
+          "start": 253.78,
+          "end": 254.28,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 254.28,
+          "end": 254.64,
+          "source": "aligned"
+        },
+        {
+          "word": "תפקידו",
+          "start": 254.64,
+          "end": 254.72,
+          "source": "aligned"
+        },
+        {
+          "word": "בחיים,",
+          "start": 254.72,
+          "end": 256.98,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 257.7,
+          "end": 257.82,
+          "source": "aligned"
+        },
+        {
+          "word": "מקומו",
+          "start": 257.82,
+          "end": 257.82,
+          "source": "interpolated"
+        },
+        {
+          "word": "בחיים.",
+          "start": 257.82,
+          "end": 258.48,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:18",
+      "start_sec": 258.0,
+      "end_sec": 268.0,
+      "text": "והוא גם מקבל את כל השלילי, את החסימות, את הדברים שהוא לא יכול להשיג, את החלומות שלא התממשו.",
+      "words": [
+        {
+          "word": "והוא",
+          "start": 258.52,
+          "end": 258.62,
+          "source": "aligned"
+        },
+        {
+          "word": "גם",
+          "start": 259.7,
+          "end": 259.7,
+          "source": "aligned"
+        },
+        {
+          "word": "מקבל",
+          "start": 259.7,
+          "end": 260.08,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 260.08,
+          "end": 260.36,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 260.36,
+          "end": 260.64,
+          "source": "aligned"
+        },
+        {
+          "word": "השלילי,",
+          "start": 260.64,
+          "end": 261.04,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 261.04,
+          "end": 261.14,
+          "source": "aligned"
+        },
+        {
+          "word": "החסימות,",
+          "start": 261.14,
+          "end": 261.66,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 263.9,
+          "end": 263.92,
+          "source": "aligned"
+        },
+        {
+          "word": "הדברים",
+          "start": 264.3,
+          "end": 264.52,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 264.52,
+          "end": 264.64,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 264.82,
+          "end": 265.06,
+          "source": "aligned"
+        },
+        {
+          "word": "יכול",
+          "start": 265.58,
+          "end": 265.9,
+          "source": "aligned"
+        },
+        {
+          "word": "להשיג,",
+          "start": 265.9,
+          "end": 266.0,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 266.0,
+          "end": 266.38,
+          "source": "aligned"
+        },
+        {
+          "word": "החלומות",
+          "start": 266.46,
+          "end": 266.84,
+          "source": "aligned"
+        },
+        {
+          "word": "שלא",
+          "start": 266.84,
+          "end": 267.24,
+          "source": "aligned"
+        },
+        {
+          "word": "התממשו.",
+          "start": 267.24,
+          "end": 268.0,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:28",
+      "start_sec": 268.0,
+      "end_sec": 282.0,
+      "text": "אבל הקדוש ברוך הוא נותן לו מסלול ונותן לו אפיק ונותן לו דרך להצליח בשלו, ולא כל הזמן לפתוח לעצמו את כל הדלתות שהוא שואף אליהן.",
+      "words": [
+        {
+          "word": "אבל",
+          "start": 268.8,
+          "end": 269.38,
+          "source": "aligned"
+        },
+        {
+          "word": "הקדוש",
+          "start": 269.38,
+          "end": 269.66,
+          "source": "aligned"
+        },
+        {
+          "word": "ברוך",
+          "start": 269.66,
+          "end": 269.96,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא",
+          "start": 269.96,
+          "end": 270.18,
+          "source": "aligned"
+        },
+        {
+          "word": "נותן",
+          "start": 270.18,
+          "end": 270.46,
+          "source": "aligned"
+        },
+        {
+          "word": "לו",
+          "start": 270.46,
+          "end": 270.84,
+          "source": "aligned"
+        },
+        {
+          "word": "מסלול",
+          "start": 270.84,
+          "end": 271.24,
+          "source": "aligned"
+        },
+        {
+          "word": "ונותן",
+          "start": 271.24,
+          "end": 271.52,
+          "source": "aligned"
+        },
+        {
+          "word": "לו",
+          "start": 271.52,
+          "end": 271.6,
+          "source": "aligned"
+        },
+        {
+          "word": "אפיק",
+          "start": 271.6,
+          "end": 272.82,
+          "source": "aligned"
+        },
+        {
+          "word": "ונותן",
+          "start": 272.82,
+          "end": 273.26,
+          "source": "aligned"
+        },
+        {
+          "word": "לו",
+          "start": 273.26,
+          "end": 273.46,
+          "source": "aligned"
+        },
+        {
+          "word": "דרך",
+          "start": 273.46,
+          "end": 274.04,
+          "source": "aligned"
+        },
+        {
+          "word": "להצליח",
+          "start": 274.78,
+          "end": 274.96,
+          "source": "aligned"
+        },
+        {
+          "word": "בשלו,",
+          "start": 274.96,
+          "end": 275.3,
+          "source": "aligned"
+        },
+        {
+          "word": "ולא",
+          "start": 275.3,
+          "end": 275.98,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 276.6,
+          "end": 276.78,
+          "source": "aligned"
+        },
+        {
+          "word": "הזמן",
+          "start": 276.78,
+          "end": 277.04,
+          "source": "aligned"
+        },
+        {
+          "word": "לפתוח",
+          "start": 277.04,
+          "end": 277.24,
+          "source": "aligned"
+        },
+        {
+          "word": "לעצמו",
+          "start": 277.24,
+          "end": 277.64,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 279.0,
+          "end": 279.2,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 279.62,
+          "end": 279.8,
+          "source": "aligned"
+        },
+        {
+          "word": "הדלתות",
+          "start": 279.8,
+          "end": 280.14,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 280.9,
+          "end": 281.4,
+          "source": "aligned"
+        },
+        {
+          "word": "שואף",
+          "start": 281.62,
+          "end": 281.86,
+          "source": "aligned"
+        },
+        {
+          "word": "אליהן.",
+          "start": 281.86,
+          "end": 282.1,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:42",
+      "start_sec": 282.0,
+      "end_sec": 287.0,
+      "text": "אז כשהוא מתוודה, אז יותר קל להודות להשם.",
+      "words": [
+        {
+          "word": "אז",
+          "start": 282.1,
+          "end": 282.34,
+          "source": "aligned"
+        },
+        {
+          "word": "כשהוא",
+          "start": 283.16,
+          "end": 283.74,
+          "source": "aligned"
+        },
+        {
+          "word": "מתוודה,",
+          "start": 283.74,
+          "end": 284.06,
+          "source": "aligned"
+        },
+        {
+          "word": "אז",
+          "start": 284.06,
+          "end": 284.34,
+          "source": "aligned"
+        },
+        {
+          "word": "יותר",
+          "start": 284.34,
+          "end": 284.7,
+          "source": "aligned"
+        },
+        {
+          "word": "קל",
+          "start": 284.7,
+          "end": 285.26,
+          "source": "aligned"
+        },
+        {
+          "word": "להודות",
+          "start": 285.62,
+          "end": 286.78,
+          "source": "aligned"
+        },
+        {
+          "word": "להשם.",
+          "start": 286.78,
+          "end": 288.62,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "04:47",
+      "start_sec": 287.0,
+      "end_sec": 302.0,
+      "text": "אז בסופו של דבר, האמירה של לאה \"הפעם אודה את ה'\" והפעולה מצד של יהודה \"צדקה ממני\" ביחד משתלבים לייצר שם יהודה אחת, אחידה.",
+      "words": [
+        {
+          "word": "אז",
+          "start": 287.0,
+          "end": 288.62,
+          "source": "interpolated"
+        },
+        {
+          "word": "בסופו",
+          "start": 288.62,
+          "end": 290.02,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 290.02,
+          "end": 290.48,
+          "source": "aligned"
+        },
+        {
+          "word": "דבר,",
+          "start": 290.48,
+          "end": 290.92,
+          "source": "aligned"
+        },
+        {
+          "word": "האמירה",
+          "start": 290.92,
+          "end": 291.62,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 291.62,
+          "end": 293.38,
+          "source": "interpolated"
+        },
+        {
+          "word": "לאה",
+          "start": 293.38,
+          "end": 293.7,
+          "source": "aligned"
+        },
+        {
+          "word": "\"הפעם",
+          "start": 294.7,
+          "end": 295.34,
+          "source": "aligned"
+        },
+        {
+          "word": "אודה",
+          "start": 295.44,
+          "end": 295.64,
+          "source": "aligned"
+        },
+        {
+          "word": "את",
+          "start": 295.64,
+          "end": 295.64,
+          "source": "aligned"
+        },
+        {
+          "word": "ה'\"",
+          "start": 295.64,
+          "end": 295.84,
+          "source": "aligned"
+        },
+        {
+          "word": "והפעולה",
+          "start": 296.04,
+          "end": 296.24,
+          "source": "aligned"
+        },
+        {
+          "word": "מצד",
+          "start": 296.24,
+          "end": 296.36,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 296.36,
+          "end": 296.66,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה",
+          "start": 296.66,
+          "end": 297.0,
+          "source": "aligned"
+        },
+        {
+          "word": "\"צדקה",
+          "start": 298.12,
+          "end": 298.76,
+          "source": "aligned"
+        },
+        {
+          "word": "ממני\"",
+          "start": 298.76,
+          "end": 299.32,
+          "source": "aligned"
+        },
+        {
+          "word": "ביחד",
+          "start": 299.32,
+          "end": 299.32,
+          "source": "interpolated"
+        },
+        {
+          "word": "משתלבים",
+          "start": 299.32,
+          "end": 299.96,
+          "source": "aligned"
+        },
+        {
+          "word": "לייצר",
+          "start": 299.96,
+          "end": 300.28,
+          "source": "aligned"
+        },
+        {
+          "word": "שם",
+          "start": 300.36,
+          "end": 300.84,
+          "source": "aligned"
+        },
+        {
+          "word": "יהודה",
+          "start": 300.84,
+          "end": 301.46,
+          "source": "aligned"
+        },
+        {
+          "word": "אחת,",
+          "start": 301.46,
+          "end": 301.78,
+          "source": "aligned"
+        },
+        {
+          "word": "אחידה.",
+          "start": 301.78,
+          "end": 302.06,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:02",
+      "start_sec": 302.0,
+      "end_sec": 314.0,
+      "text": "ויעקב אומר, \"יהודה אתה יודוך אחיך\", שהם מודים ומקבלים אותו, וגם מודים על כל הטוב שהוא עושה להם.",
+      "words": [
+        {
+          "word": "ויעקב",
+          "start": 302.06,
+          "end": 302.26,
+          "source": "aligned"
+        },
+        {
+          "word": "אומר,",
+          "start": 302.26,
+          "end": 302.52,
+          "source": "aligned"
+        },
+        {
+          "word": "\"יהודה",
+          "start": 302.52,
+          "end": 302.84,
+          "source": "aligned"
+        },
+        {
+          "word": "אתה",
+          "start": 303.98,
+          "end": 304.16,
+          "source": "aligned"
+        },
+        {
+          "word": "יודוך",
+          "start": 304.16,
+          "end": 304.72,
+          "source": "aligned"
+        },
+        {
+          "word": "אחיך\",",
+          "start": 304.72,
+          "end": 305.32,
+          "source": "aligned"
+        },
+        {
+          "word": "שהם",
+          "start": 305.32,
+          "end": 305.54,
+          "source": "aligned"
+        },
+        {
+          "word": "מודים",
+          "start": 305.54,
+          "end": 305.82,
+          "source": "aligned"
+        },
+        {
+          "word": "ומקבלים",
+          "start": 307.88,
+          "end": 308.5,
+          "source": "aligned"
+        },
+        {
+          "word": "אותו,",
+          "start": 308.5,
+          "end": 308.9,
+          "source": "aligned"
+        },
+        {
+          "word": "וגם",
+          "start": 309.74,
+          "end": 310.02,
+          "source": "aligned"
+        },
+        {
+          "word": "מודים",
+          "start": 310.02,
+          "end": 311.04,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 311.64,
+          "end": 311.66,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 311.66,
+          "end": 311.84,
+          "source": "aligned"
+        },
+        {
+          "word": "הטוב",
+          "start": 312.06,
+          "end": 312.7,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 312.84,
+          "end": 313.06,
+          "source": "aligned"
+        },
+        {
+          "word": "עושה",
+          "start": 313.2,
+          "end": 313.42,
+          "source": "aligned"
+        },
+        {
+          "word": "להם.",
+          "start": 313.42,
+          "end": 314.1,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:14",
+      "start_sec": 314.0,
+      "end_sec": 318.0,
+      "text": "זאת התודה המיוחדת של לאה.",
+      "words": [
+        {
+          "word": "זאת",
+          "start": 314.1,
+          "end": 314.26,
+          "source": "aligned"
+        },
+        {
+          "word": "התודה",
+          "start": 314.54,
+          "end": 314.78,
+          "source": "aligned"
+        },
+        {
+          "word": "המיוחדת",
+          "start": 315.38,
+          "end": 317.18,
+          "source": "aligned"
+        },
+        {
+          "word": "של",
+          "start": 317.18,
+          "end": 317.56,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה.",
+          "start": 317.56,
+          "end": 318.08,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:18",
+      "start_sec": 318.0,
+      "end_sec": 324.0,
+      "text": "יש ערך ליכולת הזאת, ערך גם דתי וגם התפתחותי.",
+      "words": [
+        {
+          "word": "יש",
+          "start": 318.22,
+          "end": 318.58,
+          "source": "aligned"
+        },
+        {
+          "word": "ערך",
+          "start": 318.82,
+          "end": 318.92,
+          "source": "aligned"
+        },
+        {
+          "word": "ליכולת",
+          "start": 318.92,
+          "end": 319.4,
+          "source": "aligned"
+        },
+        {
+          "word": "הזאת,",
+          "start": 319.4,
+          "end": 319.6,
+          "source": "aligned"
+        },
+        {
+          "word": "ערך",
+          "start": 319.6,
+          "end": 319.88,
+          "source": "aligned"
+        },
+        {
+          "word": "גם",
+          "start": 319.88,
+          "end": 320.34,
+          "source": "aligned"
+        },
+        {
+          "word": "דתי",
+          "start": 321.88,
+          "end": 322.7,
+          "source": "aligned"
+        },
+        {
+          "word": "וגם",
+          "start": 322.7,
+          "end": 323.52,
+          "source": "aligned"
+        },
+        {
+          "word": "התפתחותי.",
+          "start": 323.52,
+          "end": 324.3,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:24",
+      "start_sec": 324.0,
+      "end_sec": 334.0,
+      "text": "לא כל הזמן לבקר ולא כל הזמן לזלזל ולא כל הזמן להקטין מצב בגלל שהוא לא מושלם.",
+      "words": [
+        {
+          "word": "לא",
+          "start": 324.3,
+          "end": 324.52,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 324.52,
+          "end": 325.34,
+          "source": "aligned"
+        },
+        {
+          "word": "הזמן",
+          "start": 325.34,
+          "end": 325.34,
+          "source": "interpolated"
+        },
+        {
+          "word": "לבקר",
+          "start": 325.34,
+          "end": 325.34,
+          "source": "interpolated"
+        },
+        {
+          "word": "ולא",
+          "start": 325.34,
+          "end": 325.88,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 325.88,
+          "end": 326.64,
+          "source": "aligned"
+        },
+        {
+          "word": "הזמן",
+          "start": 326.64,
+          "end": 327.12,
+          "source": "aligned"
+        },
+        {
+          "word": "לזלזל",
+          "start": 327.26,
+          "end": 327.44,
+          "source": "aligned"
+        },
+        {
+          "word": "ולא",
+          "start": 327.44,
+          "end": 327.78,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 327.78,
+          "end": 328.02,
+          "source": "aligned"
+        },
+        {
+          "word": "הזמן",
+          "start": 328.02,
+          "end": 328.4,
+          "source": "aligned"
+        },
+        {
+          "word": "להקטין",
+          "start": 328.4,
+          "end": 329.28,
+          "source": "aligned"
+        },
+        {
+          "word": "מצב",
+          "start": 329.28,
+          "end": 330.18,
+          "source": "aligned"
+        },
+        {
+          "word": "בגלל",
+          "start": 330.18,
+          "end": 331.98,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 332.56,
+          "end": 333.12,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 333.12,
+          "end": 333.8,
+          "source": "aligned"
+        },
+        {
+          "word": "מושלם.",
+          "start": 333.8,
+          "end": 334.0,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:34",
+      "start_sec": 334.0,
+      "end_sec": 349.0,
+      "text": "חז\"ל מספרים על חזקיה המלך, שפספס, איבד, ויתר על היכולת והפוטנציאל המשיחי שלו בגלל שלא אמר שירה אחרי ניצחונו הניסי שירושלים ניצלה.",
+      "words": [
+        {
+          "word": "חז\"ל",
+          "start": 335.06,
+          "end": 335.18,
+          "source": "aligned"
+        },
+        {
+          "word": "מספרים",
+          "start": 335.18,
+          "end": 335.5,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 335.5,
+          "end": 336.0,
+          "source": "aligned"
+        },
+        {
+          "word": "חזקיה",
+          "start": 336.0,
+          "end": 336.42,
+          "source": "aligned"
+        },
+        {
+          "word": "המלך,",
+          "start": 336.74,
+          "end": 336.9,
+          "source": "aligned"
+        },
+        {
+          "word": "שפספס,",
+          "start": 338.38,
+          "end": 339.38,
+          "source": "aligned"
+        },
+        {
+          "word": "איבד,",
+          "start": 339.38,
+          "end": 339.78,
+          "source": "aligned"
+        },
+        {
+          "word": "ויתר",
+          "start": 340.1,
+          "end": 340.42,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 340.72,
+          "end": 340.86,
+          "source": "aligned"
+        },
+        {
+          "word": "היכולת",
+          "start": 340.86,
+          "end": 341.48,
+          "source": "aligned"
+        },
+        {
+          "word": "והפוטנציאל",
+          "start": 341.62,
+          "end": 342.08,
+          "source": "aligned"
+        },
+        {
+          "word": "המשיחי",
+          "start": 342.08,
+          "end": 342.4,
+          "source": "aligned"
+        },
+        {
+          "word": "שלו",
+          "start": 344.32,
+          "end": 344.42,
+          "source": "aligned"
+        },
+        {
+          "word": "בגלל",
+          "start": 344.42,
+          "end": 344.82,
+          "source": "aligned"
+        },
+        {
+          "word": "שלא",
+          "start": 344.82,
+          "end": 345.08,
+          "source": "aligned"
+        },
+        {
+          "word": "אמר",
+          "start": 345.08,
+          "end": 345.16,
+          "source": "aligned"
+        },
+        {
+          "word": "שירה",
+          "start": 345.16,
+          "end": 345.54,
+          "source": "aligned"
+        },
+        {
+          "word": "אחרי",
+          "start": 345.54,
+          "end": 346.2,
+          "source": "aligned"
+        },
+        {
+          "word": "ניצחונו",
+          "start": 347.3,
+          "end": 347.62,
+          "source": "aligned"
+        },
+        {
+          "word": "הניסי",
+          "start": 347.62,
+          "end": 348.22,
+          "source": "aligned"
+        },
+        {
+          "word": "שירושלים",
+          "start": 348.22,
+          "end": 348.88,
+          "source": "aligned"
+        },
+        {
+          "word": "ניצלה.",
+          "start": 348.88,
+          "end": 349.26,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:49",
+      "start_sec": 349.0,
+      "end_sec": 354.0,
+      "text": "לא ברור לנו למה חזקיה לא אמר שירה.",
+      "words": [
+        {
+          "word": "לא",
+          "start": 349.26,
+          "end": 349.4,
+          "source": "aligned"
+        },
+        {
+          "word": "ברור",
+          "start": 349.4,
+          "end": 349.98,
+          "source": "aligned"
+        },
+        {
+          "word": "לנו",
+          "start": 350.26,
+          "end": 350.52,
+          "source": "aligned"
+        },
+        {
+          "word": "למה",
+          "start": 350.52,
+          "end": 351.12,
+          "source": "aligned"
+        },
+        {
+          "word": "חזקיה",
+          "start": 351.12,
+          "end": 352.28,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 353.06,
+          "end": 353.14,
+          "source": "aligned"
+        },
+        {
+          "word": "אמר",
+          "start": 353.14,
+          "end": 353.57,
+          "source": "interpolated"
+        },
+        {
+          "word": "שירה.",
+          "start": 353.57,
+          "end": 354.0,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "05:54",
+      "start_sec": 354.0,
+      "end_sec": 362.0,
+      "text": "ייתכן שכמו תמיד קשה לראות יד השם בהיסטוריה, כפי שרואים היום.",
+      "words": [
+        {
+          "word": "ייתכן",
+          "start": 354.26,
+          "end": 354.46,
+          "source": "aligned"
+        },
+        {
+          "word": "שכמו",
+          "start": 354.46,
+          "end": 354.84,
+          "source": "aligned"
+        },
+        {
+          "word": "תמיד",
+          "start": 354.84,
+          "end": 355.18,
+          "source": "aligned"
+        },
+        {
+          "word": "קשה",
+          "start": 355.18,
+          "end": 355.52,
+          "source": "aligned"
+        },
+        {
+          "word": "לראות",
+          "start": 355.52,
+          "end": 356.02,
+          "source": "aligned"
+        },
+        {
+          "word": "יד",
+          "start": 356.02,
+          "end": 356.3,
+          "source": "aligned"
+        },
+        {
+          "word": "השם",
+          "start": 357.14,
+          "end": 357.46,
+          "source": "aligned"
+        },
+        {
+          "word": "בהיסטוריה,",
+          "start": 357.46,
+          "end": 357.96,
+          "source": "aligned"
+        },
+        {
+          "word": "כפי",
+          "start": 357.96,
+          "end": 358.5,
+          "source": "aligned"
+        },
+        {
+          "word": "שרואים",
+          "start": 358.5,
+          "end": 359.3,
+          "source": "aligned"
+        },
+        {
+          "word": "היום.",
+          "start": 359.78,
+          "end": 360.08,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:02",
+      "start_sec": 362.0,
+      "end_sec": 368.0,
+      "text": "ייתכן גם כן שהוא הסתכל על כל הצפון שהושמד.",
+      "words": [
+        {
+          "word": "ייתכן",
+          "start": 362.46,
+          "end": 362.88,
+          "source": "aligned"
+        },
+        {
+          "word": "גם",
+          "start": 364.24,
+          "end": 364.82,
+          "source": "aligned"
+        },
+        {
+          "word": "כן",
+          "start": 364.82,
+          "end": 365.06,
+          "source": "aligned"
+        },
+        {
+          "word": "שהוא",
+          "start": 365.06,
+          "end": 365.26,
+          "source": "aligned"
+        },
+        {
+          "word": "הסתכל",
+          "start": 365.26,
+          "end": 365.36,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 365.36,
+          "end": 365.84,
+          "source": "aligned"
+        },
+        {
+          "word": "כל",
+          "start": 366.5,
+          "end": 366.66,
+          "source": "aligned"
+        },
+        {
+          "word": "הצפון",
+          "start": 366.66,
+          "end": 367.4,
+          "source": "aligned"
+        },
+        {
+          "word": "שהושמד.",
+          "start": 367.96,
+          "end": 368.16,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:08",
+      "start_sec": 368.0,
+      "end_sec": 372.0,
+      "text": "כל הצפון נכבש על ידי סנחריב.",
+      "words": [
+        {
+          "word": "כל",
+          "start": 368.48,
+          "end": 368.66,
+          "source": "aligned"
+        },
+        {
+          "word": "הצפון",
+          "start": 368.66,
+          "end": 369.26,
+          "source": "aligned"
+        },
+        {
+          "word": "נכבש",
+          "start": 369.26,
+          "end": 369.7,
+          "source": "aligned"
+        },
+        {
+          "word": "על",
+          "start": 370.18,
+          "end": 371.12,
+          "source": "aligned"
+        },
+        {
+          "word": "ידי",
+          "start": 371.12,
+          "end": 371.56,
+          "source": "aligned"
+        },
+        {
+          "word": "סנחריב.",
+          "start": 371.56,
+          "end": 372.16,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:12",
+      "start_sec": 372.0,
+      "end_sec": 376.0,
+      "text": "רק ירושלים ניצלה, שרדה.",
+      "words": [
+        {
+          "word": "רק",
+          "start": 372.98,
+          "end": 373.18,
+          "source": "aligned"
+        },
+        {
+          "word": "ירושלים",
+          "start": 373.18,
+          "end": 373.52,
+          "source": "aligned"
+        },
+        {
+          "word": "ניצלה,",
+          "start": 373.88,
+          "end": 374.32,
+          "source": "aligned"
+        },
+        {
+          "word": "שרדה.",
+          "start": 374.32,
+          "end": 375.18,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:16",
+      "start_sec": 376.0,
+      "end_sec": 386.0,
+      "text": "אז הוא חשב שזה ניצחון פירוס, שיש יותר רע מטוב, והיה קשה להגיד שירה.",
+      "words": [
+        {
+          "word": "אז",
+          "start": 376.42,
+          "end": 376.52,
+          "source": "aligned"
+        },
+        {
+          "word": "הוא",
+          "start": 376.52,
+          "end": 376.8,
+          "source": "aligned"
+        },
+        {
+          "word": "חשב",
+          "start": 376.8,
+          "end": 377.0,
+          "source": "aligned"
+        },
+        {
+          "word": "שזה",
+          "start": 377.0,
+          "end": 377.36,
+          "source": "aligned"
+        },
+        {
+          "word": "ניצחון",
+          "start": 377.36,
+          "end": 377.56,
+          "source": "aligned"
+        },
+        {
+          "word": "פירוס,",
+          "start": 377.56,
+          "end": 378.02,
+          "source": "aligned"
+        },
+        {
+          "word": "שיש",
+          "start": 378.02,
+          "end": 378.32,
+          "source": "aligned"
+        },
+        {
+          "word": "יותר",
+          "start": 378.32,
+          "end": 378.72,
+          "source": "aligned"
+        },
+        {
+          "word": "רע",
+          "start": 378.72,
+          "end": 380.44,
+          "source": "aligned"
+        },
+        {
+          "word": "מטוב,",
+          "start": 381.98,
+          "end": 382.06,
+          "source": "aligned"
+        },
+        {
+          "word": "והיה",
+          "start": 382.06,
+          "end": 382.68,
+          "source": "aligned"
+        },
+        {
+          "word": "קשה",
+          "start": 382.68,
+          "end": 384.78,
+          "source": "aligned"
+        },
+        {
+          "word": "להגיד",
+          "start": 384.78,
+          "end": 385.82,
+          "source": "aligned"
+        },
+        {
+          "word": "שירה.",
+          "start": 385.82,
+          "end": 386.5,
+          "source": "aligned"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:26",
+      "start_sec": 386.0,
+      "end_sec": 392.0,
+      "text": "ודווקא בקטע הזה לאה מצליחה כשחזקיה לא מצליח.",
+      "words": [
+        {
+          "word": "ודווקא",
+          "start": 386.0,
+          "end": 386.8,
+          "source": "interpolated"
+        },
+        {
+          "word": "בקטע",
+          "start": 386.8,
+          "end": 387.3,
+          "source": "aligned"
+        },
+        {
+          "word": "הזה",
+          "start": 387.3,
+          "end": 387.56,
+          "source": "aligned"
+        },
+        {
+          "word": "לאה",
+          "start": 387.56,
+          "end": 387.58,
+          "source": "aligned"
+        },
+        {
+          "word": "מצליחה",
+          "start": 387.58,
+          "end": 387.92,
+          "source": "aligned"
+        },
+        {
+          "word": "כשחזקיה",
+          "start": 387.92,
+          "end": 388.52,
+          "source": "aligned"
+        },
+        {
+          "word": "לא",
+          "start": 388.52,
+          "end": 390.26,
+          "source": "interpolated"
+        },
+        {
+          "word": "מצליח.",
+          "start": 390.26,
+          "end": 392.0,
+          "source": "interpolated"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:32",
+      "start_sec": 392.0,
+      "end_sec": 398.0,
+      "text": "היא יודעת את המורכבות של מצבה, של מעמדה במשפחה.",
+      "words": [
+        {
+          "word": "היא",
+          "start": 392.0,
+          "end": 392.667,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יודעת",
+          "start": 392.667,
+          "end": 393.333,
+          "source": "gemini_only"
+        },
+        {
+          "word": "את",
+          "start": 393.333,
+          "end": 394.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "המורכבות",
+          "start": 394.0,
+          "end": 394.667,
+          "source": "gemini_only"
+        },
+        {
+          "word": "של",
+          "start": 394.667,
+          "end": 395.333,
+          "source": "gemini_only"
+        },
+        {
+          "word": "מצבה,",
+          "start": 395.333,
+          "end": 396.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "של",
+          "start": 396.0,
+          "end": 396.667,
+          "source": "gemini_only"
+        },
+        {
+          "word": "מעמדה",
+          "start": 396.667,
+          "end": 397.333,
+          "source": "gemini_only"
+        },
+        {
+          "word": "במשפחה.",
+          "start": 397.333,
+          "end": 398.0,
+          "source": "gemini_only"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:38",
+      "start_sec": 398.0,
+      "end_sec": 407.0,
+      "text": "היא יודעת שגם אם יבוא יהודה ועוד אחרים, שום דבר לא יזיז את אהבתו של יעקב לרחל.",
+      "words": [
+        {
+          "word": "היא",
+          "start": 398.0,
+          "end": 398.529,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יודעת",
+          "start": 398.529,
+          "end": 399.059,
+          "source": "gemini_only"
+        },
+        {
+          "word": "שגם",
+          "start": 399.059,
+          "end": 399.588,
+          "source": "gemini_only"
+        },
+        {
+          "word": "אם",
+          "start": 399.588,
+          "end": 400.118,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יבוא",
+          "start": 400.118,
+          "end": 400.647,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יהודה",
+          "start": 400.647,
+          "end": 401.176,
+          "source": "gemini_only"
+        },
+        {
+          "word": "ועוד",
+          "start": 401.176,
+          "end": 401.706,
+          "source": "gemini_only"
+        },
+        {
+          "word": "אחרים,",
+          "start": 401.706,
+          "end": 402.235,
+          "source": "gemini_only"
+        },
+        {
+          "word": "שום",
+          "start": 402.235,
+          "end": 402.765,
+          "source": "gemini_only"
+        },
+        {
+          "word": "דבר",
+          "start": 402.765,
+          "end": 403.294,
+          "source": "gemini_only"
+        },
+        {
+          "word": "לא",
+          "start": 403.294,
+          "end": 403.824,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יזיז",
+          "start": 403.824,
+          "end": 404.353,
+          "source": "gemini_only"
+        },
+        {
+          "word": "את",
+          "start": 404.353,
+          "end": 404.882,
+          "source": "gemini_only"
+        },
+        {
+          "word": "אהבתו",
+          "start": 404.882,
+          "end": 405.412,
+          "source": "gemini_only"
+        },
+        {
+          "word": "של",
+          "start": 405.412,
+          "end": 405.941,
+          "source": "gemini_only"
+        },
+        {
+          "word": "יעקב",
+          "start": 405.941,
+          "end": 406.471,
+          "source": "gemini_only"
+        },
+        {
+          "word": "לרחל.",
+          "start": 406.471,
+          "end": 407.0,
+          "source": "gemini_only"
+        }
+      ]
+    },
+    {
+      "timestamp": "06:47",
+      "start_sec": 407.0,
+      "end_sec": 407.0,
+      "text": "והיא מתמקדת באופקים, באפיקים שלה, להתפתח כאמא של המשפחה.",
+      "words": [
+        {
+          "word": "והיא",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "מתמקדת",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "באופקים,",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "באפיקים",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "שלה,",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "להתפתח",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "כאמא",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "של",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        },
+        {
+          "word": "המשפחה.",
+          "start": 407.0,
+          "end": 407.0,
+          "source": "gemini_only"
+        }
+      ]
+    }
+  ]
+}

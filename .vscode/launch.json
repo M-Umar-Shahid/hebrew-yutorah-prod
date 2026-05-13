@@ -77,6 +77,46 @@
             "console": "integratedTerminal",
             "justMyCode": true,
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "name": "Refine Whisper+Gemini – Single ID",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/refine_whisper_with_gemini.py",
+            "args": [
+                "--shiur-id",
+                "1170819",
+                "--model",
+                "gemini-3-flash-preview",
+                "--chunk-size",
+                "2000",
+                "--max-workers",
+                "4"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "name": "Refine Whisper+Gemini – Multiple IDs",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/refine_whisper_with_gemini.py",
+            "args": [
+                "--shiur-ids",
+                "1170819",
+                "1170813",
+                "1170814",
+                "--model",
+                "gemini-3-flash-preview",
+                "--chunk-size",
+                "2000",
+                "--max-workers",
+                "4"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

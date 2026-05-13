@@ -10,3 +10,8 @@ stt_whisper_timestamps.log
 .vscode/
 /output
 /credentials.json
+done/
+input-for-summaries/
+test-dir
+my_refined_results_with_summaries/
+summaries/

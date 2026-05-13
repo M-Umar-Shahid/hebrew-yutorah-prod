@@ -1,0 +1,2403 @@
+{
+  "words": [
+    {
+      "word": "הַגְּמָרָא",
+      "start": 1.02,
+      "end": 1.9,
+      "probability": 0.97
+    },
+    {
+      "word": "מְדַבֶּרֶת",
+      "start": 1.9,
+      "end": 2.5,
+      "probability": 0.905
+    },
+    {
+      "word": "עַל",
+      "start": 2.5,
+      "end": 2.78,
+      "probability": 0.951
+    },
+    {
+      "word": "הוֹדָעָתָהּ",
+      "start": 2.78,
+      "end": 3.4,
+      "probability": 0.955
+    },
+    {
+      "word": "שֶׁל",
+      "start": 3.4,
+      "end": 3.64,
+      "probability": 0.996
+    },
+    {
+      "word": "לֵאָה.",
+      "start": 3.64,
+      "end": 4.08,
+      "probability": 0.823
+    },
+    {
+      "word": "רַבִּי",
+      "start": 4.3,
+      "end": 5.02,
+      "probability": 1
+    },
+    {
+      "word": "בְּרָכוֹת",
+      "start": 5.02,
+      "end": 5.46,
+      "probability": 0.971
+    },
+    {
+      "word": "דַּף",
+      "start": 5.46,
+      "end": 5.62,
+      "probability": 0.868
+    },
+    {
+      "word": "זַיִן",
+      "start": 5.62,
+      "end": 5.88,
+      "probability": 0.794
+    },
+    {
+      "word": "עַמּוּד",
+      "start": 5.88,
+      "end": 6.32,
+      "probability": 0.806
+    },
+    {
+      "word": "מִיּוֹם",
+      "start": 6.46,
+      "end": 7.26,
+      "probability": 0.932
+    },
+    {
+      "word": "שֶׁבָּרָא",
+      "start": 7.26,
+      "end": 7.62,
+      "probability": 0.958
+    },
+    {
+      "word": "הַקְּדוֹשׁ",
+      "start": 7.62,
+      "end": 8,
+      "probability": 0.992
+    },
+    {
+      "word": "בָּרַחוּת",
+      "start": 8,
+      "end": 8.44,
+      "probability": 0.873
+    },
+    {
+      "word": "הָעוֹלָם,",
+      "start": 8.44,
+      "end": 9.36,
+      "probability": 0.723
+    },
+    {
+      "word": "לֹא",
+      "start": 9.36,
+      "end": 9.7,
+      "probability": 0.99
+    },
+    {
+      "word": "אָדָם",
+      "start": 9.7,
+      "end": 10.22,
+      "probability": 0.886
+    },
+    {
+      "word": "שֶׁהוֹדָה",
+      "start": 10.22,
+      "end": 10.8,
+      "probability": 0.783
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 10.8,
+      "end": 11.9,
+      "probability": 0.97
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 11.9,
+      "end": 12.16,
+      "probability": 0.978
+    },
+    {
+      "word": "הוּא",
+      "start": 12.16,
+      "end": 12.34,
+      "probability": 0.952
+    },
+    {
+      "word": "עַד",
+      "start": 12.34,
+      "end": 12.68,
+      "probability": 0.982
+    },
+    {
+      "word": "שֶׁבָּא",
+      "start": 12.68,
+      "end": 12.86,
+      "probability": 0.783
+    },
+    {
+      "word": "לֵאָה",
+      "start": 12.86,
+      "end": 13.06,
+      "probability": 0.902
+    },
+    {
+      "word": "וְהוֹדָתָהּ,",
+      "start": 13.06,
+      "end": 13.62,
+      "probability": 0.932
+    },
+    {
+      "word": "שֶׁנֶּאֱמַר",
+      "start": 14.4,
+      "end": 14.82,
+      "probability": 0.947
+    },
+    {
+      "word": "הַפַּעַם",
+      "start": 14.82,
+      "end": 15.12,
+      "probability": 0.791
+    },
+    {
+      "word": "אוֹדֶה",
+      "start": 15.12,
+      "end": 15.38,
+      "probability": 0.779
+    },
+    {
+      "word": "אֶת",
+      "start": 15.38,
+      "end": 15.7,
+      "probability": 0.995
+    },
+    {
+      "word": "הַשֵּׁם.",
+      "start": 15.7,
+      "end": 17.22,
+      "probability": 0.67
+    },
+    {
+      "word": "לֹא",
+      "start": 17.22,
+      "end": 17.46,
+      "probability": 0.802
+    },
+    {
+      "word": "הָיְתָה",
+      "start": 17.46,
+      "end": 17.94,
+      "probability": 0.889
+    },
+    {
+      "word": "רִאשׁוֹנָה",
+      "start": 17.94,
+      "end": 18.54,
+      "probability": 0.941
+    },
+    {
+      "word": "לָתֵת",
+      "start": 18.54,
+      "end": 19.38,
+      "probability": 0.964
+    },
+    {
+      "word": "תּוֹדָה",
+      "start": 19.84,
+      "end": 20.06,
+      "probability": 0.995
+    },
+    {
+      "word": "וְהוֹדָאוֹת,",
+      "start": 20.06,
+      "end": 20.28,
+      "probability": 0.666
+    },
+    {
+      "word": "לְהַכִּיר",
+      "start": 21.2,
+      "end": 21.88,
+      "probability": 0.789
+    },
+    {
+      "word": "טוֹב.",
+      "start": 21.88,
+      "end": 23.42,
+      "probability": 0.811
+    },
+    {
+      "word": "וְכַמּוּבָן",
+      "start": 23.42,
+      "end": 23.84,
+      "probability": 0.833
+    },
+    {
+      "word": "קָשֶׁה",
+      "start": 23.84,
+      "end": 24.24,
+      "probability": 0.993
+    },
+    {
+      "word": "לְמִין",
+      "start": 24.24,
+      "end": 24.56,
+      "probability": 0.551
+    },
+    {
+      "word": "אֶת",
+      "start": 24.56,
+      "end": 25.06,
+      "probability": 0.99
+    },
+    {
+      "word": "הַגְּמָרָא",
+      "start": 25.06,
+      "end": 26.3,
+      "probability": 0.943
+    },
+    {
+      "word": "כִּפְשׁוּטָהּ,",
+      "start": 26.9,
+      "end": 28.2,
+      "probability": 0.973
+    },
+    {
+      "word": "שֶׁמֵּאָז",
+      "start": 28.2,
+      "end": 28.26,
+      "probability": 0.899
+    },
+    {
+      "word": "שֶׁ",
+      "start": 28.26,
+      "end": 28.54,
+      "probability": 0.923
+    },
+    {
+      "word": "אַלְפַּיִם",
+      "start": 28.54,
+      "end": 28.84,
+      "probability": 0.922
+    },
+    {
+      "word": "שָׁנָה",
+      "start": 28.84,
+      "end": 29.24,
+      "probability": 0.834
+    },
+    {
+      "word": "פָּחוֹת",
+      "start": 29.24,
+      "end": 29.66,
+      "probability": 0.901
+    },
+    {
+      "word": "אוֹ",
+      "start": 29.66,
+      "end": 30.24,
+      "probability": 0.669
+    },
+    {
+      "word": "יוֹתֵר",
+      "start": 30.24,
+      "end": 30.94,
+      "probability": 0.942
+    },
+    {
+      "word": "מֵאָז",
+      "start": 30.94,
+      "end": 32.72,
+      "probability": 0.721
+    },
+    {
+      "word": "שֶׁ",
+      "start": 32.72,
+      "end": 32.98,
+      "probability": 0.661
+    },
+    {
+      "word": "לֹא",
+      "start": 32.98,
+      "end": 34.16,
+      "probability": 1
+    },
+    {
+      "word": "הָיְתָה",
+      "start": 34.16,
+      "end": 45.64,
+      "probability": 0.848
+    },
+    {
+      "word": "אִמָּהּ",
+      "start": 45.64,
+      "end": 45.96,
+      "probability": 0.914
+    },
+    {
+      "word": "שֶׁל",
+      "start": 45.96,
+      "end": 46.28,
+      "probability": 0.728
+    },
+    {
+      "word": "יְהוּדָה,",
+      "start": 46.28,
+      "end": 46.68,
+      "probability": 0.807
+    },
+    {
+      "word": "שֶׁל",
+      "start": 46.68,
+      "end": 47.18,
+      "probability": 0.896
+    },
+    {
+      "word": "לֵאָה",
+      "start": 47.18,
+      "end": 47.3,
+      "probability": 0.979
+    },
+    {
+      "word": "הוֹדָה,",
+      "start": 47.3,
+      "end": 47.74,
+      "probability": 0.832
+    },
+    {
+      "word": "קָרָא",
+      "start": 47.74,
+      "end": 48.46,
+      "probability": 0.736
+    },
+    {
+      "word": "שֵׁם",
+      "start": 48.5,
+      "end": 49.66,
+      "probability": 0.993
+    },
+    {
+      "word": "יְהוּדָה,",
+      "start": 49.66,
+      "end": 49.88,
+      "probability": 0.996
+    },
+    {
+      "word": "לֹא",
+      "start": 49.88,
+      "end": 50.4,
+      "probability": 0.942
+    },
+    {
+      "word": "הָיָה",
+      "start": 50.4,
+      "end": 50.7,
+      "probability": 0.986
+    },
+    {
+      "word": "אַף",
+      "start": 50.7,
+      "end": 51.16,
+      "probability": 0.858
+    },
+    {
+      "word": "אֶחָד",
+      "start": 51.16,
+      "end": 51.52,
+      "probability": 0.643
+    },
+    {
+      "word": "שֶׁהוֹדָה",
+      "start": 51.52,
+      "end": 51.94,
+      "probability": 0.807
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 52.26,
+      "end": 54.42,
+      "probability": 0.659
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 54.42,
+      "end": 55.04,
+      "probability": 0.861
+    },
+    {
+      "word": "הוּא,",
+      "start": 55.14,
+      "end": 56.74,
+      "probability": 0.792
+    },
+    {
+      "word": "הֲרֵי",
+      "start": 56.74,
+      "end": 57.18,
+      "probability": 0.975
+    },
+    {
+      "word": "נֹחַ",
+      "start": 57.92,
+      "end": 58.98,
+      "probability": 0.973
+    },
+    {
+      "word": "הֵבִיא",
+      "start": 59.1,
+      "end": 59.38,
+      "probability": 0.956
+    },
+    {
+      "word": "קָרְבָּנוֹת,",
+      "start": 59.38,
+      "end": 60.48,
+      "probability": 0.91
+    },
+    {
+      "word": "קַיִן",
+      "start": 60.48,
+      "end": 60.92,
+      "probability": 0.963
+    },
+    {
+      "word": "וְהֶבֶל,",
+      "start": 60.92,
+      "end": 61.66,
+      "probability": 0.983
+    },
+    {
+      "word": "כָּל",
+      "start": 61.66,
+      "end": 61.9,
+      "probability": 0.8
+    },
+    {
+      "word": "אֶחָד",
+      "start": 62.92,
+      "end": 63.8,
+      "probability": 0.972
+    },
+    {
+      "word": "לְמִינֵיהֶם",
+      "start": 63.8,
+      "end": 64.3,
+      "probability": 0.867
+    },
+    {
+      "word": "הֵבִיאוּ",
+      "start": 64.78,
+      "end": 65.18,
+      "probability": 0.969
+    },
+    {
+      "word": "קָרְבָּנוֹת.",
+      "start": 65.18,
+      "end": 65.72,
+      "probability": 0.934
+    },
+    {
+      "word": "אַבְרָהָם",
+      "start": 65.94,
+      "end": 66.28,
+      "probability": 0.909
+    },
+    {
+      "word": "בֶּטַח",
+      "start": 66.28,
+      "end": 66.52,
+      "probability": 0.929
+    },
+    {
+      "word": "נָתַן",
+      "start": 66.56,
+      "end": 66.82,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹדָה",
+      "start": 66.82,
+      "end": 67.26,
+      "probability": 0.96
+    },
+    {
+      "word": "הוֹדָאָה",
+      "start": 67.36,
+      "end": 67.7,
+      "probability": 1
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 67.7,
+      "end": 68.34,
+      "probability": 0.857
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 68.34,
+      "end": 69.26,
+      "probability": 0.699
+    },
+    {
+      "word": "הוּא,",
+      "start": 70,
+      "end": 71.36,
+      "probability": 0.906
+    },
+    {
+      "word": "יִצְחָק,",
+      "start": 71.36,
+      "end": 71.64,
+      "probability": 0.724
+    },
+    {
+      "word": "יַעֲקֹב",
+      "start": 71.64,
+      "end": 72.06,
+      "probability": 0.796
+    },
+    {
+      "word": "מָה?",
+      "start": 72.06,
+      "end": 72.28,
+      "probability": 0.972
+    },
+    {
+      "word": "דַּוְקָא",
+      "start": 72.94,
+      "end": 73.86,
+      "probability": 0.92
+    },
+    {
+      "word": "זֶה",
+      "start": 73.86,
+      "end": 74.18,
+      "probability": 0.796
+    },
+    {
+      "word": "לֵאָה",
+      "start": 74.18,
+      "end": 74.32,
+      "probability": 0.943
+    },
+    {
+      "word": "שֶׁהִיא",
+      "start": 74.32,
+      "end": 88.8,
+      "probability": 0.991
+    },
+    {
+      "word": "הָרִאשׁוֹנָה",
+      "start": 88.8,
+      "end": 89.3,
+      "probability": 0.97
+    },
+    {
+      "word": "לְהוֹדוֹת",
+      "start": 89.3,
+      "end": 89.92,
+      "probability": 0.918
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 90.08,
+      "end": 90.88,
+      "probability": 0.933
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 90.88,
+      "end": 91.06,
+      "probability": 0.85
+    },
+    {
+      "word": "הוּא.",
+      "start": 91.74,
+      "end": 93.18,
+      "probability": 0.903
+    },
+    {
+      "word": "תֵּדַע",
+      "start": 93.18,
+      "end": 93.7,
+      "probability": 0.847
+    },
+    {
+      "word": "שֶׁיֵּשׁ",
+      "start": 93.7,
+      "end": 94.08,
+      "probability": 0.996
+    },
+    {
+      "word": "פֹּה",
+      "start": 94.08,
+      "end": 94.32,
+      "probability": 0.822
+    },
+    {
+      "word": "אֲמִירָה",
+      "start": 94.44,
+      "end": 94.98,
+      "probability": 0.769
+    },
+    {
+      "word": "אַחֶרֶת",
+      "start": 94.98,
+      "end": 95.3,
+      "probability": 0.59
+    },
+    {
+      "word": "וּמַשֶׁהוּ",
+      "start": 95.3,
+      "end": 96.06,
+      "probability": 0.786
+    },
+    {
+      "word": "מְיֻחָד",
+      "start": 96.06,
+      "end": 96.52,
+      "probability": 0.877
+    },
+    {
+      "word": "בְּהוֹדָעָתָהּ,",
+      "start": 96.62,
+      "end": 97.14,
+      "probability": 0.836
+    },
+    {
+      "word": "בְּהַכָּרַת",
+      "start": 97.14,
+      "end": 97.56,
+      "probability": 0.995
+    },
+    {
+      "word": "הַטּוֹב",
+      "start": 97.56,
+      "end": 97.82,
+      "probability": 0.985
+    },
+    {
+      "word": "שֶׁל",
+      "start": 98.8,
+      "end": 99.58,
+      "probability": 0.585
+    },
+    {
+      "word": "לֵאָה.",
+      "start": 99.58,
+      "end": 99.76,
+      "probability": 0.65
+    },
+    {
+      "word": "לִפְעָמִים",
+      "start": 99.76,
+      "end": 100.32,
+      "probability": 0.728
+    },
+    {
+      "word": "בַּחַיִּים,",
+      "start": 100.32,
+      "end": 102.08,
+      "probability": 0.965
+    },
+    {
+      "word": "לִפְעָמִים",
+      "start": 102.08,
+      "end": 103,
+      "probability": 0.925
+    },
+    {
+      "word": "נְדִירִים,",
+      "start": 103,
+      "end": 103.66,
+      "probability": 0.901
+    },
+    {
+      "word": "הַכֹּל",
+      "start": 103.66,
+      "end": 104.18,
+      "probability": 0.862
+    },
+    {
+      "word": "טוֹב,",
+      "start": 104.32,
+      "end": 104.54,
+      "probability": 0.999
+    },
+    {
+      "word": "הַכֹּל",
+      "start": 104.54,
+      "end": 104.98,
+      "probability": 0.894
+    },
+    {
+      "word": "חָלָק,",
+      "start": 104.98,
+      "end": 105.2,
+      "probability": 0.996
+    },
+    {
+      "word": "הַכֹּל",
+      "start": 105.2,
+      "end": 105.54,
+      "probability": 0.849
+    },
+    {
+      "word": "כְּפִי",
+      "start": 105.54,
+      "end": 105.64,
+      "probability": 0.375
+    },
+    {
+      "word": "שֶׁאוֹמְרִים",
+      "start": 105.64,
+      "end": 105.9,
+      "probability": 0.963
+    },
+    {
+      "word": "אֶצְלֵנוּ",
+      "start": 106.46,
+      "end": 106.74,
+      "probability": 1
+    },
+    {
+      "word": "סַבָּבָּה,",
+      "start": 106.74,
+      "end": 107.14,
+      "probability": 1
+    },
+    {
+      "word": "וּבְמַצָּבִים",
+      "start": 107.14,
+      "end": 107.36,
+      "probability": 0.998
+    },
+    {
+      "word": "כָּאֵלּוּ",
+      "start": 107.36,
+      "end": 107.82,
+      "probability": 0.789
+    },
+    {
+      "word": "מְאוֹד",
+      "start": 107.82,
+      "end": 107.9,
+      "probability": 0.602
+    },
+    {
+      "word": "קַל",
+      "start": 107.9,
+      "end": 108.22,
+      "probability": 0.952
+    },
+    {
+      "word": "לְהוֹדוֹת",
+      "start": 108.22,
+      "end": 108.84,
+      "probability": 0.968
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 109.18,
+      "end": 109.36,
+      "probability": 0.999
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 109.36,
+      "end": 110.06,
+      "probability": 0.844
+    },
+    {
+      "word": "הוּא,",
+      "start": 110.76,
+      "end": 111.58,
+      "probability": 0.819
+    },
+    {
+      "word": "עַל",
+      "start": 111.58,
+      "end": 111.8,
+      "probability": 1
+    },
+    {
+      "word": "כָּל",
+      "start": 111.8,
+      "end": 111.92,
+      "probability": 0.639
+    },
+    {
+      "word": "הַטּוֹב",
+      "start": 111.92,
+      "end": 112.08,
+      "probability": 0.774
+    },
+    {
+      "word": "שֶׁהוּא",
+      "start": 112.08,
+      "end": 112.46,
+      "probability": 0.961
+    },
+    {
+      "word": "נוֹתֵן",
+      "start": 112.46,
+      "end": 113.04,
+      "probability": 0.936
+    },
+    {
+      "word": "לָנוּ,",
+      "start": 113.22,
+      "end": 113.9,
+      "probability": 0.98
+    },
+    {
+      "word": "שֶׁהוּא",
+      "start": 114.38,
+      "end": 114.78,
+      "probability": 0.999
+    },
+    {
+      "word": "שׁוֹפֵעַ",
+      "start": 114.78,
+      "end": 115.28,
+      "probability": 0.647
+    },
+    {
+      "word": "לָנוּ.",
+      "start": 115.28,
+      "end": 115.64,
+      "probability": 0.875
+    },
+    {
+      "word": "לִפְעָמִים,",
+      "start": 115.94,
+      "end": 116.72,
+      "probability": 0.937
+    },
+    {
+      "word": "לְצַעֲרֵנוּ,",
+      "start": 116.72,
+      "end": 116.8,
+      "probability": 0.608
+    },
+    {
+      "word": "אֲנַחְנוּ",
+      "start": 116.8,
+      "end": 117,
+      "probability": 0.884
+    },
+    {
+      "word": "סוֹבְלִים",
+      "start": 117,
+      "end": 117.46,
+      "probability": 0.933
+    },
+    {
+      "word": "טְרָגֶדְיוֹת,",
+      "start": 118.26,
+      "end": 118.54,
+      "probability": 0.973
+    },
+    {
+      "word": "וְאָז",
+      "start": 118.54,
+      "end": 118.88,
+      "probability": 0.904
+    },
+    {
+      "word": "אֲנַחְנוּ",
+      "start": 118.88,
+      "end": 119.7,
+      "probability": 0.931
+    },
+    {
+      "word": "צְרִיכִים",
+      "start": 120.24,
+      "end": 121.14,
+      "probability": 0.992
+    },
+    {
+      "word": "לְהִתְאַמֵּץ",
+      "start": 121.14,
+      "end": 121.96,
+      "probability": 0.975
+    },
+    {
+      "word": "וּלְהִתְחַזֵּק",
+      "start": 121.96,
+      "end": 122.42,
+      "probability": 0.647
+    },
+    {
+      "word": "וּלְהִתְמוֹדֵד",
+      "start": 122.42,
+      "end": 122.86,
+      "probability": 0.929
+    },
+    {
+      "word": "וְלִבְלֹם",
+      "start": 122.86,
+      "end": 123.1,
+      "probability": 0.949
+    },
+    {
+      "word": "אֶת",
+      "start": 123.1,
+      "end": 123.52,
+      "probability": 0.999
+    },
+    {
+      "word": "הַפֶּה,",
+      "start": 123.52,
+      "end": 123.86,
+      "probability": 0.897
+    },
+    {
+      "word": "לִשְׁתֹּק",
+      "start": 123.86,
+      "end": 124.28,
+      "probability": 0.877
+    },
+    {
+      "word": "כְּמוֹ",
+      "start": 124.38,
+      "end": 125.72,
+      "probability": 0.71
+    },
+    {
+      "word": "הַחִידָה",
+      "start": 125.74,
+      "end": 125.96,
+      "probability": 0.922
+    },
+    {
+      "word": "הָאֱלוֹקִית",
+      "start": 125.96,
+      "end": 126.24,
+      "probability": 0.348
+    },
+    {
+      "word": "דְּוַיְדֹם",
+      "start": 126.24,
+      "end": 126.88,
+      "probability": 0.888
+    },
+    {
+      "word": "אַהֲרֹן,",
+      "start": 127.28,
+      "end": 142.02,
+      "probability": 0.865
+    },
+    {
+      "word": "וּמְבָרְכִים",
+      "start": 142.02,
+      "end": 142.24,
+      "probability": 0.733
+    },
+    {
+      "word": "אֶת",
+      "start": 142.24,
+      "end": 143.12,
+      "probability": 0.869
+    },
+    {
+      "word": "הַקָּדוֹשׁ",
+      "start": 143.12,
+      "end": 143.48,
+      "probability": 0.893
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 143.58,
+      "end": 144.16,
+      "probability": 0.913
+    },
+    {
+      "word": "הוּא.",
+      "start": 144.16,
+      "end": 144.62,
+      "probability": 0.935
+    },
+    {
+      "word": "אֵין",
+      "start": 144.74,
+      "end": 145.2,
+      "probability": 0.89
+    },
+    {
+      "word": "כָּאן",
+      "start": 145.2,
+      "end": 145.56,
+      "probability": 0.994
+    },
+    {
+      "word": "אֲמִירַת",
+      "start": 145.84,
+      "end": 145.84,
+      "probability": 0.859
+    },
+    {
+      "word": "תּוֹדָה,",
+      "start": 145.84,
+      "end": 145.84,
+      "probability": 0.99
+    },
+    {
+      "word": "אֶלָּא",
+      "start": 145.9,
+      "end": 147.46,
+      "probability": 0.838
+    },
+    {
+      "word": "יֵשׁ",
+      "start": 147.46,
+      "end": 147.78,
+      "probability": 0.981
+    },
+    {
+      "word": "כָּאן",
+      "start": 147.78,
+      "end": 148,
+      "probability": 0.997
+    },
+    {
+      "word": "קַבָּלַת",
+      "start": 148,
+      "end": 148.54,
+      "probability": 0.972
+    },
+    {
+      "word": "הַדִּין.",
+      "start": 148.54,
+      "end": 149.3,
+      "probability": 0.769
+    },
+    {
+      "word": "יֵשׁ",
+      "start": 149.3,
+      "end": 149.78,
+      "probability": 0.858
+    },
+    {
+      "word": "כָּאן",
+      "start": 149.78,
+      "end": 150.58,
+      "probability": 0.933
+    },
+    {
+      "word": "מַצָּב",
+      "start": 150.58,
+      "end": 151.48,
+      "probability": 0.195
+    },
+    {
+      "word": "יוֹתֵר",
+      "start": 151.48,
+      "end": 152.56,
+      "probability": 0.682
+    },
+    {
+      "word": "שָׁכִיחַ",
+      "start": 152.56,
+      "end": 153.02,
+      "probability": 0.913
+    },
+    {
+      "word": "וְיוֹתֵר",
+      "start": 153.02,
+      "end": 153.32,
+      "probability": 0.912
+    },
+    {
+      "word": "נָפוֹץ,",
+      "start": 153.32,
+      "end": 153.7,
+      "probability": 0.834
+    },
+    {
+      "word": "לֹא",
+      "start": 153.7,
+      "end": 154.28,
+      "probability": 0.928
+    },
+    {
+      "word": "מַצָּב",
+      "start": 154.28,
+      "end": 154.86,
+      "probability": 0.997
+    },
+    {
+      "word": "שֶׁהַכֹּל",
+      "start": 154.86,
+      "end": 156.16,
+      "probability": 0.918
+    },
+    {
+      "word": "הוּא",
+      "start": 156.76,
+      "end": 157.4,
+      "probability": 0.963
+    },
+    {
+      "word": "טוֹב,",
+      "start": 157.4,
+      "end": 158,
+      "probability": 0.805
+    },
+    {
+      "word": "לֹא",
+      "start": 158,
+      "end": 158.48,
+      "probability": 0.785
+    },
+    {
+      "word": "מַצָּב",
+      "start": 158.48,
+      "end": 159.36,
+      "probability": 0.69
+    },
+    {
+      "word": "שֶׁל",
+      "start": 159.36,
+      "end": 159.82,
+      "probability": 0.754
+    },
+    {
+      "word": "טְרָגֶדְיוֹת,",
+      "start": 160.28,
+      "end": 161,
+      "probability": 0.973
+    },
+    {
+      "word": "חַס",
+      "start": 161,
+      "end": 161.5,
+      "probability": 0.887
+    },
+    {
+      "word": "וְחָלִילָה,",
+      "start": 161.5,
+      "end": 161.94,
+      "probability": 0.965
+    },
+    {
+      "word": "שֶׁמַּשְׁבִּירִים,",
+      "start": 161.94,
+      "end": 162.34,
+      "probability": 0.988
+    },
+    {
+      "word": "אֶלָּא",
+      "start": 164.22,
+      "end": 165.14,
+      "probability": 0.81
+    },
+    {
+      "word": "מַצָּב",
+      "start": 165.14,
+      "end": 165.56,
+      "probability": 0.819
+    },
+    {
+      "word": "שֶׁאָדָם",
+      "start": 165.56,
+      "end": 165.84,
+      "probability": 0.933
+    },
+    {
+      "word": "זוֹכֶה",
+      "start": 165.84,
+      "end": 166.34,
+      "probability": 0.911
+    },
+    {
+      "word": "לְמַשֶׁהוּ,",
+      "start": 166.34,
+      "end": 178.74,
+      "probability": 0.929
+    },
+    {
+      "word": "מְנַצֵּחַ,",
+      "start": 178.74,
+      "end": 178.88,
+      "probability": 0.664
+    },
+    {
+      "word": "מַשִּׂיג",
+      "start": 178.88,
+      "end": 179.36,
+      "probability": 0.99
+    },
+    {
+      "word": "מַשֶׁהוּ,",
+      "start": 180.08,
+      "end": 181.02,
+      "probability": 0.835
+    },
+    {
+      "word": "אֲבָל",
+      "start": 181.02,
+      "end": 181.42,
+      "probability": 0.994
+    },
+    {
+      "word": "לֹא",
+      "start": 182.26,
+      "end": 183.06,
+      "probability": 0.926
+    },
+    {
+      "word": "הַכֹּל",
+      "start": 183.06,
+      "end": 183.38,
+      "probability": 0.997
+    },
+    {
+      "word": "מֻשְׁלָם.",
+      "start": 183.38,
+      "end": 184.1,
+      "probability": 0.923
+    },
+    {
+      "word": "יֵשׁ",
+      "start": 184.1,
+      "end": 185.08,
+      "probability": 0.873
+    },
+    {
+      "word": "פֹּה",
+      "start": 185.08,
+      "end": 185.7,
+      "probability": 0.604
+    },
+    {
+      "word": "מֻרְכָּבוּת.",
+      "start": 185.94,
+      "end": 186.3,
+      "probability": 0.963
+    },
+    {
+      "word": "יֵשׁ",
+      "start": 186.3,
+      "end": 186.5,
+      "probability": 0.99
+    },
+    {
+      "word": "הַצְלָחָה",
+      "start": 186.5,
+      "end": 188.76,
+      "probability": 0.73
+    },
+    {
+      "word": "בְּמִדָּה",
+      "start": 188.76,
+      "end": 188.96,
+      "probability": 1
+    },
+    {
+      "word": "מְסֻיֶּמֶת",
+      "start": 188.96,
+      "end": 189.44,
+      "probability": 0.998
+    },
+    {
+      "word": "שֶׁל",
+      "start": 189.44,
+      "end": 189.88,
+      "probability": 0.883
+    },
+    {
+      "word": "הַצְלָחָה",
+      "start": 189.88,
+      "end": 190.38,
+      "probability": 0.908
+    },
+    {
+      "word": "וְשֶׁל",
+      "start": 190.76,
+      "end": 191.26,
+      "probability": 0.88
+    },
+    {
+      "word": "הֶשֵּׂג,",
+      "start": 191.26,
+      "end": 192.04,
+      "probability": 0.886
+    },
+    {
+      "word": "וּבְיָדָהּ",
+      "start": 192.04,
+      "end": 192.78,
+      "probability": 0.993
+    },
+    {
+      "word": "יֵשׁ",
+      "start": 193.02,
+      "end": 194,
+      "probability": 0.893
+    },
+    {
+      "word": "גַּם",
+      "start": 194,
+      "end": 194.34,
+      "probability": 1
+    },
+    {
+      "word": "תִּסְכּוּל",
+      "start": 194.34,
+      "end": 194.5,
+      "probability": 0.944
+    },
+    {
+      "word": "וְחֹסֶר",
+      "start": 194.5,
+      "end": 196.56,
+      "probability": 0.776
+    },
+    {
+      "word": "יְכֹלֶת",
+      "start": 196.56,
+      "end": 197.1,
+      "probability": 0.796
+    },
+    {
+      "word": "וַחֲסִימוֹת",
+      "start": 197.1,
+      "end": 197.82,
+      "probability": 0.952
+    },
+    {
+      "word": "וּמִגְבָּלוֹת.",
+      "start": 197.82,
+      "end": 198.1,
+      "probability": 0.832
+    },
+    {
+      "word": "זֶה",
+      "start": 198.1,
+      "end": 198.66,
+      "probability": 0.924
+    },
+    {
+      "word": "בְּדִיּוּק",
+      "start": 198.82,
+      "end": 199.34,
+      "probability": 0.992
+    },
+    {
+      "word": "הַמַּצָּב",
+      "start": 199.34,
+      "end": 200.58,
+      "probability": 0.81
+    },
+    {
+      "word": "שֶׁבּוֹ",
+      "start": 200.58,
+      "end": 201.06,
+      "probability": 0.925
+    },
+    {
+      "word": "נְתוּנָה",
+      "start": 201.06,
+      "end": 201.42,
+      "probability": 0.808
+    },
+    {
+      "word": "לֵאָה.",
+      "start": 201.94,
+      "end": 202.34,
+      "probability": 0.707
+    },
+    {
+      "word": "לֵאָה",
+      "start": 202.34,
+      "end": 202.9,
+      "probability": 0.717
+    },
+    {
+      "word": "כְּבָר",
+      "start": 202.9,
+      "end": 203.24,
+      "probability": 0.863
+    },
+    {
+      "word": "יוֹדַעַת",
+      "start": 203.24,
+      "end": 203.64,
+      "probability": 0.856
+    },
+    {
+      "word": "שֶׁ,",
+      "start": 203.64,
+      "end": 204.86,
+      "probability": 0.958
+    },
+    {
+      "word": "לַמְרוֹת",
+      "start": 204.86,
+      "end": 205.34,
+      "probability": 0.812
+    },
+    {
+      "word": "שֶׁהִיא",
+      "start": 206.94,
+      "end": 207.8,
+      "probability": 0.709
+    },
+    {
+      "word": "תּוֹלִיד",
+      "start": 207.8,
+      "end": 208.36,
+      "probability": 0.909
+    },
+    {
+      "word": "אַרְבַּע",
+      "start": 208.44,
+      "end": 222.04,
+      "probability": 0.999
+    },
+    {
+      "word": "בָּנִים,",
+      "start": 222.04,
+      "end": 223.02,
+      "probability": 0.908
+    },
+    {
+      "word": "שְׁמוֹנָה",
+      "start": 223.02,
+      "end": 223.5,
+      "probability": 0.659
+    },
+    {
+      "word": "בָּנִים,",
+      "start": 223.5,
+      "end": 224.1,
+      "probability": 0.884
+    },
+    {
+      "word": "חֲמִשָּׁה",
+      "start": 224.18,
+      "end": 224.6,
+      "probability": 1
+    },
+    {
+      "word": "עָשָׂר",
+      "start": 224.6,
+      "end": 225.16,
+      "probability": 0.881
+    },
+    {
+      "word": "בָּנִים,",
+      "start": 225.26,
+      "end": 225.64,
+      "probability": 0.991
+    },
+    {
+      "word": "שְׁמוֹנִים",
+      "start": 225.64,
+      "end": 226.08,
+      "probability": 0.966
+    },
+    {
+      "word": "בָּנִים,",
+      "start": 226.14,
+      "end": 226.4,
+      "probability": 0.997
+    },
+    {
+      "word": "זֶה",
+      "start": 226.4,
+      "end": 226.7,
+      "probability": 0.876
+    },
+    {
+      "word": "שׁוּם",
+      "start": 226.94,
+      "end": 227.38,
+      "probability": 0.749
+    },
+    {
+      "word": "דָּבָר",
+      "start": 227.38,
+      "end": 227.72,
+      "probability": 0.839
+    },
+    {
+      "word": "לֹא",
+      "start": 227.78,
+      "end": 229.3,
+      "probability": 0.996
+    },
+    {
+      "word": "יְשַׁנֶּה",
+      "start": 229.3,
+      "end": 229.54,
+      "probability": 0.929
+    },
+    {
+      "word": "אֶת",
+      "start": 229.54,
+      "end": 231.76,
+      "probability": 0.863
+    },
+    {
+      "word": "מַעֲמָדָהּ",
+      "start": 231.76,
+      "end": 232.12,
+      "probability": 0.902
+    },
+    {
+      "word": "בַּמִּשְׁפָּחָה.",
+      "start": 232.12,
+      "end": 232.58,
+      "probability": 0.777
+    },
+    {
+      "word": "הִיא",
+      "start": 232.58,
+      "end": 232.92,
+      "probability": 0.992
+    },
+    {
+      "word": "תִּהְיֶה",
+      "start": 232.92,
+      "end": 233.02,
+      "probability": 0.785
+    },
+    {
+      "word": "תִּזְכֶּה",
+      "start": 233.04,
+      "end": 233.4,
+      "probability": 0.996
+    },
+    {
+      "word": "לִהְיוֹת",
+      "start": 233.4,
+      "end": 233.64,
+      "probability": 0.793
+    },
+    {
+      "word": "הָאִמָּא",
+      "start": 233.64,
+      "end": 233.9,
+      "probability": 0.908
+    },
+    {
+      "word": "הֲכִי",
+      "start": 233.9,
+      "end": 234.34,
+      "probability": 0.762
+    },
+    {
+      "word": "הֲכִי",
+      "start": 234.52,
+      "end": 250.02,
+      "probability": 0.67
+    },
+    {
+      "word": "טוֹבָה",
+      "start": 250.02,
+      "end": 250.32,
+      "probability": 0.695
+    },
+    {
+      "word": "וַהֲכִי",
+      "start": 250.32,
+      "end": 250.68,
+      "probability": 0.855
+    },
+    {
+      "word": "אֲלוּפָה,",
+      "start": 250.78,
+      "end": 253.74,
+      "probability": 0.708
+    },
+    {
+      "word": "אֲבָל",
+      "start": 253.74,
+      "end": 254.16,
+      "probability": 0.961
+    },
+    {
+      "word": "הִיא",
+      "start": 254.16,
+      "end": 254.36,
+      "probability": 0.156
+    },
+    {
+      "word": "לֹא",
+      "start": 254.36,
+      "end": 254.38,
+      "probability": 0.162
+    },
+    {
+      "word": "תִּהְיֶה",
+      "start": 254.38,
+      "end": 254.42,
+      "probability": 0.287
+    },
+    {
+      "word": "הָאִשָּׁה",
+      "start": 254.42,
+      "end": 254.72,
+      "probability": 0.9
+    },
+    {
+      "word": "הָאֲהוּבָה",
+      "start": 254.72,
+      "end": 255.58,
+      "probability": 0.82
+    },
+    {
+      "word": "שֶׁל",
+      "start": 256.28,
+      "end": 257.16,
+      "probability": 0.835
+    },
+    {
+      "word": "יַעֲקֹב",
+      "start": 257.48,
+      "end": 258.06,
+      "probability": 0.989
+    },
+    {
+      "word": "אָבִינוּ,",
+      "start": 258.06,
+      "end": 258.32,
+      "probability": 0.997
+    },
+    {
+      "word": "שֶׁאַהֲבָתוֹ",
+      "start": 258.42,
+      "end": 258.64,
+      "probability": 0.997
+    },
+    {
+      "word": "מֻפְנֵית",
+      "start": 258.64,
+      "end": 258.64,
+      "probability": 0.858
+    },
+    {
+      "word": "כְּלַפֵּי",
+      "start": 258.64,
+      "end": 258.7,
+      "probability": 0.994
+    },
+    {
+      "word": "רָחֵל.",
+      "start": 258.7,
+      "end": 259.24,
+      "probability": 0.878
+    },
+    {
+      "word": "וְאֵין",
+      "start": 259.48,
+      "end": 259.98,
+      "probability": 0.698
+    },
+    {
+      "word": "לָהּ",
+      "start": 259.98,
+      "end": 260.04,
+      "probability": 0.652
+    },
+    {
+      "word": "שׁוּם",
+      "start": 260.04,
+      "end": 260.36,
+      "probability": 0.854
+    },
+    {
+      "word": "דֶּרֶךְ",
+      "start": 260.36,
+      "end": 260.62,
+      "probability": 0.808
+    },
+    {
+      "word": "לְשַׁנּוֹת",
+      "start": 260.62,
+      "end": 261.02,
+      "probability": 0.862
+    },
+    {
+      "word": "אֶת",
+      "start": 261.08,
+      "end": 263.92,
+      "probability": 0.998
+    },
+    {
+      "word": "הַמִּשְׁוָאָה",
+      "start": 263.92,
+      "end": 264.24,
+      "probability": 0.85
+    },
+    {
+      "word": "הַזֹּאת.",
+      "start": 264.24,
+      "end": 276.08,
+      "probability": 0.788
+    },
+    {
+      "word": "בִּמְקוֹם",
+      "start": 276.08,
+      "end": 279.96,
+      "probability": 0.999
+    },
+    {
+      "word": "לְהִתְעַצֵּב,",
+      "start": 279.96,
+      "end": 280.84,
+      "probability": 0.716
+    },
+    {
+      "word": "בִּמְקוֹם",
+      "start": 280.84,
+      "end": 281.06,
+      "probability": 0.999
+    },
+    {
+      "word": "לְהִתְאַכְזֵב,",
+      "start": 281.06,
+      "end": 281.22,
+      "probability": 0.768
+    },
+    {
+      "word": "הִיא",
+      "start": 281.22,
+      "end": 281.56,
+      "probability": 0.808
+    },
+    {
+      "word": "מִתְמַקֶּדֶת",
+      "start": 281.56,
+      "end": 281.94,
+      "probability": 0.835
+    },
+    {
+      "word": "בְּמַה",
+      "start": 281.94,
+      "end": 282.34,
+      "probability": 0.889
+    },
+    {
+      "word": "שֶׁיְּכוֹלָה,",
+      "start": 283.08,
+      "end": 283.66,
+      "probability": 0.975
+    },
+    {
+      "word": "בַּמַּסְלוּל",
+      "start": 283.66,
+      "end": 284,
+      "probability": 0.89
+    },
+    {
+      "word": "שֶׁלָּהּ,",
+      "start": 284,
+      "end": 284.26,
+      "probability": 0.838
+    },
+    {
+      "word": "בְּהֶשֵּׂגִים",
+      "start": 284.26,
+      "end": 284.72,
+      "probability": 0.903
+    },
+    {
+      "word": "שֶׁלָּהּ,",
+      "start": 284.78,
+      "end": 285.08,
+      "probability": 0.983
+    },
+    {
+      "word": "וּבִיכֹלֶת",
+      "start": 285.08,
+      "end": 285.64,
+      "probability": 0.84
+    },
+    {
+      "word": "שֶׁלָּהּ",
+      "start": 286.06,
+      "end": 286.76,
+      "probability": 0.985
+    },
+    {
+      "word": "לְהִתְפַּתֵּחַ",
+      "start": 286.76,
+      "end": 288.54,
+      "probability": 0.908
+    },
+    {
+      "word": "כְּאִמָּהּ",
+      "start": 288.54,
+      "end": 289.82,
+      "probability": 0.911
+    },
+    {
+      "word": "שֶׁל",
+      "start": 289.82,
+      "end": 290.44,
+      "probability": 0.996
+    },
+    {
+      "word": "לֵאָה,",
+      "start": 290.44,
+      "end": 291.04,
+      "probability": 0.905
+    },
+    {
+      "word": "גַּם",
+      "start": 291.04,
+      "end": 292.2,
+      "probability": 0.843
+    },
+    {
+      "word": "אִם",
+      "start": 292.84,
+      "end": 293.64,
+      "probability": 0.856
+    },
+    {
+      "word": "הִיא",
+      "start": 294.36,
+      "end": 295.4,
+      "probability": 0.939
+    },
+    {
+      "word": "לֹא",
+      "start": 295.4,
+      "end": 299.32,
+      "probability": 0.838
+    },
+    {
+      "word": "תִּהְיֶה",
+      "start": 299.32,
+      "end": 309.62,
+      "probability": 0.887
+    },
+    {
+      "word": "אֵשֶׁת",
+      "start": 309.62,
+      "end": 309.86,
+      "probability": 0.673
+    },
+    {
+      "word": "יַעֲקֹב",
+      "start": 309.86,
+      "end": 310.64,
+      "probability": 0.743
+    },
+    {
+      "word": "הֲכִי",
+      "start": 311.16,
+      "end": 311.6,
+      "probability": 0.984
+    },
+    {
+      "word": "אֲהוּבָה,",
+      "start": 311.6,
+      "end": 311.8,
+      "probability": 0.662
+    },
+    {
+      "word": "הִיא",
+      "start": 311.8,
+      "end": 312.08,
+      "probability": 0.961
+    },
+    {
+      "word": "תִּהְיֶה",
+      "start": 312.08,
+      "end": 312.68,
+      "probability": 0.963
+    },
+    {
+      "word": "עֲקֶרֶת",
+      "start": 312.76,
+      "end": 312.98,
+      "probability": 0.992
+    },
+    {
+      "word": "הַבַּיִת,",
+      "start": 312.98,
+      "end": 313.16,
+      "probability": 1
+    },
+    {
+      "word": "עֲקֶרֶת",
+      "start": 313.16,
+      "end": 313.46,
+      "probability": 1
+    },
+    {
+      "word": "הַבַּיִת,",
+      "start": 313.46,
+      "end": 314,
+      "probability": 0.932
+    },
+    {
+      "word": "סְלִיחָה,",
+      "start": 314.12,
+      "end": 314.36,
+      "probability": 1
+    },
+    {
+      "word": "וְהִיא",
+      "start": 314.36,
+      "end": 314.56,
+      "probability": 1
+    },
+    {
+      "word": "תְּנַהֵל",
+      "start": 314.56,
+      "end": 314.82,
+      "probability": 1
+    },
+    {
+      "word": "אֶת",
+      "start": 314.82,
+      "end": 315.3,
+      "probability": 0.896
+    },
+    {
+      "word": "הַחַיִּים",
+      "start": 315.48,
+      "end": 316.52,
+      "probability": 0.574
+    },
+    {
+      "word": "הַדּוֹמֶסְטִיִּים",
+      "start": 316.52,
+      "end": 316.52,
+      "probability": 0.997
+    },
+    {
+      "word": "שֶׁל",
+      "start": 316.52,
+      "end": 316.52,
+      "probability": 1
+    },
+    {
+      "word": "הַמִּשְׁפָּחָה,",
+      "start": 316.52,
+      "end": 316.52,
+      "probability": 0.896
+    },
+    {
+      "word": "מִבַּד",
+      "start": 316.52,
+      "end": 317.14,
+      "probability": 0.829
+    },
+    {
+      "word": "מַעֲמָדָהּ",
+      "start": 317.14,
+      "end": 317.64,
+      "probability": 0.936
+    },
+    {
+      "word": "בַּמִּשְׁפָּחָה,",
+      "start": 317.64,
+      "end": 318.1,
+      "probability": 0.947
+    },
+    {
+      "word": "מִבַּד",
+      "start": 318.1,
+      "end": 318.18,
+      "probability": 0.89
+    },
+    {
+      "word": "רֹב",
+      "start": 318.18,
+      "end": 318.58,
+      "probability": 0.774
+    },
+    {
+      "word": "הַבָּנִים,",
+      "start": 318.64,
+      "end": 319.04,
+      "probability": 0.839
+    },
+    {
+      "word": "כְּמוֹ",
+      "start": 319.04,
+      "end": 319.38,
+      "probability": 0.989
+    },
+    {
+      "word": "כֵן,",
+      "start": 319.38,
+      "end": 336.18,
+      "probability": 0.749
+    },
+    {
+      "word": "אֲנִי",
+      "start": 336.18,
+      "end": 336.54,
+      "probability": 0.564
+    },
+    {
+      "word": "לֹא",
+      "start": 336.54,
+      "end": 336.72,
+      "probability": 0.657
+    },
+    {
+      "word": "יוֹדֵעַ",
+      "start": 336.72,
+      "end": 337.02,
+      "probability": 0.255
+    },
+    {
+      "word": "שֶׁרָחֵל",
+      "start": 337.02,
+      "end": 337.02,
+      "probability": 0.493
+    },
+    {
+      "word": "תָּמוּת",
+      "start": 337.02,
+      "end": 337.38,
+      "probability": 0.821
+    },
+    {
+      "word": "בְּגִיל",
+      "start": 337.46,
+      "end": 338.44,
+      "probability": 0.875
+    },
+    {
+      "word": "צָעִיר.",
+      "start": 338.44,
+      "end": 339.5,
+      "probability": 0.861
+    },
+    {
+      "word": "בִּמְקוֹם",
+      "start": 339.5,
+      "end": 339.78,
+      "probability": 0.831
+    },
+    {
+      "word": "לְבַקֵּר,",
+      "start": 339.88,
+      "end": 340.12,
+      "probability": 0.945
+    },
+    {
+      "word": "בִּמְקוֹם",
+      "start": 340.12,
+      "end": 340.52,
+      "probability": 0.684
+    },
+    {
+      "word": "לְהִתְלוֹנֵן,",
+      "start": 340.52,
+      "end": 340.86,
+      "probability": 1
+    },
+    {
+      "word": "לְהִתְלוֹנֵן",
+      "start": 340.86,
+      "end": 341.5,
+      "probability": 0.792
+    },
+    {
+      "word": "וְלִבְכּוֹת,",
+      "start": 341.5,
+      "end": 342.04,
+      "probability": 0.755
+    },
+    {
+      "word": "הִיא",
+      "start": 342.04,
+      "end": 342.38,
+      "probability": 0.888
+    },
+    {
+      "word": "מִתְמַקֶּדֶת",
+      "start": 342.56,
+      "end": 343.78,
+      "probability": 0.672
+    },
+    {
+      "word": "בַּטּוֹב",
+      "start": 343.78,
+      "end": 344.02,
+      "probability": 0.794
+    },
+    {
+      "word": "שֶׁיֵּשׁ",
+      "start": 344.02,
+      "end": 344.68,
+      "probability": 0.936
+    },
+    {
+      "word": "לָהּ,",
+      "start": 344.68,
+      "end": 344.84,
+      "probability": 0.877
+    },
+    {
+      "word": "וּמוֹדָה",
+      "start": 344.84,
+      "end": 344.98,
+      "probability": 0.889
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 344.98,
+      "end": 345.14,
+      "probability": 0.526
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 345.14,
+      "end": 345.56,
+      "probability": 0.813
+    },
+    {
+      "word": "הוּא.",
+      "start": 345.56,
+      "end": 357.1,
+      "probability": 0.999
+    },
+    {
+      "word": "וְכַמּוּבָן,",
+      "start": 357.1,
+      "end": 357.42,
+      "probability": 0.862
+    },
+    {
+      "word": "הַבֵּן",
+      "start": 357.42,
+      "end": 357.92,
+      "probability": 0.963
+    },
+    {
+      "word": "שֶׁלָּהּ,",
+      "start": 358.04,
+      "end": 358.46,
+      "probability": 0.892
+    },
+    {
+      "word": "יַעֲנִיק",
+      "start": 358.46,
+      "end": 358.94,
+      "probability": 0.851
+    },
+    {
+      "word": "יְהוּדָה",
+      "start": 359.32,
+      "end": 359.72,
+      "probability": 0.946
+    },
+    {
+      "word": "יַעֲנִיק",
+      "start": 359.72,
+      "end": 360.1,
+      "probability": 0.976
+    },
+    {
+      "word": "מַשְׁמָעוּת",
+      "start": 360.1,
+      "end": 360.38,
+      "probability": 0.971
+    },
+    {
+      "word": "נוֹסֶפֶת",
+      "start": 360.38,
+      "end": 360.82,
+      "probability": 0.945
+    },
+    {
+      "word": "מַשְׁלִימָה,",
+      "start": 361.14,
+      "end": 362.14,
+      "probability": 0.911
+    },
+    {
+      "word": "כִּי",
+      "start": 362.14,
+      "end": 362.8,
+      "probability": 0.899
+    },
+    {
+      "word": "יְהוּדָה",
+      "start": 363.52,
+      "end": 364.24,
+      "probability": 0.977
+    },
+    {
+      "word": "נִקְרֵאת",
+      "start": 364.24,
+      "end": 364.78,
+      "probability": 0.921
+    },
+    {
+      "word": "יְהוּדָה",
+      "start": 364.78,
+      "end": 365.06,
+      "probability": 0.634
+    },
+    {
+      "word": "לֹא",
+      "start": 365.06,
+      "end": 365.26,
+      "probability": 0.708
+    },
+    {
+      "word": "בִּגְלַל,",
+      "start": 365.26,
+      "end": 365.7,
+      "probability": 0.687
+    },
+    {
+      "word": "לֹא",
+      "start": 365.9,
+      "end": 368.42,
+      "probability": 0.939
+    },
+    {
+      "word": "רַק",
+      "start": 368.42,
+      "end": 368.6,
+      "probability": 0.967
+    },
+    {
+      "word": "בִּגְלַל",
+      "start": 368.6,
+      "end": 369.24,
+      "probability": 0.749
+    },
+    {
+      "word": "שֶׁאִמָּהּ,",
+      "start": 369.24,
+      "end": 369.64,
+      "probability": 0.997
+    },
+    {
+      "word": "שֶׁאִמָּהּ",
+      "start": 369.64,
+      "end": 370.22,
+      "probability": 0.858
+    },
+    {
+      "word": "נָתְנָה",
+      "start": 372.56,
+      "end": 373.52,
+      "probability": 0.919
+    },
+    {
+      "word": "תּוֹדָה",
+      "start": 373.52,
+      "end": 385.44,
+      "probability": 0.812
+    },
+    {
+      "word": "לְהַקָּדוֹשׁ",
+      "start": 385.44,
+      "end": 385.8,
+      "probability": 0.844
+    },
+    {
+      "word": "בָּרוּךְ",
+      "start": 385.8,
+      "end": 386.26,
+      "probability": 0.948
+    },
+    {
+      "word": "הוּא,",
+      "start": 386.64,
+      "end": 387.4,
+      "probability": 0.937
+    },
+    {
+      "word": "אֶלָּא",
+      "start": 387.4,
+      "end": 387.7,
+      "probability": 0.959
+    },
+    {
+      "word": "בִּגְלַל",
+      "start": 387.7,
+      "end": 388,
+      "probability": 1
+    },
+    {
+      "word": "שִׁיְהוּדָה",
+      "start": 388,
+      "end": 388.6,
+      "probability": 0.845
+    }
+  ],
+  "refined_at": "2026-05-11T13:56:23.429878",
+  "refining_model": "gemini-3.1-flash-lite-preview",
+  "summary": "This shiur explores the profound spiritual achievement of Leah Imeinu, who is identified by the Gemara as the first person to truly offer gratitude to Hashem. Rabbi Taragin explains that Leah's unique form of thanksgiving transcends simple appreciation for success or silent acceptance of tragedy, representing instead the ability to express gratitude while navigating complex, imperfect life circumstances.",
+  "chapters": [
+    {
+      "title": "The Uniqueness of Leah's Gratitude",
+      "summary": "Leah's declaration of gratitude upon the birth of Yehuda is highlighted by Chazal as a historical milestone, despite the fact that previous figures like Noach and the Avot also offered sacrifices and thanks to Hashem.",
+      "start_seconds": 0.0,
+      "end_seconds": 184.1
+    },
+    {
+      "title": "Gratitude in Complex Realities",
+      "summary": "True gratitude is often most difficult to achieve in situations that are neither perfect nor tragic, but rather characterized by a mixture of success and ongoing personal limitation or frustration.",
+      "start_seconds": 184.1,
+      "end_seconds": 388.6
+    }
+  ],
+  "quiz": {
+    "ReviewQuestions": [
+      {
+        "Question": "According to the Gemara in Berachot, who was the first person to offer gratitude to Hashem?",
+        "WrongAnswer1": "Avraham Avinu",
+        "WrongAnswer2": "Noach",
+        "WrongAnswer3": "Yitzchak Avinu",
+        "CorrectAnswer": "Leah Imeinu",
+        "start_seconds": 5.88
+      },
+      {
+        "Question": "What is the primary challenge Leah faced that makes her gratitude particularly significant?",
+        "WrongAnswer1": "She was unable to have any children at all.",
+        "WrongAnswer2": "She was forced to leave her father's house against her will.",
+        "WrongAnswer3": "She was the only one who believed in Hashem in her generation.",
+        "CorrectAnswer": "She realized she would never be Yaakov's most beloved wife despite her other achievements.",
+        "start_seconds": 232.58
+      },
+      {
+        "Question": "How does the speaker categorize the three types of situations in which one might offer thanks to Hashem?",
+        "WrongAnswer1": "Morning, afternoon, and evening prayers.",
+        "WrongAnswer2": "Public miracles, private miracles, and communal salvation.",
+        "WrongAnswer3": "Sacrifices, prayer, and acts of kindness.",
+        "CorrectAnswer": "Perfect success, tragic loss, and complex, imperfect reality.",
+        "start_seconds": 99.76
+      }
+    ],
+    "DiscussionQuestions": [
+      {
+        "Question": "How can we cultivate a mindset of gratitude when our personal reality does not match our deepest desires or expectations?",
+        "start_seconds": 276.08
+      },
+      {
+        "Question": "Why is the 'middle ground' of life—where things are neither perfect nor catastrophic—often the hardest place to find genuine appreciation?",
+        "start_seconds": 184.1
+      },
+      {
+        "Question": "In what ways does Leah's example change our understanding of what it means to be a 'servant of Hashem'?",
+        "start_seconds": 339.5
+      }
+    ]
+  }
+}

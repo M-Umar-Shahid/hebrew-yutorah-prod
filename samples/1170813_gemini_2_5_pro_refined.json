@@ -1,0 +1,5564 @@
+{
+  "words": [
+    {
+      "word": "So",
+      "start": 0,
+      "end": 0.66,
+      "probability": 0.734
+    },
+    {
+      "word": "now",
+      "start": 0.66,
+      "end": 0.8,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 0.8,
+      "end": 0.9,
+      "probability": 1
+    },
+    {
+      "word": "we've",
+      "start": 0.9,
+      "end": 1.08,
+      "probability": 1
+    },
+    {
+      "word": "discussed",
+      "start": 1.08,
+      "end": 1.42,
+      "probability": 1
+    },
+    {
+      "word": "more",
+      "start": 1.42,
+      "end": 1.68,
+      "probability": 1
+    },
+    {
+      "word": "broadly",
+      "start": 1.68,
+      "end": 2.12,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 2.12,
+      "end": 2.62,
+      "probability": 1
+    },
+    {
+      "word": "nature",
+      "start": 2.62,
+      "end": 3.24,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 3.24,
+      "end": 3.4,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 3.4,
+      "end": 3.48,
+      "probability": 1
+    },
+    {
+      "word": "אִיסּוּר",
+      "start": 3.48,
+      "end": 3.7,
+      "probability": 0.984
+    },
+    {
+      "word": "מְלָאכָה",
+      "start": 3.7,
+      "end": 4.04,
+      "probability": 0.944
+    },
+    {
+      "word": "on",
+      "start": 4.04,
+      "end": 4.14,
+      "probability": 0.999
+    },
+    {
+      "word": "חוֹל",
+      "start": 4.14,
+      "end": 4.32,
+      "probability": 0.99
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 4.32,
+      "end": 4.72,
+      "probability": 0.766
+    },
+    {
+      "word": "I",
+      "start": 4.8,
+      "end": 6.04,
+      "probability": 1
+    },
+    {
+      "word": "think",
+      "start": 6.04,
+      "end": 6.18,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 6.18,
+      "end": 6.36,
+      "probability": 1
+    },
+    {
+      "word": "important",
+      "start": 6.36,
+      "end": 6.64,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 6.64,
+      "end": 6.9,
+      "probability": 1
+    },
+    {
+      "word": "turn",
+      "start": 6.9,
+      "end": 7.06,
+      "probability": 1
+    },
+    {
+      "word": "our",
+      "start": 7.06,
+      "end": 7.18,
+      "probability": 1
+    },
+    {
+      "word": "attention",
+      "start": 7.18,
+      "end": 7.46,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 7.46,
+      "end": 7.78,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 7.78,
+      "end": 8.12,
+      "probability": 1
+    },
+    {
+      "word": "different",
+      "start": 8.12,
+      "end": 8.98,
+      "probability": 1
+    },
+    {
+      "word": "discourse",
+      "start": 8.98,
+      "end": 11.42,
+      "probability": 0.9
+    },
+    {
+      "word": "in",
+      "start": 11.42,
+      "end": 11.9,
+      "probability": 1
+    },
+    {
+      "word": "חַזַל",
+      "start": 11.9,
+      "end": 12.36,
+      "probability": 0.884
+    },
+    {
+      "word": "which",
+      "start": 12.36,
+      "end": 12.92,
+      "probability": 0.669
+    },
+    {
+      "word": "addresses",
+      "start": 12.92,
+      "end": 13.72,
+      "probability": 0.999
+    },
+    {
+      "word": "רְפוּאָה,",
+      "start": 13.72,
+      "end": 14.4,
+      "probability": 0.998
+    },
+    {
+      "word": "which",
+      "start": 14.46,
+      "end": 14.68,
+      "probability": 1
+    },
+    {
+      "word": "addresses",
+      "start": 14.68,
+      "end": 15.02,
+      "probability": 0.999
+    },
+    {
+      "word": "actions",
+      "start": 15.02,
+      "end": 15.54,
+      "probability": 0.999
+    },
+    {
+      "word": "necessary",
+      "start": 15.54,
+      "end": 16.52,
+      "probability": 0.987
+    },
+    {
+      "word": "for",
+      "start": 16.52,
+      "end": 16.86,
+      "probability": 1
+    },
+    {
+      "word": "healing",
+      "start": 16.86,
+      "end": 17.16,
+      "probability": 1
+    },
+    {
+      "word": "directly.",
+      "start": 17.16,
+      "end": 18.06,
+      "probability": 0.998
+    },
+    {
+      "word": "Now",
+      "start": 18.36,
+      "end": 18.74,
+      "probability": 1
+    },
+    {
+      "word": "we've",
+      "start": 18.74,
+      "end": 18.96,
+      "probability": 0.707
+    },
+    {
+      "word": "discussed,",
+      "start": 18.96,
+      "end": 19.3,
+      "probability": 1
+    },
+    {
+      "word": "previously,",
+      "start": 19.42,
+      "end": 19.86,
+      "probability": 1
+    },
+    {
+      "word": "months",
+      "start": 20.04,
+      "end": 20.18,
+      "probability": 1
+    },
+    {
+      "word": "ago,",
+      "start": 20.18,
+      "end": 20.4,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 20.48,
+      "end": 20.6,
+      "probability": 1
+    },
+    {
+      "word": "spoke",
+      "start": 20.6,
+      "end": 20.86,
+      "probability": 1
+    },
+    {
+      "word": "about,",
+      "start": 20.86,
+      "end": 21.16,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 21.32,
+      "end": 21.94,
+      "probability": 1
+    },
+    {
+      "word": "know,",
+      "start": 21.94,
+      "end": 22.02,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 22.06,
+      "end": 22.36,
+      "probability": 1
+    },
+    {
+      "word": "שַׁבָּת,",
+      "start": 22.36,
+      "end": 22.82,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 22.88,
+      "end": 23,
+      "probability": 1
+    },
+    {
+      "word": "there's",
+      "start": 23,
+      "end": 23.18,
+      "probability": 1
+    },
+    {
+      "word": "an",
+      "start": 23.18,
+      "end": 23.26,
+      "probability": 1
+    },
+    {
+      "word": "אִיסּוּר",
+      "start": 23.26,
+      "end": 23.48,
+      "probability": 0.999
+    },
+    {
+      "word": "מְלָאכָה,",
+      "start": 23.48,
+      "end": 23.82,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 23.9,
+      "end": 23.96,
+      "probability": 1
+    },
+    {
+      "word": "course,",
+      "start": 23.96,
+      "end": 24.14,
+      "probability": 1
+    },
+    {
+      "word": "but",
+      "start": 24.3,
+      "end": 24.54,
+      "probability": 1
+    },
+    {
+      "word": "there's",
+      "start": 24.54,
+      "end": 24.74,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 24.74,
+      "end": 25.26,
+      "probability": 1
+    },
+    {
+      "word": "an",
+      "start": 25.26,
+      "end": 25.36,
+      "probability": 1
+    },
+    {
+      "word": "אִיסּוּר",
+      "start": 25.36,
+      "end": 25.64,
+      "probability": 0.994
+    },
+    {
+      "word": "רְפוּאָה.",
+      "start": 25.64,
+      "end": 26.04,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 26.04,
+      "end": 26.18,
+      "probability": 0.975
+    },
+    {
+      "word": "does",
+      "start": 26.18,
+      "end": 26.42,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 26.42,
+      "end": 26.58,
+      "probability": 1
+    },
+    {
+      "word": "apply,",
+      "start": 26.58,
+      "end": 27.02,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 27.58,
+      "end": 28.02,
+      "probability": 1
+    },
+    {
+      "word": "there",
+      "start": 28.02,
+      "end": 28.14,
+      "probability": 1
+    },
+    {
+      "word": "are,",
+      "start": 28.14,
+      "end": 28.28,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 28.36,
+      "end": 28.62,
+      "probability": 1
+    },
+    {
+      "word": "course,",
+      "start": 28.62,
+      "end": 28.76,
+      "probability": 1
+    },
+    {
+      "word": "exceptions",
+      "start": 28.9,
+      "end": 29.14,
+      "probability": 0.998
+    },
+    {
+      "word": "to",
+      "start": 29.14,
+      "end": 29.36,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 29.36,
+      "end": 29.44,
+      "probability": 1
+    },
+    {
+      "word": "rule,",
+      "start": 29.44,
+      "end": 29.58,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 29.66,
+      "end": 29.78,
+      "probability": 1
+    },
+    {
+      "word": "course,",
+      "start": 29.78,
+      "end": 29.92,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 30.08,
+      "end": 30.14,
+      "probability": 0.367
+    },
+    {
+      "word": "life",
+      "start": 30.14,
+      "end": 30.2,
+      "probability": 0.535
+    },
+    {
+      "word": "-saving",
+      "start": 30.2,
+      "end": 30.4,
+      "probability": 0.997
+    },
+    {
+      "word": "danger,",
+      "start": 30.4,
+      "end": 30.7,
+      "probability": 1
+    },
+    {
+      "word": "but",
+      "start": 30.96,
+      "end": 31.76,
+      "probability": 1
+    },
+    {
+      "word": "does",
+      "start": 31.76,
+      "end": 31.92,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 31.92,
+      "end": 32.04,
+      "probability": 1
+    },
+    {
+      "word": "apply",
+      "start": 32.04,
+      "end": 32.28,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 32.28,
+      "end": 32.44,
+      "probability": 1
+    },
+    {
+      "word": "well",
+      "start": 32.44,
+      "end": 32.56,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 32.56,
+      "end": 32.68,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 32.68,
+      "end": 32.96,
+      "probability": 0.488
+    },
+    {
+      "word": "הַמּוֹעֵד?",
+      "start": 32.96,
+      "end": 33.28,
+      "probability": 0.994
+    },
+    {
+      "word": "So",
+      "start": 33.28,
+      "end": 33.84,
+      "probability": 0.995
+    },
+    {
+      "word": "if",
+      "start": 33.84,
+      "end": 34.06,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 34.06,
+      "end": 34.14,
+      "probability": 1
+    },
+    {
+      "word": "take",
+      "start": 34.14,
+      "end": 34.36,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 34.36,
+      "end": 34.48,
+      "probability": 1
+    },
+    {
+      "word": "look",
+      "start": 34.48,
+      "end": 34.66,
+      "probability": 1
+    },
+    {
+      "word": "at",
+      "start": 34.66,
+      "end": 34.86,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 34.86,
+      "end": 35.02,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 35.02,
+      "end": 35.1,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 35.1,
+      "end": 35.18,
+      "probability": 1
+    },
+    {
+      "word": "earliest",
+      "start": 35.18,
+      "end": 35.42,
+      "probability": 0.999
+    },
+    {
+      "word": "sources",
+      "start": 35.42,
+      "end": 35.86,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 35.86,
+      "end": 36.14,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 36.14,
+      "end": 36.46,
+      "probability": 1
+    },
+    {
+      "word": "discussion,",
+      "start": 36.46,
+      "end": 36.94,
+      "probability": 1
+    },
+    {
+      "word": "specifically",
+      "start": 37.18,
+      "end": 37.62,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 37.62,
+      "end": 38.1,
+      "probability": 0.886
+    },
+    {
+      "word": "on",
+      "start": 38.1,
+      "end": 38.16,
+      "probability": 0.922
+    },
+    {
+      "word": "חוֹל",
+      "start": 38.16,
+      "end": 38.38,
+      "probability": 0.916
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 38.38,
+      "end": 38.8,
+      "probability": 0.997
+    },
+    {
+      "word": "the",
+      "start": 38.94,
+      "end": 39.46,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה",
+      "start": 39.46,
+      "end": 40.22,
+      "probability": 0.942
+    },
+    {
+      "word": "in",
+      "start": 40.22,
+      "end": 40.48,
+      "probability": 1
+    },
+    {
+      "word": "מוֹעֵד",
+      "start": 40.48,
+      "end": 40.76,
+      "probability": 1
+    },
+    {
+      "word": "קָטֶן,",
+      "start": 40.76,
+      "end": 41.16,
+      "probability": 0.9
+    },
+    {
+      "word": "פֶּרֶק",
+      "start": 41.28,
+      "end": 41.44,
+      "probability": 0.999
+    },
+    {
+      "word": "בֵּית,",
+      "start": 41.44,
+      "end": 41.76,
+      "probability": 0.892
+    },
+    {
+      "word": "תּוֹסֶפְתָּה",
+      "start": 41.92,
+      "end": 42.42,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 42.42,
+      "end": 42.64,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 42.64,
+      "end": 43.12,
+      "probability": 1
+    },
+    {
+      "word": "compilation",
+      "start": 43.12,
+      "end": 43.58,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 43.58,
+      "end": 43.94,
+      "probability": 1
+    },
+    {
+      "word": "בָּרַיְתָא's",
+      "start": 43.94,
+      "end": 44.42,
+      "probability": 0.76
+    },
+    {
+      "word": "that",
+      "start": 44.42,
+      "end": 44.54,
+      "probability": 0.89
+    },
+    {
+      "word": "essentially,",
+      "start": 44.54,
+      "end": 44.9,
+      "probability": 0.999
+    },
+    {
+      "word": "of",
+      "start": 45.34,
+      "end": 45.54,
+      "probability": 0.969
+    },
+    {
+      "word": "בָּרַיְתָא's,",
+      "start": 45.54,
+      "end": 45.88,
+      "probability": 0.992
+    },
+    {
+      "word": "our",
+      "start": 45.9,
+      "end": 45.96,
+      "probability": 0.255
+    },
+    {
+      "word": "teachings,",
+      "start": 45.96,
+      "end": 46.26,
+      "probability": 0.997
+    },
+    {
+      "word": "that",
+      "start": 46.56,
+      "end": 46.9,
+      "probability": 1
+    },
+    {
+      "word": "didn't",
+      "start": 46.9,
+      "end": 47.12,
+      "probability": 1
+    },
+    {
+      "word": "get",
+      "start": 47.12,
+      "end": 47.22,
+      "probability": 1
+    },
+    {
+      "word": "included",
+      "start": 47.22,
+      "end": 47.66,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 47.66,
+      "end": 48.12,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 48.12,
+      "end": 48.66,
+      "probability": 1
+    },
+    {
+      "word": "גְּמָרָא.",
+      "start": 48.66,
+      "end": 49.1,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 49.1,
+      "end": 49.7,
+      "probability": 0.956
+    },
+    {
+      "word": "the",
+      "start": 49.7,
+      "end": 50.4,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה",
+      "start": 50.4,
+      "end": 50.98,
+      "probability": 0.878
+    },
+    {
+      "word": "tells",
+      "start": 50.98,
+      "end": 51.18,
+      "probability": 0.999
+    },
+    {
+      "word": "us",
+      "start": 51.18,
+      "end": 51.36,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 51.36,
+      "end": 51.52,
+      "probability": 1
+    },
+    {
+      "word": "following,",
+      "start": 51.52,
+      "end": 51.88,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 52.04,
+      "end": 52.1,
+      "probability": 1
+    },
+    {
+      "word": "מְקִיזִין",
+      "start": 52.1,
+      "end": 52.58,
+      "probability": 0.826
+    },
+    {
+      "word": "דָּם",
+      "start": 52.58,
+      "end": 52.8,
+      "probability": 0.798
+    },
+    {
+      "word": "לְבָהֵמָה",
+      "start": 52.8,
+      "end": 53.24,
+      "probability": 0.984
+    },
+    {
+      "word": "חַיָּה",
+      "start": 53.24,
+      "end": 53.46,
+      "probability": 1
+    },
+    {
+      "word": "וּלְעוֹפוֹת,",
+      "start": 53.46,
+      "end": 54.14,
+      "probability": 0.949
+    },
+    {
+      "word": "that",
+      "start": 54.22,
+      "end": 54.66,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 54.66,
+      "end": 54.88,
+      "probability": 1
+    },
+    {
+      "word": "can",
+      "start": 54.88,
+      "end": 55.14,
+      "probability": 1
+    },
+    {
+      "word": "bloodlet",
+      "start": 55.14,
+      "end": 55.62,
+      "probability": 0.996
+    },
+    {
+      "word": "for",
+      "start": 55.62,
+      "end": 55.88,
+      "probability": 1
+    },
+    {
+      "word": "animals,",
+      "start": 55.88,
+      "end": 56.3,
+      "probability": 1
+    },
+    {
+      "word": "for,",
+      "start": 56.68,
+      "end": 56.94,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 57.12,
+      "end": 57.3,
+      "probability": 1
+    },
+    {
+      "word": "know,",
+      "start": 57.3,
+      "end": 57.32,
+      "probability": 1
+    },
+    {
+      "word": "different",
+      "start": 57.38,
+      "end": 57.52,
+      "probability": 1
+    },
+    {
+      "word": "types",
+      "start": 57.52,
+      "end": 57.68,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 57.68,
+      "end": 57.8,
+      "probability": 1
+    },
+    {
+      "word": "animals,",
+      "start": 57.8,
+      "end": 58.14,
+      "probability": 1
+    },
+    {
+      "word": "domesticated,",
+      "start": 58.3,
+      "end": 58.72,
+      "probability": 0.959
+    },
+    {
+      "word": "undomesticated,",
+      "start": 58.84,
+      "end": 59.34,
+      "probability": 0.907
+    },
+    {
+      "word": "for",
+      "start": 59.48,
+      "end": 59.56,
+      "probability": 1
+    },
+    {
+      "word": "birds",
+      "start": 59.56,
+      "end": 59.86,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 59.86,
+      "end": 60.02,
+      "probability": 1
+    },
+    {
+      "word": "well,",
+      "start": 60.02,
+      "end": 60.26,
+      "probability": 1
+    },
+    {
+      "word": "וְאֵין",
+      "start": 60.5,
+      "end": 60.94,
+      "probability": 0.981
+    },
+    {
+      "word": "מוֹנְעִין",
+      "start": 60.94,
+      "end": 61.2,
+      "probability": 0.992
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 61.2,
+      "end": 61.62,
+      "probability": 0.846
+    },
+    {
+      "word": "מִן",
+      "start": 61.62,
+      "end": 61.72,
+      "probability": 0.881
+    },
+    {
+      "word": "הַבְּהֵמָה בַּמּוֹעֵד,",
+      "start": 61.72,
+      "end": 62.5,
+      "probability": 0.752
+    },
+    {
+      "word": "that",
+      "start": 62.52,
+      "end": 62.68,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 62.68,
+      "end": 62.88,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 62.88,
+      "end": 63.32,
+      "probability": 1
+    },
+    {
+      "word": "allowed",
+      "start": 63.32,
+      "end": 63.56,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 63.56,
+      "end": 63.7,
+      "probability": 1
+    },
+    {
+      "word": "perform",
+      "start": 63.7,
+      "end": 64.06,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 64.06,
+      "end": 64.5,
+      "probability": 0.9
+    },
+    {
+      "word": "for",
+      "start": 64.5,
+      "end": 64.68,
+      "probability": 0.726
+    },
+    {
+      "word": "animals",
+      "start": 64.68,
+      "end": 65,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 65,
+      "end": 65.28,
+      "probability": 0.817
+    },
+    {
+      "word": "חוֹל",
+      "start": 65.28,
+      "end": 65.5,
+      "probability": 0.735
+    },
+    {
+      "word": "הַמּוֹעֵד.",
+      "start": 65.5,
+      "end": 65.64,
+      "probability": 0.969
+    },
+    {
+      "word": "Now,",
+      "start": 65.7,
+      "end": 65.78,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 65.8,
+      "end": 65.9,
+      "probability": 1
+    },
+    {
+      "word": "course,",
+      "start": 65.9,
+      "end": 66.06,
+      "probability": 1
+    },
+    {
+      "word": "back",
+      "start": 66.18,
+      "end": 66.32,
+      "probability": 1
+    },
+    {
+      "word": "then,",
+      "start": 66.32,
+      "end": 66.54,
+      "probability": 1
+    },
+    {
+      "word": "much",
+      "start": 66.68,
+      "end": 66.96,
+      "probability": 1
+    },
+    {
+      "word": "more",
+      "start": 66.96,
+      "end": 67.08,
+      "probability": 1
+    },
+    {
+      "word": "popular",
+      "start": 67.08,
+      "end": 67.4,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 67.4,
+      "end": 67.54,
+      "probability": 0.999
+    },
+    {
+      "word": "own",
+      "start": 67.54,
+      "end": 67.66,
+      "probability": 0.998
+    },
+    {
+      "word": "animals,",
+      "start": 67.66,
+      "end": 67.94,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 68.14,
+      "end": 68.42,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 68.42,
+      "end": 68.62,
+      "probability": 1
+    },
+    {
+      "word": "back",
+      "start": 68.62,
+      "end": 68.84,
+      "probability": 1
+    },
+    {
+      "word": "then,",
+      "start": 68.84,
+      "end": 69.12,
+      "probability": 1
+    },
+    {
+      "word": "they",
+      "start": 69.26,
+      "end": 69.72,
+      "probability": 1
+    },
+    {
+      "word": "believed",
+      "start": 69.72,
+      "end": 70.52,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 70.52,
+      "end": 70.94,
+      "probability": 1
+    },
+    {
+      "word": "bloodletting",
+      "start": 70.94,
+      "end": 71.44,
+      "probability": 0.992
+    },
+    {
+      "word": "was",
+      "start": 71.44,
+      "end": 71.56,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 71.56,
+      "end": 71.64,
+      "probability": 1
+    },
+    {
+      "word": "medical",
+      "start": 71.64,
+      "end": 71.84,
+      "probability": 1
+    },
+    {
+      "word": "necessity",
+      "start": 71.84,
+      "end": 72.22,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 72.22,
+      "end": 72.54,
+      "probability": 0.807
+    },
+    {
+      "word": "course,",
+      "start": 72.54,
+      "end": 72.7,
+      "probability": 1
+    },
+    {
+      "word": "now",
+      "start": 72.72,
+      "end": 72.92,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 72.92,
+      "end": 73.06,
+      "probability": 1
+    },
+    {
+      "word": "know",
+      "start": 73.06,
+      "end": 73.2,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 73.2,
+      "end": 73.34,
+      "probability": 1
+    },
+    {
+      "word": "that's",
+      "start": 73.34,
+      "end": 73.54,
+      "probability": 1
+    },
+    {
+      "word": "different,",
+      "start": 73.54,
+      "end": 73.8,
+      "probability": 0.999
+    },
+    {
+      "word": "but",
+      "start": 73.9,
+      "end": 74.3,
+      "probability": 1
+    },
+    {
+      "word": "leaving",
+      "start": 74.3,
+      "end": 74.48,
+      "probability": 0.998
+    },
+    {
+      "word": "that",
+      "start": 74.48,
+      "end": 74.66,
+      "probability": 1
+    },
+    {
+      "word": "aside,",
+      "start": 74.66,
+      "end": 75.02,
+      "probability": 1
+    },
+    {
+      "word": "according",
+      "start": 75.6,
+      "end": 76.32,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 76.32,
+      "end": 76.46,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 76.46,
+      "end": 76.64,
+      "probability": 0.993
+    },
+    {
+      "word": "תּוֹסֶפְתָּה,",
+      "start": 76.64,
+      "end": 77.08,
+      "probability": 0.92
+    },
+    {
+      "word": "there's",
+      "start": 77.12,
+      "end": 77.28,
+      "probability": 1
+    },
+    {
+      "word": "no",
+      "start": 77.28,
+      "end": 77.38,
+      "probability": 1
+    },
+    {
+      "word": "mention",
+      "start": 77.38,
+      "end": 77.76,
+      "probability": 1
+    },
+    {
+      "word": "about",
+      "start": 77.76,
+      "end": 77.98,
+      "probability": 1
+    },
+    {
+      "word": "performing",
+      "start": 77.98,
+      "end": 78.54,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 78.54,
+      "end": 78.94,
+      "probability": 0.932
+    },
+    {
+      "word": "for",
+      "start": 78.94,
+      "end": 79.08,
+      "probability": 0.998
+    },
+    {
+      "word": "human",
+      "start": 79.08,
+      "end": 79.28,
+      "probability": 1
+    },
+    {
+      "word": "beings.",
+      "start": 79.28,
+      "end": 79.56,
+      "probability": 1
+    },
+    {
+      "word": "It",
+      "start": 79.78,
+      "end": 79.82,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 79.82,
+      "end": 80,
+      "probability": 1
+    },
+    {
+      "word": "mentions",
+      "start": 80,
+      "end": 80.28,
+      "probability": 1
+    },
+    {
+      "word": "animals.",
+      "start": 80.28,
+      "end": 80.6,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 80.78,
+      "end": 80.9,
+      "probability": 1
+    },
+    {
+      "word": "are",
+      "start": 80.9,
+      "end": 81.32,
+      "probability": 0.999
+    },
+    {
+      "word": "we",
+      "start": 81.32,
+      "end": 81.42,
+      "probability": 1
+    },
+    {
+      "word": "left",
+      "start": 81.42,
+      "end": 81.58,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 81.58,
+      "end": 81.72,
+      "probability": 1
+    },
+    {
+      "word": "conclude",
+      "start": 81.72,
+      "end": 82.06,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 82.06,
+      "end": 82.36,
+      "probability": 1
+    },
+    {
+      "word": "performing",
+      "start": 82.36,
+      "end": 83.06,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 83.06,
+      "end": 83.46,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 83.46,
+      "end": 83.6,
+      "probability": 1
+    },
+    {
+      "word": "animals",
+      "start": 83.6,
+      "end": 83.92,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 83.92,
+      "end": 84.1,
+      "probability": 1
+    },
+    {
+      "word": "permissible,",
+      "start": 84.1,
+      "end": 84.42,
+      "probability": 0.996
+    },
+    {
+      "word": "but",
+      "start": 84.52,
+      "end": 84.62,
+      "probability": 1
+    },
+    {
+      "word": "not",
+      "start": 84.62,
+      "end": 84.76,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 84.76,
+      "end": 84.92,
+      "probability": 1
+    },
+    {
+      "word": "human",
+      "start": 84.92,
+      "end": 85.1,
+      "probability": 1
+    },
+    {
+      "word": "beings?",
+      "start": 85.1,
+      "end": 85.44,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 86.36,
+      "end": 86.76,
+      "probability": 1
+    },
+    {
+      "word": "there",
+      "start": 86.76,
+      "end": 87.26,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 87.26,
+      "end": 87.42,
+      "probability": 0.46
+    },
+    {
+      "word": "different",
+      "start": 87.42,
+      "end": 87.66,
+      "probability": 0.999
+    },
+    {
+      "word": "understandings,",
+      "start": 87.66,
+      "end": 88.38,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 88.72,
+      "end": 89.38,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 89.38,
+      "end": 89.72,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 89.72,
+      "end": 89.88,
+      "probability": 0.752
+    },
+    {
+      "word": "same",
+      "start": 89.88,
+      "end": 90.04,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה,",
+      "start": 90.04,
+      "end": 90.5,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 90.5,
+      "end": 90.62,
+      "probability": 1
+    },
+    {
+      "word": "important",
+      "start": 90.62,
+      "end": 90.84,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 90.84,
+      "end": 90.98,
+      "probability": 1
+    },
+    {
+      "word": "note,",
+      "start": 90.98,
+      "end": 91.12,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 91.28,
+      "end": 91.46,
+      "probability": 1
+    },
+    {
+      "word": "same",
+      "start": 91.46,
+      "end": 91.66,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה",
+      "start": 91.66,
+      "end": 92.16,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 92.16,
+      "end": 92.44,
+      "probability": 1
+    },
+    {
+      "word": "mentions",
+      "start": 92.44,
+      "end": 92.8,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 92.8,
+      "end": 93.04,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 93.04,
+      "end": 93.2,
+      "probability": 1
+    },
+    {
+      "word": "can",
+      "start": 93.2,
+      "end": 93.42,
+      "probability": 1
+    },
+    {
+      "word": "create",
+      "start": 93.42,
+      "end": 94,
+      "probability": 1
+    },
+    {
+      "word": "potions,",
+      "start": 94,
+      "end": 94.6,
+      "probability": 0.997
+    },
+    {
+      "word": "I",
+      "start": 95.08,
+      "end": 95.32,
+      "probability": 1
+    },
+    {
+      "word": "guess,",
+      "start": 95.32,
+      "end": 95.42,
+      "probability": 0.997
+    },
+    {
+      "word": "to",
+      "start": 95.48,
+      "end": 95.58,
+      "probability": 1
+    },
+    {
+      "word": "drink",
+      "start": 95.58,
+      "end": 95.76,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 95.76,
+      "end": 95.9,
+      "probability": 1
+    },
+    {
+      "word": "medicinal",
+      "start": 95.9,
+      "end": 96.24,
+      "probability": 1
+    },
+    {
+      "word": "purposes",
+      "start": 96.24,
+      "end": 96.68,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 96.68,
+      "end": 97.06,
+      "probability": 0.982
+    },
+    {
+      "word": "חוֹל",
+      "start": 97.06,
+      "end": 97.36,
+      "probability": 0.912
+    },
+    {
+      "word": "הַמּוֹעֵד.",
+      "start": 97.36,
+      "end": 97.66,
+      "probability": 0.758
+    },
+    {
+      "word": "So",
+      "start": 97.9,
+      "end": 98.3,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 98.3,
+      "end": 99.42,
+      "probability": 1
+    },
+    {
+      "word": "מְאִירִי",
+      "start": 99.42,
+      "end": 99.88,
+      "probability": 0.988
+    },
+    {
+      "word": "is",
+      "start": 99.88,
+      "end": 99.94,
+      "probability": 0.999
+    },
+    {
+      "word": "of",
+      "start": 99.94,
+      "end": 100.06,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 100.06,
+      "end": 100.14,
+      "probability": 1
+    },
+    {
+      "word": "opinion",
+      "start": 100.14,
+      "end": 100.42,
+      "probability": 0.999
+    },
+    {
+      "word": "that",
+      "start": 100.42,
+      "end": 101.16,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 101.16,
+      "end": 101.42,
+      "probability": 1
+    },
+    {
+      "word": "can",
+      "start": 101.42,
+      "end": 101.56,
+      "probability": 1
+    },
+    {
+      "word": "draw",
+      "start": 101.56,
+      "end": 101.74,
+      "probability": 0.999
+    },
+    {
+      "word": "a",
+      "start": 101.74,
+      "end": 101.84,
+      "probability": 1
+    },
+    {
+      "word": "קַל",
+      "start": 101.84,
+      "end": 102.08,
+      "probability": 0.693
+    },
+    {
+      "word": "וָחֹמֶר",
+      "start": 102.22,
+      "end": 102.36,
+      "probability": 0.847
+    },
+    {
+      "word": "from",
+      "start": 102.36,
+      "end": 102.5,
+      "probability": 1
+    },
+    {
+      "word": "here,",
+      "start": 102.5,
+      "end": 102.76,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 103.16,
+      "end": 103.52,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 103.52,
+      "end": 103.94,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 103.94,
+      "end": 104.28,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 104.28,
+      "end": 105.7,
+      "probability": 0.994
+    },
+    {
+      "word": "permissible",
+      "start": 105.7,
+      "end": 106.3,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 106.3,
+      "end": 106.78,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 106.78,
+      "end": 107.6,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 107.6,
+      "end": 107.72,
+      "probability": 1
+    },
+    {
+      "word": "perform",
+      "start": 107.72,
+      "end": 107.98,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 107.98,
+      "end": 108.3,
+      "probability": 0.93
+    },
+    {
+      "word": "for",
+      "start": 108.3,
+      "end": 108.42,
+      "probability": 0.972
+    },
+    {
+      "word": "animals",
+      "start": 108.42,
+      "end": 108.74,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 108.74,
+      "end": 108.98,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 108.98,
+      "end": 109.22,
+      "probability": 0.819
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 109.22,
+      "end": 109.36,
+      "probability": 0.782
+    },
+    {
+      "word": "so",
+      "start": 109.4,
+      "end": 109.54,
+      "probability": 1
+    },
+    {
+      "word": "all",
+      "start": 109.54,
+      "end": 109.72,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 109.72,
+      "end": 109.84,
+      "probability": 0.999
+    },
+    {
+      "word": "הַסְּבָרָא,",
+      "start": 109.84,
+      "end": 110.1,
+      "probability": 0.685
+    },
+    {
+      "word": "that",
+      "start": 110.24,
+      "end": 110.94,
+      "probability": 0.696
+    },
+    {
+      "word": "one",
+      "start": 110.94,
+      "end": 111.1,
+      "probability": 1
+    },
+    {
+      "word": "can",
+      "start": 111.1,
+      "end": 111.28,
+      "probability": 1
+    },
+    {
+      "word": "perform",
+      "start": 111.28,
+      "end": 111.64,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 111.64,
+      "end": 112.04,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 112.04,
+      "end": 112.22,
+      "probability": 1
+    },
+    {
+      "word": "human",
+      "start": 112.22,
+      "end": 112.42,
+      "probability": 1
+    },
+    {
+      "word": "beings",
+      "start": 112.42,
+      "end": 112.7,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 112.7,
+      "end": 112.92,
+      "probability": 1
+    },
+    {
+      "word": "well.",
+      "start": 112.92,
+      "end": 113.1,
+      "probability": 1
+    },
+    {
+      "word": "That's",
+      "start": 113.22,
+      "end": 113.42,
+      "probability": 1
+    },
+    {
+      "word": "what",
+      "start": 113.42,
+      "end": 113.5,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 113.5,
+      "end": 113.6,
+      "probability": 1
+    },
+    {
+      "word": "מְאִירִי",
+      "start": 113.6,
+      "end": 113.88,
+      "probability": 0.815
+    },
+    {
+      "word": "maintains,",
+      "start": 113.88,
+      "end": 114.12,
+      "probability": 0.992
+    },
+    {
+      "word": "important",
+      "start": 114.34,
+      "end": 114.72,
+      "probability": 0.792
+    },
+    {
+      "word": "רִאשׁוֹן",
+      "start": 114.72,
+      "end": 115.18,
+      "probability": 0.975
+    },
+    {
+      "word": "also",
+      "start": 115.18,
+      "end": 115.64,
+      "probability": 0.162
+    },
+    {
+      "word": "has",
+      "start": 115.64,
+      "end": 115.78,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 115.78,
+      "end": 115.84,
+      "probability": 1
+    },
+    {
+      "word": "beautiful",
+      "start": 115.84,
+      "end": 116.08,
+      "probability": 1
+    },
+    {
+      "word": "commentary",
+      "start": 116.08,
+      "end": 116.44,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 116.44,
+      "end": 116.56,
+      "probability": 1
+    },
+    {
+      "word": "גְּמָרָא's",
+      "start": 116.56,
+      "end": 116.88,
+      "probability": 0.943
+    },
+    {
+      "word": "as",
+      "start": 116.88,
+      "end": 116.98,
+      "probability": 1
+    },
+    {
+      "word": "well,",
+      "start": 116.98,
+      "end": 117.08,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 117.16,
+      "end": 117.22,
+      "probability": 0.963
+    },
+    {
+      "word": "are",
+      "start": 117.22,
+      "end": 117.28,
+      "probability": 0.998
+    },
+    {
+      "word": "pretty",
+      "start": 117.28,
+      "end": 117.48,
+      "probability": 1
+    },
+    {
+      "word": "easy",
+      "start": 117.48,
+      "end": 117.74,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 117.74,
+      "end": 117.86,
+      "probability": 1
+    },
+    {
+      "word": "read.",
+      "start": 117.86,
+      "end": 118.04,
+      "probability": 1
+    },
+    {
+      "word": "The",
+      "start": 118.92,
+      "end": 119.38,
+      "probability": 1
+    },
+    {
+      "word": "רַמְבַּ״ם",
+      "start": 119.38,
+      "end": 119.8,
+      "probability": 0.927
+    },
+    {
+      "word": "also",
+      "start": 119.8,
+      "end": 120.14,
+      "probability": 1
+    },
+    {
+      "word": "brings",
+      "start": 120.14,
+      "end": 120.46,
+      "probability": 1
+    },
+    {
+      "word": "down",
+      "start": 120.46,
+      "end": 120.78,
+      "probability": 1
+    },
+    {
+      "word": "that,",
+      "start": 120.78,
+      "end": 121.6,
+      "probability": 1
+    },
+    {
+      "word": "מִן",
+      "start": 121.88,
+      "end": 122,
+      "probability": 0.999
+    },
+    {
+      "word": "הִלְכוֹת",
+      "start": 122,
+      "end": 122.3,
+      "probability": 0.971
+    },
+    {
+      "word": "יוֹם",
+      "start": 122.3,
+      "end": 122.44,
+      "probability": 0.267
+    },
+    {
+      "word": "טוֹב",
+      "start": 122.44,
+      "end": 122.54,
+      "probability": 0.772
+    },
+    {
+      "word": "פֶּרֶק",
+      "start": 122.54,
+      "end": 122.92,
+      "probability": 0.97
+    },
+    {
+      "word": "ח',",
+      "start": 122.92,
+      "end": 123.1,
+      "probability": 0.935
+    },
+    {
+      "word": "that",
+      "start": 123.18,
+      "end": 123.56,
+      "probability": 1
+    },
+    {
+      "word": "all",
+      "start": 123.56,
+      "end": 123.78,
+      "probability": 1
+    },
+    {
+      "word": "מְלָאכוֹת",
+      "start": 123.78,
+      "end": 124.26,
+      "probability": 0.996
+    },
+    {
+      "word": "that",
+      "start": 124.26,
+      "end": 124.36,
+      "probability": 1
+    },
+    {
+      "word": "are",
+      "start": 124.36,
+      "end": 124.44,
+      "probability": 1
+    },
+    {
+      "word": "necessary",
+      "start": 124.44,
+      "end": 124.88,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 124.88,
+      "end": 125.28,
+      "probability": 1
+    },
+    {
+      "word": "human",
+      "start": 125.28,
+      "end": 125.88,
+      "probability": 1
+    },
+    {
+      "word": "beings,",
+      "start": 125.88,
+      "end": 126.26,
+      "probability": 1
+    },
+    {
+      "word": "any",
+      "start": 126.4,
+      "end": 126.56,
+      "probability": 1
+    },
+    {
+      "word": "drinks",
+      "start": 126.56,
+      "end": 127.02,
+      "probability": 0.682
+    },
+    {
+      "word": "that,",
+      "start": 127.02,
+      "end": 127.26,
+      "probability": 0.465
+    },
+    {
+      "word": "even",
+      "start": 127.36,
+      "end": 127.48,
+      "probability": 1
+    },
+    {
+      "word": "though",
+      "start": 127.48,
+      "end": 127.64,
+      "probability": 1
+    },
+    {
+      "word": "these",
+      "start": 127.64,
+      "end": 128.24,
+      "probability": 1
+    },
+    {
+      "word": "are",
+      "start": 128.24,
+      "end": 128.38,
+      "probability": 1
+    },
+    {
+      "word": "not",
+      "start": 128.38,
+      "end": 128.5,
+      "probability": 1
+    },
+    {
+      "word": "drinks",
+      "start": 128.5,
+      "end": 128.76,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 128.76,
+      "end": 128.88,
+      "probability": 1
+    },
+    {
+      "word": "are",
+      "start": 128.88,
+      "end": 128.96,
+      "probability": 1
+    },
+    {
+      "word": "traditionally,",
+      "start": 128.96,
+      "end": 129.32,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 129.36,
+      "end": 129.8,
+      "probability": 1
+    },
+    {
+      "word": "know,",
+      "start": 129.8,
+      "end": 129.92,
+      "probability": 1
+    },
+    {
+      "word": "drinks",
+      "start": 130.3,
+      "end": 130.54,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 130.54,
+      "end": 130.74,
+      "probability": 1
+    },
+    {
+      "word": "people",
+      "start": 130.74,
+      "end": 131.06,
+      "probability": 1
+    },
+    {
+      "word": "who",
+      "start": 131.06,
+      "end": 131.56,
+      "probability": 1
+    },
+    {
+      "word": "are",
+      "start": 131.56,
+      "end": 131.68,
+      "probability": 1
+    },
+    {
+      "word": "healthy",
+      "start": 131.68,
+      "end": 131.98,
+      "probability": 0.999
+    },
+    {
+      "word": "have,",
+      "start": 131.98,
+      "end": 132.28,
+      "probability": 1
+    },
+    {
+      "word": "even",
+      "start": 132.5,
+      "end": 132.72,
+      "probability": 1
+    },
+    {
+      "word": "if",
+      "start": 132.72,
+      "end": 132.84,
+      "probability": 1
+    },
+    {
+      "word": "they're",
+      "start": 132.84,
+      "end": 132.88,
+      "probability": 0.998
+    },
+    {
+      "word": "like",
+      "start": 132.88,
+      "end": 133.04,
+      "probability": 0.304
+    },
+    {
+      "word": "medicinal",
+      "start": 133.04,
+      "end": 133.42,
+      "probability": 1
+    },
+    {
+      "word": "drinks,",
+      "start": 133.42,
+      "end": 133.94,
+      "probability": 1
+    },
+    {
+      "word": "any",
+      "start": 134.38,
+      "end": 134.86,
+      "probability": 1
+    },
+    {
+      "word": "actions",
+      "start": 134.86,
+      "end": 135.2,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 135.2,
+      "end": 135.36,
+      "probability": 0.998
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 135.36,
+      "end": 135.66,
+      "probability": 0.882
+    },
+    {
+      "word": "would",
+      "start": 135.66,
+      "end": 135.76,
+      "probability": 0.977
+    },
+    {
+      "word": "be",
+      "start": 135.76,
+      "end": 135.88,
+      "probability": 1
+    },
+    {
+      "word": "מֻתָּר",
+      "start": 135.88,
+      "end": 136.26,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 136.26,
+      "end": 136.6,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 136.6,
+      "end": 136.98,
+      "probability": 0.819
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 136.98,
+      "end": 137.32,
+      "probability": 0.893
+    },
+    {
+      "word": "and",
+      "start": 137.32,
+      "end": 137.42,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 137.42,
+      "end": 137.56,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 137.56,
+      "end": 137.7,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 137.7,
+      "end": 137.84,
+      "probability": 1
+    },
+    {
+      "word": "opinion",
+      "start": 137.84,
+      "end": 138.12,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 138.12,
+      "end": 138.4,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 138.4,
+      "end": 138.52,
+      "probability": 1
+    },
+    {
+      "word": "רֹא\"שׁ",
+      "start": 138.52,
+      "end": 138.76,
+      "probability": 0.81
+    },
+    {
+      "word": "and",
+      "start": 138.76,
+      "end": 138.86,
+      "probability": 0.964
+    },
+    {
+      "word": "the",
+      "start": 138.86,
+      "end": 138.94,
+      "probability": 1
+    },
+    {
+      "word": "רֹא\"שׁ",
+      "start": 138.94,
+      "end": 139.16,
+      "probability": 0.938
+    },
+    {
+      "word": "as",
+      "start": 139.16,
+      "end": 139.4,
+      "probability": 1
+    },
+    {
+      "word": "well,",
+      "start": 139.4,
+      "end": 139.68,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 139.86,
+      "end": 140.3,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 140.3,
+      "end": 140.46,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 140.46,
+      "end": 140.58,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 140.58,
+      "end": 140.66,
+      "probability": 1
+    },
+    {
+      "word": "opinion",
+      "start": 140.66,
+      "end": 140.84,
+      "probability": 0.999
+    },
+    {
+      "word": "of",
+      "start": 140.84,
+      "end": 140.96,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 140.96,
+      "end": 141.02,
+      "probability": 1
+    },
+    {
+      "word": "שֻׁלְחָן",
+      "start": 141.02,
+      "end": 141.3,
+      "probability": 0.998
+    },
+    {
+      "word": "עָרוּךְ,",
+      "start": 141.3,
+      "end": 141.48,
+      "probability": 0.993
+    },
+    {
+      "word": "that's",
+      "start": 141.5,
+      "end": 141.66,
+      "probability": 1
+    },
+    {
+      "word": "what",
+      "start": 141.66,
+      "end": 141.72,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 141.72,
+      "end": 141.8,
+      "probability": 1
+    },
+    {
+      "word": "שֻׁלְחָן",
+      "start": 141.8,
+      "end": 142.04,
+      "probability": 1
+    },
+    {
+      "word": "עָרוּךְ",
+      "start": 142.04,
+      "end": 142.42,
+      "probability": 1
+    },
+    {
+      "word": "brings",
+      "start": 142.42,
+      "end": 142.66,
+      "probability": 1
+    },
+    {
+      "word": "down",
+      "start": 142.66,
+      "end": 142.88,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 142.88,
+      "end": 143.04,
+      "probability": 1
+    },
+    {
+      "word": "סִימָן",
+      "start": 143.04,
+      "end": 143.28,
+      "probability": 0.814
+    },
+    {
+      "word": "תקל\"ב",
+      "start": 143.28,
+      "end": 143.64,
+      "probability": 0.784
+    },
+    {
+      "word": "סְעִיף",
+      "start": 143.64,
+      "end": 143.86,
+      "probability": 0.847
+    },
+    {
+      "word": "ב',",
+      "start": 143.86,
+      "end": 143.96,
+      "probability": 0.862
+    },
+    {
+      "word": "he",
+      "start": 144,
+      "end": 144.12,
+      "probability": 1
+    },
+    {
+      "word": "codifies",
+      "start": 144.12,
+      "end": 144.52,
+      "probability": 0.999
+    },
+    {
+      "word": "that",
+      "start": 144.52,
+      "end": 144.74,
+      "probability": 1
+    },
+    {
+      "word": "there,",
+      "start": 144.74,
+      "end": 144.96,
+      "probability": 1
+    },
+    {
+      "word": "כָּל",
+      "start": 145.24,
+      "end": 145.44,
+      "probability": 0.396
+    },
+    {
+      "word": "רְפוּאָה מֻתֶּרֶת",
+      "start": 145.44,
+      "end": 146.12,
+      "probability": 0.667
+    },
+    {
+      "word": "Now,",
+      "start": 147.08,
+      "end": 147.52,
+      "probability": 0.055
+    },
+    {
+      "word": "it's",
+      "start": 147.52,
+      "end": 147.96,
+      "probability": 1
+    },
+    {
+      "word": "interesting",
+      "start": 147.96,
+      "end": 148.28,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 148.28,
+      "end": 148.46,
+      "probability": 1
+    },
+    {
+      "word": "note",
+      "start": 148.46,
+      "end": 148.72,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 148.72,
+      "end": 149.12,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 149.12,
+      "end": 149.26,
+      "probability": 1
+    },
+    {
+      "word": "contrast",
+      "start": 149.26,
+      "end": 149.66,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 149.66,
+      "end": 149.9,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 149.9,
+      "end": 150.1,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה,",
+      "start": 150.1,
+      "end": 150.74,
+      "probability": 0.929
+    },
+    {
+      "word": "the",
+      "start": 150.86,
+      "end": 150.98,
+      "probability": 1
+    },
+    {
+      "word": "יְרוּשַׁלְמִי,",
+      "start": 150.98,
+      "end": 151.48,
+      "probability": 0.982
+    },
+    {
+      "word": "which",
+      "start": 151.54,
+      "end": 151.7,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 151.7,
+      "end": 151.82,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 151.82,
+      "end": 151.98,
+      "probability": 1
+    },
+    {
+      "word": "an",
+      "start": 151.98,
+      "end": 152.16,
+      "probability": 1
+    },
+    {
+      "word": "extremely",
+      "start": 152.16,
+      "end": 152.46,
+      "probability": 1
+    },
+    {
+      "word": "authoritative",
+      "start": 152.46,
+      "end": 153.36,
+      "probability": 1
+    },
+    {
+      "word": "source",
+      "start": 153.36,
+      "end": 153.7,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 153.7,
+      "end": 154.22,
+      "probability": 1
+    },
+    {
+      "word": "פְּסְחִים,",
+      "start": 154.22,
+      "end": 154.76,
+      "probability": 0.943
+    },
+    {
+      "word": "actually",
+      "start": 154.92,
+      "end": 155.88,
+      "probability": 1
+    },
+    {
+      "word": "changes",
+      "start": 155.88,
+      "end": 156.24,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 156.24,
+      "end": 156.44,
+      "probability": 1
+    },
+    {
+      "word": "terminology",
+      "start": 156.44,
+      "end": 156.82,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 156.82,
+      "end": 157.04,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 157.04,
+      "end": 157.08,
+      "probability": 1
+    },
+    {
+      "word": "תּוֹסֶפְתָּה,",
+      "start": 157.08,
+      "end": 157.52,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 157.58,
+      "end": 157.66,
+      "probability": 1
+    },
+    {
+      "word": "he",
+      "start": 157.66,
+      "end": 157.7,
+      "probability": 0.998
+    },
+    {
+      "word": "writes,",
+      "start": 157.7,
+      "end": 158.02,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 158.36,
+      "end": 158.5,
+      "probability": 1
+    },
+    {
+      "word": "יְרוּשַׁלְמִי",
+      "start": 158.5,
+      "end": 159.32,
+      "probability": 1
+    },
+    {
+      "word": "writes",
+      "start": 159.32,
+      "end": 159.5,
+      "probability": 1
+    },
+    {
+      "word": "over",
+      "start": 159.5,
+      "end": 159.7,
+      "probability": 1
+    },
+    {
+      "word": "there,",
+      "start": 159.7,
+      "end": 159.84,
+      "probability": 1
+    },
+    {
+      "word": "מְקִיזִין",
+      "start": 159.84,
+      "end": 160.32,
+      "probability": 0.857
+    },
+    {
+      "word": "דָּם",
+      "start": 160.32,
+      "end": 160.5,
+      "probability": 0.999
+    },
+    {
+      "word": "לְאָדָם",
+      "start": 160.5,
+      "end": 160.9,
+      "probability": 0.965
+    },
+    {
+      "word": "וּלְבֵהֵמָה",
+      "start": 160.9,
+      "end": 161.68,
+      "probability": 0.787
+    },
+    {
+      "word": "לְבָהֵמָה,",
+      "start": 161.68,
+      "end": 162.04,
+      "probability": 0.967
+    },
+    {
+      "word": "that",
+      "start": 162.12,
+      "end": 162.46,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 162.46,
+      "end": 162.64,
+      "probability": 1
+    },
+    {
+      "word": "can",
+      "start": 162.64,
+      "end": 162.94,
+      "probability": 1
+    },
+    {
+      "word": "bloodlet",
+      "start": 162.94,
+      "end": 163.38,
+      "probability": 0.711
+    },
+    {
+      "word": "not",
+      "start": 163.38,
+      "end": 163.68,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 163.68,
+      "end": 163.86,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 163.86,
+      "end": 164.14,
+      "probability": 1
+    },
+    {
+      "word": "human",
+      "start": 164.14,
+      "end": 164.46,
+      "probability": 1
+    },
+    {
+      "word": "beings,",
+      "start": 164.46,
+      "end": 164.72,
+      "probability": 1
+    },
+    {
+      "word": "but",
+      "start": 164.78,
+      "end": 164.88,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 164.88,
+      "end": 165.22,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 165.22,
+      "end": 165.4,
+      "probability": 1
+    },
+    {
+      "word": "animals.",
+      "start": 165.4,
+      "end": 165.64,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 165.92,
+      "end": 166.26,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 166.26,
+      "end": 166.5,
+      "probability": 1
+    },
+    {
+      "word": "both",
+      "start": 166.5,
+      "end": 166.76,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 166.76,
+      "end": 166.88,
+      "probability": 1
+    },
+    {
+      "word": "them,",
+      "start": 166.88,
+      "end": 167,
+      "probability": 1
+    },
+    {
+      "word": "so",
+      "start": 167.08,
+      "end": 167.16,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 167.16,
+      "end": 167.52,
+      "probability": 0.992
+    },
+    {
+      "word": "יְרוּשַׁלְמִי",
+      "start": 167.52,
+      "end": 168.1,
+      "probability": 0.996
+    },
+    {
+      "word": "is",
+      "start": 168.1,
+      "end": 168.2,
+      "probability": 1
+    },
+    {
+      "word": "much",
+      "start": 168.2,
+      "end": 168.34,
+      "probability": 1
+    },
+    {
+      "word": "more",
+      "start": 168.34,
+      "end": 168.48,
+      "probability": 1
+    },
+    {
+      "word": "direct,",
+      "start": 168.48,
+      "end": 168.78,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 168.94,
+      "end": 169.08,
+      "probability": 1
+    },
+    {
+      "word": "much",
+      "start": 169.08,
+      "end": 169.26,
+      "probability": 1
+    },
+    {
+      "word": "more",
+      "start": 169.26,
+      "end": 169.54,
+      "probability": 1
+    },
+    {
+      "word": "specific",
+      "start": 169.54,
+      "end": 170.32,
+      "probability": 1
+    },
+    {
+      "word": "when",
+      "start": 170.32,
+      "end": 170.84,
+      "probability": 0.065
+    },
+    {
+      "word": "it",
+      "start": 170.84,
+      "end": 170.92,
+      "probability": 1
+    },
+    {
+      "word": "says",
+      "start": 170.92,
+      "end": 171.1,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 171.1,
+      "end": 171.26,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 171.26,
+      "end": 171.58,
+      "probability": 1
+    },
+    {
+      "word": "הַקָּזַת",
+      "start": 171.58,
+      "end": 172.54,
+      "probability": 0.797
+    },
+    {
+      "word": "דָּם,",
+      "start": 172.54,
+      "end": 172.74,
+      "probability": 0.886
+    },
+    {
+      "word": "this",
+      "start": 172.78,
+      "end": 173.02,
+      "probability": 1
+    },
+    {
+      "word": "action",
+      "start": 173.02,
+      "end": 173.78,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 173.78,
+      "end": 173.98,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 173.98,
+      "end": 174.48,
+      "probability": 0.818
+    },
+    {
+      "word": "applies",
+      "start": 174.48,
+      "end": 174.96,
+      "probability": 1
+    },
+    {
+      "word": "not",
+      "start": 174.96,
+      "end": 175.22,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 175.22,
+      "end": 175.42,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 175.42,
+      "end": 175.56,
+      "probability": 1
+    },
+    {
+      "word": "animals,",
+      "start": 175.56,
+      "end": 175.84,
+      "probability": 1
+    },
+    {
+      "word": "but",
+      "start": 175.9,
+      "end": 175.98,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 175.98,
+      "end": 176.22,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 176.22,
+      "end": 176.38,
+      "probability": 1
+    },
+    {
+      "word": "human",
+      "start": 176.38,
+      "end": 176.54,
+      "probability": 1
+    },
+    {
+      "word": "beings,",
+      "start": 176.54,
+      "end": 176.78,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 176.98,
+      "end": 177.12,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 177.12,
+      "end": 177.24,
+      "probability": 1
+    },
+    {
+      "word": "perform",
+      "start": 177.24,
+      "end": 177.7,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה,",
+      "start": 177.7,
+      "end": 178.04,
+      "probability": 0.904
+    },
+    {
+      "word": "וְאֵין",
+      "start": 178.12,
+      "end": 178.38,
+      "probability": 0.955
+    },
+    {
+      "word": "מוֹנְעִין",
+      "start": 178.38,
+      "end": 178.6,
+      "probability": 0.945
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 178.6,
+      "end": 178.96,
+      "probability": 0.95
+    },
+    {
+      "word": "מֵאָדָם",
+      "start": 178.96,
+      "end": 179.38,
+      "probability": 0.656
+    },
+    {
+      "word": "and",
+      "start": 179.38,
+      "end": 179.44,
+      "probability": 0.189
+    },
+    {
+      "word": "וּמִבְּהֵמָה",
+      "start": 179.44,
+      "end": 189.82,
+      "probability": 0.991
+    },
+    {
+      "word": "in",
+      "start": 189.82,
+      "end": 189.82,
+      "probability": 0.013
+    },
+    {
+      "word": "the",
+      "start": 189.82,
+      "end": 189.9,
+      "probability": 1
+    },
+    {
+      "word": "first",
+      "start": 189.9,
+      "end": 190.22,
+      "probability": 1
+    },
+    {
+      "word": "segment,",
+      "start": 190.22,
+      "end": 191.12,
+      "probability": 0.99
+    },
+    {
+      "word": "how",
+      "start": 191.5,
+      "end": 192.38,
+      "probability": 1
+    },
+    {
+      "word": "do",
+      "start": 192.38,
+      "end": 192.48,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 192.48,
+      "end": 192.6,
+      "probability": 1
+    },
+    {
+      "word": "categorize",
+      "start": 192.6,
+      "end": 193.26,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 193.26,
+      "end": 193.7,
+      "probability": 1
+    },
+    {
+      "word": "action",
+      "start": 193.7,
+      "end": 194.5,
+      "probability": 0.999
+    },
+    {
+      "word": "of",
+      "start": 194.5,
+      "end": 194.72,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 194.72,
+      "end": 195.08,
+      "probability": 0.995
+    },
+    {
+      "word": "on",
+      "start": 195.08,
+      "end": 195.18,
+      "probability": 0.974
+    },
+    {
+      "word": "חוֹל",
+      "start": 195.18,
+      "end": 195.42,
+      "probability": 0.718
+    },
+    {
+      "word": "הַמּוֹעֵד?",
+      "start": 195.42,
+      "end": 195.7,
+      "probability": 0.991
+    },
+    {
+      "word": "Is",
+      "start": 195.88,
+      "end": 196.24,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 196.24,
+      "end": 196.4,
+      "probability": 1
+    },
+    {
+      "word": "something",
+      "start": 196.4,
+      "end": 196.82,
+      "probability": 1
+    },
+    {
+      "word": "that,",
+      "start": 196.82,
+      "end": 197.32,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 197.58,
+      "end": 197.68,
+      "probability": 1
+    },
+    {
+      "word": "know,",
+      "start": 197.68,
+      "end": 197.8,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 197.92,
+      "end": 198.24,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 198.24,
+      "end": 198.32,
+      "probability": 1
+    },
+    {
+      "word": "something",
+      "start": 198.32,
+      "end": 198.58,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 198.58,
+      "end": 198.96,
+      "probability": 1
+    },
+    {
+      "word": "could",
+      "start": 198.96,
+      "end": 199.56,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 199.56,
+      "end": 199.72,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 199.72,
+      "end": 199.9,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 199.9,
+      "end": 199.98,
+      "probability": 1
+    },
+    {
+      "word": "context",
+      "start": 199.98,
+      "end": 200.44,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 200.44,
+      "end": 200.7,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 200.7,
+      "end": 200.78,
+      "probability": 0.953
+    },
+    {
+      "word": "דְּבַר",
+      "start": 200.78,
+      "end": 201,
+      "probability": 0.892
+    },
+    {
+      "word": "הָאָבֵד?",
+      "start": 201,
+      "end": 201.3,
+      "probability": 0.978
+    },
+    {
+      "word": "That",
+      "start": 201.3,
+      "end": 201.46,
+      "probability": 1
+    },
+    {
+      "word": "seems",
+      "start": 201.46,
+      "end": 201.66,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 201.66,
+      "end": 201.78,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 201.78,
+      "end": 201.86,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 201.86,
+      "end": 201.98,
+      "probability": 1
+    },
+    {
+      "word": "opinion",
+      "start": 201.98,
+      "end": 202.2,
+      "probability": 0.998
+    },
+    {
+      "word": "of",
+      "start": 202.2,
+      "end": 202.32,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 202.32,
+      "end": 202.38,
+      "probability": 1
+    },
+    {
+      "word": "מְאִירִי,",
+      "start": 202.38,
+      "end": 202.78,
+      "probability": 0.915
+    },
+    {
+      "word": "that",
+      "start": 202.88,
+      "end": 203.18,
+      "probability": 1
+    },
+    {
+      "word": "if",
+      "start": 203.18,
+      "end": 203.32,
+      "probability": 1
+    },
+    {
+      "word": "one",
+      "start": 203.32,
+      "end": 203.64,
+      "probability": 1
+    },
+    {
+      "word": "doesn't",
+      "start": 203.64,
+      "end": 204.34,
+      "probability": 1
+    },
+    {
+      "word": "perform",
+      "start": 204.34,
+      "end": 205.32,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 205.32,
+      "end": 205.54,
+      "probability": 1
+    },
+    {
+      "word": "action",
+      "start": 205.54,
+      "end": 205.8,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 205.8,
+      "end": 205.98,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה,",
+      "start": 205.98,
+      "end": 206.36,
+      "probability": 0.909
+    },
+    {
+      "word": "it's",
+      "start": 206.4,
+      "end": 206.52,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 206.52,
+      "end": 206.66,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 206.66,
+      "end": 206.82,
+      "probability": 1
+    },
+    {
+      "word": "incur",
+      "start": 206.82,
+      "end": 207.08,
+      "probability": 0.999
+    },
+    {
+      "word": "a",
+      "start": 207.08,
+      "end": 207.3,
+      "probability": 1
+    },
+    {
+      "word": "monetary",
+      "start": 207.3,
+      "end": 207.66,
+      "probability": 1
+    },
+    {
+      "word": "loss,",
+      "start": 207.66,
+      "end": 207.94,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 208,
+      "end": 208.18,
+      "probability": 0.919
+    },
+    {
+      "word": "going",
+      "start": 208.18,
+      "end": 208.32,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 208.32,
+      "end": 208.48,
+      "probability": 1
+    },
+    {
+      "word": "incur",
+      "start": 208.48,
+      "end": 208.66,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 208.66,
+      "end": 208.84,
+      "probability": 1
+    },
+    {
+      "word": "significant",
+      "start": 208.84,
+      "end": 209.2,
+      "probability": 1
+    },
+    {
+      "word": "loss.",
+      "start": 209.2,
+      "end": 209.5,
+      "probability": 1
+    },
+    {
+      "word": "If",
+      "start": 209.58,
+      "end": 209.7,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 209.7,
+      "end": 209.76,
+      "probability": 1
+    },
+    {
+      "word": "don't",
+      "start": 209.76,
+      "end": 209.92,
+      "probability": 1
+    },
+    {
+      "word": "diagnose",
+      "start": 209.92,
+      "end": 210.24,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 210.24,
+      "end": 210.52,
+      "probability": 1
+    },
+    {
+      "word": "disease",
+      "start": 210.52,
+      "end": 210.82,
+      "probability": 1
+    },
+    {
+      "word": "now,",
+      "start": 210.82,
+      "end": 211.12,
+      "probability": 1
+    },
+    {
+      "word": "if",
+      "start": 211.38,
+      "end": 211.7,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 211.7,
+      "end": 211.76,
+      "probability": 1
+    },
+    {
+      "word": "don't",
+      "start": 211.76,
+      "end": 211.92,
+      "probability": 1
+    },
+    {
+      "word": "treat",
+      "start": 211.92,
+      "end": 212.08,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 212.08,
+      "end": 212.26,
+      "probability": 1
+    },
+    {
+      "word": "illness",
+      "start": 212.26,
+      "end": 212.46,
+      "probability": 0.974
+    },
+    {
+      "word": "now,",
+      "start": 212.46,
+      "end": 212.7,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 212.72,
+      "end": 212.88,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 212.88,
+      "end": 213.02,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 213.02,
+      "end": 213.16,
+      "probability": 1
+    },
+    {
+      "word": "get",
+      "start": 213.16,
+      "end": 213.3,
+      "probability": 1
+    },
+    {
+      "word": "worse.",
+      "start": 213.3,
+      "end": 213.6,
+      "probability": 1
+    },
+    {
+      "word": "And",
+      "start": 213.74,
+      "end": 214.02,
+      "probability": 1
+    },
+    {
+      "word": "perhaps",
+      "start": 214.02,
+      "end": 214.24,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 214.24,
+      "end": 214.38,
+      "probability": 1
+    },
+    {
+      "word": "would,",
+      "start": 214.38,
+      "end": 214.48,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 214.58,
+      "end": 214.74,
+      "probability": 1
+    },
+    {
+      "word": "course",
+      "start": 214.74,
+      "end": 214.88,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 214.88,
+      "end": 215.06,
+      "probability": 0.995
+    },
+    {
+      "word": "might",
+      "start": 215.06,
+      "end": 215.34,
+      "probability": 1
+    },
+    {
+      "word": "even",
+      "start": 215.34,
+      "end": 215.52,
+      "probability": 1
+    },
+    {
+      "word": "cause",
+      "start": 215.52,
+      "end": 216.02,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 216.02,
+      "end": 216.16,
+      "probability": 1
+    },
+    {
+      "word": "monetary",
+      "start": 216.16,
+      "end": 216.5,
+      "probability": 1
+    },
+    {
+      "word": "loss",
+      "start": 216.5,
+      "end": 217.24,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 217.24,
+      "end": 217.68,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 217.68,
+      "end": 217.78,
+      "probability": 1
+    },
+    {
+      "word": "patient's",
+      "start": 217.78,
+      "end": 218.18,
+      "probability": 1
+    },
+    {
+      "word": "end,",
+      "start": 218.18,
+      "end": 218.32,
+      "probability": 1
+    },
+    {
+      "word": "because",
+      "start": 218.34,
+      "end": 218.54,
+      "probability": 1
+    },
+    {
+      "word": "they're",
+      "start": 218.54,
+      "end": 218.72,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 218.72,
+      "end": 218.78,
+      "probability": 0.101
+    },
+    {
+      "word": "to",
+      "start": 218.78,
+      "end": 218.78,
+      "probability": 1
+    },
+    {
+      "word": "have",
+      "start": 218.78,
+      "end": 218.9,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 218.9,
+      "end": 219,
+      "probability": 1
+    },
+    {
+      "word": "pay",
+      "start": 219,
+      "end": 219.18,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 219.18,
+      "end": 219.4,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 219.4,
+      "end": 219.68,
+      "probability": 1
+    },
+    {
+      "word": "you",
+      "start": 219.82,
+      "end": 220.28,
+      "probability": 0.999
+    },
+    {
+      "word": "know,",
+      "start": 220.28,
+      "end": 220.36,
+      "probability": 1
+    },
+    {
+      "word": "treatment,",
+      "start": 220.46,
+      "end": 220.68,
+      "probability": 0.771
+    },
+    {
+      "word": "if",
+      "start": 220.74,
+      "end": 220.94,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 220.94,
+      "end": 220.98,
+      "probability": 1
+    },
+    {
+      "word": "gets",
+      "start": 220.98,
+      "end": 221.2,
+      "probability": 1
+    },
+    {
+      "word": "worse.",
+      "start": 221.2,
+      "end": 221.5,
+      "probability": 1
+    },
+    {
+      "word": "But",
+      "start": 222,
+      "end": 222.4,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 222.4,
+      "end": 222.66,
+      "probability": 1
+    },
+    {
+      "word": "from",
+      "start": 222.66,
+      "end": 223.5,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 223.5,
+      "end": 223.84,
+      "probability": 1
+    },
+    {
+      "word": "mental",
+      "start": 223.84,
+      "end": 224.2,
+      "probability": 1
+    },
+    {
+      "word": "health",
+      "start": 224.2,
+      "end": 224.42,
+      "probability": 1
+    },
+    {
+      "word": "perspective",
+      "start": 224.42,
+      "end": 224.76,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 224.76,
+      "end": 225,
+      "probability": 1
+    },
+    {
+      "word": "well,",
+      "start": 225,
+      "end": 225.14,
+      "probability": 1
+    },
+    {
+      "word": "or",
+      "start": 225.26,
+      "end": 225.36,
+      "probability": 1
+    },
+    {
+      "word": "from",
+      "start": 225.36,
+      "end": 225.52,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 225.52,
+      "end": 225.62,
+      "probability": 1
+    },
+    {
+      "word": "patient's",
+      "start": 225.62,
+      "end": 225.92,
+      "probability": 1
+    },
+    {
+      "word": "perspective",
+      "start": 225.92,
+      "end": 226.2,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 226.2,
+      "end": 226.42,
+      "probability": 1
+    },
+    {
+      "word": "well,",
+      "start": 226.42,
+      "end": 226.52,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 226.54,
+      "end": 226.68,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 226.68,
+      "end": 226.78,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 226.78,
+      "end": 226.94,
+      "probability": 1
+    },
+    {
+      "word": "lead",
+      "start": 226.94,
+      "end": 227.1,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 227.1,
+      "end": 227.22,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 227.22,
+      "end": 227.32,
+      "probability": 1
+    },
+    {
+      "word": "loss.",
+      "start": 227.32,
+      "end": 227.5,
+      "probability": 0.999
+    },
+    {
+      "word": "It's",
+      "start": 227.68,
+      "end": 227.72,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 227.72,
+      "end": 227.84,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 227.84,
+      "end": 228.06,
+      "probability": 1
+    },
+    {
+      "word": "cause",
+      "start": 228.06,
+      "end": 228.6,
+      "probability": 1
+    },
+    {
+      "word": "more",
+      "start": 228.6,
+      "end": 228.94,
+      "probability": 1
+    },
+    {
+      "word": "suffering",
+      "start": 228.94,
+      "end": 229.34,
+      "probability": 1
+    },
+    {
+      "word": "later",
+      "start": 229.34,
+      "end": 229.56,
+      "probability": 1
+    },
+    {
+      "word": "on,",
+      "start": 229.56,
+      "end": 229.78,
+      "probability": 1
+    },
+    {
+      "word": "which",
+      "start": 229.82,
+      "end": 229.96,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 229.96,
+      "end": 230.04,
+      "probability": 0.892
+    },
+    {
+      "word": "be",
+      "start": 230.04,
+      "end": 230.12,
+      "probability": 1
+    },
+    {
+      "word": "prohibited,",
+      "start": 230.12,
+      "end": 230.5,
+      "probability": 0.999
+    },
+    {
+      "word": "and",
+      "start": 230.7,
+      "end": 230.96,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 230.96,
+      "end": 231.1,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 231.1,
+      "end": 231.24,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 231.24,
+      "end": 231.38,
+      "probability": 1
+    },
+    {
+      "word": "considered,",
+      "start": 231.38,
+      "end": 231.74,
+      "probability": 1
+    },
+    {
+      "word": "according",
+      "start": 231.88,
+      "end": 232.02,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 232.02,
+      "end": 232.14,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 232.14,
+      "end": 232.22,
+      "probability": 1
+    },
+    {
+      "word": "מְאִירִי,",
+      "start": 232.22,
+      "end": 232.52,
+      "probability": 0.891
+    },
+    {
+      "word": "as",
+      "start": 232.56,
+      "end": 232.66,
+      "probability": 1
+    },
+    {
+      "word": "well",
+      "start": 232.66,
+      "end": 232.76,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 232.76,
+      "end": 232.9,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 232.9,
+      "end": 233.04,
+      "probability": 1
+    },
+    {
+      "word": "נִשְׁמַת",
+      "start": 233.04,
+      "end": 233.4,
+      "probability": 0.981
+    },
+    {
+      "word": "אָדָם,",
+      "start": 233.4,
+      "end": 233.7,
+      "probability": 0.993
+    },
+    {
+      "word": "who's",
+      "start": 233.72,
+      "end": 233.84,
+      "probability": 0.993
+    },
+    {
+      "word": "an",
+      "start": 233.84,
+      "end": 233.9,
+      "probability": 1
+    },
+    {
+      "word": "important",
+      "start": 233.9,
+      "end": 234.18,
+      "probability": 1
+    },
+    {
+      "word": "אַחֲרוֹן",
+      "start": 234.18,
+      "end": 234.7,
+      "probability": 0.985
+    },
+    {
+      "word": "much",
+      "start": 234.7,
+      "end": 235.4,
+      "probability": 0.999
+    },
+    {
+      "word": "later",
+      "start": 235.4,
+      "end": 235.6,
+      "probability": 1
+    },
+    {
+      "word": "than",
+      "start": 235.6,
+      "end": 235.72,
+      "probability": 1
+    },
+    {
+      "word": "מְאִירִי.",
+      "start": 235.72,
+      "end": 236.12,
+      "probability": 0.995
+    },
+    {
+      "word": "But",
+      "start": 236.2,
+      "end": 236.6,
+      "probability": 1
+    },
+    {
+      "word": "they",
+      "start": 236.6,
+      "end": 236.86,
+      "probability": 1
+    },
+    {
+      "word": "both",
+      "start": 236.86,
+      "end": 237.34,
+      "probability": 1
+    },
+    {
+      "word": "agree",
+      "start": 237.34,
+      "end": 237.72,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 237.72,
+      "end": 237.92,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 237.92,
+      "end": 238.14,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 238.14,
+      "end": 238.3,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 238.3,
+      "end": 238.44,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 238.44,
+      "end": 238.58,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 238.58,
+      "end": 238.66,
+      "probability": 1
+    },
+    {
+      "word": "category",
+      "start": 238.66,
+      "end": 238.94,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 238.94,
+      "end": 239.06,
+      "probability": 1
+    },
+    {
+      "word": "דְּבַר",
+      "start": 239.06,
+      "end": 239.36,
+      "probability": 0.937
+    },
+    {
+      "word": "הָאָבֵד,",
+      "start": 239.36,
+      "end": 239.66,
+      "probability": 0.915
+    },
+    {
+      "word": "which",
+      "start": 239.72,
+      "end": 240.06,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 240.06,
+      "end": 240.18,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 240.18,
+      "end": 240.3,
+      "probability": 1
+    },
+    {
+      "word": "מֻתָּר",
+      "start": 240.3,
+      "end": 240.6,
+      "probability": 0.705
+    },
+    {
+      "word": "and",
+      "start": 240.6,
+      "end": 240.72,
+      "probability": 0.955
+    },
+    {
+      "word": "חוֹל",
+      "start": 240.72,
+      "end": 240.98,
+      "probability": 0.884
+    },
+    {
+      "word": "הַמּוֹעֵד.",
+      "start": 240.98,
+      "end": 241.18,
+      "probability": 0.987
+    },
+    {
+      "word": "Another",
+      "start": 241.2,
+      "end": 241.52,
+      "probability": 1
+    },
+    {
+      "word": "interesting",
+      "start": 241.52,
+      "end": 241.92,
+      "probability": 1
+    },
+    {
+      "word": "perspective",
+      "start": 241.92,
+      "end": 242.38,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 242.38,
+      "end": 242.6,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 242.6,
+      "end": 242.7,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 242.7,
+      "end": 242.84,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 242.84,
+      "end": 242.94,
+      "probability": 1
+    },
+    {
+      "word": "פְּרִי",
+      "start": 242.94,
+      "end": 243.24,
+      "probability": 0.801
+    },
+    {
+      "word": "מְגָדִים",
+      "start": 243.24,
+      "end": 243.6,
+      "probability": 0.587
+    },
+    {
+      "word": "holds",
+      "start": 243.6,
+      "end": 244.62,
+      "probability": 0.987
+    },
+    {
+      "word": "that",
+      "start": 244.62,
+      "end": 245.02,
+      "probability": 1
+    },
+    {
+      "word": "this",
+      "start": 245.02,
+      "end": 245.56,
+      "probability": 1
+    },
+    {
+      "word": "is",
+      "start": 245.56,
+      "end": 245.7,
+      "probability": 1
+    },
+    {
+      "word": "actually",
+      "start": 245.7,
+      "end": 246,
+      "probability": 1
+    },
+    {
+      "word": "לְצֹרֶךְ",
+      "start": 246,
+      "end": 248.96,
+      "probability": 0.999
+    },
+    {
+      "word": "treatment",
+      "start": 248.96,
+      "end": 249.16,
+      "probability": 0.45
+    },
+    {
+      "word": "right",
+      "start": 249.16,
+      "end": 249.46,
+      "probability": 1
+    },
+    {
+      "word": "now",
+      "start": 249.46,
+      "end": 249.82,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 249.82,
+      "end": 250.24,
+      "probability": 0.457
+    },
+    {
+      "word": "be",
+      "start": 250.24,
+      "end": 250.34,
+      "probability": 1
+    },
+    {
+      "word": "לְצֹרֶךְ",
+      "start": 250.34,
+      "end": 250.84,
+      "probability": 0.889
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 250.84,
+      "end": 251.06,
+      "probability": 0.849
+    },
+    {
+      "word": "would",
+      "start": 251.06,
+      "end": 251.16,
+      "probability": 0.999
+    },
+    {
+      "word": "be",
+      "start": 251.16,
+      "end": 251.3,
+      "probability": 1
+    },
+    {
+      "word": "necessary",
+      "start": 251.3,
+      "end": 251.74,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 251.74,
+      "end": 252,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 252,
+      "end": 252.14,
+      "probability": 1
+    },
+    {
+      "word": "מוֹעֵד,",
+      "start": 252.14,
+      "end": 252.56,
+      "probability": 0.962
+    },
+    {
+      "word": "because",
+      "start": 252.64,
+      "end": 252.96,
+      "probability": 1
+    },
+    {
+      "word": "that's",
+      "start": 252.96,
+      "end": 253.2,
+      "probability": 1
+    },
+    {
+      "word": "an",
+      "start": 253.2,
+      "end": 253.3,
+      "probability": 1
+    },
+    {
+      "word": "immediate",
+      "start": 253.3,
+      "end": 253.68,
+      "probability": 1
+    },
+    {
+      "word": "necessity",
+      "start": 253.68,
+      "end": 254.22,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 254.22,
+      "end": 254.52,
+      "probability": 1
+    },
+    {
+      "word": "treat",
+      "start": 254.52,
+      "end": 254.76,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 254.76,
+      "end": 254.94,
+      "probability": 1
+    },
+    {
+      "word": "illness,",
+      "start": 254.94,
+      "end": 255.22,
+      "probability": 0.998
+    },
+    {
+      "word": "to",
+      "start": 255.36,
+      "end": 255.44,
+      "probability": 1
+    },
+    {
+      "word": "diagnose",
+      "start": 255.44,
+      "end": 255.76,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 255.76,
+      "end": 256.04,
+      "probability": 1
+    },
+    {
+      "word": "illness,",
+      "start": 256.04,
+      "end": 256.3,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 256.52,
+      "end": 256.7,
+      "probability": 1
+    },
+    {
+      "word": "figure",
+      "start": 256.7,
+      "end": 257.24,
+      "probability": 1
+    },
+    {
+      "word": "out",
+      "start": 257.24,
+      "end": 257.38,
+      "probability": 1
+    },
+    {
+      "word": "what's",
+      "start": 257.38,
+      "end": 257.54,
+      "probability": 1
+    },
+    {
+      "word": "going",
+      "start": 257.54,
+      "end": 257.7,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 257.7,
+      "end": 257.88,
+      "probability": 1
+    },
+    {
+      "word": "with",
+      "start": 257.88,
+      "end": 258.02,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 258.02,
+      "end": 258.12,
+      "probability": 1
+    },
+    {
+      "word": "patient's",
+      "start": 258.12,
+      "end": 258.48,
+      "probability": 0.981
+    },
+    {
+      "word": "picture,",
+      "start": 258.48,
+      "end": 258.72,
+      "probability": 0.998
+    },
+    {
+      "word": "with",
+      "start": 258.86,
+      "end": 259.16,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 259.16,
+      "end": 259.26,
+      "probability": 1
+    },
+    {
+      "word": "picture",
+      "start": 259.26,
+      "end": 259.46,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 259.46,
+      "end": 259.64,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 259.64,
+      "end": 259.74,
+      "probability": 1
+    },
+    {
+      "word": "patient.",
+      "start": 259.74,
+      "end": 259.98,
+      "probability": 1
+    },
+    {
+      "word": "That",
+      "start": 260.46,
+      "end": 260.82,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 260.82,
+      "end": 261.6,
+      "probability": 1
+    },
+    {
+      "word": "be",
+      "start": 261.6,
+      "end": 261.88,
+      "probability": 1
+    },
+    {
+      "word": "treatment",
+      "start": 261.88,
+      "end": 262.38,
+      "probability": 0.999
+    },
+    {
+      "word": "of",
+      "start": 262.38,
+      "end": 262.72,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 262.72,
+      "end": 262.84,
+      "probability": 1
+    },
+    {
+      "word": "patient",
+      "start": 262.84,
+      "end": 263.12,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 263.12,
+      "end": 263.34,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 263.34,
+      "end": 263.6,
+      "probability": 0.737
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 263.6,
+      "end": 263.76,
+      "probability": 0.909
+    },
+    {
+      "word": "which",
+      "start": 263.76,
+      "end": 263.92,
+      "probability": 1
+    },
+    {
+      "word": "would",
+      "start": 263.92,
+      "end": 263.98,
+      "probability": 0.985
+    },
+    {
+      "word": "be",
+      "start": 263.98,
+      "end": 264.04,
+      "probability": 1
+    },
+    {
+      "word": "permissible",
+      "start": 264.04,
+      "end": 264.28,
+      "probability": 0.952
+    },
+    {
+      "word": "because",
+      "start": 264.28,
+      "end": 264.58,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 264.58,
+      "end": 264.9,
+      "probability": 1
+    },
+    {
+      "word": "an",
+      "start": 264.9,
+      "end": 264.98,
+      "probability": 1
+    },
+    {
+      "word": "immediate",
+      "start": 264.98,
+      "end": 265.32,
+      "probability": 1
+    },
+    {
+      "word": "necessity.",
+      "start": 265.32,
+      "end": 265.86,
+      "probability": 1
+    },
+    {
+      "word": "So",
+      "start": 266.1,
+      "end": 266.5,
+      "probability": 1
+    },
+    {
+      "word": "just",
+      "start": 266.5,
+      "end": 266.9,
+      "probability": 0.858
+    },
+    {
+      "word": "bearing",
+      "start": 266.9,
+      "end": 267.1,
+      "probability": 0.987
+    },
+    {
+      "word": "all",
+      "start": 267.1,
+      "end": 267.34,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 267.34,
+      "end": 267.46,
+      "probability": 1
+    },
+    {
+      "word": "these",
+      "start": 267.46,
+      "end": 267.6,
+      "probability": 1
+    },
+    {
+      "word": "ideas",
+      "start": 267.6,
+      "end": 267.84,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 267.84,
+      "end": 268.04,
+      "probability": 1
+    },
+    {
+      "word": "mind,",
+      "start": 268.04,
+      "end": 268.3,
+      "probability": 1
+    },
+    {
+      "word": "for",
+      "start": 268.6,
+      "end": 268.98,
+      "probability": 1
+    },
+    {
+      "word": "those",
+      "start": 268.98,
+      "end": 269.14,
+      "probability": 1
+    },
+    {
+      "word": "working",
+      "start": 269.14,
+      "end": 269.4,
+      "probability": 1
+    },
+    {
+      "word": "in",
+      "start": 269.4,
+      "end": 269.54,
+      "probability": 1
+    },
+    {
+      "word": "healthcare,",
+      "start": 269.54,
+      "end": 269.78,
+      "probability": 0.841
+    },
+    {
+      "word": "hopefully",
+      "start": 270.24,
+      "end": 270.56,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 270.56,
+      "end": 270.74,
+      "probability": 1
+    },
+    {
+      "word": "should",
+      "start": 270.74,
+      "end": 270.9,
+      "probability": 1
+    },
+    {
+      "word": "take",
+      "start": 270.9,
+      "end": 271.2,
+      "probability": 1
+    },
+    {
+      "word": "these",
+      "start": 271.2,
+      "end": 271.38,
+      "probability": 1
+    },
+    {
+      "word": "perspectives",
+      "start": 271.38,
+      "end": 271.8,
+      "probability": 1
+    },
+    {
+      "word": "into",
+      "start": 271.8,
+      "end": 272.06,
+      "probability": 1
+    },
+    {
+      "word": "mind",
+      "start": 272.06,
+      "end": 272.34,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 272.34,
+      "end": 272.5,
+      "probability": 1
+    },
+    {
+      "word": "think",
+      "start": 272.5,
+      "end": 272.66,
+      "probability": 1
+    },
+    {
+      "word": "about",
+      "start": 272.66,
+      "end": 272.9,
+      "probability": 1
+    },
+    {
+      "word": "how",
+      "start": 272.9,
+      "end": 273.22,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 273.22,
+      "end": 274.14,
+      "probability": 1
+    },
+    {
+      "word": "importance",
+      "start": 274.14,
+      "end": 274.5,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 274.5,
+      "end": 274.68,
+      "probability": 1
+    },
+    {
+      "word": "רְפוּאָה",
+      "start": 274.68,
+      "end": 275.08,
+      "probability": 0.891
+    },
+    {
+      "word": "on",
+      "start": 275.08,
+      "end": 275.3,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 275.3,
+      "end": 275.48,
+      "probability": 0.539
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 275.48,
+      "end": 275.84,
+      "probability": 0.902
+    },
+    {
+      "word": "that",
+      "start": 275.88,
+      "end": 275.98,
+      "probability": 1
+    },
+    {
+      "word": "it",
+      "start": 275.98,
+      "end": 276.06,
+      "probability": 1
+    },
+    {
+      "word": "applies",
+      "start": 276.06,
+      "end": 276.34,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 276.34,
+      "end": 276.72,
+      "probability": 1
+    },
+    {
+      "word": "on",
+      "start": 276.72,
+      "end": 276.86,
+      "probability": 1
+    },
+    {
+      "word": "חוֹל",
+      "start": 276.86,
+      "end": 277.02,
+      "probability": 0.985
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 277.02,
+      "end": 277.4,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 277.52,
+      "end": 277.86,
+      "probability": 1
+    },
+    {
+      "word": "that",
+      "start": 277.86,
+      "end": 278.04,
+      "probability": 1
+    },
+    {
+      "word": "we",
+      "start": 278.04,
+      "end": 278.66,
+      "probability": 1
+    },
+    {
+      "word": "should",
+      "start": 278.66,
+      "end": 278.84,
+      "probability": 1
+    },
+    {
+      "word": "נִזְכֶּה",
+      "start": 279.54,
+      "end": 280.02,
+      "probability": 0.648
+    },
+    {
+      "word": "to",
+      "start": 280.02,
+      "end": 280.08,
+      "probability": 0.629
+    },
+    {
+      "word": "be",
+      "start": 280.08,
+      "end": 280.18,
+      "probability": 1
+    },
+    {
+      "word": "proficient",
+      "start": 280.18,
+      "end": 280.62,
+      "probability": 0.998
+    },
+    {
+      "word": "in",
+      "start": 280.62,
+      "end": 280.88,
+      "probability": 1
+    },
+    {
+      "word": "our",
+      "start": 280.88,
+      "end": 281.12,
+      "probability": 1
+    },
+    {
+      "word": "learning",
+      "start": 281.12,
+      "end": 281.42,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 281.42,
+      "end": 281.58,
+      "probability": 1
+    },
+    {
+      "word": "הֲלָכָה,",
+      "start": 281.58,
+      "end": 282.02,
+      "probability": 1
+    },
+    {
+      "word": "and",
+      "start": 282.14,
+      "end": 282.46,
+      "probability": 1
+    },
+    {
+      "word": "also",
+      "start": 282.46,
+      "end": 282.76,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 282.76,
+      "end": 283.12,
+      "probability": 1
+    },
+    {
+      "word": "לִשְׁמֹעַ,",
+      "start": 283.12,
+      "end": 284.38,
+      "probability": 0.959
+    },
+    {
+      "word": "לִלְמוֹד",
+      "start": 284.44,
+      "end": 284.78,
+      "probability": 0.927
+    },
+    {
+      "word": "וּלְלַמֵּד,",
+      "start": 284.78,
+      "end": 285.34,
+      "probability": 0.942
+    },
+    {
+      "word": "and",
+      "start": 285.42,
+      "end": 285.7,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 285.7,
+      "end": 285.84,
+      "probability": 1
+    },
+    {
+      "word": "act",
+      "start": 285.84,
+      "end": 286.14,
+      "probability": 1
+    },
+    {
+      "word": "as",
+      "start": 286.14,
+      "end": 286.6,
+      "probability": 1
+    },
+    {
+      "word": "well",
+      "start": 286.6,
+      "end": 286.84,
+      "probability": 1
+    },
+    {
+      "word": "when",
+      "start": 286.84,
+      "end": 287.22,
+      "probability": 0.999
+    },
+    {
+      "word": "it",
+      "start": 287.22,
+      "end": 287.34,
+      "probability": 1
+    },
+    {
+      "word": "comes",
+      "start": 287.34,
+      "end": 287.52,
+      "probability": 1
+    },
+    {
+      "word": "to",
+      "start": 287.52,
+      "end": 287.66,
+      "probability": 1
+    },
+    {
+      "word": "our",
+      "start": 287.66,
+      "end": 287.8,
+      "probability": 1
+    },
+    {
+      "word": "performance",
+      "start": 287.8,
+      "end": 288.18,
+      "probability": 1
+    },
+    {
+      "word": "of",
+      "start": 288.18,
+      "end": 288.46,
+      "probability": 1
+    },
+    {
+      "word": "מְלָאכָה",
+      "start": 288.46,
+      "end": 288.9,
+      "probability": 0.939
+    },
+    {
+      "word": "in",
+      "start": 288.9,
+      "end": 288.96,
+      "probability": 0.531
+    },
+    {
+      "word": "חוֹל",
+      "start": 288.96,
+      "end": 289.12,
+      "probability": 0.862
+    },
+    {
+      "word": "הַמּוֹעֵד,",
+      "start": 289.12,
+      "end": 289.48,
+      "probability": 0.784
+    },
+    {
+      "word": "where",
+      "start": 289.58,
+      "end": 289.88,
+      "probability": 1
+    },
+    {
+      "word": "it's",
+      "start": 289.88,
+      "end": 290.06,
+      "probability": 1
+    },
+    {
+      "word": "appropriate.",
+      "start": 290.06,
+      "end": 290.36,
+      "probability": 1
+    },
+    {
+      "word": "In",
+      "start": 290.5,
+      "end": 290.58,
+      "probability": 1
+    },
+    {
+      "word": "the",
+      "start": 290.58,
+      "end": 290.64,
+      "probability": 1
+    },
+    {
+      "word": "meantime,",
+      "start": 290.64,
+      "end": 290.82,
+      "probability": 0.998
+    },
+    {
+      "word": "have",
+      "start": 291,
+      "end": 291.16,
+      "probability": 1
+    },
+    {
+      "word": "a",
+      "start": 291.16,
+      "end": 291.24,
+      "probability": 1
+    },
+    {
+      "word": "wonderful",
+      "start": 291.24,
+      "end": 291.56,
+      "probability": 1
+    },
+    {
+      "word": "חַג",
+      "start": 291.56,
+      "end": 292.08,
+      "probability": 0.934
+    },
+    {
+      "word": "שָׂמֵח.",
+      "start": 292.08,
+      "end": 292.42,
+      "probability": 0.844
+    }
+  ],
+  "refined_at": "2026-05-07T00:18:45.354947",
+  "refining_model": "gemini-2.5-pro",
+  "summary": "This shiur addresses the permissibility of performing רְפוּאָה (medical actions) on Ḥol HaMoed, a topic distinct from the general prohibition of מְלָאכָה. Analyzing sources from the Tosefta and Yerushalmi, the lecture demonstrates that while the Tosefta only explicitly permits healing animals, Rishonim and later authorities conclude that all medical care for humans is permitted.",
+  "chapters": [
+    {
+      "title": "The Tosefta's Ruling and the Meiri's Inference",
+      "summary": "The Tosefta permits medical procedures like bloodletting for animals on Ḥol HaMoed but does not mention humans. Based on this, the Meiri makes a קַל וָחֹמֶר (a fortiori argument), reasoning that if healing is permitted for animals, it is certainly permitted for human beings. This position is supported by the Rambam, Rosh, and codified by the Shulchan Aruch, which states that all forms of healing are permitted.",
+      "start_seconds": 0.0,
+      "end_seconds": 146.12
+    },
+    {
+      "title": "The Yerushalmi's Explicit Ruling and Halachic Categorization",
+      "summary": "The Yerushalmi is more direct than the Tosefta, explicitly stating that one may perform medical procedures for both humans and animals on Ḥol HaMoed. The permission for medical care is categorized in two ways: the Meiri and Nishmat Adam view it as a דְּבַר הָאָבֵד (preventing a significant loss), while the Pri Megadim considers it לְצֹרֶךְ הַמּוֹעֵד (for the needs of the festival), as it is an immediate necessity for the patient.",
+      "start_seconds": 147.08,
+      "end_seconds": 292.42
+    }
+  ],
+  "quiz": {
+    "ReviewQuestions": [
+      {
+        "Question": "What does the Tosefta in Moed Katan explicitly permit on Ḥol HaMoed?",
+        "WrongAnswer1": "Performing רְפוּאָה for humans.",
+        "WrongAnswer2": "All forms of מְלָאכָה (work).",
+        "WrongAnswer3": "Only life-saving procedures for humans.",
+        "CorrectAnswer": "Performing רְפוּאָה (healing) for animals.",
+        "start_seconds": 62.52
+      },
+      {
+        "Question": "How does the Meiri argue that רְפוּאָה is permitted for humans on Ḥol HaMoed based on the Tosefta?",
+        "WrongAnswer1": "He quotes an explicit Mishnah.",
+        "WrongAnswer2": "He relies on the concept of צֹרֶךְ הַמּוֹעֵד (needs of the festival).",
+        "WrongAnswer3": "He cites the ruling of the Yerushalmi.",
+        "CorrectAnswer": "He makes a קַל וָחֹמֶר (a fortiori argument) from the permission to heal animals.",
+        "start_seconds": 97.9
+      },
+      {
+        "Question": "According to the Pri Megadim, why is performing רְפוּאָה on Ḥol HaMoed permitted?",
+        "WrongAnswer1": "It is considered a דְּבַר הָאָבֵד (preventing a loss).",
+        "WrongAnswer2": "It is derived from a קַל וָחֹמֶר from the laws of Shabbat.",
+        "WrongAnswer3": "It is explicitly permitted by a verse in the Torah.",
+        "CorrectAnswer": "It is considered לְצֹרֶךְ הַמּוֹעֵד (for the need of the festival), as it is an immediate necessity.",
+        "start_seconds": 241.2
+      }
+    ],
+    "DiscussionQuestions": []
+  }
+}

@@ -1,0 +1,1826 @@
+{
+  "shiur_id": 1145627,
+  "shiur": {
+    "id": 1145627,
+    "title": "Hakdama to ta'am kikar part 1",
+    "teacher": "Rabbi Netanel Wiederblank",
+    "length": "00:47:56",
+    "date": "2025-08-26"
+  },
+  "model": "gemini-3-flash-preview",
+  "backend": "vertex_ai",
+  "raw_transcript": "**[00:00]** So I want to start off with a very basic question, which we will not fully answer today, and that is: what is *ta’am*? \n**[00:10]** We’re talking all about *ta’am k’ikkar*, so what is *ta’am*? \n**[00:18]** And we’re going to start with the Ran, which is the first *makor* on your sheets, and I’ll just read it together, who tells us basically there are three types of *ta’am*, three things that we call *ta’am*. \n**[00:28]** And that’s going to make matters confusing, but... \n**[00:32]** ואיהו ידע, דלרבנן אית להו תלתא קראי בטעם כעיקר, כנגד שלשה מינים שיש לנו בטעם כעיקר.\n**[00:42]** In other words, there are three sources, biblical sources, for the concept of *ta’am k’ikkar*, and these relate to three types of *ta’am*. \n**[00:52]** Number one: האחד, שלא קלט ההיתר מן האיסור אלא טעמו בלבד, לא גופו ולא פליטתו.\n**[01:04]** So you—let’s give an example: ומוכחי לה מהאי ממישרת, דכתיב גבי נזיר דדרשינן התם, שמשרא ענבים במים ויש בהן טעם יין, חייב.\n**[01:18]** So you take some grapes, you soak them in water, they sit in the water for a while, you remove the grapes. \n**[01:28]** The grapes that you took out look exactly like the grapes that you put in; they seem, as far as you could tell, unchanged. \n**[01:38]** And yet now, remarkably, this water tastes like wine. \n**[01:44]** So clearly the grapes affected the taste of the water, but *lo gufo v’lo pleito*. \n**[01:54]** Why not *pleito*? \n**[01:56]** Because I imagine that if it was *pleito*, the grape would have shrunk or shriveled or something like that. \n**[02:04]** So somehow or another, the grapes have affected the taste of the water, and we learn out from *mishras* that drinking this water is *chayav*. \n**[02:16]** Grape-flavored water. \n**[02:18]** ויש בהן טעם יין חייב, והכא שלא נתערב במים לא מעיקרן של ענבים, like you didn’t squeeze the grapes, ולא מפליטתן, and they weren’t even *maflit*, אלא מכיון שקלטו טעמן, כאילו נתערב באותן מים רביעית יין חייב.\n**[02:38]** So the *chiddush* of *mishras* is that it’s *k’ilu* you poured in a *revi’is* of wine into this water and you drank the water, and that’s why you’re *chayav*. \n**[02:48]** That’s category one. \n**[02:50]** Category two: השני, שקלט ההיתר מן האיסור פליטתו אבל לא גופו, ילפינן לה מהאי מגעולי כותים.\n**[03:02]** So what’s *giyulei kutim*? \n**[03:04]** The Torah says that when they conquered Midian and they brought back those booty, and amongst the booty was *treif keilim*, and the Torah says you have to be *machshir* it. \n**[03:16]** Why do you have to be *machshir* it? \n**[03:18]** Well, because if you were to cook in these *keilim*, these *treif keilim*, your food—let’s say they cooked *chazir* in this *kli* in the morning, and now I cook potatoes, so the potatoes will taste like the *chazir*. \n**[03:34]** At least theoretically. \n**[03:36]** We’ll talk about practically, but theoretically that could happen. \n**[03:40]** So the Torah says you have to *kasher* the *keilim* so that doesn’t happen, and presumably if you don’t *kasher* the *kli* and you cook your potatoes and the potatoes taste like *chazir*, that is *assur*. \n**[03:52]** That’s considered *pleito belo gufo*. \n**[03:56]** What do we mean by that? \n**[03:58]** There’s no *chazir* in this potato, but the *pleitos*, apparently, the *chazir*—when you cook the *chazir* in this pot, the *pleitos* of the *chazir* went into the walls of the pot. \n**[04:12]** You can’t really see them, they’re microscopic *ta’am* particles, and they went into the walls of the pot, and then when you cooked the potatoes in that same pot, they left the walls of the pot and they entered the potatoes, and that’s why your potatoes taste like *chazir*. \n**[04:28]** And that is the second category, derived from *giyulei kutim*. \n**[04:34]** השלישי, שנתערב בהיתר מגופו של איסור.\n**[04:40]** There’s actually *issur* mixed in. \n**[04:42]** כגון ממשו גופו, וילפינן לה להאי מבשר בחלב, כדאיתא התם.\n**[04:50]** How do you see that from *basar b’chalav*? \n**[04:52]** Because the Torah says that if you take meat and you cook it in milk, and then you remove the meat—so there’s no—and then you drink the milk, is that *pleitos*? \n**[05:06]** Or maybe it’s the opposite, maybe it’s the case that you eat the meat, and the meat has now absorbed the milk. \n**[05:14]** So we’ll figure that out in a moment, but that’s considered *gufo shel issur*, and that’s derived from *basar b’chalav*. \n**[05:22]** In other words, the *issur* of *basar b’chalav* takes for granted that *ta’am k’ikkar*. \n**[05:28]** Now, maybe not in every case, maybe if you eat a cheeseburger there’s *mamashus* of *basar* and *mamashus* of *chalav* in your *ta’aroves*, but we know that the Torah *assur-ed* *basar b’chalav* even when it’s merely *ta’am*, like I said, when you cooked the meat in milk and you then separated them and then you eat the component parts separately, so that’s an *issur d’Oraisa*. \n**[05:50]** And that’s the third type of *ta’am k’ikkar* because there’s *gufo shel issur*. \n**[05:56]** ואף על פי שגוף החלב נתערב בבשר, טעם כעיקר מקרי.\n**[06:02]** So even—you might have thought that this isn’t *ta’am k’ikkar* because the *guf hachalav* went into the *basar*. \n**[06:08]** So what does that mean? We now see his case, right? \n**[06:12]** The meat has actually absorbed milk. \n**[06:16]** Some of the milk went into the meat. \n**[06:20]** Nevertheless, it’s still considered *ta’am*. \n**[06:24]** Why? כיון שגוף החלב נבלע בבשר, because it’s been absorbed. \n**[06:30]** It disappears. I don’t see any *chalav*. \n**[06:34]** When I go ahead, I take my pot of milk, I throw in some meat, I boil it, I remove the meat. \n**[06:42]** It looks just like plain meat, I don’t see any milk, but there is *gufo shel chalav* in it, but it’s not visible, and that’s why it’s called *ta’am*. \n**[06:54]** ואינו כדברים הנתערבין לח בלח, דהוא עיקר מקרי.\n**[07:02]** In other words, if you have a *ta’aroves* of *lach b’lach*, *issur* and *heter* that’s mixed together, liquids, two liquids that are mixed together, so that is not a question of *ta’am*, because in that case you don’t have one swallowing up the other. \n**[07:20]** You might have *rov*, but it’s not the *pshat* that the *mi’ut* is subsumed into the *rov*. \n**[07:30]** At least that’s what he’s assuming, this is a *chiddush*, everything about this Ran is a *chiddush* actually. \n**[07:36]** So it’s not *k’dvarim hanis’arvin lach b’lach*, in other words, *d’hu ikkar mikrei*. \n**[07:42]** That’s not *ta’am k’ikkar*, that’s *ikkar*. \n**[07:46]** Even if you hold *ta’am k’ikkar lav d’Oraisa*, it would be *assur*. \n**[07:52]** כיון שכל אחד בא לו בחבירו, each one is intermingled with the other one. \n**[07:58]** אבל כאן החלב נבלע בבשר.\n**[08:02]** The milk has been actually absorbed, subsumed into the *basar*. \n**[08:08]** היכי דרשי להו רבנן לקראי, וסבירא להו לפום סוגיא דהתם דגמרינן טעם כעיקר לכל איסורין שבתורה.\n**[08:18]** So again, we have over here three *chiddushim*, three types of *ta’am k’ikkar*, each with its own source. \n**[08:28]** Now, the difference between one and two versus three is very straightforward, like three, like we said, there’s *mamashus* of *issur*, there actually is milk that’s been absorbed into this meat. \n**[08:42]** But what’s the difference between one versus two? \n**[08:46]** So when I first read it, I thought, I don’t know, maybe number one is some type of metaphysical thing, right? \n**[08:54]** It’s not *gufo*, it’s not *pleitos*. \n**[08:58]** But I think that’s clearly incorrect. \n**[09:02]** *L’ma’aseh*, the *ta’am* changed. \n**[09:06]** In other words, this water tastes like wine. This isn’t magic. \n**[09:12]** I don’t know what the science is either, but this isn’t metaphysical, it is physical. \n**[09:20]** The water does taste like grapes, but it’s different, apparently, than number two. \n**[09:30]** In other words, now, if I were guessing the difference is—and again, this is non-scientific, this is a difference that this is *k’fi re’os ha’ayin*. \n**[09:44]** Let’s give a *mashal*, I think, for category one would be smell. \n**[09:50]** So I smell a rose. \n**[09:54]** Now, nothing of the rose has been depleted or diminished. \n**[10:00]** Everything is the same, but I enjoy the smell. \n**[10:06]** Now, you’re right, probably scientifically that’s not actually what’s happening. \n**[10:12]** There are smell particles that are emanating from the rose, that are leaving the rose, that are going into my nose, but none of that is visible. \n**[10:22]** And so the way I see it is the rose stayed exactly the same, unchanged, but I was able to enjoy the *rei’ach*. \n**[10:32]** So the same thing over here. \n**[10:34]** These grapes, as far as I could tell, they went in, they went out, they look the same, but they impacted the flavor of the water. \n**[10:46]** That’s category one. \n**[10:48]** Category two, that’s not actually what’s happening. \n**[10:54]** Somehow or another, when you cook meat in a pot, you took the *chazir* in the pot, so none of the *mamashus* of the *chazir* went into the walls of the pot, but its *ta’am* did. \n**[11:10]** These microscopic *ta’am* particles that you don’t actually see. \n**[11:16]** Sometimes you see them, sometimes you don’t. \n**[11:20]** What do I mean sometimes you see them? \n**[11:22]** You don’t see them in walls of pots, but you certainly see them in water, right? \n**[11:28]** When you cook *chazir* in water, so the water looks different, right? Like chicken soup broth. \n**[11:38]** The broth now tastes different, even though you put the chicken in, you take the chicken out. \n**[11:46]** Let’s even imagine the chicken is the same shape, size, weight, but the point is that the *bli’os* left the chicken and went into the water. \n**[12:00]** And that’s what we’re calling category two. \n**[12:04]** And when it comes to *bli’os* in *keilim*, that’s what’s happening. \n**[12:10]** Now, you might say, one second, every time—I’ve never tasted *bli’os* in *keilim*, right? \n**[12:18]** I use the same pots every night, and it’s not like I taste last night’s supper when I cook supper tonight, right? \n**[12:28]** I cook potatoes in the same pot an hour earlier, make it even *ben yomo*, I cooked chicken in the same pot, and my potatoes don’t taste like chicken. \n**[12:42]** So why is that? \n**[12:44]** So the *pashtus* is because our *keilim* are non-porous. \n**[12:52]** Now, they’re not actually entirely non-porous, but the alloys, stainless steel, other things that we use, are much less porous than the materials that were existing in the Torah’s time and in the Gemara’s time and in the Rishonim’s time. \n**[13:12]** Because as you’ll read throughout the Gemara, it’s going to say, you know, what happens—what’s the *halacha* if you cook potatoes in a *treif* pot? \n**[13:22]** So you ask a *kapila armaya*, you ask a non-Jewish chef to taste the potatoes, and he’ll tell you, maybe it tastes like *chazir*, maybe it doesn’t. \n**[13:34]** If it doesn’t, right—we’ve never—that would basically never happen for us, for our *keilim*. \n**[13:42]** But that’s because we’re using different types of materials than they are. \n**[13:50]** Now, it does raise an interesting question, which is: maybe if that’s true, we shouldn’t need kosher *keilim* anymore. \n**[14:00]** I mean, why don’t we just have one set of *keilim* for *milchigs* and *fleishigs*? \n**[14:06]** Because after all, I’ve never—if I know with near certainty that I’m not going to taste any *bli’os*, so then what’s the purpose? \n**[14:18]** Now, maybe that is indeed what the *halacha* is or should be. \n**[14:24]** Rabbi Schachter, whenever he talks about it, he says we should have a rabbinic convention and all the rabbis should get together and basically decide that you don’t need kosher *keilim* anymore. \n**[14:36]** So and maybe, maybe this point is a *snif l’hakel*. \n**[14:44]** I did see, I read one article who tried to argue that even in the times of the Gemara and Rishonim this was also largely true, and they still never—I didn’t quite understand that *mahalach*, though again, it’s somewhat of a scientific question which I don’t know the answer. \n**[15:02]** And actually, I saw there are a number of *poskim*—nobody says that *l’ma’aseh* as far as I know, though maybe it’s a *snif*. \n**[15:12]** There are some *poskim*, I saw an OU Teshuvah more or less accepts that, that if you know with certainty that there’s no *bli’os*, then maybe *hachinami*. \n**[15:24]** In other words, they were asking about a certain type of material, I don’t remember what it was, not a standard material that we use in our own homes, but in some type of very expensive industrial material that they checked with, I don’t know, radioactive isotopes, I don’t know how they checked it, somehow or another they determined there are no *bli’os*, so maybe *taka* it’s okay. \n**[15:48]** Our *keilim* have some amount of *bli’os*, they’re not totally non-porous. \n**[15:54]** That’s why when you have people with real severe allergies, sometimes there is a concern with *bli’os*. \n**[16:04]** But, but there certainly is never, almost never, I’ve never experienced it, practical *nosein ta’am*. \n**[16:14]** So therefore it might still be that since *Chazal*, though maybe it’s only *d’Rabbanan*, said that when you cook in *treif keilim* it’s *assur* if it’s *ben yomo*, so it’s some type of *davar she’b’minyan* because and certainly *l’chatchila* maybe you can’t do it because *ein mevatlin issur l’chatchila*. \n**[16:36]** These are all questions we’ll get back to later. \n**[16:40]** But the point is that that’s category two. \n**[16:44]** So category two, there is—it’s somehow part of it, part of that *chazir* went into the walls of the pot and landed inside of my potatoes, but it wasn’t *gufo*. \n**[17:02]** And then category three is *gufo*. \n**[17:08]** Now, if I were to stop here, I would think that we need all three *drashos*, at least assuming all three are true, assuming let’s say *ta’am k’ikkar d’Oraisa*, all three are true, and so we need three *drashos* for three different types of *ta’am*. \n**[17:26]** What’s interesting is the next line, which he really has to admit from the Gemara because the Gemara talks about it this way, he says: ואם תאמר, הרי תלתא כתובים, שלשה כתובים באים כאחד.\n**[17:40]** I would have said there’s not *shlosha kesuvim*, that’s *shlosha kesuvim* to teach me three *dinim*. \n**[17:48]** ואין מלמדין. In other words, we assume—he says that even though there are three *drashos* teaching me three types of *ta’am*, but once I know one is true, then I know two and three are true. \n**[18:04]** Even though I would have thought that there’s a bigger *chiddush* in one over the other. \n**[18:10]** But there isn’t, the Ran thinks. \n**[18:14]** Because in the end of the day, it would seem—we might have to modify this later—but when I’m reading the Ran, what it sounds like to me he’s saying is that the real question is: does *ta’am* exist? \n**[18:28]** Is that a *d’Oraisa* consideration? \n**[18:32]** And what all three of these *drashos* teach me is yes, it is a *d’Oraisa* consideration. \n**[18:40]** The easiest way to say it—we’ll have to see if this is accurate or not—but the easiest way to say it is that from all three of these things I see that *ta’am* is *ein batel*. \n**[18:56]** In which case it’s *assur*. \n**[19:00]** And so yes, in one case it’s *ta’am* without *mamash*, in one case it’s *ta’am* that comes from *mamash*, but in the end of the day, either we take *ta’am* into consideration or we don’t. \n**[19:14]** And once we do take *ta’am* into consideration, then really it should be that I learn out one from the other. \n**[19:22]** So if it just said *mishras*, I could learn the other two. \n**[19:26]** That’s the easier one because that’s *lichora* the biggest *chiddush*, but apparently even the other direction. \n**[19:34]** So what’s the answer? \n**[19:36]** לא, דאמרינן בסוגיא דהתם דגעולי כותים חידוש הוא, משום דנותן טעם לפגם הוא, דקדרה בת יומא נמי אי אפשר דלא פגמה פורתא.\n**[19:50]** No, there’s a *chiddush* in each one. \n**[19:54]** I can’t learn out from *giyulei kutim*. Why? \n**[19:58]** Because it’s a *chiddush*. Meaning it doesn’t follow the normal rules. \n**[20:04]** Why not? Normally we assume *nosein ta’am l’fgam* is *muttar*. \n**[20:10]** And apparently these *bli’os* after 24 hours they go bad. \n**[20:18]** And again, all the concepts we’re going to see here, we’re going to see more of them throughout the year, so this is not it for any of this. \n**[20:28]** Anyway, these *bli’os* go bad, and when I cook *chazir* in my pot and 25 hours later I cook potatoes in the pot, yes, my potatoes might have *ta’am chazir* in it, but it’s going to be putrid, it’s going to make the potatoes taste worse, not better. \n**[20:48]** And therefore really it should be *assur*, it should be *muttar*. \n**[20:54]** And yet the Torah said you have to *kasher keilim*, presumably even *eino ben yomo keilim*. \n**[21:02]** You can’t just wait till they’re *eino ben yomo* and start using them. \n**[21:06]** So there’s a *chiddush* and therefore we can’t learn from there, because usually even if you say *ta’am k’ikkar* it’s only if it’s *l’shvach*. \n**[21:16]** In other words, if I put some—some *chazir* fell into my oatmeal, right? \n**[21:22]** So I’m assuming that doesn’t taste very good. \n**[21:26]** So even though I could taste the *chazir*, it’s *muttar* to eat the oatmeal because it makes it worse. \n**[21:34]** So but here we’re saying even though it makes it worse, it’s still *assur*. \n**[21:40]** So it’s a *chiddush* we can’t learn. \n**[21:42]** ובשר בחלב נמי חידוש הוא, כדאיתא התם.\n**[21:48]** We’ll get to that Gemara, we’ll see why it’s a *chiddush*. \n**[21:52]** But basically it’s a *chiddush* because it’s only *assur* *al yedei bishul*, *derech bishul assra Torah*. \n**[22:00]** הלכך גמרינן טעם כעיקר לכל איסורין שבתורה ממישרת.\n**[22:06]** Really the only valid source of these three is *mishras*. \n**[22:12]** וקרא דכל אשר יגע בבשרה יקדש מוקמינן לרבנן התם לאתויי מצרף לאיסור, דלא גמרי מיניה לכל איסורין שבתורה דחולין מקדשים לא ילפינן, היינו טעמיה דרבנן.\n**[22:30]** So the Rabbanan hold *ta’am k’ikkar d’Oraisa*. \n**[22:34]** So there is another, a fourth source for *ta’am k’ikkar*, but that’s by *kodshim*. \n**[22:42]** That’s *kol asher yiga b’vshara yikdash*, meaning to say let’s say a *chatas* touched a *shelamim*, so now the *shelamim* has the *dinim*, the *chumros* of the *chatas*, you could only eat it for *yom v’laila*, for *zichrei kehuna*. \n**[22:58]** And that teaches me actually not just *ta’am k’ikkar*, but *heter mitztaref l’issur*. \n**[23:06]** But we can’t learn that to *chullin*, because *chullin mikodshim lo yalfinan*. \n**[23:14]** It’s a *machlokes* over there, when he says *Chachamim*, it’s a *machlokes* between Rebbi Akiva and the *Chachamim* if we learn out *heter mitztaref l’issur* from *mishras*. \n**[23:26]** That’s what Rebbi Akiva says, or from *kol asher yiga b’vshara*. \n**[23:32]** ולרבי עקיבא מוקי לה התם ממישרת לאתויי מצרף לאיסור, ואפילו הכי ממישרת וחטאת שני כתובים באים כאחד ואין מלמדין. \n**[23:44]** אף על גב דכתב רחמנא חטאת, נזיר לא אתי, דחולין מקדשים לא ילפינן, לכתוב רחמנא נזיר ולא לכתוב חטאת, הלכך הוו שני כתובים.\n**[23:58]** Okay. **[Student:]** Rabbi, did you want to ask a question before? You raised your hand. \n**[24:04]** **[Rabbi:]** Yeah, I was just about the *metzius* of *armaya d’pas*, like there’s people have let’s say cast iron pans, and the whole idea is this exact thing, that you basically don’t wash it with like our modern cleaning chemicals, and the idea is that you let the *ta’am* build up over time, that’s like... \n**[24:24]** I don’t think it’s *ta’am*. In other words, when you use cast iron pans, I’m not a foodie, but the idea is that it builds a patina, you’re right, which comes from maybe your—whatever oil you used. \n**[24:44]** And that—but and that basically serves as a lubricant, so you don’t need oil and it prevents sticking and other *maylos*. \n**[24:58]** But even when you’re using cast iron pans, you’re not supposed to be able to taste, you know, yesterday’s food when you cook today. \n**[25:10]** Yeah, maybe you do to a larger degree because you’re not supposed to scrub it, you’re supposed to just gently wash it, and it could be that there’s a higher—you know, a higher likelihood. \n**[25:24]** My sense is that today’s cast—you know, and it’s true, like you know, real *mumchin* will like try to get a cast iron pan that’s 100 years old, that’s, you know, really *chashuv*, when they really knew how to make things, right? \n**[25:42]** So it’s a good question. I don’t know, I haven’t used them enough. \n**[25:48]** I assume that there’s not that much noticeable *bli’os*, but maybe there is more. \n**[25:54]** **[Student:]** Is it possible that it’s our modern cleaning processes which take away a lot of *ta’am* because we use very hot water and a lot of chemicals? \n**[26:04]** **[Rabbi:]** And so that might have as a *pshar* to use pans that were burnt out or were not necessarily... \n**[26:14]** So maybe that’s why we still need *keilim*. *Seira tu bachurim*. \n**[26:22]** And and yeah, you know, you certainly might be right. \n**[26:28]** I mean, I don’t know about hot water. \n**[26:32]** They will see when we get to the *halachos* of dishwashing, they used to boil their pots in other things when they cleaned them. \n**[26:42]** They had all these *halachos* of—you’ll see when we get to the *simanim* on dishwashing, they’re using cauldrons that—because how else—they also used hot water and they didn’t have hot water from the tap, so they would—they were also using hot water, that’s not a modern invention as far as I know. \n**[27:02]** **[Student:]** And their soap was much more severe than ours. \n**[27:06]** **[Rabbi:]** Oh my goodness, the ashes. \n**[27:10]** Anyway, yeah. \n**[27:12]** **[Student:]** I think Rabbi Eider had a controversial *teshuvah* about modern dishwashing chemicals, and they had someone with a lab to do testing to see whether or not... \n**[27:26]** **[Rabbi:]** And what did he—what did he say? \n**[27:28]** **[Student:]** He thought that there—I think that he thought that there wasn’t anything left after it’s washed with soap. \n**[27:36]** That was—and that he’s using—I think he wanted to use that at least as a *snif l’hakel*, but maybe even to tell people not to have multiple sets of pots. \n**[27:46]** **[Rabbi:]** Really? Wow. \n**[27:48]** There is, I remember there is a back and forth, I could send you the link to it in *HaMa’ayan*, which is the Shalhevet Torah journal, and they had a back and forth several—in several issues about this question as well, about what was in olden days and what was now and what changed. \n**[28:12]** So and whether it’s a *snif*. \n**[28:16]** So there is a—there is a contemporary discussion about that. \n**[28:22]** As far as I know, the mainstream *poskim* all continue to say that you need separate pans, but like I said, if theoretically there are *poskim* that I did see that if—if you could know that there’s zero *bli’os*, then maybe it would be different. \n**[28:44]** But um, yeah, at some point we should—we should get back to that question. \n**[28:52]** Yeah. \n**[28:54]** **[Student:]** Why do you think that the Ran’s second category is even a case where it doesn’t diminish in size? \n**[29:02]** **[Rabbi:]** But something left. \n**[29:04]** Now, again, I can’t ex—to be honest, I can’t explain... \n**[29:10]** We’ll get to the Ramban as well. \n**[29:14]** Maybe the Ramban is different. \n**[29:18]** Maybe not. Well, we—I hope to get to the Ramban. \n**[29:22]** Again, I can’t really explain the science of the Ran. \n**[29:28]** Again, but but I think these are three categories *l’fi re’os ha’ayin*. \n**[29:38]** Yeah. \n**[29:40]** **[Student:]** This *savra* of the pot, possibly maybe theoretically, would even apply if a pot was so good that even *ben yomo* we could do it, or is it only in a non-ben yomo? \n**[29:52]** **[Rabbi:]** It’s never—nobody’s going to be *mattir l’chatchila*. \n**[29:58]** But when you have *b’di’eved* *shailos* or *sha’as hadchak* *shailos*, we we take this into consideration. \n**[30:08]** I’ll give you some—another time as we get—we talk about practical *shailos* over the year where where I’ve seen *poskim* throw this in. \n**[30:22]** Throw it in a pot. All right. \n**[30:28]** So continuing with the Ran. \n**[30:34]** I think we’re up to: נמצא עכשיו, דבין לרבנן בין לרבי עקיבא לית להו היתר מצטרף לאיסור, חוץ מנזיר. \n**[30:46]** ורבי עקיבא פשטו לו תרי קראי לטעם כעיקר, בשר בחלב וגעולי כותים, דלא הוו שני כתובים. \n**[30:58]** דמבשר בחלב ליכא למגמר, דחידוש הוא, ומגעולי כותים סבר לה רבי עקיבא דאיכא למגמר, דגעולי כותים לרבי עקיבא לאו חידוש הוא, דלא אסרה תורה אלא קדרה בת יומא. \n**[31:14]** ואז מזה מן התורה אתה מותר להשתמש בקדרה שאינה בת יומא, דסבר לה רבי עקיבא דקדרה בת יומא לא פגמה כלל. \n**[31:26]** נמצא, דבין לרבנן בין לרבי עקיבא אית להו טעם כעיקר בכל איסורין שבתורה, לפום ריהטא ופשטא דסוגיא דהתם. \n**[31:38]** ולית להו היתר מצטרף לאיסור אלא בחטאת בלבד. \n**[31:44]** וסוגיא דהכא, meaning *Chullin* 108b, משמע דטעם כעיקר דרבנן, דאמרינן לא צריכא אלא לטעם כעיקר, ובקדשים אסור, משמע קדשים הוא דאסור מדאורייתא וחולין לא. \n**[32:02]** So the Ran says we’ve got a big *stira*. \n**[32:06]** We have two *sugyos*. \n**[32:08]** The *sugya* in *Chullin* says: לא, צריכא אלא לטעם כעיקר בקדשים, which sounds like the *din* of *ta’am k’ikkar* is only for *kodshim*, not *chullin*. \n**[32:22]** The Gemara over there seems to take for granted that everybody holds *ta’am k’ikkar d’Oraisa*. \n**[32:30]** There’s only a *machlokes* how you learn it out. \n**[32:34]** But everybody agrees *ta’am k’ikkar d’Oraisa*. \n**[32:38]** Everybody agrees *heter* is not *mitztaref l’issur* for *chullin*. \n**[32:44]** So *stira* in *sugyos*. \n**[32:48]** וכן פסק רש\"י ז\"ל, this is Rashi both in *Chullin* and in *Pesachim*. \n**[32:56]** Though he has a slightly different *kneitch* in each one. \n**[33:00]** דטעם כעיקר דרבנן, כדמוכח סוגיין. \n**[33:04]** In other words, we’re going to accept the *sugya* in *Chullin*, the *pashtus* of the *sugya* in *Chullin*, *ta’am k’ikkar*—so even though we have these three *psukim*, these three sources for *ta’am k’ikkar*, somehow or another, it’s only a *din d’Rabbanan* for *chullin*. \n**[33:24]** והביא עוד ראיה. So *raya* number one is the *sugya* in *Chullin*, which says *ta’am k’ikkar b’kodshim assur*, *mashma chullin muttar*. \n**[33:36]** *Raya* number two: ומדקאמרינן פרק כל הבשר, גבי טיפת חלב, דאמר אביי שמע מינה טעמו ולא ממשו בעלמא דאורייתא, דאי סלקא דעתך דרבנן בשר בחלב מאי טעמא לא גמרינן. \n**[33:54]** ורבא דחייה, ואמר דרך בישול אסרה תורה, אלמא סבר ליה לרבא טעמו ולא ממשו דרבנן.\n**[34:06]** So Abaye says I could prove *ta’am k’ikkar d’Oraisa* from *basar b’chalav*, and Rava says no *raya* from there. \n**[34:16]** Why? It’s a *chiddush*, *derech bishul assra Torah*. \n**[34:20]** So bottom line, at least last word, at least Rava, is it’s *lav d’Oraisa*. \n**[34:28]** *Raya* number two that *ta’am k’ikkar*’s *lav d’Oraisa*. \n**[34:32]** *Basar b’chalav*, yes, it’s *d’Oraisa*, that’s an exception, but for *issur v’heter*, *sha’ar issurim*, it’s *muttar* *mi’d’Oraisa*. \n**[34:42]** עוד הביא ראיה. *Raya* number three of Rashi: ומדרבי יוחנן התם פרק בתרא דעבודה זרה, כל שטעמו וממשו אסור ולוקין עליו, וזהו כזית בכדי אכילת פרס, טעמו ולא ממשו אסור ואין לוקין עליו. \n**[34:58]** דאי סלקא דעתך טעם כעיקר דאורייתא, אמאי אין לוקין עליו, אלא שמע מינה דרבנן. \n**[35:08]** The Gemara in *Avodah Zarah* says *ta’am u’mamasho*, which is *kezayis b’kdei achilas pras*, you get *malkus*. So that’s *d’Oraisa*. \n**[35:18]** *Ta’am belo mamasho*, so there is *ta’am*, but there’s no *mamasho*, not *kezayis b’kdei achilas pras*, you don’t get *malkus*. \n**[35:28]** Why not? Must be *ta’am k’ikkar lav d’Oraisa*. \n**[35:34]** So we have now a third *raya* that *ta’am k’ikkar* is *lav d’Oraisa*. \n**[35:40]** **[Student:]** Does *mamasho* always mean *kezayis b’kdei achilas pras*? \n**[35:44]** **[Rabbi:]** That’s a great question, and we’re going to work on that. \n**[35:50]** That’s one of the central debates in the Rishonim about this *sugya*: how are we going to define *ta’am u’mamasho*? \n**[36:00]** Right now, it’s Ran just quoting Rashi, so let’s just see what he says. \n**[36:06]** ואם תאמר אם כן קשיא הך סוגיא דפסחים. \n**[36:10]** So great, so we have three *rayos* that *ta’am k’ikkar*’s *lav d’Oraisa*. \n**[36:14]** But we still have to deal with the Gemara in *Pesachim*, which seemed to conclude that everybody agrees *ta’am k’ikkar*’s *d’Oraisa*. \n**[36:24]** And this is just Ran so far quoting Rashi. \n**[36:28]** ההיא סוגיא דפסחים משמע דבין לרבי עקיבא בין לרבנן טעם כעיקר דאורייתא כדמוכח להו מקראי. \n**[36:38]** תירץ רב ז\"ל, Rashi answered, דסברי הני אמוראי בתראי דממישרת ליכא למגמר, דגמרי מיניה רבנן משום דהוו געולי כותים ומישרת שני כתובים הבאים כאחד. \n**[36:54]** דגעולי כותים סבר לה כרבי עקיבא דלאו חידוש הוא, ומישרת סבר לה כרבנן דאתי טעם כעיקר. \n**[37:06]** So the answer is: we we have two *mekoros* that *ta’am k’ikkar d’Oraisa*, *shnei kesuvim ein melamdin*. \n**[37:14]** We could theoretically learn it out from *mishras*, we could theoretically learn it out from *giyulei klei Midian*, but once that’s true, then we have no *makor*. \n**[37:26]** It’s true in those two contexts alone, so surely by *nazir* *ta’am k’ikkar*, by *keilim* it would seem *ta’am k’ikkar*, but *ein melamdin*. \n**[37:38]** That’s answer number one of Rashi. \n**[37:42]** Answer number two: אינמי סבר לה בגעולי כותים כרבנן דחידוש הוא, No, it’s the opposite approach. \n**[37:48]** You can’t learn from either. \n**[37:50]** You can’t learn from *keilim* because it’s a *chiddush* because Torah *assur-ed* *eino ben yomo*. \n**[37:56]** וממישרת סבר לה כרבי עקיבא דלאו לטעם כעיקר אתי אלא להיתר מצטרף לאיסור. \n**[38:02]** And we learn *mishras* for *heter mitztaref l’issur*. \n**[38:06]** הלכך לית לן קרא דנגמר מיניה בעלמא טעם כעיקר, אלו דברי רש\"י ז\"ל. \n**[38:14]** Great. ואינם נוחים במשמעות דאמרי אמוראי בתראי סברי לה פלגא כרבי עקיבא פלגא כרבנן. \n**[38:22]** So this is not a nice *pshat* he says, because it means *hani amora’ei basra’ei*, who’s that? Rava and Rebbi Yochanan, who Rashi demonstrated hold *ta’am k’ikkar lav d’Oraisa*. \n**[38:36]** It’s very *shver* to say that they’re picking and choosing among the *Tanna’im*. \n**[38:42]** In other words, technically speaking this works, you it’s a *cheshbon* that makes sense, but it would be very odd to have *amora’ei basra’ei* starting to pick and choose. \n**[39:02]** לפיכך כתב הרמב\"ן ז\"ל, דכולה כרבי עקיבא סבורה, דמישרת אתי להיתר מצטרף לאיסור, ואפילו הכי סבר לה דליכא למגמר מגעולי כותים משום דהוו געולי כותים וחטאת שני כתובים הבאים כאחד. \n**[39:18]** שכבר כתבנו למעלה דמחטאת נמי ליכא למגמר טעם כעיקר, הלכך חטאת הוו שני כתובים בהדי געולי כותים לטעם כעיקר, ולא גמרינן מינייהו. \n**[39:32]** So different *shnei kesuvim ba’im k’echad*. Now it can be straight Rebbi Akiva. \n**[39:38]** ודידי מישרת בהדי היתר מצטרף לאיסור ולא גמרינן מיניה, משום הכי לית לן בכל איסורין היתר מצטרף לאיסור וטעם כעיקר דאורייתא. \n**[39:50]** והך סוגיא דהתם משמע אפילו רבי עקיבא אית ליה טעם כעיקר בכל איסורין שבתורה, סוגיא דאביי. \n**[40:00]** So, but still against the Gemara in *Pesachim*? \n**[40:04]** Answer: who was the author of that Gemara in *Pesachim*? Abaye. \n**[40:10]** And what did Abaye hold? Abaye held *ta’am k’ikkar d’Oraisa*. \n**[40:14]** And what did Rava respond to Abaye? You’re wrong. \n**[40:18]** So great, we *pasken* like Rava and Rebbi Yochanan against Abaye. No problem. \n**[40:26]** So again, not too different than Rashi, it’s a different *cheshbon* than Rashi, but it comes out the same conclusion it would seem. \n**[40:34]** ומשום דסבר לה דבדין הוא שיהא טעם כעיקר, אלא דכי אתי חטאת להוו שני כתובים בהדי מישרת להיתר מצטרף לאיסור, ומשום הכי לית לן היתר מצטרף לאיסור בכל תורה כולה. \n**[40:50]** לאכי אתא חטאת, אבל טעם כעיקר סבר לה בדינא הוא דליהוי טעם כעיקר, ילפינן מגעולי כותים דחטאת לאו שני כתובים בגב אחד דהיתר מצטרף לאיסור הוא דדחי רחמנא. \n**[41:06]** הלכך הוו להו חטאת בהדי מישרת שני כתובים להיתר מצטרף לאיסור, וגעולי כותים לטעם כעיקר, ומשום הכי לית לן אליבא דרבי עקיבא בכל תורה כולה לא היתר מצטרף ולא טעם כעיקר, וזה שיטת הרש\"י עליה יפה. \n**[41:28]** So we’re accepting Rashi with just a slightly different *cheshbon*. \n**[41:34]** נמצא. Okay, good. \n**[41:36]** So what comes out is Ramban and Ran defended Rashi, and so we’ll see more about this, but basically we have a bunch of Rishonim now, Ramban, Ran, who conclude like Rashi, *ta’am k’ikkar lav d’Oraisa*. \n**[41:56]** We have Tosafos, the Bahag, Rabbeinu Tam, the Ba’al HaMa’or, others we’ll see who hold *ta’am k’ikkar*’s *d’Oraisa*. \n**[42:06]** And when we get to *Siman* 98:1 and 2, we’ll see how we *pasken* and what the *nafka minas* are. \n**[42:14]** We’ll also worry about—work on the Rambam’s *shita*, which is very interesting and unclear, and debated. \n**[42:24]** Okay, continuing in the Ran, just the last piece. \n**[42:28]** ואם תאמר היכי אמרן דטעם כעיקר דרבנן, והתניא לקמן אלו הטמאים לרבות צירן ורוטבן וקיפה שלהן. \n**[42:40]** So we have a *drasha* that *tzir* or *rotav* is *assur*. \n**[42:46]** What does that mean? \n**[42:48]** So let’s say I cook my *chazir*, and in cooking the *chazir*, some gravy emerges. \n**[42:58]** Or I put some salt on something that’s *assur* and now some *tzir* leaks out or something like that. \n**[43:08]** So that’s an *issur d’Oraisa* presumably, and that’s derived—totally different source—that’s from *ha’tme’im*. \n**[43:18]** So I see clearly *ta’am* is an *issur d’Oraisa*, right? \n**[43:24]** What did we just say? Rashi proved that *ta’am* is not *d’Oraisa*. \n**[43:30]** But here we have a *drasha* saying *ta’am* is *d’Oraisa*. \n**[43:34]** Answer: יש לומר הני מילי בהן, אבל על ידי תערובת לא, בעינן כשהן בהן. \n**[43:44]** So what’s the answer? \n**[43:46]** The answer is *ta’am* is of course, it’s true that *ta’am* is *assur mi’d’Oraisa*. \n**[43:56]** Pure, unadulterated *ta’am*, like gravy. \n**[44:02]** Not gravy because you mixed it with water, not chicken soup broth, but pure *ta’am*, *tzir*, *rotav*. \n**[44:12]** That is an *issur d’Oraisa*. \n**[44:16]** But not *b’ta’aroves*. \n**[44:20]** Now again, it’s obvious that I assume it’s the same thing. \n**[44:26]** In other words, when you cook *chazir* in water, what makes the water taste like *chazir*? That *rotav*. \n**[44:34]** It’s the same thing. But on that’s *muttar mi’d’Oraisa*. \n**[44:42]** The *chazir* broth is *muttar*, but unadulterated *chazir* gravy *assur d’Oraisa*. \n**[44:52]** Now, why would that be? \n**[44:54]** So *lichora* the easiest way to say that is *bitul*. \n**[45:00]** Meaning to say, let’s actually take a step back. \n**[45:04]** Assuming *ta’am k’ikkar lav d’Oraisa*, why is that? \n**[45:10]** What’s the reason? And again, that’s the way we *pasken* according to Rashi. \n**[45:16]** Even Tosafos who doesn’t *pasken* that way agrees that there’s such an opinion. \n**[45:22]** So what is the reason to say *ta’am k’ikkar lav d’Oraisa*? What is the *savra*? \n**[45:30]** So here we could really go two ways. \n**[45:34]** Here we could really go two ways. \n**[45:38]** So the first way, the easiest way, is what we just said, it would be because of *bitul b’rov*. \n**[45:46]** In other words, yes, of course when you have *chazir* broth, that’s basically a *ta’aroves* of water and *chazir* *rotav* or *tzir*. \n**[45:58]** But since it’s *batel b’rov*, it’s *muttar* *mi’d’Oraisa*. \n**[46:06]** On a *d’Oraisa* level, you follow *rov*, *acharei rabim l’hatos*. \n**[46:14]** And indeed Rashi wrote that, Rashi in *Chullin* 98b as you saw said that the reason why the side that *ta’am k’ikkar lav d’Oraisa* is *acharei rabim l’hatos*. \n**[46:26]** So the reason why *ta’am k’ikkar*’s *lav d’Oraisa* is because of *bitul*. \n**[46:32]** And the fact that you taste it is not—is not sufficient to prevent *bitul*. \n**[46:42]** That’s one approach. Is that the only way to read this Ran? \n**[46:48]** And the other Rishonim say the same answer, the Rashba here as well. \n**[46:54]** So I think you could—you could say it a little differently. \n**[47:00]** Could be no, it’s not *al bitul ha’rov*. \n**[47:04]** The *pshat* is that it lacks the *koach* to *assur* a *ta’aroves*. \n**[47:12]** Even without *bitul*. \n**[47:14]** *Ta’am* does not have the *koach* to *assur* a *ta’aroves*. \n**[47:20]** Now, there’s actually going to be a big difference because *nafka mina* would be what if you don’t have *rov*? \n**[47:30]** So before we get to that *nafka mina*, right, let’s just say out our our *stadim*. \n**[47:38]** Option A is that of course even if you hold *ta’am k’ikkar lav d’Oraisa*, the notion of *ta’am* is a *d’Oraisa* concept. \n**[47:50]** It’s just *ta’am* is always *batel b’rov*. \n**[47:56]** Option B is no. \n**[48:00]** That *ta’am* in a *ta’aroves* is halachically insignificant, inconsequential. \n**[48:10]** You don’t need *bitul b’rov*. It’s of no consequence. \n**[48:16]** *Ta’am* on its own is *assur*, that we learn out from *ha’tme’im*. \n**[48:22]** But *ta’am* *b’ta’aroves* is not. \n**[48:28]** It doesn’t—it loses its identity. \n**[48:32]** Now, you might think they agree that you need *bitul b’rov*. \n**[48:38]** That side would say, yeah, *taka* if you mixed *tzir* with water, you’d need *rov*. That’s true. \n**[48:48]** But assuming what happened was you took a piece of *chazir*, you cooked it in water, you removed the *chazir*. \n**[48:58]** The reason why that broth is *muttar mi’d’Oraisa* is not because of *rov*. \n**[49:04]** It’s that *ta’am* can’t *assur*. \n**[49:12]** Now, in other—I assume for example everybody would agree you need *bitul* for *chelev nimach*, because *chelev nimach* existed as an *issur* before it existed. \n**[49:28]** The question is only when it never existed as an *issur*, like in the case of cooking the *chazir*. \n**[49:36]** Now, I said the *nafka mina*, there are a couple *nafka minas*. \n**[49:42]** The easiest *nafka mina* is what would be when there is no *rov*. \n**[49:50]** Now, you’ll never have *rov issur*, I think, because there could be no *ta’am* more *ta’am* than source. \n**[49:58]** In other words, let’s give an example. \n**[50:02]** It might be the case, let’s say I cook a *kezayis* of *chazir* in a *kezayis* of water, and I remove the *chazir*, and I even take out a *kezayis* of *chazir*. \n**[50:16]** Conceivably, there could be a *kezayis* of *ta’am chazir* in that water. \n**[50:24]** So there isn’t—there’s not going to be more—even if you cook two *kezaysim* of *chazir* in one *kezayis* of water, but then you remove the two *kezaysim*, there still could only be a *kezayis* of *ta’am chazir* in the water. \n**[50:40]** One *kezayis* of water can’t somehow hold onto two *kezaysim* of *ta’am chazir*. There’s no room for it. \n**[50:50]** But, but it could be there’s a *kezayis* of *ta’am* in the *kezayis* of water. \n**[51:00]** Now again, this is the way I think *halacha* views this. \n**[51:08]** Scientifically you might want to use different terms to express this. \n**[51:14]** And and we will return *b’ezras Hashem* to to that point. \n**[51:20]** But at least I think that’s the way *halacha* looks at it. \n**[51:24]** So that would be a *nafka mina*. \n**[51:28]** Or maybe another *nafka mina* would be when there is no *rov*. \n**[51:34]** Now, you’ll never have *rov issur*, I think. \n**[51:38]** If you think you rely on *bitul*, then that would be *ta’am k’ikkar d’Oraisa*. \n**[51:46]** That would be equivalent to taking a *kezayis* of *tzir* and a *kezayis* of water and mixing them, that’d be *assur d’Oraisa*. \n**[51:56]** Another *nafka mina*, but if you hold that *ta’am* doesn’t have the capacity to *assur* a *ta’aroves*, so at least if it didn’t exist on its own and you then that would be *muttar*. \n**[52:14]** Another *nafka mina* could be a case where we didn’t say *bitul*, like let’s say you hold *min b’mino lo batil*, like Rebbi Yehuda. \n**[52:26]** So you have *ta’am*, you know, you you cook *neveilah* with *shechita*, they taste exactly the same. \n**[52:40]** Let’s even say you removed the *neveilah*. \n**[52:44]** Now the *shechita* has *ta’am neveilah* in it. \n**[52:50]** And you do have *rov*, but *rov* isn’t *batel*. \n**[52:56]** So if you think that *ta’am* to be *batel* needs *bitul*, so then that would be an *issur d’Oraisa* according to Rebbi Yehuda. \n**[53:08]** If you think that *ta’am* doesn’t need *bitul*, then it would be *muttar*. \n**[53:16]** This question is I think a *machlokes* Rashi-Tosafos. \n**[53:22]** I think the *Achronim* make this point. \n**[53:26]** Rashi as we already noted 98b *derech mashal l’ta’am* takes for granted that according to Rava who he thinks holds *ta’am k’ikkar lav d’Oraisa*, it’s not *d’Oraisa* *al bitul*. \n**[53:42]** He quotes *acharei rabim l’hatos*. \n**[53:48]** Tosafos over there 98b, the big Tosafos that we’re working on, seems to argue. \n**[53:58]** I don’t have time now to explain the whole *cheshbon*, but if you remember Tosafos are trying to figure out where is the *heter* by *kodshim*, and he says the example is you’re cooking this *zroa b’sheilah*, remember the *zroa* is *assur* at least to *zarim*, and this is the *eil nazir*, the *zroa* goes to the *kohen*, the rest goes to the *ba’alim*. \n**[54:24]** And you could have a scenario where it’s like sticking out of the pot, so even though the *zroa* is the minority and it’s 1/60th or 1/100th, but in the area that’s sticking out, there’s more *zroa* than *rotav* let’s say. \n**[54:46]** And that is *muttar*, or should be *muttar*, that’s only *assur* because of *ta’am k’ikkar* even though there’s no *rov*. \n**[54:58]** Now, he’s taking for granted that if you hold *ta’am k’ikkar lav d’Oraisa* on that side, you don’t need *bitul b’rov*. \n**[55:08]** So this does seem to be a *machlokes* *ha’Rishonim*. \n**[55:16]** Okay, so you have a question? So take your question now. \n**[55:20]** So I’m just going to tell you what we’re going to do next. \n**[55:24]** What we’re going to do next time, *b’ezras Hashem*, is the following. \n**[55:30]** We’re going to go through all the *rayos*, as you know already, it’s a big *machlokes Rishonim* whether *ta’am k’ikkar*’s *d’Oraisa* or not. \n**[55:42]** So try to go through all the *rayos* which we’ve started doing that the Rishonim bring that *ta’am k’ikkar d’Oraisa* and figure out if you hold *ta’am k’ikkar lav d’Oraisa* what are you going to say? \n**[55:56]** And we’ll see a lot of *yesodos* that emerge from that. \n**[56:02]** And the reverse also, what will each side say with the other *rayos* that they bring to Tosafos brought about a *rayos*, what’s Rashi going to say? \n**[56:14]** What is—what I really would hopefully like you to see for tomorrow, which *b’ezras Hashem* we will do inside tomorrow, is the Ramban in *Chullin*, it’s very, very, very, very long. \n**[56:32]** It’s true. If you don’t see the whole thing, but the *ikkar* is you want to try to figure out how does he read the Gemara in *Avodah Zarah*? \n**[56:44]** Meaning to say, according to Rashi and the Ramban as we saw accepts that *ta’am k’ikkar lav d’Oraisa*, so why in the world do you get *malkus* on *ta’am u’mamasho* if *ta’am k’ikkar lav d’Oraisa*? \n**[43:02]** Okay? How does Ramban defend it? \n**[57:06]** So see the Ramban in *Chullin*. \n**[57:10]** The Rosh in *Chullin* has a totally different approach. \n**[57:16]** So make sure to see the Rosh *Siman* 31. \n**[57:22]** Again, think about what is Rabbeinu Tam’s *shita*, Rabbeinu Shimshon’s *shita*. \n**[57:32]** And then the Rosh in *Challah*. \n**[57:38]** He’s going to quote the Ramban. \n**[57:42]** You could see the Ramban in *Challah* also, but you could just see it quoted in the Rosh. \n**[57:48]** Um, so the—and then hopefully we’ll also get to the Rambam also tomorrow. \n**[57:58]** So that would be great if you could see those *mekoros*. Yes? \n**[58:04]** **[Student:]** The Rosh is in *Hilchos Challah*, it’s on your sheets. \n**[58:10]** You look, it’s in this version, it’s on page five. \n**[58:16]** The Rosh in *Challah* is printed in the Rosh in *Menachos*. \n**[58:22]** It’s *Hilchos Challah*, *Siman* 15, and he quotes the Ramban. \n**[58:30]** There are a bunch of Rambams, but the—there are four *prakim* more or less on *ta’am k’ikkar*. \n**[58:40]** If you really like the *sugya*. We’re not going to do the *prakim* now. \n**[58:44]** Maybe at some point I hope. \n**[58:48]** But really the one in *Ma’achalos Assuros* 15, the ones here basically, in *Hilchos Nazir* especially. \n**[58:58]** Okay, what was your question? I’m sorry that I didn’t take it right away. \n**[59:04]** **[Student:]** Okay, great. Yeah, go ahead. \n**[59:08]** When you’re talking about which version of *ta’am* are we talking about, like which of the Ran’s three, when we were asking about the... \n**[59:22]** **[Rabbi:]** I think it would be true for all three, but it could be that the *chakira*—everybody would agree if there’s *mamashus* you need *bitul*. \n**[59:34]** In other words, only one and two. Correct. \n**[59:38]** In other words, if it started off as *issur*, like putting in—if it’s *chelev nimach*, for example, everybody would agree you need *bitul*. \n**[59:52]** **[Student:]** Is *chelev nimach* the third category? \n**[59:56]** **[Rabbi:]** *Chelev nimach* would presumably be equivalent to category three if it’s absorbed in *heter*. \n**[1:00:06]** In other words, if I mix in *chelev nimach* and now it disappears and is absorbed into whatever the the meat, and now I don’t see it, so that’s category three. \n**[1:00:20]** Category three is it starts off as having *mamashos*, but it ends off having been disappeared and subsumed into wherever it lands. \n**[1:00:34]** **[Student:]** But for the Tosafos model, you think it’s really about it not having its own identity, like ever existed independently, like if you had—if you were able to extract a *pleitos* somehow... \n**[1:00:50]** **[Rabbi:]** I think I am certain if it existed independently, you would need *bitul* to *mattir*, for it not to *assur*, right? \n**[1:01:02]** Um, and I guess... **[Student:]** Well, I mean now it’s not like—now it’s not there. \n**[1:01:08]** **[Rabbi:]** Right, but where the *issur* go? \n**[1:01:12]** So I assume, though maybe it’s not *muchrach*, but at least it’s *mistanber* that when you have *issur* that’s *assur*, it’s *issur d’Oraisa* if you eat it. \n**[1:01:26]** To make it *muttar*, right, let’s give this example: it’s 50-50, you pour in the *issur* into the *heter*, now 50% *issur*, 50% *heter*, and it’s *muttar* even without *bitul*? \n**[1:01:44]** So that’s why I assume you would need *bitul* in that case. \n**[1:01:50]** But it’s still relevant for category one and two, which is sort of like the case that Tosafos says. \n**[1:02:00]** In other words, if you made brine, or if you had broth from like *treif* meat, and then you mixed it... \n**[1:02:10]** Broth meaning not with water, pure *tzir*. \n**[1:02:16]** If you have pure *tzir* and then you mix it, you need *bitul*. \n**[1:02:22]** I’m assuming. **[Student:]** Well, I mean if it was just *ta’am*, if it wasn’t *mamash*. \n**[1:02:28]** **[Rabbi:]** If you have *tzir*, so that’s an *issur d’Oraisa* even if you hold *ta’am k’ikkar lav d’Oraisa*. \n**[1:02:36]** And you take that and you pour it into *heter*, and now it’s 50% *issur*, 50% *heter*, I don’t see how that could be *muttar*. \n**[1:02:48]** But that’s only because it existed as an *issur* to begin with. \n**[1:02:54]** Then it would be *muttar mi’d’Oraisa* if you hold *ta’am k’ikkar lav d’Oraisa*. \n**[1:03:02]** Okay, have a good class, everybody. \n**[1:03:08]** **[Student:]** Okay, thanks. \n**[1:03:10]** **[Rabbi:]** Yes, I’m going to put the recordings, assuming I succeed in recording, I’m going to put them on YUTorah. \n**[1:03:20]** So so you can get them.",
+  "transcript": [
+    {
+      "timestamp": "00:00",
+      "text": "So I want to start off with a very basic question, which we will not fully answer today, and that is: what is *ta’am*?"
+    },
+    {
+      "timestamp": "00:10",
+      "text": "We’re talking all about *ta’am k’ikkar*, so what is *ta’am*?"
+    },
+    {
+      "timestamp": "00:18",
+      "text": "And we’re going to start with the Ran, which is the first *makor* on your sheets, and I’ll just read it together, who tells us basically there are three types of *ta’am*, three things that we call *ta’am*."
+    },
+    {
+      "timestamp": "00:28",
+      "text": "And that’s going to make matters confusing, but..."
+    },
+    {
+      "timestamp": "00:32",
+      "text": "ואיהו ידע, דלרבנן אית להו תלתא קראי בטעם כעיקר, כנגד שלשה מינים שיש לנו בטעם כעיקר."
+    },
+    {
+      "timestamp": "00:42",
+      "text": "In other words, there are three sources, biblical sources, for the concept of *ta’am k’ikkar*, and these relate to three types of *ta’am*."
+    },
+    {
+      "timestamp": "00:52",
+      "text": "Number one: האחד, שלא קלט ההיתר מן האיסור אלא טעמו בלבד, לא גופו ולא פליטתו."
+    },
+    {
+      "timestamp": "01:04",
+      "text": "So you—let’s give an example: ומוכחי לה מהאי ממישרת, דכתיב גבי נזיר דדרשינן התם, שמשרא ענבים במים ויש בהן טעם יין, חייב."
+    },
+    {
+      "timestamp": "01:18",
+      "text": "So you take some grapes, you soak them in water, they sit in the water for a while, you remove the grapes."
+    },
+    {
+      "timestamp": "01:28",
+      "text": "The grapes that you took out look exactly like the grapes that you put in; they seem, as far as you could tell, unchanged."
+    },
+    {
+      "timestamp": "01:38",
+      "text": "And yet now, remarkably, this water tastes like wine."
+    },
+    {
+      "timestamp": "01:44",
+      "text": "So clearly the grapes affected the taste of the water, but *lo gufo v’lo pleito*."
+    },
+    {
+      "timestamp": "01:54",
+      "text": "Why not *pleito*?"
+    },
+    {
+      "timestamp": "01:56",
+      "text": "Because I imagine that if it was *pleito*, the grape would have shrunk or shriveled or something like that."
+    },
+    {
+      "timestamp": "02:04",
+      "text": "So somehow or another, the grapes have affected the taste of the water, and we learn out from *mishras* that drinking this water is *chayav*."
+    },
+    {
+      "timestamp": "02:16",
+      "text": "Grape-flavored water."
+    },
+    {
+      "timestamp": "02:18",
+      "text": "ויש בהן טעם יין חייב, והכא שלא נתערב במים לא מעיקרן של ענבים, like you didn’t squeeze the grapes, ולא מפליטתן, and they weren’t even *maflit*, אלא מכיון שקלטו טעמן, כאילו נתערב באותן מים רביעית יין חייב."
+    },
+    {
+      "timestamp": "02:38",
+      "text": "So the *chiddush* of *mishras* is that it’s *k’ilu* you poured in a *revi’is* of wine into this water and you drank the water, and that’s why you’re *chayav*."
+    },
+    {
+      "timestamp": "02:48",
+      "text": "That’s category one."
+    },
+    {
+      "timestamp": "02:50",
+      "text": "Category two: השני, שקלט ההיתר מן האיסור פליטתו אבל לא גופו, ילפינן לה מהאי מגעולי כותים."
+    },
+    {
+      "timestamp": "03:02",
+      "text": "So what’s *giyulei kutim*?"
+    },
+    {
+      "timestamp": "03:04",
+      "text": "The Torah says that when they conquered Midian and they brought back those booty, and amongst the booty was *treif keilim*, and the Torah says you have to be *machshir* it."
+    },
+    {
+      "timestamp": "03:16",
+      "text": "Why do you have to be *machshir* it?"
+    },
+    {
+      "timestamp": "03:18",
+      "text": "Well, because if you were to cook in these *keilim*, these *treif keilim*, your food—let’s say they cooked *chazir* in this *kli* in the morning, and now I cook potatoes, so the potatoes will taste like the *chazir*."
+    },
+    {
+      "timestamp": "03:34",
+      "text": "At least theoretically."
+    },
+    {
+      "timestamp": "03:36",
+      "text": "We’ll talk about practically, but theoretically that could happen."
+    },
+    {
+      "timestamp": "03:40",
+      "text": "So the Torah says you have to *kasher* the *keilim* so that doesn’t happen, and presumably if you don’t *kasher* the *kli* and you cook your potatoes and the potatoes taste like *chazir*, that is *assur*."
+    },
+    {
+      "timestamp": "03:52",
+      "text": "That’s considered *pleito belo gufo*."
+    },
+    {
+      "timestamp": "03:56",
+      "text": "What do we mean by that?"
+    },
+    {
+      "timestamp": "03:58",
+      "text": "There’s no *chazir* in this potato, but the *pleitos*, apparently, the *chazir*—when you cook the *chazir* in this pot, the *pleitos* of the *chazir* went into the walls of the pot."
+    },
+    {
+      "timestamp": "04:12",
+      "text": "You can’t really see them, they’re microscopic *ta’am* particles, and they went into the walls of the pot, and then when you cooked the potatoes in that same pot, they left the walls of the pot and they entered the potatoes, and that’s why your potatoes taste like *chazir*."
+    },
+    {
+      "timestamp": "04:28",
+      "text": "And that is the second category, derived from *giyulei kutim*."
+    },
+    {
+      "timestamp": "04:34",
+      "text": "השלישי, שנתערב בהיתר מגופו של איסור."
+    },
+    {
+      "timestamp": "04:40",
+      "text": "There’s actually *issur* mixed in."
+    },
+    {
+      "timestamp": "04:42",
+      "text": "כגון ממשו גופו, וילפינן לה להאי מבשר בחלב, כדאיתא התם."
+    },
+    {
+      "timestamp": "04:50",
+      "text": "How do you see that from *basar b’chalav*?"
+    },
+    {
+      "timestamp": "04:52",
+      "text": "Because the Torah says that if you take meat and you cook it in milk, and then you remove the meat—so there’s no—and then you drink the milk, is that *pleitos*?"
+    },
+    {
+      "timestamp": "05:06",
+      "text": "Or maybe it’s the opposite, maybe it’s the case that you eat the meat, and the meat has now absorbed the milk."
+    },
+    {
+      "timestamp": "05:14",
+      "text": "So we’ll figure that out in a moment, but that’s considered *gufo shel issur*, and that’s derived from *basar b’chalav*."
+    },
+    {
+      "timestamp": "05:22",
+      "text": "In other words, the *issur* of *basar b’chalav* takes for granted that *ta’am k’ikkar*."
+    },
+    {
+      "timestamp": "05:28",
+      "text": "Now, maybe not in every case, maybe if you eat a cheeseburger there’s *mamashus* of *basar* and *mamashus* of *chalav* in your *ta’aroves*, but we know that the Torah *assur-ed* *basar b’chalav* even when it’s merely *ta’am*, like I said, when you cooked the meat in milk and you then separated them and then you eat the component parts separately, so that’s an *issur d’Oraisa*."
+    },
+    {
+      "timestamp": "05:50",
+      "text": "And that’s the third type of *ta’am k’ikkar* because there’s *gufo shel issur*."
+    },
+    {
+      "timestamp": "05:56",
+      "text": "ואף על פי שגוף החלב נתערב בבשר, טעם כעיקר מקרי."
+    },
+    {
+      "timestamp": "06:02",
+      "text": "So even—you might have thought that this isn’t *ta’am k’ikkar* because the *guf hachalav* went into the *basar*."
+    },
+    {
+      "timestamp": "06:08",
+      "text": "So what does that mean? We now see his case, right?"
+    },
+    {
+      "timestamp": "06:12",
+      "text": "The meat has actually absorbed milk."
+    },
+    {
+      "timestamp": "06:16",
+      "text": "Some of the milk went into the meat."
+    },
+    {
+      "timestamp": "06:20",
+      "text": "Nevertheless, it’s still considered *ta’am*."
+    },
+    {
+      "timestamp": "06:24",
+      "text": "Why? כיון שגוף החלב נבלע בבשר, because it’s been absorbed."
+    },
+    {
+      "timestamp": "06:30",
+      "text": "It disappears. I don’t see any *chalav*."
+    },
+    {
+      "timestamp": "06:34",
+      "text": "When I go ahead, I take my pot of milk, I throw in some meat, I boil it, I remove the meat."
+    },
+    {
+      "timestamp": "06:42",
+      "text": "It looks just like plain meat, I don’t see any milk, but there is *gufo shel chalav* in it, but it’s not visible, and that’s why it’s called *ta’am*."
+    },
+    {
+      "timestamp": "06:54",
+      "text": "ואינו כדברים הנתערבין לח בלח, דהוא עיקר מקרי."
+    },
+    {
+      "timestamp": "07:02",
+      "text": "In other words, if you have a *ta’aroves* of *lach b’lach*, *issur* and *heter* that’s mixed together, liquids, two liquids that are mixed together, so that is not a question of *ta’am*, because in that case you don’t have one swallowing up the other."
+    },
+    {
+      "timestamp": "07:20",
+      "text": "You might have *rov*, but it’s not the *pshat* that the *mi’ut* is subsumed into the *rov*."
+    },
+    {
+      "timestamp": "07:30",
+      "text": "At least that’s what he’s assuming, this is a *chiddush*, everything about this Ran is a *chiddush* actually."
+    },
+    {
+      "timestamp": "07:36",
+      "text": "So it’s not *k’dvarim hanis’arvin lach b’lach*, in other words, *d’hu ikkar mikrei*."
+    },
+    {
+      "timestamp": "07:42",
+      "text": "That’s not *ta’am k’ikkar*, that’s *ikkar*."
+    },
+    {
+      "timestamp": "07:46",
+      "text": "Even if you hold *ta’am k’ikkar lav d’Oraisa*, it would be *assur*."
+    },
+    {
+      "timestamp": "07:52",
+      "text": "כיון שכל אחד בא לו בחבירו, each one is intermingled with the other one."
+    },
+    {
+      "timestamp": "07:58",
+      "text": "אבל כאן החלב נבלע בבשר."
+    },
+    {
+      "timestamp": "08:02",
+      "text": "The milk has been actually absorbed, subsumed into the *basar*."
+    },
+    {
+      "timestamp": "08:08",
+      "text": "היכי דרשי להו רבנן לקראי, וסבירא להו לפום סוגיא דהתם דגמרינן טעם כעיקר לכל איסורין שבתורה."
+    },
+    {
+      "timestamp": "08:18",
+      "text": "So again, we have over here three *chiddushim*, three types of *ta’am k’ikkar*, each with its own source."
+    },
+    {
+      "timestamp": "08:28",
+      "text": "Now, the difference between one and two versus three is very straightforward, like three, like we said, there’s *mamashus* of *issur*, there actually is milk that’s been absorbed into this meat."
+    },
+    {
+      "timestamp": "08:42",
+      "text": "But what’s the difference between one versus two?"
+    },
+    {
+      "timestamp": "08:46",
+      "text": "So when I first read it, I thought, I don’t know, maybe number one is some type of metaphysical thing, right?"
+    },
+    {
+      "timestamp": "08:54",
+      "text": "It’s not *gufo*, it’s not *pleitos*."
+    },
+    {
+      "timestamp": "08:58",
+      "text": "But I think that’s clearly incorrect."
+    },
+    {
+      "timestamp": "09:02",
+      "text": "*L’ma’aseh*, the *ta’am* changed."
+    },
+    {
+      "timestamp": "09:06",
+      "text": "In other words, this water tastes like wine. This isn’t magic."
+    },
+    {
+      "timestamp": "09:12",
+      "text": "I don’t know what the science is either, but this isn’t metaphysical, it is physical."
+    },
+    {
+      "timestamp": "09:20",
+      "text": "The water does taste like grapes, but it’s different, apparently, than number two."
+    },
+    {
+      "timestamp": "09:30",
+      "text": "In other words, now, if I were guessing the difference is—and again, this is non-scientific, this is a difference that this is *k’fi re’os ha’ayin*."
+    },
+    {
+      "timestamp": "09:44",
+      "text": "Let’s give a *mashal*, I think, for category one would be smell."
+    },
+    {
+      "timestamp": "09:50",
+      "text": "So I smell a rose."
+    },
+    {
+      "timestamp": "09:54",
+      "text": "Now, nothing of the rose has been depleted or diminished."
+    },
+    {
+      "timestamp": "10:00",
+      "text": "Everything is the same, but I enjoy the smell."
+    },
+    {
+      "timestamp": "10:06",
+      "text": "Now, you’re right, probably scientifically that’s not actually what’s happening."
+    },
+    {
+      "timestamp": "10:12",
+      "text": "There are smell particles that are emanating from the rose, that are leaving the rose, that are going into my nose, but none of that is visible."
+    },
+    {
+      "timestamp": "10:22",
+      "text": "And so the way I see it is the rose stayed exactly the same, unchanged, but I was able to enjoy the *rei’ach*."
+    },
+    {
+      "timestamp": "10:32",
+      "text": "So the same thing over here."
+    },
+    {
+      "timestamp": "10:34",
+      "text": "These grapes, as far as I could tell, they went in, they went out, they look the same, but they impacted the flavor of the water."
+    },
+    {
+      "timestamp": "10:46",
+      "text": "That’s category one."
+    },
+    {
+      "timestamp": "10:48",
+      "text": "Category two, that’s not actually what’s happening."
+    },
+    {
+      "timestamp": "10:54",
+      "text": "Somehow or another, when you cook meat in a pot, you took the *chazir* in the pot, so none of the *mamashus* of the *chazir* went into the walls of the pot, but its *ta’am* did."
+    },
+    {
+      "timestamp": "11:10",
+      "text": "These microscopic *ta’am* particles that you don’t actually see."
+    },
+    {
+      "timestamp": "11:16",
+      "text": "Sometimes you see them, sometimes you don’t."
+    },
+    {
+      "timestamp": "11:20",
+      "text": "What do I mean sometimes you see them?"
+    },
+    {
+      "timestamp": "11:22",
+      "text": "You don’t see them in walls of pots, but you certainly see them in water, right?"
+    },
+    {
+      "timestamp": "11:28",
+      "text": "When you cook *chazir* in water, so the water looks different, right? Like chicken soup broth."
+    },
+    {
+      "timestamp": "11:38",
+      "text": "The broth now tastes different, even though you put the chicken in, you take the chicken out."
+    },
+    {
+      "timestamp": "11:46",
+      "text": "Let’s even imagine the chicken is the same shape, size, weight, but the point is that the *bli’os* left the chicken and went into the water."
+    },
+    {
+      "timestamp": "12:00",
+      "text": "And that’s what we’re calling category two."
+    },
+    {
+      "timestamp": "12:04",
+      "text": "And when it comes to *bli’os* in *keilim*, that’s what’s happening."
+    },
+    {
+      "timestamp": "12:10",
+      "text": "Now, you might say, one second, every time—I’ve never tasted *bli’os* in *keilim*, right?"
+    },
+    {
+      "timestamp": "12:18",
+      "text": "I use the same pots every night, and it’s not like I taste last night’s supper when I cook supper tonight, right?"
+    },
+    {
+      "timestamp": "12:28",
+      "text": "I cook potatoes in the same pot an hour earlier, make it even *ben yomo*, I cooked chicken in the same pot, and my potatoes don’t taste like chicken."
+    },
+    {
+      "timestamp": "12:42",
+      "text": "So why is that?"
+    },
+    {
+      "timestamp": "12:44",
+      "text": "So the *pashtus* is because our *keilim* are non-porous."
+    },
+    {
+      "timestamp": "12:52",
+      "text": "Now, they’re not actually entirely non-porous, but the alloys, stainless steel, other things that we use, are much less porous than the materials that were existing in the Torah’s time and in the Gemara’s time and in the Rishonim’s time."
+    },
+    {
+      "timestamp": "13:12",
+      "text": "Because as you’ll read throughout the Gemara, it’s going to say, you know, what happens—what’s the *halacha* if you cook potatoes in a *treif* pot?"
+    },
+    {
+      "timestamp": "13:22",
+      "text": "So you ask a *kapila armaya*, you ask a non-Jewish chef to taste the potatoes, and he’ll tell you, maybe it tastes like *chazir*, maybe it doesn’t."
+    },
+    {
+      "timestamp": "13:34",
+      "text": "If it doesn’t, right—we’ve never—that would basically never happen for us, for our *keilim*."
+    },
+    {
+      "timestamp": "13:42",
+      "text": "But that’s because we’re using different types of materials than they are."
+    },
+    {
+      "timestamp": "13:50",
+      "text": "Now, it does raise an interesting question, which is: maybe if that’s true, we shouldn’t need kosher *keilim* anymore."
+    },
+    {
+      "timestamp": "14:00",
+      "text": "I mean, why don’t we just have one set of *keilim* for *milchigs* and *fleishigs*?"
+    },
+    {
+      "timestamp": "14:06",
+      "text": "Because after all, I’ve never—if I know with near certainty that I’m not going to taste any *bli’os*, so then what’s the purpose?"
+    },
+    {
+      "timestamp": "14:18",
+      "text": "Now, maybe that is indeed what the *halacha* is or should be."
+    },
+    {
+      "timestamp": "14:24",
+      "text": "Rabbi Schachter, whenever he talks about it, he says we should have a rabbinic convention and all the rabbis should get together and basically decide that you don’t need kosher *keilim* anymore."
+    },
+    {
+      "timestamp": "14:36",
+      "text": "So and maybe, maybe this point is a *snif l’hakel*."
+    },
+    {
+      "timestamp": "14:44",
+      "text": "I did see, I read one article who tried to argue that even in the times of the Gemara and Rishonim this was also largely true, and they still never—I didn’t quite understand that *mahalach*, though again, it’s somewhat of a scientific question which I don’t know the answer."
+    },
+    {
+      "timestamp": "15:02",
+      "text": "And actually, I saw there are a number of *poskim*—nobody says that *l’ma’aseh* as far as I know, though maybe it’s a *snif*."
+    },
+    {
+      "timestamp": "15:12",
+      "text": "There are some *poskim*, I saw an OU Teshuvah more or less accepts that, that if you know with certainty that there’s no *bli’os*, then maybe *hachinami*."
+    },
+    {
+      "timestamp": "15:24",
+      "text": "In other words, they were asking about a certain type of material, I don’t remember what it was, not a standard material that we use in our own homes, but in some type of very expensive industrial material that they checked with, I don’t know, radioactive isotopes, I don’t know how they checked it, somehow or another they determined there are no *bli’os*, so maybe *taka* it’s okay."
+    },
+    {
+      "timestamp": "15:48",
+      "text": "Our *keilim* have some amount of *bli’os*, they’re not totally non-porous."
+    },
+    {
+      "timestamp": "15:54",
+      "text": "That’s why when you have people with real severe allergies, sometimes there is a concern with *bli’os*."
+    },
+    {
+      "timestamp": "16:04",
+      "text": "But, but there certainly is never, almost never, I’ve never experienced it, practical *nosein ta’am*."
+    },
+    {
+      "timestamp": "16:14",
+      "text": "So therefore it might still be that since *Chazal*, though maybe it’s only *d’Rabbanan*, said that when you cook in *treif keilim* it’s *assur* if it’s *ben yomo*, so it’s some type of *davar she’b’minyan* because and certainly *l’chatchila* maybe you can’t do it because *ein mevatlin issur l’chatchila*."
+    },
+    {
+      "timestamp": "16:36",
+      "text": "These are all questions we’ll get back to later."
+    },
+    {
+      "timestamp": "16:40",
+      "text": "But the point is that that’s category two."
+    },
+    {
+      "timestamp": "16:44",
+      "text": "So category two, there is—it’s somehow part of it, part of that *chazir* went into the walls of the pot and landed inside of my potatoes, but it wasn’t *gufo*."
+    },
+    {
+      "timestamp": "17:02",
+      "text": "And then category three is *gufo*."
+    },
+    {
+      "timestamp": "17:08",
+      "text": "Now, if I were to stop here, I would think that we need all three *drashos*, at least assuming all three are true, assuming let’s say *ta’am k’ikkar d’Oraisa*, all three are true, and so we need three *drashos* for three different types of *ta’am*."
+    },
+    {
+      "timestamp": "17:26",
+      "text": "What’s interesting is the next line, which he really has to admit from the Gemara because the Gemara talks about it this way, he says: ואם תאמר, הרי תלתא כתובים, שלשה כתובים באים כאחד."
+    },
+    {
+      "timestamp": "17:40",
+      "text": "I would have said there’s not *shlosha kesuvim*, that’s *shlosha kesuvim* to teach me three *dinim*."
+    },
+    {
+      "timestamp": "17:48",
+      "text": "ואין מלמדין. In other words, we assume—he says that even though there are three *drashos* teaching me three types of *ta’am*, but once I know one is true, then I know two and three are true."
+    },
+    {
+      "timestamp": "18:04",
+      "text": "Even though I would have thought that there’s a bigger *chiddush* in one over the other."
+    },
+    {
+      "timestamp": "18:10",
+      "text": "But there isn’t, the Ran thinks."
+    },
+    {
+      "timestamp": "18:14",
+      "text": "Because in the end of the day, it would seem—we might have to modify this later—but when I’m reading the Ran, what it sounds like to me he’s saying is that the real question is: does *ta’am* exist?"
+    },
+    {
+      "timestamp": "18:28",
+      "text": "Is that a *d’Oraisa* consideration?"
+    },
+    {
+      "timestamp": "18:32",
+      "text": "And what all three of these *drashos* teach me is yes, it is a *d’Oraisa* consideration."
+    },
+    {
+      "timestamp": "18:40",
+      "text": "The easiest way to say it—we’ll have to see if this is accurate or not—but the easiest way to say it is that from all three of these things I see that *ta’am* is *ein batel*."
+    },
+    {
+      "timestamp": "18:56",
+      "text": "In which case it’s *assur*."
+    },
+    {
+      "timestamp": "19:00",
+      "text": "And so yes, in one case it’s *ta’am* without *mamash*, in one case it’s *ta’am* that comes from *mamash*, but in the end of the day, either we take *ta’am* into consideration or we don’t."
+    },
+    {
+      "timestamp": "19:14",
+      "text": "And once we do take *ta’am* into consideration, then really it should be that I learn out one from the other."
+    },
+    {
+      "timestamp": "19:22",
+      "text": "So if it just said *mishras*, I could learn the other two."
+    },
+    {
+      "timestamp": "19:26",
+      "text": "That’s the easier one because that’s *lichora* the biggest *chiddush*, but apparently even the other direction."
+    },
+    {
+      "timestamp": "19:34",
+      "text": "So what’s the answer?"
+    },
+    {
+      "timestamp": "19:36",
+      "text": "לא, דאמרינן בסוגיא דהתם דגעולי כותים חידוש הוא, משום דנותן טעם לפגם הוא, דקדרה בת יומא נמי אי אפשר דלא פגמה פורתא."
+    },
+    {
+      "timestamp": "19:50",
+      "text": "No, there’s a *chiddush* in each one."
+    },
+    {
+      "timestamp": "19:54",
+      "text": "I can’t learn out from *giyulei kutim*. Why?"
+    },
+    {
+      "timestamp": "19:58",
+      "text": "Because it’s a *chiddush*. Meaning it doesn’t follow the normal rules."
+    },
+    {
+      "timestamp": "20:04",
+      "text": "Why not? Normally we assume *nosein ta’am l’fgam* is *muttar*."
+    },
+    {
+      "timestamp": "20:10",
+      "text": "And apparently these *bli’os* after 24 hours they go bad."
+    },
+    {
+      "timestamp": "20:18",
+      "text": "And again, all the concepts we’re going to see here, we’re going to see more of them throughout the year, so this is not it for any of this."
+    },
+    {
+      "timestamp": "20:28",
+      "text": "Anyway, these *bli’os* go bad, and when I cook *chazir* in my pot and 25 hours later I cook potatoes in the pot, yes, my potatoes might have *ta’am chazir* in it, but it’s going to be putrid, it’s going to make the potatoes taste worse, not better."
+    },
+    {
+      "timestamp": "20:48",
+      "text": "And therefore really it should be *assur*, it should be *muttar*."
+    },
+    {
+      "timestamp": "20:54",
+      "text": "And yet the Torah said you have to *kasher keilim*, presumably even *eino ben yomo keilim*."
+    },
+    {
+      "timestamp": "21:02",
+      "text": "You can’t just wait till they’re *eino ben yomo* and start using them."
+    },
+    {
+      "timestamp": "21:06",
+      "text": "So there’s a *chiddush* and therefore we can’t learn from there, because usually even if you say *ta’am k’ikkar* it’s only if it’s *l’shvach*."
+    },
+    {
+      "timestamp": "21:16",
+      "text": "In other words, if I put some—some *chazir* fell into my oatmeal, right?"
+    },
+    {
+      "timestamp": "21:22",
+      "text": "So I’m assuming that doesn’t taste very good."
+    },
+    {
+      "timestamp": "21:26",
+      "text": "So even though I could taste the *chazir*, it’s *muttar* to eat the oatmeal because it makes it worse."
+    },
+    {
+      "timestamp": "21:34",
+      "text": "So but here we’re saying even though it makes it worse, it’s still *assur*."
+    },
+    {
+      "timestamp": "21:40",
+      "text": "So it’s a *chiddush* we can’t learn."
+    },
+    {
+      "timestamp": "21:42",
+      "text": "ובשר בחלב נמי חידוש הוא, כדאיתא התם."
+    },
+    {
+      "timestamp": "21:48",
+      "text": "We’ll get to that Gemara, we’ll see why it’s a *chiddush*."
+    },
+    {
+      "timestamp": "21:52",
+      "text": "But basically it’s a *chiddush* because it’s only *assur* *al yedei bishul*, *derech bishul assra Torah*."
+    },
+    {
+      "timestamp": "22:00",
+      "text": "הלכך גמרינן טעם כעיקר לכל איסורין שבתורה ממישרת."
+    },
+    {
+      "timestamp": "22:06",
+      "text": "Really the only valid source of these three is *mishras*."
+    },
+    {
+      "timestamp": "22:12",
+      "text": "וקרא דכל אשר יגע בבשרה יקדש מוקמינן לרבנן התם לאתויי מצרף לאיסור, דלא גמרי מיניה לכל איסורין שבתורה דחולין מקדשים לא ילפינן, היינו טעמיה דרבנן."
+    },
+    {
+      "timestamp": "22:30",
+      "text": "So the Rabbanan hold *ta’am k’ikkar d’Oraisa*."
+    },
+    {
+      "timestamp": "22:34",
+      "text": "So there is another, a fourth source for *ta’am k’ikkar*, but that’s by *kodshim*."
+    },
+    {
+      "timestamp": "22:42",
+      "text": "That’s *kol asher yiga b’vshara yikdash*, meaning to say let’s say a *chatas* touched a *shelamim*, so now the *shelamim* has the *dinim*, the *chumros* of the *chatas*, you could only eat it for *yom v’laila*, for *zichrei kehuna*."
+    },
+    {
+      "timestamp": "22:58",
+      "text": "And that teaches me actually not just *ta’am k’ikkar*, but *heter mitztaref l’issur*."
+    },
+    {
+      "timestamp": "23:06",
+      "text": "But we can’t learn that to *chullin*, because *chullin mikodshim lo yalfinan*."
+    },
+    {
+      "timestamp": "23:14",
+      "text": "It’s a *machlokes* over there, when he says *Chachamim*, it’s a *machlokes* between Rebbi Akiva and the *Chachamim* if we learn out *heter mitztaref l’issur* from *mishras*."
+    },
+    {
+      "timestamp": "23:26",
+      "text": "That’s what Rebbi Akiva says, or from *kol asher yiga b’vshara*."
+    },
+    {
+      "timestamp": "23:32",
+      "text": "ולרבי עקיבא מוקי לה התם ממישרת לאתויי מצרף לאיסור, ואפילו הכי ממישרת וחטאת שני כתובים באים כאחד ואין מלמדין."
+    },
+    {
+      "timestamp": "23:44",
+      "text": "אף על גב דכתב רחמנא חטאת, נזיר לא אתי, דחולין מקדשים לא ילפינן, לכתוב רחמנא נזיר ולא לכתוב חטאת, הלכך הוו שני כתובים."
+    },
+    {
+      "timestamp": "23:58",
+      "text": "Okay. **[Student:]** Rabbi, did you want to ask a question before? You raised your hand."
+    },
+    {
+      "timestamp": "24:04",
+      "text": "**[Rabbi:]** Yeah, I was just about the *metzius* of *armaya d’pas*, like there’s people have let’s say cast iron pans, and the whole idea is this exact thing, that you basically don’t wash it with like our modern cleaning chemicals, and the idea is that you let the *ta’am* build up over time, that’s like..."
+    },
+    {
+      "timestamp": "24:24",
+      "text": "I don’t think it’s *ta’am*. In other words, when you use cast iron pans, I’m not a foodie, but the idea is that it builds a patina, you’re right, which comes from maybe your—whatever oil you used."
+    },
+    {
+      "timestamp": "24:44",
+      "text": "And that—but and that basically serves as a lubricant, so you don’t need oil and it prevents sticking and other *maylos*."
+    },
+    {
+      "timestamp": "24:58",
+      "text": "But even when you’re using cast iron pans, you’re not supposed to be able to taste, you know, yesterday’s food when you cook today."
+    },
+    {
+      "timestamp": "25:10",
+      "text": "Yeah, maybe you do to a larger degree because you’re not supposed to scrub it, you’re supposed to just gently wash it, and it could be that there’s a higher—you know, a higher likelihood."
+    },
+    {
+      "timestamp": "25:24",
+      "text": "My sense is that today’s cast—you know, and it’s true, like you know, real *mumchin* will like try to get a cast iron pan that’s 100 years old, that’s, you know, really *chashuv*, when they really knew how to make things, right?"
+    },
+    {
+      "timestamp": "25:42",
+      "text": "So it’s a good question. I don’t know, I haven’t used them enough."
+    },
+    {
+      "timestamp": "25:48",
+      "text": "I assume that there’s not that much noticeable *bli’os*, but maybe there is more."
+    },
+    {
+      "timestamp": "25:54",
+      "text": "**[Student:]** Is it possible that it’s our modern cleaning processes which take away a lot of *ta’am* because we use very hot water and a lot of chemicals?"
+    },
+    {
+      "timestamp": "26:04",
+      "text": "**[Rabbi:]** And so that might have as a *pshar* to use pans that were burnt out or were not necessarily..."
+    },
+    {
+      "timestamp": "26:14",
+      "text": "So maybe that’s why we still need *keilim*. *Seira tu bachurim*."
+    },
+    {
+      "timestamp": "26:22",
+      "text": "And and yeah, you know, you certainly might be right."
+    },
+    {
+      "timestamp": "26:28",
+      "text": "I mean, I don’t know about hot water."
+    },
+    {
+      "timestamp": "26:32",
+      "text": "They will see when we get to the *halachos* of dishwashing, they used to boil their pots in other things when they cleaned them."
+    },
+    {
+      "timestamp": "26:42",
+      "text": "They had all these *halachos* of—you’ll see when we get to the *simanim* on dishwashing, they’re using cauldrons that—because how else—they also used hot water and they didn’t have hot water from the tap, so they would—they were also using hot water, that’s not a modern invention as far as I know."
+    },
+    {
+      "timestamp": "27:02",
+      "text": "**[Student:]** And their soap was much more severe than ours."
+    },
+    {
+      "timestamp": "27:06",
+      "text": "**[Rabbi:]** Oh my goodness, the ashes."
+    },
+    {
+      "timestamp": "27:10",
+      "text": "Anyway, yeah."
+    },
+    {
+      "timestamp": "27:12",
+      "text": "**[Student:]** I think Rabbi Eider had a controversial *teshuvah* about modern dishwashing chemicals, and they had someone with a lab to do testing to see whether or not..."
+    },
+    {
+      "timestamp": "27:26",
+      "text": "**[Rabbi:]** And what did he—what did he say?"
+    },
+    {
+      "timestamp": "27:28",
+      "text": "**[Student:]** He thought that there—I think that he thought that there wasn’t anything left after it’s washed with soap."
+    },
+    {
+      "timestamp": "27:36",
+      "text": "That was—and that he’s using—I think he wanted to use that at least as a *snif l’hakel*, but maybe even to tell people not to have multiple sets of pots."
+    },
+    {
+      "timestamp": "27:46",
+      "text": "**[Rabbi:]** Really? Wow."
+    },
+    {
+      "timestamp": "27:48",
+      "text": "There is, I remember there is a back and forth, I could send you the link to it in *HaMa’ayan*, which is the Shalhevet Torah journal, and they had a back and forth several—in several issues about this question as well, about what was in olden days and what was now and what changed."
+    },
+    {
+      "timestamp": "28:12",
+      "text": "So and whether it’s a *snif*."
+    },
+    {
+      "timestamp": "28:16",
+      "text": "So there is a—there is a contemporary discussion about that."
+    },
+    {
+      "timestamp": "28:22",
+      "text": "As far as I know, the mainstream *poskim* all continue to say that you need separate pans, but like I said, if theoretically there are *poskim* that I did see that if—if you could know that there’s zero *bli’os*, then maybe it would be different."
+    },
+    {
+      "timestamp": "28:44",
+      "text": "But um, yeah, at some point we should—we should get back to that question."
+    },
+    {
+      "timestamp": "28:52",
+      "text": "Yeah."
+    },
+    {
+      "timestamp": "28:54",
+      "text": "**[Student:]** Why do you think that the Ran’s second category is even a case where it doesn’t diminish in size?"
+    },
+    {
+      "timestamp": "29:02",
+      "text": "**[Rabbi:]** But something left."
+    },
+    {
+      "timestamp": "29:04",
+      "text": "Now, again, I can’t ex—to be honest, I can’t explain..."
+    },
+    {
+      "timestamp": "29:10",
+      "text": "We’ll get to the Ramban as well."
+    },
+    {
+      "timestamp": "29:14",
+      "text": "Maybe the Ramban is different."
+    },
+    {
+      "timestamp": "29:18",
+      "text": "Maybe not. Well, we—I hope to get to the Ramban."
+    },
+    {
+      "timestamp": "29:22",
+      "text": "Again, I can’t really explain the science of the Ran."
+    },
+    {
+      "timestamp": "29:28",
+      "text": "Again, but but I think these are three categories *l’fi re’os ha’ayin*."
+    },
+    {
+      "timestamp": "29:38",
+      "text": "Yeah."
+    },
+    {
+      "timestamp": "29:40",
+      "text": "**[Student:]** This *savra* of the pot, possibly maybe theoretically, would even apply if a pot was so good that even *ben yomo* we could do it, or is it only in a non-ben yomo?"
+    },
+    {
+      "timestamp": "29:52",
+      "text": "**[Rabbi:]** It’s never—nobody’s going to be *mattir l’chatchila*."
+    },
+    {
+      "timestamp": "29:58",
+      "text": "But when you have *b’di’eved* *shailos* or *sha’as hadchak* *shailos*, we we take this into consideration."
+    },
+    {
+      "timestamp": "30:08",
+      "text": "I’ll give you some—another time as we get—we talk about practical *shailos* over the year where where I’ve seen *poskim* throw this in."
+    },
+    {
+      "timestamp": "30:22",
+      "text": "Throw it in a pot. All right."
+    },
+    {
+      "timestamp": "30:28",
+      "text": "So continuing with the Ran."
+    },
+    {
+      "timestamp": "30:34",
+      "text": "I think we’re up to: נמצא עכשיו, דבין לרבנן בין לרבי עקיבא לית להו היתר מצטרף לאיסור, חוץ מנזיר."
+    },
+    {
+      "timestamp": "30:46",
+      "text": "ורבי עקיבא פשטו לו תרי קראי לטעם כעיקר, בשר בחלב וגעולי כותים, דלא הוו שני כתובים."
+    },
+    {
+      "timestamp": "30:58",
+      "text": "דמבשר בחלב ליכא למגמר, דחידוש הוא, ומגעולי כותים סבר לה רבי עקיבא דאיכא למגמר, דגעולי כותים לרבי עקיבא לאו חידוש הוא, דלא אסרה תורה אלא קדרה בת יומא."
+    },
+    {
+      "timestamp": "31:14",
+      "text": "ואז מזה מן התורה אתה מותר להשתמש בקדרה שאינה בת יומא, דסבר לה רבי עקיבא דקדרה בת יומא לא פגמה כלל."
+    },
+    {
+      "timestamp": "31:26",
+      "text": "נמצא, דבין לרבנן בין לרבי עקיבא אית להו טעם כעיקר בכל איסורין שבתורה, לפום ריהטא ופשטא דסוגיא דהתם."
+    },
+    {
+      "timestamp": "31:38",
+      "text": "ולית להו היתר מצטרף לאיסור אלא בחטאת בלבד."
+    },
+    {
+      "timestamp": "31:44",
+      "text": "וסוגיא דהכא, meaning *Chullin* 108b, משמע דטעם כעיקר דרבנן, דאמרינן לא צריכא אלא לטעם כעיקר, ובקדשים אסור, משמע קדשים הוא דאסור מדאורייתא וחולין לא."
+    },
+    {
+      "timestamp": "32:02",
+      "text": "So the Ran says we’ve got a big *stira*."
+    },
+    {
+      "timestamp": "32:06",
+      "text": "We have two *sugyos*."
+    },
+    {
+      "timestamp": "32:08",
+      "text": "The *sugya* in *Chullin* says: לא, צריכא אלא לטעם כעיקר בקדשים, which sounds like the *din* of *ta’am k’ikkar* is only for *kodshim*, not *chullin*."
+    },
+    {
+      "timestamp": "32:22",
+      "text": "The Gemara over there seems to take for granted that everybody holds *ta’am k’ikkar d’Oraisa*."
+    },
+    {
+      "timestamp": "32:30",
+      "text": "There’s only a *machlokes* how you learn it out."
+    },
+    {
+      "timestamp": "32:34",
+      "text": "But everybody agrees *ta’am k’ikkar d’Oraisa*."
+    },
+    {
+      "timestamp": "32:38",
+      "text": "Everybody agrees *heter* is not *mitztaref l’issur* for *chullin*."
+    },
+    {
+      "timestamp": "32:44",
+      "text": "So *stira* in *sugyos*."
+    },
+    {
+      "timestamp": "32:48",
+      "text": "וכן פסק רש\"י ז\"ל, this is Rashi both in *Chullin* and in *Pesachim*."
+    },
+    {
+      "timestamp": "32:56",
+      "text": "Though he has a slightly different *kneitch* in each one."
+    },
+    {
+      "timestamp": "33:00",
+      "text": "דטעם כעיקר דרבנן, כדמוכח סוגיין."
+    },
+    {
+      "timestamp": "33:04",
+      "text": "In other words, we’re going to accept the *sugya* in *Chullin*, the *pashtus* of the *sugya* in *Chullin*, *ta’am k’ikkar*—so even though we have these three *psukim*, these three sources for *ta’am k’ikkar*, somehow or another, it’s only a *din d’Rabbanan* for *chullin*."
+    },
+    {
+      "timestamp": "33:24",
+      "text": "והביא עוד ראיה. So *raya* number one is the *sugya* in *Chullin*, which says *ta’am k’ikkar b’kodshim assur*, *mashma chullin muttar*."
+    },
+    {
+      "timestamp": "33:36",
+      "text": "*Raya* number two: ומדקאמרינן פרק כל הבשר, גבי טיפת חלב, דאמר אביי שמע מינה טעמו ולא ממשו בעלמא דאורייתא, דאי סלקא דעתך דרבנן בשר בחלב מאי טעמא לא גמרינן."
+    },
+    {
+      "timestamp": "33:54",
+      "text": "ורבא דחייה, ואמר דרך בישול אסרה תורה, אלמא סבר ליה לרבא טעמו ולא ממשו דרבנן."
+    },
+    {
+      "timestamp": "34:06",
+      "text": "So Abaye says I could prove *ta’am k’ikkar d’Oraisa* from *basar b’chalav*, and Rava says no *raya* from there."
+    },
+    {
+      "timestamp": "34:16",
+      "text": "Why? It’s a *chiddush*, *derech bishul assra Torah*."
+    },
+    {
+      "timestamp": "34:20",
+      "text": "So bottom line, at least last word, at least Rava, is it’s *lav d’Oraisa*."
+    },
+    {
+      "timestamp": "34:28",
+      "text": "*Raya* number two that *ta’am k’ikkar*’s *lav d’Oraisa*."
+    },
+    {
+      "timestamp": "34:32",
+      "text": "*Basar b’chalav*, yes, it’s *d’Oraisa*, that’s an exception, but for *issur v’heter*, *sha’ar issurim*, it’s *muttar* *mi’d’Oraisa*."
+    },
+    {
+      "timestamp": "34:42",
+      "text": "עוד הביא ראיה. *Raya* number three of Rashi: ומדרבי יוחנן התם פרק בתרא דעבודה זרה, כל שטעמו וממשו אסור ולוקין עליו, וזהו כזית בכדי אכילת פרס, טעמו ולא ממשו אסור ואין לוקין עליו."
+    },
+    {
+      "timestamp": "34:58",
+      "text": "דאי סלקא דעתך טעם כעיקר דאורייתא, אמאי אין לוקין עליו, אלא שמע מינה דרבנן."
+    },
+    {
+      "timestamp": "35:08",
+      "text": "The Gemara in *Avodah Zarah* says *ta’am u’mamasho*, which is *kezayis b’kdei achilas pras*, you get *malkus*. So that’s *d’Oraisa*."
+    },
+    {
+      "timestamp": "35:18",
+      "text": "*Ta’am belo mamasho*, so there is *ta’am*, but there’s no *mamasho*, not *kezayis b’kdei achilas pras*, you don’t get *malkus*."
+    },
+    {
+      "timestamp": "35:28",
+      "text": "Why not? Must be *ta’am k’ikkar lav d’Oraisa*."
+    },
+    {
+      "timestamp": "35:34",
+      "text": "So we have now a third *raya* that *ta’am k’ikkar* is *lav d’Oraisa*."
+    },
+    {
+      "timestamp": "35:40",
+      "text": "**[Student:]** Does *mamasho* always mean *kezayis b’kdei achilas pras*?"
+    },
+    {
+      "timestamp": "35:44",
+      "text": "**[Rabbi:]** That’s a great question, and we’re going to work on that."
+    },
+    {
+      "timestamp": "35:50",
+      "text": "That’s one of the central debates in the Rishonim about this *sugya*: how are we going to define *ta’am u’mamasho*?"
+    },
+    {
+      "timestamp": "36:00",
+      "text": "Right now, it’s Ran just quoting Rashi, so let’s just see what he says."
+    },
+    {
+      "timestamp": "36:06",
+      "text": "ואם תאמר אם כן קשיא הך סוגיא דפסחים."
+    },
+    {
+      "timestamp": "36:10",
+      "text": "So great, so we have three *rayos* that *ta’am k’ikkar*’s *lav d’Oraisa*."
+    },
+    {
+      "timestamp": "36:14",
+      "text": "But we still have to deal with the Gemara in *Pesachim*, which seemed to conclude that everybody agrees *ta’am k’ikkar*’s *d’Oraisa*."
+    },
+    {
+      "timestamp": "36:24",
+      "text": "And this is just Ran so far quoting Rashi."
+    },
+    {
+      "timestamp": "36:28",
+      "text": "ההיא סוגיא דפסחים משמע דבין לרבי עקיבא בין לרבנן טעם כעיקר דאורייתא כדמוכח להו מקראי."
+    },
+    {
+      "timestamp": "36:38",
+      "text": "תירץ רב ז\"ל, Rashi answered, דסברי הני אמוראי בתראי דממישרת ליכא למגמר, דגמרי מיניה רבנן משום דהוו געולי כותים ומישרת שני כתובים הבאים כאחד."
+    },
+    {
+      "timestamp": "36:54",
+      "text": "דגעולי כותים סבר לה כרבי עקיבא דלאו חידוש הוא, ומישרת סבר לה כרבנן דאתי טעם כעיקר."
+    },
+    {
+      "timestamp": "37:06",
+      "text": "So the answer is: we we have two *mekoros* that *ta’am k’ikkar d’Oraisa*, *shnei kesuvim ein melamdin*."
+    },
+    {
+      "timestamp": "37:14",
+      "text": "We could theoretically learn it out from *mishras*, we could theoretically learn it out from *giyulei klei Midian*, but once that’s true, then we have no *makor*."
+    },
+    {
+      "timestamp": "37:26",
+      "text": "It’s true in those two contexts alone, so surely by *nazir* *ta’am k’ikkar*, by *keilim* it would seem *ta’am k’ikkar*, but *ein melamdin*."
+    },
+    {
+      "timestamp": "37:38",
+      "text": "That’s answer number one of Rashi."
+    },
+    {
+      "timestamp": "37:42",
+      "text": "Answer number two: אינמי סבר לה בגעולי כותים כרבנן דחידוש הוא, No, it’s the opposite approach."
+    },
+    {
+      "timestamp": "37:48",
+      "text": "You can’t learn from either."
+    },
+    {
+      "timestamp": "37:50",
+      "text": "You can’t learn from *keilim* because it’s a *chiddush* because Torah *assur-ed* *eino ben yomo*."
+    },
+    {
+      "timestamp": "37:56",
+      "text": "וממישרת סבר לה כרבי עקיבא דלאו לטעם כעיקר אתי אלא להיתר מצטרף לאיסור."
+    },
+    {
+      "timestamp": "38:02",
+      "text": "And we learn *mishras* for *heter mitztaref l’issur*."
+    },
+    {
+      "timestamp": "38:06",
+      "text": "הלכך לית לן קרא דנגמר מיניה בעלמא טעם כעיקר, אלו דברי רש\"י ז\"ל."
+    },
+    {
+      "timestamp": "38:14",
+      "text": "Great. ואינם נוחים במשמעות דאמרי אמוראי בתראי סברי לה פלגא כרבי עקיבא פלגא כרבנן."
+    },
+    {
+      "timestamp": "38:22",
+      "text": "So this is not a nice *pshat* he says, because it means *hani amora’ei basra’ei*, who’s that? Rava and Rebbi Yochanan, who Rashi demonstrated hold *ta’am k’ikkar lav d’Oraisa*."
+    },
+    {
+      "timestamp": "38:36",
+      "text": "It’s very *shver* to say that they’re picking and choosing among the *Tanna’im*."
+    },
+    {
+      "timestamp": "38:42",
+      "text": "In other words, technically speaking this works, you it’s a *cheshbon* that makes sense, but it would be very odd to have *amora’ei basra’ei* starting to pick and choose."
+    },
+    {
+      "timestamp": "39:02",
+      "text": "לפיכך כתב הרמב\"ן ז\"ל, דכולה כרבי עקיבא סבורה, דמישרת אתי להיתר מצטרף לאיסור, ואפילו הכי סבר לה דליכא למגמר מגעולי כותים משום דהוו געולי כותים וחטאת שני כתובים הבאים כאחד."
+    },
+    {
+      "timestamp": "39:18",
+      "text": "שכבר כתבנו למעלה דמחטאת נמי ליכא למגמר טעם כעיקר, הלכך חטאת הוו שני כתובים בהדי געולי כותים לטעם כעיקר, ולא גמרינן מינייהו."
+    },
+    {
+      "timestamp": "39:32",
+      "text": "So different *shnei kesuvim ba’im k’echad*. Now it can be straight Rebbi Akiva."
+    },
+    {
+      "timestamp": "39:38",
+      "text": "ודידי מישרת בהדי היתר מצטרף לאיסור ולא גמרינן מיניה, משום הכי לית לן בכל איסורין היתר מצטרף לאיסור וטעם כעיקר דאורייתא."
+    },
+    {
+      "timestamp": "39:50",
+      "text": "והך סוגיא דהתם משמע אפילו רבי עקיבא אית ליה טעם כעיקר בכל איסורין שבתורה, סוגיא דאביי."
+    },
+    {
+      "timestamp": "40:00",
+      "text": "So, but still against the Gemara in *Pesachim*?"
+    },
+    {
+      "timestamp": "40:04",
+      "text": "Answer: who was the author of that Gemara in *Pesachim*? Abaye."
+    },
+    {
+      "timestamp": "40:10",
+      "text": "And what did Abaye hold? Abaye held *ta’am k’ikkar d’Oraisa*."
+    },
+    {
+      "timestamp": "40:14",
+      "text": "And what did Rava respond to Abaye? You’re wrong."
+    },
+    {
+      "timestamp": "40:18",
+      "text": "So great, we *pasken* like Rava and Rebbi Yochanan against Abaye. No problem."
+    },
+    {
+      "timestamp": "40:26",
+      "text": "So again, not too different than Rashi, it’s a different *cheshbon* than Rashi, but it comes out the same conclusion it would seem."
+    },
+    {
+      "timestamp": "40:34",
+      "text": "ומשום דסבר לה דבדין הוא שיהא טעם כעיקר, אלא דכי אתי חטאת להוו שני כתובים בהדי מישרת להיתר מצטרף לאיסור, ומשום הכי לית לן היתר מצטרף לאיסור בכל תורה כולה."
+    },
+    {
+      "timestamp": "40:50",
+      "text": "לאכי אתא חטאת, אבל טעם כעיקר סבר לה בדינא הוא דליהוי טעם כעיקר, ילפינן מגעולי כותים דחטאת לאו שני כתובים בגב אחד דהיתר מצטרף לאיסור הוא דדחי רחמנא."
+    },
+    {
+      "timestamp": "41:06",
+      "text": "הלכך הוו להו חטאת בהדי מישרת שני כתובים להיתר מצטרף לאיסור, וגעולי כותים לטעם כעיקר, ומשום הכי לית לן אליבא דרבי עקיבא בכל תורה כולה לא היתר מצטרף ולא טעם כעיקר, וזה שיטת הרש\"י עליה יפה."
+    },
+    {
+      "timestamp": "41:28",
+      "text": "So we’re accepting Rashi with just a slightly different *cheshbon*."
+    },
+    {
+      "timestamp": "41:34",
+      "text": "נמצא. Okay, good."
+    },
+    {
+      "timestamp": "41:36",
+      "text": "So what comes out is Ramban and Ran defended Rashi, and so we’ll see more about this, but basically we have a bunch of Rishonim now, Ramban, Ran, who conclude like Rashi, *ta’am k’ikkar lav d’Oraisa*."
+    },
+    {
+      "timestamp": "41:56",
+      "text": "We have Tosafos, the Bahag, Rabbeinu Tam, the Ba’al HaMa’or, others we’ll see who hold *ta’am k’ikkar*’s *d’Oraisa*."
+    },
+    {
+      "timestamp": "42:06",
+      "text": "And when we get to *Siman* 98:1 and 2, we’ll see how we *pasken* and what the *nafka minas* are."
+    },
+    {
+      "timestamp": "42:14",
+      "text": "We’ll also worry about—work on the Rambam’s *shita*, which is very interesting and unclear, and debated."
+    },
+    {
+      "timestamp": "42:24",
+      "text": "Okay, continuing in the Ran, just the last piece."
+    },
+    {
+      "timestamp": "42:28",
+      "text": "ואם תאמר היכי אמרן דטעם כעיקר דרבנן, והתניא לקמן אלו הטמאים לרבות צירן ורוטבן וקיפה שלהן."
+    },
+    {
+      "timestamp": "42:40",
+      "text": "So we have a *drasha* that *tzir* or *rotav* is *assur*."
+    },
+    {
+      "timestamp": "42:46",
+      "text": "What does that mean?"
+    },
+    {
+      "timestamp": "42:48",
+      "text": "So let’s say I cook my *chazir*, and in cooking the *chazir*, some gravy emerges."
+    },
+    {
+      "timestamp": "42:58",
+      "text": "Or I put some salt on something that’s *assur* and now some *tzir* leaks out or something like that."
+    },
+    {
+      "timestamp": "43:08",
+      "text": "So that’s an *issur d’Oraisa* presumably, and that’s derived—totally different source—that’s from *ha’tme’im*."
+    },
+    {
+      "timestamp": "43:18",
+      "text": "So I see clearly *ta’am* is an *issur d’Oraisa*, right?"
+    },
+    {
+      "timestamp": "43:24",
+      "text": "What did we just say? Rashi proved that *ta’am* is not *d’Oraisa*."
+    },
+    {
+      "timestamp": "43:30",
+      "text": "But here we have a *drasha* saying *ta’am* is *d’Oraisa*."
+    },
+    {
+      "timestamp": "43:34",
+      "text": "Answer: יש לומר הני מילי בהן, אבל על ידי תערובת לא, בעינן כשהן בהן."
+    },
+    {
+      "timestamp": "43:44",
+      "text": "So what’s the answer?"
+    },
+    {
+      "timestamp": "43:46",
+      "text": "The answer is *ta’am* is of course, it’s true that *ta’am* is *assur mi’d’Oraisa*."
+    },
+    {
+      "timestamp": "43:56",
+      "text": "Pure, unadulterated *ta’am*, like gravy."
+    },
+    {
+      "timestamp": "44:02",
+      "text": "Not gravy because you mixed it with water, not chicken soup broth, but pure *ta’am*, *tzir*, *rotav*."
+    },
+    {
+      "timestamp": "44:12",
+      "text": "That is an *issur d’Oraisa*."
+    },
+    {
+      "timestamp": "44:16",
+      "text": "But not *b’ta’aroves*."
+    },
+    {
+      "timestamp": "44:20",
+      "text": "Now again, it’s obvious that I assume it’s the same thing."
+    },
+    {
+      "timestamp": "44:26",
+      "text": "In other words, when you cook *chazir* in water, what makes the water taste like *chazir*? That *rotav*."
+    },
+    {
+      "timestamp": "44:34",
+      "text": "It’s the same thing. But on that’s *muttar mi’d’Oraisa*."
+    },
+    {
+      "timestamp": "44:42",
+      "text": "The *chazir* broth is *muttar*, but unadulterated *chazir* gravy *assur d’Oraisa*."
+    },
+    {
+      "timestamp": "44:52",
+      "text": "Now, why would that be?"
+    },
+    {
+      "timestamp": "44:54",
+      "text": "So *lichora* the easiest way to say that is *bitul*."
+    },
+    {
+      "timestamp": "45:00",
+      "text": "Meaning to say, let’s actually take a step back."
+    },
+    {
+      "timestamp": "45:04",
+      "text": "Assuming *ta’am k’ikkar lav d’Oraisa*, why is that?"
+    },
+    {
+      "timestamp": "45:10",
+      "text": "What’s the reason? And again, that’s the way we *pasken* according to Rashi."
+    },
+    {
+      "timestamp": "45:16",
+      "text": "Even Tosafos who doesn’t *pasken* that way agrees that there’s such an opinion."
+    },
+    {
+      "timestamp": "45:22",
+      "text": "So what is the reason to say *ta’am k’ikkar lav d’Oraisa*? What is the *savra*?"
+    },
+    {
+      "timestamp": "45:30",
+      "text": "So here we could really go two ways."
+    },
+    {
+      "timestamp": "45:34",
+      "text": "Here we could really go two ways."
+    },
+    {
+      "timestamp": "45:38",
+      "text": "So the first way, the easiest way, is what we just said, it would be because of *bitul b’rov*."
+    },
+    {
+      "timestamp": "45:46",
+      "text": "In other words, yes, of course when you have *chazir* broth, that’s basically a *ta’aroves* of water and *chazir* *rotav* or *tzir*."
+    },
+    {
+      "timestamp": "45:58",
+      "text": "But since it’s *batel b’rov*, it’s *muttar* *mi’d’Oraisa*."
+    },
+    {
+      "timestamp": "46:06",
+      "text": "On a *d’Oraisa* level, you follow *rov*, *acharei rabim l’hatos*."
+    },
+    {
+      "timestamp": "46:14",
+      "text": "And indeed Rashi wrote that, Rashi in *Chullin* 98b as you saw said that the reason why the side that *ta’am k’ikkar lav d’Oraisa* is *acharei rabim l’hatos*."
+    },
+    {
+      "timestamp": "46:26",
+      "text": "So the reason why *ta’am k’ikkar*’s *lav d’Oraisa* is because of *bitul*."
+    },
+    {
+      "timestamp": "46:32",
+      "text": "And the fact that you taste it is not—is not sufficient to prevent *bitul*."
+    },
+    {
+      "timestamp": "46:42",
+      "text": "That’s one approach. Is that the only way to read this Ran?"
+    },
+    {
+      "timestamp": "46:48",
+      "text": "And the other Rishonim say the same answer, the Rashba here as well."
+    },
+    {
+      "timestamp": "46:54",
+      "text": "So I think you could—you could say it a little differently."
+    },
+    {
+      "timestamp": "47:00",
+      "text": "Could be no, it’s not *al bitul ha’rov*."
+    },
+    {
+      "timestamp": "47:04",
+      "text": "The *pshat* is that it lacks the *koach* to *assur* a *ta’aroves*."
+    },
+    {
+      "timestamp": "47:12",
+      "text": "Even without *bitul*."
+    },
+    {
+      "timestamp": "47:14",
+      "text": "*Ta’am* does not have the *koach* to *assur* a *ta’aroves*."
+    },
+    {
+      "timestamp": "47:20",
+      "text": "Now, there’s actually going to be a big difference because *nafka mina* would be what if you don’t have *rov*?"
+    },
+    {
+      "timestamp": "47:30",
+      "text": "So before we get to that *nafka mina*, right, let’s just say out our our *stadim*."
+    },
+    {
+      "timestamp": "47:38",
+      "text": "Option A is that of course even if you hold *ta’am k’ikkar lav d’Oraisa*, the notion of *ta’am* is a *d’Oraisa* concept."
+    },
+    {
+      "timestamp": "47:50",
+      "text": "It’s just *ta’am* is always *batel b’rov*."
+    },
+    {
+      "timestamp": "47:56",
+      "text": "Option B is no."
+    },
+    {
+      "timestamp": "48:00",
+      "text": "That *ta’am* in a *ta’aroves* is halachically insignificant, inconsequential."
+    },
+    {
+      "timestamp": "48:10",
+      "text": "You don’t need *bitul b’rov*. It’s of no consequence."
+    },
+    {
+      "timestamp": "48:16",
+      "text": "*Ta’am* on its own is *assur*, that we learn out from *ha’tme’im*."
+    },
+    {
+      "timestamp": "48:22",
+      "text": "But *ta’am* *b’ta’aroves* is not."
+    },
+    {
+      "timestamp": "48:28",
+      "text": "It doesn’t—it loses its identity."
+    },
+    {
+      "timestamp": "48:32",
+      "text": "Now, you might think they agree that you need *bitul b’rov*."
+    },
+    {
+      "timestamp": "48:38",
+      "text": "That side would say, yeah, *taka* if you mixed *tzir* with water, you’d need *rov*. That’s true."
+    },
+    {
+      "timestamp": "48:48",
+      "text": "But assuming what happened was you took a piece of *chazir*, you cooked it in water, you removed the *chazir*."
+    },
+    {
+      "timestamp": "48:58",
+      "text": "The reason why that broth is *muttar mi’d’Oraisa* is not because of *rov*."
+    },
+    {
+      "timestamp": "49:04",
+      "text": "It’s that *ta’am* can’t *assur*."
+    },
+    {
+      "timestamp": "49:12",
+      "text": "Now, in other—I assume for example everybody would agree you need *bitul* for *chelev nimach*, because *chelev nimach* existed as an *issur* before it existed."
+    },
+    {
+      "timestamp": "49:28",
+      "text": "The question is only when it never existed as an *issur*, like in the case of cooking the *chazir*."
+    },
+    {
+      "timestamp": "49:36",
+      "text": "Now, I said the *nafka mina*, there are a couple *nafka minas*."
+    },
+    {
+      "timestamp": "49:42",
+      "text": "The easiest *nafka mina* is what would be when there is no *rov*."
+    },
+    {
+      "timestamp": "49:50",
+      "text": "Now, you’ll never have *rov issur*, I think, because there could be no *ta’am* more *ta’am* than source."
+    },
+    {
+      "timestamp": "49:58",
+      "text": "In other words, let’s give an example."
+    },
+    {
+      "timestamp": "50:02",
+      "text": "It might be the case, let’s say I cook a *kezayis* of *chazir* in a *kezayis* of water, and I remove the *chazir*, and I even take out a *kezayis* of *chazir*."
+    },
+    {
+      "timestamp": "50:16",
+      "text": "Conceivably, there could be a *kezayis* of *ta’am chazir* in that water."
+    },
+    {
+      "timestamp": "50:24",
+      "text": "So there isn’t—there’s not going to be more—even if you cook two *kezaysim* of *chazir* in one *kezayis* of water, but then you remove the two *kezaysim*, there still could only be a *kezayis* of *ta’am chazir* in the water."
+    },
+    {
+      "timestamp": "50:40",
+      "text": "One *kezayis* of water can’t somehow hold onto two *kezaysim* of *ta’am chazir*. There’s no room for it."
+    },
+    {
+      "timestamp": "50:50",
+      "text": "But, but it could be there’s a *kezayis* of *ta’am* in the *kezayis* of water."
+    },
+    {
+      "timestamp": "51:00",
+      "text": "Now again, this is the way I think *halacha* views this."
+    },
+    {
+      "timestamp": "51:08",
+      "text": "Scientifically you might want to use different terms to express this."
+    },
+    {
+      "timestamp": "51:14",
+      "text": "And and we will return *b’ezras Hashem* to to that point."
+    },
+    {
+      "timestamp": "51:20",
+      "text": "But at least I think that’s the way *halacha* looks at it."
+    },
+    {
+      "timestamp": "51:24",
+      "text": "So that would be a *nafka mina*."
+    },
+    {
+      "timestamp": "51:28",
+      "text": "Or maybe another *nafka mina* would be when there is no *rov*."
+    },
+    {
+      "timestamp": "51:34",
+      "text": "Now, you’ll never have *rov issur*, I think."
+    },
+    {
+      "timestamp": "51:38",
+      "text": "If you think you rely on *bitul*, then that would be *ta’am k’ikkar d’Oraisa*."
+    },
+    {
+      "timestamp": "51:46",
+      "text": "That would be equivalent to taking a *kezayis* of *tzir* and a *kezayis* of water and mixing them, that’d be *assur d’Oraisa*."
+    },
+    {
+      "timestamp": "51:56",
+      "text": "Another *nafka mina*, but if you hold that *ta’am* doesn’t have the capacity to *assur* a *ta’aroves*, so at least if it didn’t exist on its own and you then that would be *muttar*."
+    },
+    {
+      "timestamp": "52:14",
+      "text": "Another *nafka mina* could be a case where we didn’t say *bitul*, like let’s say you hold *min b’mino lo batil*, like Rebbi Yehuda."
+    },
+    {
+      "timestamp": "52:26",
+      "text": "So you have *ta’am*, you know, you you cook *neveilah* with *shechita*, they taste exactly the same."
+    },
+    {
+      "timestamp": "52:40",
+      "text": "Let’s even say you removed the *neveilah*."
+    },
+    {
+      "timestamp": "52:44",
+      "text": "Now the *shechita* has *ta’am neveilah* in it."
+    },
+    {
+      "timestamp": "52:50",
+      "text": "And you do have *rov*, but *rov* isn’t *batel*."
+    },
+    {
+      "timestamp": "52:56",
+      "text": "So if you think that *ta’am* to be *batel* needs *bitul*, so then that would be an *issur d’Oraisa* according to Rebbi Yehuda."
+    },
+    {
+      "timestamp": "53:08",
+      "text": "If you think that *ta’am* doesn’t need *bitul*, then it would be *muttar*."
+    },
+    {
+      "timestamp": "53:16",
+      "text": "This question is I think a *machlokes* Rashi-Tosafos."
+    },
+    {
+      "timestamp": "53:22",
+      "text": "I think the *Achronim* make this point."
+    },
+    {
+      "timestamp": "53:26",
+      "text": "Rashi as we already noted 98b *derech mashal l’ta’am* takes for granted that according to Rava who he thinks holds *ta’am k’ikkar lav d’Oraisa*, it’s not *d’Oraisa* *al bitul*."
+    },
+    {
+      "timestamp": "53:42",
+      "text": "He quotes *acharei rabim l’hatos*."
+    },
+    {
+      "timestamp": "53:48",
+      "text": "Tosafos over there 98b, the big Tosafos that we’re working on, seems to argue."
+    },
+    {
+      "timestamp": "53:58",
+      "text": "I don’t have time now to explain the whole *cheshbon*, but if you remember Tosafos are trying to figure out where is the *heter* by *kodshim*, and he says the example is you’re cooking this *zroa b’sheilah*, remember the *zroa* is *assur* at least to *zarim*, and this is the *eil nazir*, the *zroa* goes to the *kohen*, the rest goes to the *ba’alim*."
+    },
+    {
+      "timestamp": "54:24",
+      "text": "And you could have a scenario where it’s like sticking out of the pot, so even though the *zroa* is the minority and it’s 1/60th or 1/100th, but in the area that’s sticking out, there’s more *zroa* than *rotav* let’s say."
+    },
+    {
+      "timestamp": "54:46",
+      "text": "And that is *muttar*, or should be *muttar*, that’s only *assur* because of *ta’am k’ikkar* even though there’s no *rov*."
+    },
+    {
+      "timestamp": "54:58",
+      "text": "Now, he’s taking for granted that if you hold *ta’am k’ikkar lav d’Oraisa* on that side, you don’t need *bitul b’rov*."
+    },
+    {
+      "timestamp": "55:08",
+      "text": "So this does seem to be a *machlokes* *ha’Rishonim*."
+    },
+    {
+      "timestamp": "55:16",
+      "text": "Okay, so you have a question? So take your question now."
+    },
+    {
+      "timestamp": "55:20",
+      "text": "So I’m just going to tell you what we’re going to do next."
+    },
+    {
+      "timestamp": "55:24",
+      "text": "What we’re going to do next time, *b’ezras Hashem*, is the following."
+    },
+    {
+      "timestamp": "55:30",
+      "text": "We’re going to go through all the *rayos*, as you know already, it’s a big *machlokes Rishonim* whether *ta’am k’ikkar*’s *d’Oraisa* or not."
+    },
+    {
+      "timestamp": "55:42",
+      "text": "So try to go through all the *rayos* which we’ve started doing that the Rishonim bring that *ta’am k’ikkar d’Oraisa* and figure out if you hold *ta’am k’ikkar lav d’Oraisa* what are you going to say?"
+    },
+    {
+      "timestamp": "55:56",
+      "text": "And we’ll see a lot of *yesodos* that emerge from that."
+    },
+    {
+      "timestamp": "56:02",
+      "text": "And the reverse also, what will each side say with the other *rayos* that they bring to Tosafos brought about a *rayos*, what’s Rashi going to say?"
+    },
+    {
+      "timestamp": "56:14",
+      "text": "What is—what I really would hopefully like you to see for tomorrow, which *b’ezras Hashem* we will do inside tomorrow, is the Ramban in *Chullin*, it’s very, very, very, very long."
+    },
+    {
+      "timestamp": "56:32",
+      "text": "It’s true. If you don’t see the whole thing, but the *ikkar* is you want to try to figure out how does he read the Gemara in *Avodah Zarah*?"
+    },
+    {
+      "timestamp": "56:44",
+      "text": "Meaning to say, according to Rashi and the Ramban as we saw accepts that *ta’am k’ikkar lav d’Oraisa*, so why in the world do you get *malkus* on *ta’am u’mamasho* if *ta’am k’ikkar lav d’Oraisa*?"
+    },
+    {
+      "timestamp": "43:02",
+      "text": "Okay? How does Ramban defend it?"
+    },
+    {
+      "timestamp": "57:06",
+      "text": "So see the Ramban in *Chullin*."
+    },
+    {
+      "timestamp": "57:10",
+      "text": "The Rosh in *Chullin* has a totally different approach."
+    },
+    {
+      "timestamp": "57:16",
+      "text": "So make sure to see the Rosh *Siman* 31."
+    },
+    {
+      "timestamp": "57:22",
+      "text": "Again, think about what is Rabbeinu Tam’s *shita*, Rabbeinu Shimshon’s *shita*."
+    },
+    {
+      "timestamp": "57:32",
+      "text": "And then the Rosh in *Challah*."
+    },
+    {
+      "timestamp": "57:38",
+      "text": "He’s going to quote the Ramban."
+    },
+    {
+      "timestamp": "57:42",
+      "text": "You could see the Ramban in *Challah* also, but you could just see it quoted in the Rosh."
+    },
+    {
+      "timestamp": "57:48",
+      "text": "Um, so the—and then hopefully we’ll also get to the Rambam also tomorrow."
+    },
+    {
+      "timestamp": "57:58",
+      "text": "So that would be great if you could see those *mekoros*. Yes?"
+    },
+    {
+      "timestamp": "58:04",
+      "text": "**[Student:]** The Rosh is in *Hilchos Challah*, it’s on your sheets."
+    },
+    {
+      "timestamp": "58:10",
+      "text": "You look, it’s in this version, it’s on page five."
+    },
+    {
+      "timestamp": "58:16",
+      "text": "The Rosh in *Challah* is printed in the Rosh in *Menachos*."
+    },
+    {
+      "timestamp": "58:22",
+      "text": "It’s *Hilchos Challah*, *Siman* 15, and he quotes the Ramban."
+    },
+    {
+      "timestamp": "58:30",
+      "text": "There are a bunch of Rambams, but the—there are four *prakim* more or less on *ta’am k’ikkar*."
+    },
+    {
+      "timestamp": "58:40",
+      "text": "If you really like the *sugya*. We’re not going to do the *prakim* now."
+    },
+    {
+      "timestamp": "58:44",
+      "text": "Maybe at some point I hope."
+    },
+    {
+      "timestamp": "58:48",
+      "text": "But really the one in *Ma’achalos Assuros* 15, the ones here basically, in *Hilchos Nazir* especially."
+    },
+    {
+      "timestamp": "58:58",
+      "text": "Okay, what was your question? I’m sorry that I didn’t take it right away."
+    },
+    {
+      "timestamp": "59:04",
+      "text": "**[Student:]** Okay, great. Yeah, go ahead."
+    },
+    {
+      "timestamp": "59:08",
+      "text": "When you’re talking about which version of *ta’am* are we talking about, like which of the Ran’s three, when we were asking about the..."
+    },
+    {
+      "timestamp": "59:22",
+      "text": "**[Rabbi:]** I think it would be true for all three, but it could be that the *chakira*—everybody would agree if there’s *mamashus* you need *bitul*."
+    },
+    {
+      "timestamp": "59:34",
+      "text": "In other words, only one and two. Correct."
+    },
+    {
+      "timestamp": "59:38",
+      "text": "In other words, if it started off as *issur*, like putting in—if it’s *chelev nimach*, for example, everybody would agree you need *bitul*."
+    },
+    {
+      "timestamp": "59:52",
+      "text": "**[Student:]** Is *chelev nimach* the third category?"
+    },
+    {
+      "timestamp": "59:56",
+      "text": "**[Rabbi:]** *Chelev nimach* would presumably be equivalent to category three if it’s absorbed in *heter*."
+    },
+    {
+      "timestamp": "1:00:06",
+      "text": "In other words, if I mix in *chelev nimach* and now it disappears and is absorbed into whatever the the meat, and now I don’t see it, so that’s category three."
+    },
+    {
+      "timestamp": "1:00:20",
+      "text": "Category three is it starts off as having *mamashos*, but it ends off having been disappeared and subsumed into wherever it lands."
+    },
+    {
+      "timestamp": "1:00:34",
+      "text": "**[Student:]** But for the Tosafos model, you think it’s really about it not having its own identity, like ever existed independently, like if you had—if you were able to extract a *pleitos* somehow..."
+    },
+    {
+      "timestamp": "1:00:50",
+      "text": "**[Rabbi:]** I think I am certain if it existed independently, you would need *bitul* to *mattir*, for it not to *assur*, right?"
+    },
+    {
+      "timestamp": "1:01:02",
+      "text": "Um, and I guess... **[Student:]** Well, I mean now it’s not like—now it’s not there."
+    },
+    {
+      "timestamp": "1:01:08",
+      "text": "**[Rabbi:]** Right, but where the *issur* go?"
+    },
+    {
+      "timestamp": "1:01:12",
+      "text": "So I assume, though maybe it’s not *muchrach*, but at least it’s *mistanber* that when you have *issur* that’s *assur*, it’s *issur d’Oraisa* if you eat it."
+    },
+    {
+      "timestamp": "1:01:26",
+      "text": "To make it *muttar*, right, let’s give this example: it’s 50-50, you pour in the *issur* into the *heter*, now 50% *issur*, 50% *heter*, and it’s *muttar* even without *bitul*?"
+    },
+    {
+      "timestamp": "1:01:44",
+      "text": "So that’s why I assume you would need *bitul* in that case."
+    },
+    {
+      "timestamp": "1:01:50",
+      "text": "But it’s still relevant for category one and two, which is sort of like the case that Tosafos says."
+    },
+    {
+      "timestamp": "1:02:00",
+      "text": "In other words, if you made brine, or if you had broth from like *treif* meat, and then you mixed it..."
+    },
+    {
+      "timestamp": "1:02:10",
+      "text": "Broth meaning not with water, pure *tzir*."
+    },
+    {
+      "timestamp": "1:02:16",
+      "text": "If you have pure *tzir* and then you mix it, you need *bitul*."
+    },
+    {
+      "timestamp": "1:02:22",
+      "text": "I’m assuming. **[Student:]** Well, I mean if it was just *ta’am*, if it wasn’t *mamash*."
+    },
+    {
+      "timestamp": "1:02:28",
+      "text": "**[Rabbi:]** If you have *tzir*, so that’s an *issur d’Oraisa* even if you hold *ta’am k’ikkar lav d’Oraisa*."
+    },
+    {
+      "timestamp": "1:02:36",
+      "text": "And you take that and you pour it into *heter*, and now it’s 50% *issur*, 50% *heter*, I don’t see how that could be *muttar*."
+    },
+    {
+      "timestamp": "1:02:48",
+      "text": "But that’s only because it existed as an *issur* to begin with."
+    },
+    {
+      "timestamp": "1:02:54",
+      "text": "Then it would be *muttar mi’d’Oraisa* if you hold *ta’am k’ikkar lav d’Oraisa*."
+    },
+    {
+      "timestamp": "1:03:02",
+      "text": "Okay, have a good class, everybody."
+    },
+    {
+      "timestamp": "1:03:08",
+      "text": "**[Student:]** Okay, thanks."
+    },
+    {
+      "timestamp": "1:03:10",
+      "text": "**[Rabbi:]** Yes, I’m going to put the recordings, assuming I succeed in recording, I’m going to put them on YUTorah."
+    },
+    {
+      "timestamp": "1:03:20",
+      "text": "So so you can get them."
+    }
+  ],
+  "usage": {
+    "input_tokens": 72154,
+    "output_tokens": 18508,
+    "thought_tokens": 1738,
+    "total_tokens": 92400
+  },
+  "cost": {
+    "input_cost": 0.036077,
+    "output_cost": 0.055524000000000004,
+    "thought_cost": 0.005214,
+    "total": 0.096815
+  },
+  "timing": {
+    "total_time_sec": 108.7
+  }
+}

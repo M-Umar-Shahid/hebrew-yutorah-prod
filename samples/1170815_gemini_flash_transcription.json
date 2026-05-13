@@ -1,0 +1,474 @@
+{
+  "shiur_id": 1170815,
+  "shiur": {
+    "id": 1170815,
+    "title": "Shoftim 21",
+    "teacher": "Rabbi Tzvi Benoff",
+    "length": "00:14:53",
+    "date": "2026-03-28"
+  },
+  "model": "gemini-3-flash-preview",
+  "backend": "vertex_ai",
+  "raw_transcript": "[00:00] Gut voch, Shavua Tov, I hope you had a restful and an enjoyable Shabbos.\n[00:06] Today we are learning Perek Chaf Aleph, the 21st and final chapter of Sefer Shoftim.\n[00:12] When we last left off, the Jewish people, after suffering two great initial losses, with Hashem's help, had finally defeated the Shevet of Binyamin in the first Jewish civil war.\n[00:22] This war had been fought known as Pilegesh B'Givah as a result of people from Shevet Binyamin raping and killing a man's concubine in the city of Givah.\n[00:33] And when Shevet Binyamin refused to hand over the perpetrators, the Jewish people went to war.\n[00:41] After suffering two initial defeats, Hashem promised the Jewish people that He would help them be successful; they launched an ambush ruse operation similar to what they did in the book of Yehoshua in Ai.\n[00:54] And that was successful, and they completely slaughtered all of the people of Shevet Binyamin except for approximately 600 survivors that had retreated into the wilderness.\n[01:06] Now, the Jewish people grapple with the aftermath of this great civil war when one of the Shvatim, one of the tribes that was a member of this Bris Shvatim, this covenant of the tribes of Israel that was connected to their claim to the land of Israel through Bris Ha'aretz and Bris Shvatim, when one of those Shvatim was on the verge of extinction.\n[01:23] The Perek begins actually going back briefly in time to before the war had happened.\n[01:31] וְאִישׁ יִשְׂרָאֵל נִשְׁבַּע בַּמִּצְפָּה לֵאמֹר.\n[01:36] The people of Israel had sworn at Mitzpah saying, אִישׁ מִמֶּנּוּ לֹא יִתֵּן בִּתּוֹ לְבִנְיָמִן לְאִשָּׁה, that no man will give his daughter to somebody from Binyamin as a wife.\n[01:44] They effectively cut them out of the Jewish people.\n[01:48] וַוַיָּבֹא הָעָם בֵּית אֵל וַיֵּשְׁבוּ שָׁם עַד הָעֶרֶב לִפְנֵי הָאֱלֹהִים וַיִּשְׂאוּ קוֹלָם וַיִּבְכּוּ בְּכִי גָדוֹל.\n[01:58] And now after the war, the Jewish people return to Beis El; they sat there until evening before Hashem, they raised their voices and they cried a great cry.\n[02:06] וַיֹּאמְרוּ לָמָה ה' אֱלֹהֵי יִשְׂרָאֵל הָיְתָה זֹּאת בְּיִשְׂרָאֵל.\n[02:14] And they said, why Hashem the God of Israel did such a thing happen amongst the Jewish people?\n[02:20] לְהִפָּקֵד הַיּוֹם מִיִּשְׂרָאֵל שֵׁבֶט אֶחָד.\n[02:26] That one Shevet from Bnei Yisrael would essentially go missing, would be extinct.\n[02:32] וַיְהִי מִמָּחֳרָת וַיַּשְׁכִּימוּ הָעָם וַיִּבְנוּ שָׁם מִזְבֵּחַ.\n[02:40] It was the next day, they got up in the morning and they built an altar.\n[02:46] וַיַּעֲלוּ עֹלוֹת וּשְׁלָמִים.\n[02:51] And they brought sacrifices, and they grappled with the fact that they had suffered so many casualties and they had effectively wiped out one of the tribes, and their covenant with the Shvatim and with the land of Israel was in jeopardy.\n[03:04] וַיֹּאמְרוּ בְּנֵי יִשְׂרָאֵל.\n[03:11] And the people of Bnei Yisrael said, מִי אֲשֶׁר לֹא עָלָה בַקָּהָל מִכָּל שִׁבְטֵי יִשְׂרָאֵל אֶל ה'.\n[03:21] Maybe it's because there was some group of the Jewish people that had not come to this meeting where we resolved to go to war.\n[03:31] כִּי הַשְּׁבוּעָה הַגְּדוֹלָה הָיְתָה לַאֲשֶׁר לֹא עָלָה אֶל ה' הַמִּצְפָּה לֵאמֹר מוֹת יוּמָת.\n[03:40] Because the Jewish people had also taken an oath that anybody who didn't come would be put to death, so maybe somebody had violated that oath and that was why Hashem was angry at them and they had initially suffered such casualties and they were forced to basically wipe out a tribe of the Jewish people.\n[03:53] וַיִּנָּחֲמוּ בְּנֵי יִשְׂרָאֵל אֶל בִּנְיָמִן אָחִיו.\n[03:59] And the Jewish people began to regret what had happened to Binyamin their brother.\n[04:06] וַיֹּאמְרוּ נִגְדַּע הַיּוֹם שֵׁבֶט אֶחָד מִיִּשְׂרָאֵל.\n[04:13] And they said today one Shevet has been effectively cut off from the Jewish people.\n[04:18] מַה נַּעֲשֶׂה לָהֶם לַנּוֹתָרִים לְנָשִׁים.\n[04:25] We have male survivors, but what shall be done with them for wives to rebuild the tribe? We killed all of their wives.\n[04:33] וַאֲנַחְנוּ נִשְׁבַּעְנוּ בַה' לְבִלְתִּי תֵּת לָהֶם מִבְּנוֹתֵינוּ לְנָשִׁים.\n[04:41] We swore by Hashem that we're not going to give them any of our women to marry.\n[04:48] וַיֹּאמְרוּ מִי אֶחָד מִשִּׁבְטֵי יִשְׂרָאֵל אֲשֶׁר לֹא עָלָה אֶל ה' הַמִּצְפָּה.\n[04:55] And they said once again, maybe there's some group from the Shvatim that did not come up to Hashem in Mitzpah and would not be bound by that oath.\n[05:03] וְהִנֵּה לֹא בָא אִישׁ אֶל הַמַּחֲנֶה מִיָּבֵישׁ גִּלְעָד אֶל הַקָּהָל.\n[05:11] And behold, from the area of Yavesh Gilad, people hadn't come; there hadn't been representatives, so they had violated that oath.\n[05:20] וַיִּתְפָּקֵד הָעָם וְהִנֵּה אֵין שָׁם אִישׁ מִיּוֹשְׁבֵי יָבֵישׁ גִּלְעָד.\n[05:27] And they investigated the matter and it was true that people from Yavesh Gilad didn't come.\n[05:34] וַיִּשְׁלְחוּ שָׁם הָעֵדָה שְׁנֵים עָשָׂר אֶלֶף אִישׁ מִבְּנֵי הֶחָיִל.\n[05:41] So the Jewish community sent 12,000 warriors to that area.\n[05:47] וַיְצַוּוּ אוֹתָם לֵאמֹר לְכוּ וְהִכִּיתֶם אֶת יוֹשְׁבֵי יָבֵישׁ גִּלְעָד לְפִי חֶרֶב וְהַנָּשִׁים וְהַטָּף.\n[05:56] And they commanded them, go and kill the people of Yavesh Gilad with the sword, including the women and the children; you violated our oath that you did not come to join the Jewish people in Mitzpah to exact justice on Binyamin, and so now we're going to kill you all.\n[06:06] וְזֶה הַדָּבָר אֲשֶׁר תַּעֲשׂוּ כָּל זָכָר וְכָל אִשָּׁה יֹדַעַת מִשְׁכַּב זָכָר תַּחֲרִימוּ.\n[06:15] This is what you should do: any male and any woman that had slept with a man or had been married, they will die.\n[06:24] וַיִּמְצְאוּ מִיּוֹשְׁבֵי יָבֵישׁ גִּלְעָד אַרְבַּע מֵאוֹת נַעֲרָה בְתוּלָה אֲשֶׁר לֹא יָדְעָה אִישׁ לְמִשְׁכַּב זָכָר.\n[06:33] And they investigated from the people of Yavesh Gilad, they found that there were 400 young virgin women that had not slept with a man.\n[06:42] וַיָּבִיאוּ אוֹתָם אֶל הַמַּחֲנֶה שִׁלֹה אֲשֶׁר בְּאֶרֶץ כְּנָעַן.\n[06:51] And they brought them to the camp in Shiloh that is in the land of Canaan, because Yavesh Gilad was in the Trans-Jordan area.\n[07:00] Now, this solution that they had to give these women to the people of Binyamin to repopulate and rebuild the tribe because they weren't bound by that oath since they hadn't come to Mitzpah is just a further example of the moral decrepitude of the people.\n[07:08] They had just finished a civil war where they had effectively wiped out a tribe of the Jewish people, and now they feel bad and are trying to rectify that because of all the promises that they made that they wouldn't give their own women, so their solution is to take people that had not taken part in that rash oath and they slaughtered everybody from that town too.\n[07:25] Except for women that would be eligible to rebuild the Shevet.\n[07:33] וַיִּשְׁלְחוּ כָּל הָעֵדָה וַיְדַבְּרוּ אֶל בְּנֵי בִנְיָמִן אֲשֶׁר בְּסֶלַע רִמּוֹן וַיִּקְרְאוּ לָהֶם שָׁלוֹם.\n[07:41] So the community sent a delegation to speak to the people of Binyamin that had escaped in the previous chapter to Sela Rimmon, and they called to them to make peace.\n[07:50] וַיָּשָׁב בִּנְיָמִן בָּעֵת הַהִיא.\n[07:58] And Binyamin returned at that time, וַיִּתְּנוּ לָהֶם הַנָּשִׁים אֲשֶׁר חִיּוּ מִנְּשֵׁי יָבֵישׁ גִּלְעָד.\n[08:05] And they gave the women that they had let live from Yavesh Gilad, וְלֹא מָצְאוּ לָהֶם כֵּן.\n[08:13] But there weren't enough of those women because there were 600 people from Binyamin and only 400 women.\n[08:21] וְהָעָם נִחָם לְבִנְיָמִן.\n[08:31] And now the entire Jewish community, not just the representatives in the military camp in Shiloh, so now everybody began to feel bad.\n[08:40] כִּי עָשָׂה ה' פֶּרֶץ בְּשִׁבְטֵי יִשְׂרָאֵל.\n[08:48] Because Hashem had made a breach amongst the Shvatim of the Jewish people, meaning they realized that this was not just bad for Binyamin that it was on the verge of extinction, but rather this impacted all of them as members of this covenant of Bris Shvatim and Bris Ha'aretz, so they needed to come up with another solution to continue to help rebuild the tribe.\n[09:03] So how did they do it?\n[09:08] וַיֹּאמְרוּ זִקְנֵי הָעֵדָה.\n[09:15] So the elders of the community said, מַה נַּעֲשֶׂה לַנּוֹתָרִים לְנָשִׁים כִּי נִשְׁמְדָה מִבִּנְיָמִן אִשָּׁה.\n[09:23] What should be done for those that still need a wife? Because we wiped out all the women from Binyamin.\n[09:31] וַיֹּאמְרוּ יְרֻשַּׁת פְּלֵיטָה לְבִנְיָמִן.\n[09:38] And so they said there must be an inheritance for the remainder of Binyamin to help rebuild.\n[09:46] וְלֹא יִמָּחֶה שֵׁבֶט מִיִּשְׂרָאֵל.\n[09:54] We can't allow a tribe to be eradicated from the Jewish people.\n[10:01] וַאֲנַחְנוּ לֹא נוּכַל לָתֵת לָהֶם נָשִׁים מִבְּנוֹתֵינוּ.\n[10:09] We can't give them wives from our daughters, כִּי נִשְׁבְּעוּ בְנֵי יִשְׂרָאֵל לֵאמֹר אָרוּר נֹתֵן אִשָּׁה לְבִנְיָמִן.\n[10:18] Because the Jewish people have cursed anybody that would give a woman to Binyamin.\n[10:26] וַיֹּאמְרוּ הִנֵּה חַג ה' בְּשִׁלֹה מִיָּמִים יָמִימָה.\n[10:34] But they said, behold, there is a holiday for Hashem that happens every year.\n[10:43] What is this holiday for Hashem? So Chag, the Meforshim translate to mean a sacrifice, and what was this annual sacrifice?\n[10:51] So some Meforshim say that it was a reference to Succos, and some Meforshim say that it was actually a reference to Yom Kippur.\n[11:01] The fact that we call Yom Kippur a Chag, a holiday, which is expressed by bringing a sacrifice, is a kind of a funny thing, and after we complete the Sefer of Shoftim, I'll im yirtzeh Hashem record a bonus conclusion shiur where I will im yirtzeh Hashem try to explain why Yom Kippur is a major factor here.\n[11:13] But at least on a simple level, it wasn't a nationwide holiday because there was no mitzvah of Aliyah L'Regel; there was no mitzvah for all the Jewish people to go up, it was just where the Mishkan was, that was where they did the Yom Kippur service, so it was more of a localized celebration rather than a national one.\n[11:26] Either way, there's this holiday that's going on in Shiloh, אֲשֶׁר מִצְּפוֹנָה לְבֵית אֵל מִזְרְחָה הַשֶּׁמֶשׁ לִמְסִלָּה הָעֹלָה מִבֵּית אֵל שְׁכֶמָה וּמִנֶּגֶב לִלְבוֹנָה.\n[11:38] Where is this? It's to the north of Beis El, on the east side of the highway that goes up from Beis El to Shechem and to the south of Levonah.\n[11:48] Now, why do we need all these directions? We know where Shiloh is.\n[11:56] So some Meforshim say that this was added for reference to people that would not know where Shiloh is. Now why would they not know where Shiloh is? How could they not know? Well, the author of this book is Shmuel. Now, in Shmuel's time, as we will learn, Shiloh was destroyed; the temple, the Mishkan there was destroyed.\n[12:11] So the city perhaps became largely abandoned and people may not have known where it is. That's one possibility. The other, which the Meforshim suggest, is that it's not giving us the location of Shiloh—everybody knew where Shiloh was—but rather it's giving us the location of, as we'll see, where this auxiliary celebration was.\n[12:24] As they celebrated what was happening in Shiloh, this celebration didn't take place in the city or in the settlement, but rather in the fields, in the vineyards outside.\n[12:34] What was this? וַיְצַוּוּ אֶת בְּנֵי בִנְיָמִן לֵאמֹר.\n[12:41] They commanded the people of Binyamin saying, לְכוּ וַאֲרַבְתֶּם בַּכְּרָמִים.\n[12:48] Go and lie in ambush in the vineyards, וּרְאִיתֶם וְהִנֵּה אִם יֵצְאוּ בְנוֹת שִׁילוֹ לָחוּל בַּמְּחֹלוֹת.\n[12:55] And see, if the people, if the daughters of Shiloh go out to dance, וִיצָאתֶם מִן הַכְּרָמִים וַחֲטַפְתֶּם לָכֶם אִישׁ אִשְׁתּוֹ מִבְּנוֹת שִׁילוֹ.\n[13:04] You'll jump out of the vineyards and each man will grab themselves a wife from the daughters of Shiloh, וַהֲלַכְתֶּם אֶרֶץ בִּנְיָמִן.\n[13:13] And then you'll go back to the land of Binyamin, וְהָיָה כִּי יָבֹאוּ אֲבוֹתָם אוֹ אֲחֵיהֶם לָרִיב אֵלֵינוּ.\n[13:21] If their fathers or their brothers who are responsible for them will go and quarrel with us how we could do such a thing—meaning they didn't tell the families that this was going to happen—וְאָמַרְנוּ אֲלֵיהֶם חָנּוּנוּ אוֹתָם כִּי לֹא לָקַחְנוּ אִישׁ אִשְׁתּוֹ בַּמִּלְחָמָה.\n[13:33] And we'll explain to them, we took pity on these 200 people from Binyamin because after the war they couldn't take a wife, כִּי לֹא אַתֶּם נְתַתֶּם לָהֶם כָּעֵת תֶּאְשָׁמוּ.\n[13:45] And you should neither feel guilty that you broke our oath because you didn't give them your daughters, but rather they just took them; they found a loophole.\n[13:56] וַיַּעֲשׂוּ כֵן בְּנֵי בִנְיָמִן וַיִּשְׂאוּ נָשִׁים לְמִסְפָּרָם מִן הַמְּחֹלְלוֹת אֲשֶׁר גָּזָלוּ.\n[14:04] And the children of Binyamin did this, and they married the wives according to the number of people that they had stolen from the dances.\n[14:13] And the reason why they use this language is because again, you can see the twisted logic over here. This whole war was precipitated by people essentially grabbing a woman and raping her and killing her, and now because the Jewish people were in a bind, the legal loophole that they found was to essentially do it again, just not with married women.\n[14:31] But essentially repeat the act of grabbing and stealing women and marrying them and having relations with them. So while yes, this did save the tribe of Binyamin from extinction, the Navi is trying to highlight the moral decrepitude of the people that this was the only way that they could get out of the problem that they had created for themselves by effectively doing what got them into the problem in the first place.\n[14:46] But either way, this was successful, וַיֵּלְכוּ וַיָּשׁוּבוּ אֶל נַחֲלָתָם וַיִּבְנוּ אֶת הֶעָרִים וַיֵּשְׁבוּ בָּהֶם.\n[14:56] They returned to their inheritance, they rebuilt the cities that the Jewish people had burnt out and they settled them, they repopulated them with their new wives.\n[15:05] וַיִּתְהַלְּכוּ מִשָּׁם בְּנֵי יִשְׂרָאֵל בָּעֵת הַהִיא אִישׁ לְשִׁבְטוֹ וּלְמִשְׁפַּחְתּוֹ וַיֵּצְאוּ מִשָּׁם אִישׁ לְנַחֲלָתוֹ.\n[15:14] And now that everything was hunky-dory, now that everything was back to normal, every person from the Jewish people at that time went back, each one to their Shevet and to their families, meaning the ties of unity now that they were no longer in crisis, the bonds of unity began to dissolve again and everybody went to their local inheritance.\n[15:28] בַּיָּמִים הָהֵם.\n[15:36] And Shmuel once again closes the book of Shoftim by diagnosing how this whole tragedy and the tragic way they got out of the tragedy could have happened.\n[15:46] בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל אִישׁ הַיָּשָׁר בְּעֵינָיו יַעֲשֶׂה.\n[15:54] In those days there was no king amongst the Jewish people, everybody did whatever they wanted.\n[16:01] We have now completed the book of Shoftim; stay tuned for a bonus shiur recapping and hoping to shed light on the major themes of Sefer Shoftim.\n[16:11] I want to wish you all a Mazel Tov to those that have finished the book of Shoftim, and a big Yasher Koach to those that have completed now two books in Nach.\n[16:21] And whether you are just joining now or have started from the beginning, Yasher Koach for sticking with this day in and day out whenever you're able to; Mazel Tov and may we continue to finish many Sfarim of Nach together.",
+  "transcript": [
+    {
+      "timestamp": "00:00",
+      "text": "Gut voch, Shavua Tov, I hope you had a restful and an enjoyable Shabbos."
+    },
+    {
+      "timestamp": "00:06",
+      "text": "Today we are learning Perek Chaf Aleph, the 21st and final chapter of Sefer Shoftim."
+    },
+    {
+      "timestamp": "00:12",
+      "text": "When we last left off, the Jewish people, after suffering two great initial losses, with Hashem's help, had finally defeated the Shevet of Binyamin in the first Jewish civil war."
+    },
+    {
+      "timestamp": "00:22",
+      "text": "This war had been fought known as Pilegesh B'Givah as a result of people from Shevet Binyamin raping and killing a man's concubine in the city of Givah."
+    },
+    {
+      "timestamp": "00:33",
+      "text": "And when Shevet Binyamin refused to hand over the perpetrators, the Jewish people went to war."
+    },
+    {
+      "timestamp": "00:41",
+      "text": "After suffering two initial defeats, Hashem promised the Jewish people that He would help them be successful; they launched an ambush ruse operation similar to what they did in the book of Yehoshua in Ai."
+    },
+    {
+      "timestamp": "00:54",
+      "text": "And that was successful, and they completely slaughtered all of the people of Shevet Binyamin except for approximately 600 survivors that had retreated into the wilderness."
+    },
+    {
+      "timestamp": "01:06",
+      "text": "Now, the Jewish people grapple with the aftermath of this great civil war when one of the Shvatim, one of the tribes that was a member of this Bris Shvatim, this covenant of the tribes of Israel that was connected to their claim to the land of Israel through Bris Ha'aretz and Bris Shvatim, when one of those Shvatim was on the verge of extinction."
+    },
+    {
+      "timestamp": "01:23",
+      "text": "The Perek begins actually going back briefly in time to before the war had happened."
+    },
+    {
+      "timestamp": "01:31",
+      "text": "וְאִישׁ יִשְׂרָאֵל נִשְׁבַּע בַּמִּצְפָּה לֵאמֹר."
+    },
+    {
+      "timestamp": "01:36",
+      "text": "The people of Israel had sworn at Mitzpah saying, אִישׁ מִמֶּנּוּ לֹא יִתֵּן בִּתּוֹ לְבִנְיָמִן לְאִשָּׁה, that no man will give his daughter to somebody from Binyamin as a wife."
+    },
+    {
+      "timestamp": "01:44",
+      "text": "They effectively cut them out of the Jewish people."
+    },
+    {
+      "timestamp": "01:48",
+      "text": "וַוַיָּבֹא הָעָם בֵּית אֵל וַיֵּשְׁבוּ שָׁם עַד הָעֶרֶב לִפְנֵי הָאֱלֹהִים וַיִּשְׂאוּ קוֹלָם וַיִּבְכּוּ בְּכִי גָדוֹל."
+    },
+    {
+      "timestamp": "01:58",
+      "text": "And now after the war, the Jewish people return to Beis El; they sat there until evening before Hashem, they raised their voices and they cried a great cry."
+    },
+    {
+      "timestamp": "02:06",
+      "text": "וַיֹּאמְרוּ לָמָה ה' אֱלֹהֵי יִשְׂרָאֵל הָיְתָה זֹּאת בְּיִשְׂרָאֵל."
+    },
+    {
+      "timestamp": "02:14",
+      "text": "And they said, why Hashem the God of Israel did such a thing happen amongst the Jewish people?"
+    },
+    {
+      "timestamp": "02:20",
+      "text": "לְהִפָּקֵד הַיּוֹם מִיִּשְׂרָאֵל שֵׁבֶט אֶחָד."
+    },
+    {
+      "timestamp": "02:26",
+      "text": "That one Shevet from Bnei Yisrael would essentially go missing, would be extinct."
+    },
+    {
+      "timestamp": "02:32",
+      "text": "וַיְהִי מִמָּחֳרָת וַיַּשְׁכִּימוּ הָעָם וַיִּבְנוּ שָׁם מִזְבֵּחַ."
+    },
+    {
+      "timestamp": "02:40",
+      "text": "It was the next day, they got up in the morning and they built an altar."
+    },
+    {
+      "timestamp": "02:46",
+      "text": "וַיַּעֲלוּ עֹלוֹת וּשְׁלָמִים."
+    },
+    {
+      "timestamp": "02:51",
+      "text": "And they brought sacrifices, and they grappled with the fact that they had suffered so many casualties and they had effectively wiped out one of the tribes, and their covenant with the Shvatim and with the land of Israel was in jeopardy."
+    },
+    {
+      "timestamp": "03:04",
+      "text": "וַיֹּאמְרוּ בְּנֵי יִשְׂרָאֵל."
+    },
+    {
+      "timestamp": "03:11",
+      "text": "And the people of Bnei Yisrael said, מִי אֲשֶׁר לֹא עָלָה בַקָּהָל מִכָּל שִׁבְטֵי יִשְׂרָאֵל אֶל ה'."
+    },
+    {
+      "timestamp": "03:21",
+      "text": "Maybe it's because there was some group of the Jewish people that had not come to this meeting where we resolved to go to war."
+    },
+    {
+      "timestamp": "03:31",
+      "text": "כִּי הַשְּׁבוּעָה הַגְּדוֹלָה הָיְתָה לַאֲשֶׁר לֹא עָלָה אֶל ה' הַמִּצְפָּה לֵאמֹר מוֹת יוּמָת."
+    },
+    {
+      "timestamp": "03:40",
+      "text": "Because the Jewish people had also taken an oath that anybody who didn't come would be put to death, so maybe somebody had violated that oath and that was why Hashem was angry at them and they had initially suffered such casualties and they were forced to basically wipe out a tribe of the Jewish people."
+    },
+    {
+      "timestamp": "03:53",
+      "text": "וַיִּנָּחֲמוּ בְּנֵי יִשְׂרָאֵל אֶל בִּנְיָמִן אָחִיו."
+    },
+    {
+      "timestamp": "03:59",
+      "text": "And the Jewish people began to regret what had happened to Binyamin their brother."
+    },
+    {
+      "timestamp": "04:06",
+      "text": "וַיֹּאמְרוּ נִגְדַּע הַיּוֹם שֵׁבֶט אֶחָד מִיִּשְׂרָאֵל."
+    },
+    {
+      "timestamp": "04:13",
+      "text": "And they said today one Shevet has been effectively cut off from the Jewish people."
+    },
+    {
+      "timestamp": "04:18",
+      "text": "מַה נַּעֲשֶׂה לָהֶם לַנּוֹתָרִים לְנָשִׁים."
+    },
+    {
+      "timestamp": "04:25",
+      "text": "We have male survivors, but what shall be done with them for wives to rebuild the tribe? We killed all of their wives."
+    },
+    {
+      "timestamp": "04:33",
+      "text": "וַאֲנַחְנוּ נִשְׁבַּעְנוּ בַה' לְבִלְתִּי תֵּת לָהֶם מִבְּנוֹתֵינוּ לְנָשִׁים."
+    },
+    {
+      "timestamp": "04:41",
+      "text": "We swore by Hashem that we're not going to give them any of our women to marry."
+    },
+    {
+      "timestamp": "04:48",
+      "text": "וַיֹּאמְרוּ מִי אֶחָד מִשִּׁבְטֵי יִשְׂרָאֵל אֲשֶׁר לֹא עָלָה אֶל ה' הַמִּצְפָּה."
+    },
+    {
+      "timestamp": "04:55",
+      "text": "And they said once again, maybe there's some group from the Shvatim that did not come up to Hashem in Mitzpah and would not be bound by that oath."
+    },
+    {
+      "timestamp": "05:03",
+      "text": "וְהִנֵּה לֹא בָא אִישׁ אֶל הַמַּחֲנֶה מִיָּבֵישׁ גִּלְעָד אֶל הַקָּהָל."
+    },
+    {
+      "timestamp": "05:11",
+      "text": "And behold, from the area of Yavesh Gilad, people hadn't come; there hadn't been representatives, so they had violated that oath."
+    },
+    {
+      "timestamp": "05:20",
+      "text": "וַיִּתְפָּקֵד הָעָם וְהִנֵּה אֵין שָׁם אִישׁ מִיּוֹשְׁבֵי יָבֵישׁ גִּלְעָד."
+    },
+    {
+      "timestamp": "05:27",
+      "text": "And they investigated the matter and it was true that people from Yavesh Gilad didn't come."
+    },
+    {
+      "timestamp": "05:34",
+      "text": "וַיִּשְׁלְחוּ שָׁם הָעֵדָה שְׁנֵים עָשָׂר אֶלֶף אִישׁ מִבְּנֵי הֶחָיִל."
+    },
+    {
+      "timestamp": "05:41",
+      "text": "So the Jewish community sent 12,000 warriors to that area."
+    },
+    {
+      "timestamp": "05:47",
+      "text": "וַיְצַוּוּ אוֹתָם לֵאמֹר לְכוּ וְהִכִּיתֶם אֶת יוֹשְׁבֵי יָבֵישׁ גִּלְעָד לְפִי חֶרֶב וְהַנָּשִׁים וְהַטָּף."
+    },
+    {
+      "timestamp": "05:56",
+      "text": "And they commanded them, go and kill the people of Yavesh Gilad with the sword, including the women and the children; you violated our oath that you did not come to join the Jewish people in Mitzpah to exact justice on Binyamin, and so now we're going to kill you all."
+    },
+    {
+      "timestamp": "06:06",
+      "text": "וְזֶה הַדָּבָר אֲשֶׁר תַּעֲשׂוּ כָּל זָכָר וְכָל אִשָּׁה יֹדַעַת מִשְׁכַּב זָכָר תַּחֲרִימוּ."
+    },
+    {
+      "timestamp": "06:15",
+      "text": "This is what you should do: any male and any woman that had slept with a man or had been married, they will die."
+    },
+    {
+      "timestamp": "06:24",
+      "text": "וַיִּמְצְאוּ מִיּוֹשְׁבֵי יָבֵישׁ גִּלְעָד אַרְבַּע מֵאוֹת נַעֲרָה בְתוּלָה אֲשֶׁר לֹא יָדְעָה אִישׁ לְמִשְׁכַּב זָכָר."
+    },
+    {
+      "timestamp": "06:33",
+      "text": "And they investigated from the people of Yavesh Gilad, they found that there were 400 young virgin women that had not slept with a man."
+    },
+    {
+      "timestamp": "06:42",
+      "text": "וַיָּבִיאוּ אוֹתָם אֶל הַמַּחֲנֶה שִׁלֹה אֲשֶׁר בְּאֶרֶץ כְּנָעַן."
+    },
+    {
+      "timestamp": "06:51",
+      "text": "And they brought them to the camp in Shiloh that is in the land of Canaan, because Yavesh Gilad was in the Trans-Jordan area."
+    },
+    {
+      "timestamp": "07:00",
+      "text": "Now, this solution that they had to give these women to the people of Binyamin to repopulate and rebuild the tribe because they weren't bound by that oath since they hadn't come to Mitzpah is just a further example of the moral decrepitude of the people."
+    },
+    {
+      "timestamp": "07:08",
+      "text": "They had just finished a civil war where they had effectively wiped out a tribe of the Jewish people, and now they feel bad and are trying to rectify that because of all the promises that they made that they wouldn't give their own women, so their solution is to take people that had not taken part in that rash oath and they slaughtered everybody from that town too."
+    },
+    {
+      "timestamp": "07:25",
+      "text": "Except for women that would be eligible to rebuild the Shevet."
+    },
+    {
+      "timestamp": "07:33",
+      "text": "וַיִּשְׁלְחוּ כָּל הָעֵדָה וַיְדַבְּרוּ אֶל בְּנֵי בִנְיָמִן אֲשֶׁר בְּסֶלַע רִמּוֹן וַיִּקְרְאוּ לָהֶם שָׁלוֹם."
+    },
+    {
+      "timestamp": "07:41",
+      "text": "So the community sent a delegation to speak to the people of Binyamin that had escaped in the previous chapter to Sela Rimmon, and they called to them to make peace."
+    },
+    {
+      "timestamp": "07:50",
+      "text": "וַיָּשָׁב בִּנְיָמִן בָּעֵת הַהִיא."
+    },
+    {
+      "timestamp": "07:58",
+      "text": "And Binyamin returned at that time, וַיִּתְּנוּ לָהֶם הַנָּשִׁים אֲשֶׁר חִיּוּ מִנְּשֵׁי יָבֵישׁ גִּלְעָד."
+    },
+    {
+      "timestamp": "08:05",
+      "text": "And they gave the women that they had let live from Yavesh Gilad, וְלֹא מָצְאוּ לָהֶם כֵּן."
+    },
+    {
+      "timestamp": "08:13",
+      "text": "But there weren't enough of those women because there were 600 people from Binyamin and only 400 women."
+    },
+    {
+      "timestamp": "08:21",
+      "text": "וְהָעָם נִחָם לְבִנְיָמִן."
+    },
+    {
+      "timestamp": "08:31",
+      "text": "And now the entire Jewish community, not just the representatives in the military camp in Shiloh, so now everybody began to feel bad."
+    },
+    {
+      "timestamp": "08:40",
+      "text": "כִּי עָשָׂה ה' פֶּרֶץ בְּשִׁבְטֵי יִשְׂרָאֵל."
+    },
+    {
+      "timestamp": "08:48",
+      "text": "Because Hashem had made a breach amongst the Shvatim of the Jewish people, meaning they realized that this was not just bad for Binyamin that it was on the verge of extinction, but rather this impacted all of them as members of this covenant of Bris Shvatim and Bris Ha'aretz, so they needed to come up with another solution to continue to help rebuild the tribe."
+    },
+    {
+      "timestamp": "09:03",
+      "text": "So how did they do it?"
+    },
+    {
+      "timestamp": "09:08",
+      "text": "וַיֹּאמְרוּ זִקְנֵי הָעֵדָה."
+    },
+    {
+      "timestamp": "09:15",
+      "text": "So the elders of the community said, מַה נַּעֲשֶׂה לַנּוֹתָרִים לְנָשִׁים כִּי נִשְׁמְדָה מִבִּנְיָמִן אִשָּׁה."
+    },
+    {
+      "timestamp": "09:23",
+      "text": "What should be done for those that still need a wife? Because we wiped out all the women from Binyamin."
+    },
+    {
+      "timestamp": "09:31",
+      "text": "וַיֹּאמְרוּ יְרֻשַּׁת פְּלֵיטָה לְבִנְיָמִן."
+    },
+    {
+      "timestamp": "09:38",
+      "text": "And so they said there must be an inheritance for the remainder of Binyamin to help rebuild."
+    },
+    {
+      "timestamp": "09:46",
+      "text": "וְלֹא יִמָּחֶה שֵׁבֶט מִיִּשְׂרָאֵל."
+    },
+    {
+      "timestamp": "09:54",
+      "text": "We can't allow a tribe to be eradicated from the Jewish people."
+    },
+    {
+      "timestamp": "10:01",
+      "text": "וַאֲנַחְנוּ לֹא נוּכַל לָתֵת לָהֶם נָשִׁים מִבְּנוֹתֵינוּ."
+    },
+    {
+      "timestamp": "10:09",
+      "text": "We can't give them wives from our daughters, כִּי נִשְׁבְּעוּ בְנֵי יִשְׂרָאֵל לֵאמֹר אָרוּר נֹתֵן אִשָּׁה לְבִנְיָמִן."
+    },
+    {
+      "timestamp": "10:18",
+      "text": "Because the Jewish people have cursed anybody that would give a woman to Binyamin."
+    },
+    {
+      "timestamp": "10:26",
+      "text": "וַיֹּאמְרוּ הִנֵּה חַג ה' בְּשִׁלֹה מִיָּמִים יָמִימָה."
+    },
+    {
+      "timestamp": "10:34",
+      "text": "But they said, behold, there is a holiday for Hashem that happens every year."
+    },
+    {
+      "timestamp": "10:43",
+      "text": "What is this holiday for Hashem? So Chag, the Meforshim translate to mean a sacrifice, and what was this annual sacrifice?"
+    },
+    {
+      "timestamp": "10:51",
+      "text": "So some Meforshim say that it was a reference to Succos, and some Meforshim say that it was actually a reference to Yom Kippur."
+    },
+    {
+      "timestamp": "11:01",
+      "text": "The fact that we call Yom Kippur a Chag, a holiday, which is expressed by bringing a sacrifice, is a kind of a funny thing, and after we complete the Sefer of Shoftim, I'll im yirtzeh Hashem record a bonus conclusion shiur where I will im yirtzeh Hashem try to explain why Yom Kippur is a major factor here."
+    },
+    {
+      "timestamp": "11:13",
+      "text": "But at least on a simple level, it wasn't a nationwide holiday because there was no mitzvah of Aliyah L'Regel; there was no mitzvah for all the Jewish people to go up, it was just where the Mishkan was, that was where they did the Yom Kippur service, so it was more of a localized celebration rather than a national one."
+    },
+    {
+      "timestamp": "11:26",
+      "text": "Either way, there's this holiday that's going on in Shiloh, אֲשֶׁר מִצְּפוֹנָה לְבֵית אֵל מִזְרְחָה הַשֶּׁמֶשׁ לִמְסִלָּה הָעֹלָה מִבֵּית אֵל שְׁכֶמָה וּמִנֶּגֶב לִלְבוֹנָה."
+    },
+    {
+      "timestamp": "11:38",
+      "text": "Where is this? It's to the north of Beis El, on the east side of the highway that goes up from Beis El to Shechem and to the south of Levonah."
+    },
+    {
+      "timestamp": "11:48",
+      "text": "Now, why do we need all these directions? We know where Shiloh is."
+    },
+    {
+      "timestamp": "11:56",
+      "text": "So some Meforshim say that this was added for reference to people that would not know where Shiloh is. Now why would they not know where Shiloh is? How could they not know? Well, the author of this book is Shmuel. Now, in Shmuel's time, as we will learn, Shiloh was destroyed; the temple, the Mishkan there was destroyed."
+    },
+    {
+      "timestamp": "12:11",
+      "text": "So the city perhaps became largely abandoned and people may not have known where it is. That's one possibility. The other, which the Meforshim suggest, is that it's not giving us the location of Shiloh—everybody knew where Shiloh was—but rather it's giving us the location of, as we'll see, where this auxiliary celebration was."
+    },
+    {
+      "timestamp": "12:24",
+      "text": "As they celebrated what was happening in Shiloh, this celebration didn't take place in the city or in the settlement, but rather in the fields, in the vineyards outside."
+    },
+    {
+      "timestamp": "12:34",
+      "text": "What was this? וַיְצַוּוּ אֶת בְּנֵי בִנְיָמִן לֵאמֹר."
+    },
+    {
+      "timestamp": "12:41",
+      "text": "They commanded the people of Binyamin saying, לְכוּ וַאֲרַבְתֶּם בַּכְּרָמִים."
+    },
+    {
+      "timestamp": "12:48",
+      "text": "Go and lie in ambush in the vineyards, וּרְאִיתֶם וְהִנֵּה אִם יֵצְאוּ בְנוֹת שִׁילוֹ לָחוּל בַּמְּחֹלוֹת."
+    },
+    {
+      "timestamp": "12:55",
+      "text": "And see, if the people, if the daughters of Shiloh go out to dance, וִיצָאתֶם מִן הַכְּרָמִים וַחֲטַפְתֶּם לָכֶם אִישׁ אִשְׁתּוֹ מִבְּנוֹת שִׁילוֹ."
+    },
+    {
+      "timestamp": "13:04",
+      "text": "You'll jump out of the vineyards and each man will grab themselves a wife from the daughters of Shiloh, וַהֲלַכְתֶּם אֶרֶץ בִּנְיָמִן."
+    },
+    {
+      "timestamp": "13:13",
+      "text": "And then you'll go back to the land of Binyamin, וְהָיָה כִּי יָבֹאוּ אֲבוֹתָם אוֹ אֲחֵיהֶם לָרִיב אֵלֵינוּ."
+    },
+    {
+      "timestamp": "13:21",
+      "text": "If their fathers or their brothers who are responsible for them will go and quarrel with us how we could do such a thing—meaning they didn't tell the families that this was going to happen—וְאָמַרְנוּ אֲלֵיהֶם חָנּוּנוּ אוֹתָם כִּי לֹא לָקַחְנוּ אִישׁ אִשְׁתּוֹ בַּמִּלְחָמָה."
+    },
+    {
+      "timestamp": "13:33",
+      "text": "And we'll explain to them, we took pity on these 200 people from Binyamin because after the war they couldn't take a wife, כִּי לֹא אַתֶּם נְתַתֶּם לָהֶם כָּעֵת תֶּאְשָׁמוּ."
+    },
+    {
+      "timestamp": "13:45",
+      "text": "And you should neither feel guilty that you broke our oath because you didn't give them your daughters, but rather they just took them; they found a loophole."
+    },
+    {
+      "timestamp": "13:56",
+      "text": "וַיַּעֲשׂוּ כֵן בְּנֵי בִנְיָמִן וַיִּשְׂאוּ נָשִׁים לְמִסְפָּרָם מִן הַמְּחֹלְלוֹת אֲשֶׁר גָּזָלוּ."
+    },
+    {
+      "timestamp": "14:04",
+      "text": "And the children of Binyamin did this, and they married the wives according to the number of people that they had stolen from the dances."
+    },
+    {
+      "timestamp": "14:13",
+      "text": "And the reason why they use this language is because again, you can see the twisted logic over here. This whole war was precipitated by people essentially grabbing a woman and raping her and killing her, and now because the Jewish people were in a bind, the legal loophole that they found was to essentially do it again, just not with married women."
+    },
+    {
+      "timestamp": "14:31",
+      "text": "But essentially repeat the act of grabbing and stealing women and marrying them and having relations with them. So while yes, this did save the tribe of Binyamin from extinction, the Navi is trying to highlight the moral decrepitude of the people that this was the only way that they could get out of the problem that they had created for themselves by effectively doing what got them into the problem in the first place."
+    },
+    {
+      "timestamp": "14:46",
+      "text": "But either way, this was successful, וַיֵּלְכוּ וַיָּשׁוּבוּ אֶל נַחֲלָתָם וַיִּבְנוּ אֶת הֶעָרִים וַיֵּשְׁבוּ בָּהֶם."
+    },
+    {
+      "timestamp": "14:56",
+      "text": "They returned to their inheritance, they rebuilt the cities that the Jewish people had burnt out and they settled them, they repopulated them with their new wives."
+    },
+    {
+      "timestamp": "15:05",
+      "text": "וַיִּתְהַלְּכוּ מִשָּׁם בְּנֵי יִשְׂרָאֵל בָּעֵת הַהִיא אִישׁ לְשִׁבְטוֹ וּלְמִשְׁפַּחְתּוֹ וַיֵּצְאוּ מִשָּׁם אִישׁ לְנַחֲלָתוֹ."
+    },
+    {
+      "timestamp": "15:14",
+      "text": "And now that everything was hunky-dory, now that everything was back to normal, every person from the Jewish people at that time went back, each one to their Shevet and to their families, meaning the ties of unity now that they were no longer in crisis, the bonds of unity began to dissolve again and everybody went to their local inheritance."
+    },
+    {
+      "timestamp": "15:28",
+      "text": "בַּיָּמִים הָהֵם."
+    },
+    {
+      "timestamp": "15:36",
+      "text": "And Shmuel once again closes the book of Shoftim by diagnosing how this whole tragedy and the tragic way they got out of the tragedy could have happened."
+    },
+    {
+      "timestamp": "15:46",
+      "text": "בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל אִישׁ הַיָּשָׁר בְּעֵינָיו יַעֲשֶׂה."
+    },
+    {
+      "timestamp": "15:54",
+      "text": "In those days there was no king amongst the Jewish people, everybody did whatever they wanted."
+    },
+    {
+      "timestamp": "16:01",
+      "text": "We have now completed the book of Shoftim; stay tuned for a bonus shiur recapping and hoping to shed light on the major themes of Sefer Shoftim."
+    },
+    {
+      "timestamp": "16:11",
+      "text": "I want to wish you all a Mazel Tov to those that have finished the book of Shoftim, and a big Yasher Koach to those that have completed now two books in Nach."
+    },
+    {
+      "timestamp": "16:21",
+      "text": "And whether you are just joining now or have started from the beginning, Yasher Koach for sticking with this day in and day out whenever you're able to; Mazel Tov and may we continue to finish many Sfarim of Nach together."
+    }
+  ],
+  "usage": {
+    "input_tokens": 22573,
+    "output_tokens": 6144,
+    "thought_tokens": 7645,
+    "total_tokens": 36362
+  },
+  "cost": {
+    "input_cost": 0.0112865,
+    "output_cost": 0.018432,
+    "thought_cost": 0.022935,
+    "total": 0.052653500000000006
+  },
+  "timing": {
+    "total_time_sec": 78.85
+  }
+}

@@ -1,0 +1,160 @@
+Title   : Pri Tzaddik: Pesach 'מאמר ד Part 1 
+Teacher : Rabbi Ally Ehrman
+Length  : 00:18:46
+Date    : 2026-03-26
+Model   : gemini-3-flash-preview
+=================================================================
+
+[00:00] Shalom Aleichem to our dearest friends, b'chasdei Hashem aleinu.
+[00:04] We are zocheh to be continuing our series of shiurim in the Sefer HaKadosh Pri Tzadik.
+[00:11] I am so honored and privileged to be able to learn this with you, and I most certainly thank you.
+[00:18] And if anybody wants a chelek in sponsoring these shiurim, you're invited and appreciated and welcome.
+[00:25] We are on Os Daled in Chag HaPesach, l'ilui nishmas avi, l'ilui nishmas Elisha Chanina ben HaRav Aaron Avraham.
+[00:33] It says in the Mishnah in Pesachim 96a: מה בין פסח מצרים לפסח דורות, פסח מצרים נאכל בלילה אחת ופסח דורות כל שבעה.
+[00:44] What's the difference, asks the Mishnah—if I'm not mistaken, we had a long series on this about a year or two or three ago, an amazing series on this Mishnah.
+[00:55] מה בין פסח מצרים לפסח דורות—what's the difference between Pesach Mitzrayim and Pesach Dorot?
+[01:02] So one difference is that Pesach Mitzrayim was eaten in one night, and Pesach Dorot all seven.
+[01:11] So Pesach Mitzrayim is only the first night, and Pesach Dorot, you eat it all seven days.
+[01:19] For all the generations on Passover, you eat it for seven days.
+[01:24] So we know that Pesach Dorot, you only have it the first night, but it means you have it for all seven days; the Pesach is only the first night.
+[01:34] So the Gemara explains that we're referring to issur chametz.
+[01:39] That in Pesach Mitzrayim, the chametz was prohibited for one day, and in Pesach Dorot, the prohibition lasts all seven.
+[01:50] But the superficial reading of the Mishnah would seem to indicate—the straightforward meaning of the Mishnah would seem to indicate—we're referring to Korban Pesach.
+[02:01] So that's the first he'ara.
+[02:03] As the Gemara says we're talking about matzah, that we're talking about chametz, that seems to be not the pshat in the Mishnah.
+[02:11] Another he'ara, it says in Parshas Re'eh, Devarim 16:3: לֹא-תֹאכַל עָלָיו חָמֵץ, שִׁבְעַת יָמִים תֹּאכַל-עָלָיו מַצּוֹת.
+[02:21] Don't eat on it chametz, rather seven days eat on it matzos.
+[02:27] What is "alav"? What is "on it"?
+[02:30] So "on it" is the Korban Pesach.
+[02:33] What is the seven days of achilas matzah?
+[02:37] מַה-נִּשְׁתַּנָּה אֵלֶּה מֵאֵלֶּה—what is the matter of seven days of eating matzah on the Korban Pesach?
+[02:45] Even in this time, achilas matzah is seven days.
+[02:50] So the question is that why is achilas matzah, if it's eaten on the Korban Pesach, then why is it—the Korban Pesach is only the first night.
+[03:03] So why is it that it says "al" and you're eating it for seven days?
+[03:08] If it's "shivas yamim tochal alav matzos," so what's the "alav"? The "alav" is the Korban Pesach.
+[03:15] What do you need seven days? It's only one day.
+[03:18] Pesach is only one day, but you're eating matzah for seven days.
+[03:23] And also as it says as a preface to the mitzvah of Kiddush Bechorim, that after the word of Hashem Yisbarach to sanctify every firstborn, Moshe Rabbeinu alav hashalom says to Israel: don't eat chametz today, you are going out of Mitzrayim.
+[03:41] That in Mitzrayim it was only one day, and for the generations, it's seven.
+[03:48] And in Parshas Bo, right after the tzivui on Kiddush Bechorim, Moshe says to the Jewish people: don't eat chametz today, you're going out of Egypt.
+[04:00] So the question is, what's the kesher between this mitzvah and the yetziah on that same day?
+[04:08] First we have this inyan of as a preface to Kiddush Bechorim, after the ma'amar of Hashem of "Kadesh li kol bechor," Moshe Rabbeinu says that you shouldn't eat chametz today, you're going out of Egypt.
+[04:24] That in Mitzrayim it was only one day, and for the generations, it's all seven.
+[04:31] And we know that in Mitzrayim, Pesach was one day, and now it's seven days.
+[04:39] So we are now going to explain the mahalach in this parsha, again based on the Torah of moreinu v'rabbeinu, Rav Tzadok HaKohen.
+[04:50] And there is to say in this, that the ikar inyan of Korban Pesach is that Hakadosh Baruch Hu skipped over the houses of Bnei Yisrael.
+[05:01] And He didn't let the Mashchis, the destroying angel, go into their houses.
+[05:08] And the Mashchis—what's the Mashchis?
+[05:11] It's known that this is the Satan, this is the Malach HaMoves, this is the Yetzer Hara that is in the man's soul, in the man's psyche, that causes him to sin.
+[05:23] And then it goes up to Shamayim, it's mekatreg, and then it comes down and kills him.
+[05:29] הוּא יֵצֶר הָרָע, הוּא הַשָּׂטָן, הוּא מַלְאַךְ הַמָּוֶת.
+[05:33] First he's the Yetzer Hara, he gets you to sin; then he's the Satan, he goes and he's a prosecuting attorney up in Shamayim; and then he comes back down and he takes your soul.
+[05:44] That's the way it is.
+[05:46] And he is the se'or shebe'isa, and he is the leaven in the dough.
+[05:54] And since the Jewish people were immersed in Mitzrayim in the 49 levels of tumah, from this itself there was a great kitrug.
+[06:05] What's the difference between the Jews and the Egyptians?
+[06:09] So Hakadosh Baruch Hu, k'viyachol, Himself, b'chvodo u'v'atzmo, had to save them.
+[06:17] And that's the inyan that is practiced for the generations when we're makriv the Korban Pesach, as it says: וַאֲמַרְתֶּם זֶבַח-פֶּסַח הוּא לַה', אֲשֶׁר פָּסַח עַל-בָּתֵּי בְנֵי-יִשְׂרָאֵל.
+[06:29] That Hakadosh Baruch Hu has mercy on all the individual souls of the Jewish people that were immersed in the depths of the shiflus because of the se'or shebe'isa.
+[06:42] לַעֲמֹד לִימִין אֶבְיוֹן לְהוֹשִׁיעַ מִשֹּׁפְטֵי נַפְשׁוֹ.
+[06:46] To stand to the right of the needy—this is always happening every year, we're bringing the Korban Pesach and God is on our side.
+[06:55] God is standing there to protect us, just like He did back then.
+[07:00] And on this is given also the mitzvah to destroy the se'or and chametz in the soul, which is called the Yetzer Hara, which is the primary source of the desire for eating and all kinds of physical desires, which is the se'or shebe'isa.
+[07:18] So the mitzvah—we have a mitzvah of Biur Chametz, and that mitzvah of Biur Chametz is for the generations, we know.
+[07:28] And that is supposed to destroy the chametz in our soul, it's supposed to destroy our ta'avah and our ga'avah, etc., etc., etc.
+[07:38] And on that it says in Berachos: שֶׁהַשְּׂאוֹר שֶׁבָּעִסָּה מְעַכֵּב.
+[07:43] A little bit of se'or is good, as it's hinted that the Yetzer of ta'avah is called "Lavan" (white), because in the future it's going to be whitened.
+[07:54] Because essentially the Yetzer was created for the chemed of Torah.
+[08:00] You have chemed of Torah, that's what the Yetzer is for.
+[08:04] In other words, you have that passion, and that passion, instead of going to women, we direct it to Torah.
+[08:12] As I always say, it's meforash like that in the Rambam at the end of Issurei Biah, the Rambam's lashon there.
+[08:19] As it says: שָׁמְרָה-זֹּאת לְעוֹלָם לְיֵצֶר מַחְשְׁבוֹת לְבַב עַמֶּךָ.
+[08:24] Guard this forever for the yetzer of a person's machshavos.
+[08:29] In other words, the yetzer of a person's machshavos should be preserved for what is good and what is holy.
+[08:38] In this standing that the Jewish people showed an extraordinary generosity of heart and religious enthusiasm in the holiness of the Mikdash.
+[08:50] And David HaMelech, seeing this awakening, prays to God that this great regesh, this enthusiasm, should not only be temporary.
+[09:01] It should be part of their yetzer for all the generations.
+[09:06] In other words, that this is a yetzer that was turned for the good.
+[09:11] And "levav" is to write "shnei levavecha," yetzer tov and yetzer hara.
+[09:17] So that should always be for the good, it should always be for the positive.
+[09:23] In other words, that which you're able to transform the ra to tov.
+[09:28] A person uses it for ra, but it's not really ra; the Yetzer Hara isn't ra, God doesn't create ra.
+[09:36] It's a yetzer, it's a creative faculty, you have to use it for the good.
+[09:42] Therefore on Shavuos we bring Shtei HaLechem of chametz, because that's zman Matan Torah.
+[09:50] That's a zman of se'or, that's the chamidu d'Oraisa, you have to have that leaven.
+[09:57] You have to have that Yetzer Hara and then you have to direct it at Torah.
+[10:03] I was reading recently of a man who was addicted to everything bad.
+[10:08] He was addicted to alcohol and gambling and arayos and kol marin bishin, right?
+[10:16] And he also had a—he was also very overweight.
+[10:21] So he took Ozempic, and that was it.
+[10:25] He didn't need any therapy, he didn't need any anything.
+[10:29] He was off everything.
+[10:31] He was off food, he was off his ta'avos, he was off his gambling, he was off his drugs, he was off his everything.
+[10:40] He just lost his cheshek for life.
+[10:44] Is that good, not to have cheshek for life?
+[10:48] So it's great not to be involved in terrible things, but you need a cheshek.
+[10:54] So that's what happens on Shavuos, we bring the Shtei HaLechem and it has chametz.
+[11:01] Because you need that, you need this zman Matan Torah, you need this chamidu d'Oraisa, and a little bit of se'or is good for the soul.
+[11:12] It's good for you.
+[11:14] You need a little bit of that Yetzer Hara to keep your passions, and the passion, of course, is a tshuka for Torah.
+[11:23] Whereas in Chag HaMatzos, as they say, if you meet the Yetzer Hara, drag him to the Beis HaMedrash.
+[11:31] And use that ta'avah for Torah, in other words, not just you go to the Beis HaMedrash and it's going to disappear.
+[11:39] You go to the Beis HaMedrash, you're going to harness it for Torah.
+[11:43] Whereas in Chag HaMatzos, then the mitzvah is Lechem Oni.
+[11:48] And what's "oni"? "Ein ani ela b'da'as."
+[11:53] In Chag HaMatzos, the mitzvah is to have this bread of affliction.
+[12:00] And what's the bread of affliction? The bread of affliction is "oni" of da'as.
+[12:06] That's the true da'as, that's the true oni.
+[12:10] Right, there are people who don't have so much money in their bank account, but by golly, they're filled with osher, they have da'as.
+[12:19] And other people are filled with money in their bank account, they have 23 million followers on Instagram and 72 million followers on Twitter, I don't know, they have all these—they get a lot of money and a lot of fame, but they don't have da'as.
+[12:37] So that's—they're the most impoverished people in the world.
+[12:42] To have so much and so little.
+[12:45] So that's Chag HaMatzos.
+[12:47] You have to get rid of the chametz completely.
+[12:51] And that's the mitzvah of achilas matzah on the first night, to remove the se'or from one's soul.
+[13:00] But nevertheless, if Hakadosh Baruch Hu doesn't help you, you're not going to be successful.
+[13:07] So we have this mitzad the Pesach, we have this koach.
+[13:12] Mitzad the Pesach, this koach is brought to us.
+[13:17] That's what it says: "tochal alav matzos."
+[13:21] Achilas matzah throughout the seven days draws its power, its strength, from the Korban, from this godly light of the Korban of the first night.
+[13:33] The Korban is the engine that allows for the spiritual cleansing of the whole week.
+[13:41] Even in our generations when we don't have a Mikdash to be makriv the Pesach, the yearning of every Jewish soul that looks forward to this with all his heart and soul and is ready to bring the Pesach, it's considered before Hashem Yisbarach as if he brought the Korban Pesach.
+[14:02] And this holiness is poured upon us as from then.
+[14:07] Rachmana liba ba'ei.
+[14:10] And on this it says in the lashon of the Mishnah, the difference between Pesach Mitzrayim and Pesach Dorot, that the chametz was one day and in Pesach Dorot all seven.
+[14:22] Because we know in our souls that all the power of eating matzah and removing the se'or from our souls is only from what is poured from Hashem Yisbarach, the power of the "psicha" (skipping/protecting).
+[14:38] Similarly, in the lashon of Chazal, it's called Chag HaPesach based on this hint.
+[14:45] We call the holiday by the name that Hakadosh Baruch Hu—that everything is from His side.
+[14:52] And in the lashon of the Torah, it's called Chag HaMatzos, because Hashem Yisbarach calls it by the name of our action, as if everything was done from our side.
+[15:05] In other words, even when there's no Beis HaMikdash, Rav Tzadok always takes it to the practical application.
+[15:14] Even in our generations with no Mikdash, but we have this yearning, we have the strong desire and the anticipation of a Jew to bring the Korban Pesach.
+[15:26] It's considered for him as if he brought it in practice.
+[15:31] And he receives that same spiritual influence.
+[15:35] And therefore the Mishnah calls this "Pesach Dorot kol shiva."
+[15:41] Because the power of the Pesach, the divine protection, continues throughout all seven days of the matzos.
+[15:50] That's why it says Pesach Dorot is all seven days.
+[15:55] The Gemara says that it's talking about not eating chametz, but it's from the power of the Pesach.
+[16:03] From the power of the Pesach, the "psicha," that Hakadosh Baruch Hu skipped, Hakadosh Baruch Hu gave us this special protection.
+[16:12] Some say that Pesach is from the lashon that He did, in other words, "lifsoach" means to—He did come into our domain.
+[16:24] He was "poseach," not He skipped over, but that He actually visited us, He was there, He protected us.
+[16:34] That's the "psicha."
+[16:36] We say: "Ad masai atem poschim al shtei hase'ifim."
+[16:41] So it can mean Hakadosh Baruch Hu protected, He had mercy.
+[16:46] But "poseach" here means you're stepping on both sides.
+[16:51] In other words, Hakadosh Baruch Hu stepped into our house.
+[16:55] Okay, we're not going to get into that, but the point is that we have a special protection, a special hagana on Pesach, whether He skipped over or He came in.
+[17:07] But from the power of this, from the power of this Pesach and the Korban Pesach, so then we have all seven days.
+[17:16] We have special protection all seven days.
+[17:20] And that's why it says Pesach Dorot kol shiva.
+[17:25] Because the koach of Pesach is all seven days.
+[17:29] And we call it Pesach because we praise God that God protected us.
+[17:36] But that's what we call it, but it's called Chag Ha—we call it Chag HaPesach, Chazal call it.
+[17:44] But the Torah calls it Chag HaMatzos.
+[17:48] Because that's God praising us, that we ate matzah.
+[17:53] We praise God that He protected us, so we call it Pesach, but the Torah calls it Chag HaMatzos because God is praising us that we eat His matzah.
+[18:05] So that's the first part of this ma'amar, and with the help of Hashem Yisbarach, we shall continue.
+[18:13] I thank you so much.
+[18:15] We should remember, like he said before, that we have the yearning to bring the Pesach, so that gives us the koach all seven days.
+[18:25] Just the hope and "Rachmana liba ba'ei," God wants the heart.
+[18:31] So let's put it in our hearts and be zocheh to this holiness all seven days.
+[18:38] Okay, b'ezras Hashem we'll continue. Thank you for listening. Shalom.

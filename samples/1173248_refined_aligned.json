@@ -1,0 +1,23 @@
+{
+  "shiur_id": 1173248,
+  "shiur": {
+    "id": 1173248,
+    "title": "Talmud Torah for Life - Rav Zvi Sobolofsky - Aseh Lecha Rav #3",
+    "teacher": "Rabbi Zvi Sobolofsky, Rabbi Jordan Auerbach",
+    "length": "00:33:14",
+    "date": "2026-04-20"
+  },
+  "alignment": {
+    "gemini_model": "gemini-3-flash-preview",
+    "whisper_backend": "whisper_api",
+    "stats": {
+      "total_words": 0,
+      "aligned": 0,
+      "interpolated": 0,
+      "gemini_only": 0,
+      "aligned_pct": 0.0
+    }
+  },
+  "words": [],
+  "segments": []
+}

@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     # Vertex AI Configuration
     VERTEX_AI_API_KEY: Optional[str] = None
     VERTEX_AI_PROJECT_ID: Optional[str] = None
-    VERTEX_AI_LOCATION: str = "us-central1"
+    VERTEX_AI_LOCATION: str = "global"
     VERTEX_AI_CREDENTIALS_PATH: Optional[str] = None
 
     OLD_SHIUR_MODEL: str
