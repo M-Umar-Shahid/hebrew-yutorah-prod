@@ -167,8 +167,8 @@ def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
             if session:
                 session.close()
                 session = None
-            if job.status in FAILED_JOB_STATUSES:
-                return None
+            # if job.status in FAILED_JOB_STATUSES:
+            #     return None
             return {'job_id': job.id, 'audio_id': audio_id, 'file_url': file_url}
 
         shiur_date_val = shiur.get('shiurDate')
