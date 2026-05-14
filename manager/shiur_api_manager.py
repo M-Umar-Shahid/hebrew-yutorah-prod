@@ -4,6 +4,14 @@ from typing import Dict, List, Optional, Union
 from enum import Enum
 from core.config import settings
 
+def _api_error(operation: str, exc: requests.RequestException) -> requests.RequestException:
+    """Build a clean, single-line error from a requests exception."""
+    if hasattr(exc, 'response') and exc.response is not None:
+        detail = f"HTTP {exc.response.status_code} — {exc.response.text[:300]}"
+    else:
+        detail = str(exc)
+    return requests.RequestException(f"{operation}: {detail}")
+
 
 class TranscriptionState(Enum):
     """Enum for transcription states"""
@@ -65,7 +73,7 @@ class ShiurAPI:
             response = response.json()
             return response
         except requests.RequestException as e:
-            raise requests.RequestException(f"Failed to get pending shiur: {str(e)}")
+            raise _api_error("get_pending_shiur", e)
 
     def get_pending_refinement(self, count: int = 1, dateFilter: int = 0) -> List[Dict]:
         """
@@ -93,7 +101,7 @@ class ShiurAPI:
             response = response.json()
             return response
         except requests.RequestException as e:
-            raise requests.RequestException(f"Failed to get pending refinement: {str(e)}")
+            raise _api_error("get_pending_refinement", e)
 
     def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
         """
@@ -116,10 +124,7 @@ class ShiurAPI:
             response = requests.patch(url, headers=self.headers, params=params)
             response.raise_for_status()
         except requests.RequestException as e:
-            error_msg = str(e)
-            if hasattr(e, 'response') and e.response is not None:
-                error_msg = f"Status: {e.response.status_code}, Response: {e.response.text[:500]}, Error: {str(e)}"
-            raise requests.RequestException(f"Failed to update shiur status: {error_msg}")
+            raise _api_error("update_shiur", e)
     
     def complete_shiur(self, shiur_id, data) -> Dict:
         """
@@ -151,7 +156,7 @@ class ShiurAPI:
             
             response.raise_for_status()
         except requests.RequestException as e:
-            raise requests.RequestException(f"Failed to complete shiur: {str(e)}")
+            raise _api_error("complete_shiur", e)
 
     def complete_json_shiur(self, shiur_id: Union[str, int], segments: List[Dict]) -> Dict:
         """
@@ -177,7 +182,7 @@ class ShiurAPI:
             response.raise_for_status()
             return response.json() if response.text else {}
         except requests.RequestException as e:
-            raise requests.RequestException(f"Failed to complete shiur (JSON): {str(e)}")
+            raise _api_error("complete_json_shiur", e)
 
     def get_shiur_details(self, shiur_id: Union[str, int]) -> Dict:
         """

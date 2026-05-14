@@ -12,7 +12,6 @@ from typing import Dict, List
 import torch
 import requests
 from urllib.parse import urlparse
-import traceback
 from utils.logger import get_logger
 from core.config import Settings
 from manager.shiur_api_manager import ShiurAPI
@@ -85,62 +84,61 @@ def transcribe_with_word_timestamps(mp3_path: str) -> Dict:
 
     return output_data, float(duration_seconds or 0.0)
 
+# ----------------- Helpers -----------------
+def _try_update_api_status(audio_id, state):
+    """Best-effort API status update — logs a warning on failure but never raises."""
+    try:
+        update_shiur_api_status(audio_id, state)
+    except Exception as e:
+        logger.warning(f"[{audio_id}] Could not set API state to {state.name}: {e}")
+
+
 # ----------------- Single job processing -----------------
 def process_single_job(job_data):
     job_id, audio_id, file_url = job_data
-    logger.info(f"{audio_id}: Starting processing")
+    logger.info(f"[{audio_id}] Starting processing")
     start_time = time.time()
 
     update_job_status(job_id, None, started_at=datetime.now(timezone.utc))
 
+    # Download
     try:
-        # Download
+        audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
+        _try_update_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
+        update_job_status(job_id, 'downloaded')
+    except Exception as e:
+        error_msg = f"Download failed: {e}"
+        logger.exception(f"[{audio_id}] Download failed")
+        _try_update_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+        update_job_status(job_id, 'download_failed', error_message=error_msg)
+        return (audio_id, 0, False, error_msg, 'download_failed')
+
+    # Transcription
+    _try_update_api_status(audio_id, TranscriptionState.PROCESSING_STARTED)
+    update_job_status(job_id, 'transcribing')
+
+    try:
+        transcriptions, duration_seconds = transcribe_with_word_timestamps(audio_path)
+
         try:
-            audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
-            update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
-            update_job_status(job_id, 'downloaded')
+            if os.path.isfile(audio_path):
+                os.remove(audio_path)
         except Exception as e:
-            error_msg = f"Download failed: {e}"
-            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
-            update_job_status(job_id, 'download_failed', error_message=error_msg)
-            logger.error(f"{audio_id}: {error_msg}")
-            return (audio_id, 0, False, error_msg, 'download_failed')
+            logger.warning(f"[{audio_id}] Could not remove audio file: {e}")
 
-        # Transcription
-        update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_STARTED)
-        update_job_status(job_id, 'transcribing')
+        complete_shiur_with_transcription_json(audio_id, transcriptions)
+        _try_update_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+        update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
 
-        try:
-            transcriptions, duration_seconds = transcribe_with_word_timestamps(audio_path)
-
-            # Remove audio after transcription
-            try:
-                if os.path.isfile(audio_path):
-                    os.remove(audio_path)
-            except Exception as e:
-                logger.warning(f"{audio_id}: Could not remove audio file: {e}")
-
-            # Send transcription to API
-            complete_shiur_with_transcription_json(audio_id, transcriptions)
-            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
-            update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
-
-            elapsed = time.time() - start_time
-            return (audio_id, elapsed, True, None, None)
-
-        except Exception as e:
-            error_msg = f"Transcription failed: {e}"
-            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
-            update_job_status(job_id, 'transcription_failed', error_message=error_msg)
-            logger.error(f"{audio_id}: {error_msg}")
-            return (audio_id, 0, False, error_msg, 'transcription_failed')
+        elapsed = time.time() - start_time
+        return (audio_id, elapsed, True, None, None)
 
     except Exception as e:
-        error_msg = f"Unexpected error: {e}"
-        update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
-        update_job_status(job_id, 'crashed', error_message=error_msg)
-        logger.error(f"{audio_id}: {error_msg}")
-        return (audio_id, 0, False, error_msg, 'crashed')
+        error_msg = f"Transcription failed: {e}"
+        logger.exception(f"[{audio_id}] Transcription failed")
+        _try_update_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+        update_job_status(job_id, 'transcription_failed', error_message=error_msg)
+        return (audio_id, 0, False, error_msg, 'transcription_failed')
 
 # ----------------- Queue processing -----------------
 def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10):
@@ -187,9 +185,7 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
                 else:
                     errors.append((audio_id, error_msg, error_type))
             except Exception as e:
-                logger.error(f"Unhandled error in worker for job {item}: {e}")
-                logger.error(traceback.format_exc())
-                # extract audio_id safely for error tracking
+                logger.exception(f"Unhandled error in worker for job {item}")
                 try:
                     errors.append((item[1], str(e), 'worker_exception'))
                 except Exception:
@@ -204,7 +200,7 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
             try:
                 future.result()
             except Exception as e:
-                logger.error(f"Worker thread error: {e}")
+                logger.exception("Worker thread error")
 
     total_elapsed = time.time() - total_start_time
     logger.info(f"Processed: {len(elapsed_times)} success, failed {len(errors)} in {total_elapsed:.2f}s")

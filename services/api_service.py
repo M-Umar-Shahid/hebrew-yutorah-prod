@@ -1,92 +1,27 @@
 import requests
-import traceback
 from manager.shiur_api_manager import ShiurAPI
 from utils.logger import get_logger
 from utils.text_processing import combine_text_segments
-import os
 import dotenv
 dotenv.load_dotenv()
 
 logger = get_logger(__name__, log_file="stt_whisper_timestamps.log")
 
+
 def update_shiur_api_status(audio_id, state):
-    """Update ShiurAPI status"""
-    try:
-        api = ShiurAPI()
-        api.update_shiur(audio_id, state)
-    except requests.RequestException as e:
-        error_details = str(e)
-        if hasattr(e, 'response') and e.response is not None:
-            try:
-                status_code = e.response.status_code
-                response_text = e.response.text[:500] if e.response.text else "No response body"
-                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
-            except Exception as parse_error:
-                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
-                raise
-        logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {error_details}")
-        raise
-    except Exception as e:
-        logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {str(e)}")
-        logger.error(traceback.format_exc())
-        raise
+    ShiurAPI().update_shiur(audio_id, state)
+
 
 def complete_shiur_with_transcription(audio_id, transcription_data):
-    """Send transcription to complete_shiur API (plain text body)"""
-    try:
-        api = ShiurAPI()
-        # Extract all text segments and concatenate into a single string
-        full_text = combine_text_segments(transcription_data)
-        logger.info(f"{audio_id}: Sending text payload to complete API (length: {len(full_text)} chars)")
-        api.complete_shiur(audio_id, full_text)
-    except requests.RequestException as e:
-        error_details = str(e)
-        if hasattr(e, 'response') and e.response is not None:
-            try:
-                status_code = e.response.status_code
-                response_text = e.response.text[:500] if e.response.text else "No response body"
-                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
-            except Exception as parse_error:
-                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
-        logger.error(f"Error completing shiur for {audio_id}: {error_details}")
-        raise
-    except Exception as e:
-        logger.error(f"Error completing shiur for {audio_id}: {str(e)}")
-        logger.error(traceback.format_exc())
-        raise
+    full_text = combine_text_segments(transcription_data)
+    logger.info(f"[{audio_id}] Sending {len(full_text)} chars to complete API")
+    ShiurAPI().complete_shiur(audio_id, full_text)
+
 
 def complete_shiur_with_transcription_json(audio_id, transcription_data):
-    """
-    Send transcription to complete_json_shiur API.
-    Dumps the word-level JSON as-is without timestamp conversion.
-    """
-    try:
-        api = ShiurAPI()
-        
-        # If it's the full dict object, extract the 'words' list
-        if isinstance(transcription_data, dict):
-            payload = transcription_data.get('words', [])
-        else:
-            payload = transcription_data
-
-        if not isinstance(payload, list):
-            logger.error(f"{audio_id}: payload is not a list (type: {type(payload)})")
-            return
-        logger.info(f"{audio_id}: Sending {len(payload)} word/segment records to API")
-        api.complete_json_shiur(audio_id, payload)
-        
-    except requests.RequestException as e:
-        error_details = str(e)
-        if hasattr(e, 'response') and e.response is not None:
-            try:
-                status_code = e.response.status_code
-                response_text = e.response.text[:500] if e.response.text else "No response body"
-                error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
-            except Exception as parse_error:
-                error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
-        logger.error(f"Error completing shiur (JSON) for {audio_id}: {error_details}")
-        raise
-    except Exception as e:
-        logger.error(f"Error completing shiur (JSON) for {audio_id}: {str(e)}")
-        logger.error(traceback.format_exc())
-        raise 
+    payload = transcription_data.get('words', []) if isinstance(transcription_data, dict) else transcription_data
+    if not isinstance(payload, list):
+        logger.error(f"[{audio_id}] Payload is not a list (got {type(payload).__name__})")
+        return
+    logger.info(f"[{audio_id}] Sending {len(payload)} segments to complete JSON API")
+    ShiurAPI().complete_json_shiur(audio_id, payload)
