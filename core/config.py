@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     # Gemini Configuration
     GEMINI_API_KEY: str
 
+    # Vertex AI Configuration
+    VERTEX_AI_API_KEY: Optional[str] = None
+    VERTEX_AI_PROJECT_ID: Optional[str] = None
+    VERTEX_AI_LOCATION: str = "us-central1"
+    VERTEX_AI_CREDENTIALS_PATH: Optional[str] = None
+
     OLD_SHIUR_MODEL: str
     
     NEW_SHIUR_MODEL: str
@@ -32,12 +38,13 @@ class Settings(BaseSettings):
     TARGET_SAMPLE_RATE: int = 16000
     CHUNK_DURATION_SECONDS: int = 30
     SUMMARY_MODEL: str = "gemini-2.5-flash-lite"
-    
+    FORCE_SPLIT_SUMMARY_CHAPTERS: bool = False
+
     # Service Configuration
     CHECK_INTERVAL_SECONDS: int = 30
     NEW_SHIURIM_PERCENTAGE: float = 1
-    FORCE_SPLIT_SUMMARY_CHAPTERS: bool = False
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()

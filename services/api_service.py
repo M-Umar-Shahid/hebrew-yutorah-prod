@@ -67,6 +67,7 @@ def complete_shiur_with_transcription_json(audio_id, transcription_data):
         if not isinstance(payload, list):
             logger.error(f"{audio_id}: payload is not a list (type: {type(payload)})")
             return
+
         logger.info(f"{audio_id}: Sending {len(payload)} word/segment records to API")
         api.complete_json_shiur(audio_id, payload)
         
