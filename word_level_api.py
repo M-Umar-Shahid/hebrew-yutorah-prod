@@ -12,7 +12,7 @@ from typing import Dict, List
 import torch
 import requests
 from urllib.parse import urlparse
-
+import traceback
 from utils.logger import get_logger
 from core.config import Settings
 from manager.shiur_api_manager import ShiurAPI
@@ -20,6 +20,7 @@ from services.db_service import get_incomplete_jobs, update_job_status, fetch_an
 from services.api_service import complete_shiur_with_transcription_json, update_shiur_api_status
 from manager.shiur_api_manager import TranscriptionState
 from faster_whisper import WhisperModel
+import shutil
 
 logger = get_logger(__name__)
 
@@ -96,18 +97,18 @@ def process_single_job(job_data):
         # Download
         try:
             audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
-            update_job_status(job_id, 'downloaded')
             update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
+            update_job_status(job_id, 'downloaded')
         except Exception as e:
             error_msg = f"Download failed: {e}"
-            update_job_status(job_id, 'download_failed', error_message=error_msg)
             update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+            update_job_status(job_id, 'download_failed', error_message=error_msg)
             logger.error(f"{audio_id}: {error_msg}")
             return (audio_id, 0, False, error_msg, 'download_failed')
 
         # Transcription
-        update_job_status(job_id, 'transcribing')
         update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_STARTED)
+        update_job_status(job_id, 'transcribing')
 
         try:
             transcriptions, duration_seconds = transcribe_with_word_timestamps(audio_path)
@@ -121,33 +122,36 @@ def process_single_job(job_data):
 
             # Send transcription to API
             complete_shiur_with_transcription_json(audio_id, transcriptions)
-            update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
             update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+            update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
 
             elapsed = time.time() - start_time
             return (audio_id, elapsed, True, None, None)
 
         except Exception as e:
             error_msg = f"Transcription failed: {e}"
-            update_job_status(job_id, 'transcription_failed', error_message=error_msg)
             update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+            update_job_status(job_id, 'transcription_failed', error_message=error_msg)
             logger.error(f"{audio_id}: {error_msg}")
             return (audio_id, 0, False, error_msg, 'transcription_failed')
 
     except Exception as e:
         error_msg = f"Unexpected error: {e}"
-        update_job_status(job_id, 'crashed', error_message=error_msg)
         update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+        update_job_status(job_id, 'crashed', error_message=error_msg)
         logger.error(f"{audio_id}: {error_msg}")
         return (audio_id, 0, False, error_msg, 'crashed')
 
 # ----------------- Queue processing -----------------
 def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10):
+    shutil.rmtree(input_dir, ignore_errors=True)
+    os.makedirs(input_dir, exist_ok=True)
+    logger.info(f"Cleared inbox folder: {input_dir}")
     os.makedirs(output_dir, exist_ok=True)
 
     db_jobs = get_incomplete_jobs()
+    logger.info(f"db_jobs : {len(db_jobs)}")
     api_jobs = fetch_and_sync_shiurim_from_api(count=shiur_api_count)
-
     all_jobs_dict = {}
     for job in db_jobs:
         all_jobs_dict[job.audio_id] = (job.id, job.audio_id, job.file_url)
@@ -182,6 +186,14 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
                     elapsed_times.append((audio_id, elapsed))
                 else:
                     errors.append((audio_id, error_msg, error_type))
+            except Exception as e:
+                logger.error(f"Unhandled error in worker for job {item}: {e}")
+                logger.error(traceback.format_exc())
+                # extract audio_id safely for error tracking
+                try:
+                    errors.append((item[1], str(e), 'worker_exception'))
+                except Exception:
+                    pass
             finally:
                 job_queue.task_done()
 
@@ -201,8 +213,8 @@ def process_jobs_queue(input_dir, output_dir, max_workers=4, shiur_api_count=10)
 # ----------------- Main loop -----------------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Word-level transcription service")
-    parser.add_argument('--max-workers', type=int, default=4)
-    parser.add_argument('--shiur-api-count', type=int, default=10)
+    parser.add_argument('--max_workers', type=int, default=4)
+    parser.add_argument('--shiur_api_count', type=int, default=20)
     args = parser.parse_args()
 
     while True:

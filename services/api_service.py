@@ -23,10 +23,13 @@ def update_shiur_api_status(audio_id, state):
                 error_details = f"HTTP {status_code} - Response: {response_text} - Original: {str(e)}"
             except Exception as parse_error:
                 error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
+                raise
         logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {error_details}")
+        raise
     except Exception as e:
         logger.error(f"Error updating ShiurAPI status for {audio_id} (state: {state.name}): {str(e)}")
         logger.error(traceback.format_exc())
+        raise
 
 def complete_shiur_with_transcription(audio_id, transcription_data):
     """Send transcription to complete_shiur API (plain text body)"""
@@ -46,9 +49,11 @@ def complete_shiur_with_transcription(audio_id, transcription_data):
             except Exception as parse_error:
                 error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
         logger.error(f"Error completing shiur for {audio_id}: {error_details}")
+        raise
     except Exception as e:
         logger.error(f"Error completing shiur for {audio_id}: {str(e)}")
         logger.error(traceback.format_exc())
+        raise
 
 def complete_shiur_with_transcription_json(audio_id, transcription_data):
     """
@@ -80,6 +85,8 @@ def complete_shiur_with_transcription_json(audio_id, transcription_data):
             except Exception as parse_error:
                 error_details = f"Status: {getattr(e.response, 'status_code', 'N/A')}, Parse error: {parse_error}, Original: {str(e)}"
         logger.error(f"Error completing shiur (JSON) for {audio_id}: {error_details}")
+        raise
     except Exception as e:
         logger.error(f"Error completing shiur (JSON) for {audio_id}: {str(e)}")
         logger.error(traceback.format_exc())
+        raise 

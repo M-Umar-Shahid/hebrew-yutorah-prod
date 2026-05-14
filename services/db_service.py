@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from database.models import AudioProcessingJob, get_session
-from manager.shiur_api_manager import ShiurAPI
+from manager.shiur_api_manager import ShiurAPI, TranscriptionState
+from services.api_service import update_shiur_api_status
 from utils.logger import get_logger
 from core.config import settings
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -34,12 +35,13 @@ def get_or_create_job_from_shiur(shiur_data):
         
         if not file_url:
             logger.warning(f"Shiur {shiur_id} has no URL, marking as failed in DB and Shiur API")
+            update_shiur_api_status(shiur_id, TranscriptionState.PROCESSING_ERROR)
             session = get_session()
             job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == shiur_id).first()
             if not job:
                 shiur_date_val = shiur_data.get('shiurDate')
                 if not shiur_date_val: shiur_date_val = None
-                
+
                 new_job = AudioProcessingJob(
                     audio_id=shiur_id,
                     file_url='',
@@ -50,7 +52,6 @@ def get_or_create_job_from_shiur(shiur_data):
                 )
                 session.add(new_job)
                 session.commit()
-            update_shiur_api_status(shiur_id, TranscriptionState.PROCESSING_ERROR)
             return None
         
         session = get_session()
@@ -101,7 +102,9 @@ def fetch_and_sync_shiurim_from_api(count=10):
 
         new_shiurim = api.get_pending_shiur(count=new_count,dateFilter=1)
         old_shiurim = api.get_pending_shiur(count=old_count,dateFilter=2)
+        logger.info(f"total count :{count} -> new_shiurim {len(new_shiurim)}, old_shiurim: {len(old_shiurim)}")
         pending_shiurim = new_shiurim + old_shiurim
+        logger.info(f"Pending shiurim IDs: {[str(s.get('id', '')) for s in pending_shiurim]}")
 
         if not pending_shiurim:
             return []
@@ -118,6 +121,7 @@ def fetch_and_sync_shiurim_from_api(count=10):
                 except Exception as e:
                     logger.error(f"Worker error in fetch_and_sync_shiurim_from_api: {e}")
 
+        logger.info(f"total fetch_and_sync_shiurim count : {len(converted_jobs)}")
         return converted_jobs
     except Exception as e:
         logger.error(f"Error fetching from API: {e}")
@@ -134,6 +138,7 @@ def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
         file_url = shiur.get('url', '') or ''
 
         if not file_url:
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
             session = get_session()
             job = session.query(AudioProcessingJob).filter(AudioProcessingJob.audio_id == audio_id).first()
             if not job:
@@ -153,7 +158,6 @@ def _sync_single_shiur_to_db(shiur: Dict) -> Union[Dict, None]:
             if session:
                 session.close()
                 session = None
-            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
             return None
 
         session = get_session()
@@ -232,7 +236,7 @@ def update_job_status(job_id, status=None, error_message=None, error_type=None, 
         if session:
             session.close()
 
-def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None, thought_tokens=None, total_tokens=None, cost=None, cost_with_thought=None, model=None, status=None, error=None, total_chunks=None, error_chunk=None):
+def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None, status=None, error=None):
     """Update refinement stats in database using audio_id (shiur_id)"""
     session = None
     try:
@@ -241,15 +245,10 @@ def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None,
         if job:
             if input_tokens is not None: job.refinement_input_tokens = input_tokens
             if output_tokens is not None: job.refinement_output_tokens = output_tokens
-            if thought_tokens is not None: job.refinement_thought_tokens = thought_tokens
-            if total_tokens is not None: job.refinement_total_tokens = total_tokens
             if cost is not None: job.refinement_cost = cost
-            if cost_with_thought is not None: job.refinement_cost_with_thought = cost_with_thought
             if model is not None: job.refinement_model = model
             if status is not None: job.refinement_status = status
             if error is not None: job.refinement_error = error
-            if total_chunks is not None: job.refinement_total_chunks = total_chunks
-            if error_chunk is not None: job.refinement_error_chunk = error_chunk
             job.updated_at = datetime.now(timezone.utc)
             session.commit()
     except Exception as e:
@@ -258,7 +257,7 @@ def update_job_refinement_stats(audio_id, input_tokens=None, output_tokens=None,
     finally:
         if session: session.close()
 
-def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, thought_tokens=None, total_tokens=None, cost=None, cost_with_thought=None, model=None):
+def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, cost=None, model=None):
     """Update summary stats in database using audio_id (shiur_id)"""
     session = None
     try:
@@ -267,10 +266,7 @@ def update_job_summary_stats(audio_id, input_tokens=None, output_tokens=None, th
         if job:
             if input_tokens is not None: job.summary_input_tokens = input_tokens
             if output_tokens is not None: job.summary_output_tokens = output_tokens
-            if thought_tokens is not None: job.summary_thought_tokens = thought_tokens
-            if total_tokens is not None: job.summary_total_tokens = total_tokens
             if cost is not None: job.summary_cost = cost
-            if cost_with_thought is not None: job.summary_cost_with_thought = cost_with_thought
             if model is not None: job.summary_model = model
             job.updated_at = datetime.now(timezone.utc)
             session.commit()

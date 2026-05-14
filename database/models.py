@@ -63,23 +63,15 @@ class AudioProcessingJob(Base):
     # Refinement Stats
     refinement_input_tokens = Column(BigInteger, nullable=True)
     refinement_output_tokens = Column(BigInteger, nullable=True)
-    refinement_thought_tokens = Column(BigInteger, nullable=True)
     refinement_cost = Column(Float, nullable=True)
     refinement_model = Column(String(255), nullable=True)
     refinement_status = Column(String(50), nullable=True, server_default='not_done', default='not_done') # done, not_done, error
     refinement_error = Column(Text, nullable=True)
-    refinement_error_chunk = Column(BigInteger, nullable=True)
-    refinement_total_chunks = Column(BigInteger, nullable=True)
-    refinement_total_tokens = Column(BigInteger, nullable=True) # input + output + thought
-    refinement_cost_with_thought = Column(Float, nullable=True) # cost including thought tokens
 
     # Summary Stats
     summary_input_tokens = Column(BigInteger, nullable=True)
     summary_output_tokens = Column(BigInteger, nullable=True)
-    summary_thought_tokens = Column(BigInteger, nullable=True)
     summary_cost = Column(Float, nullable=True)
-    summary_total_tokens = Column(BigInteger, nullable=True) # input + output + thought
-    summary_cost_with_thought = Column(Float, nullable=True) # cost including thought tokens
     summary_model = Column(String(255), nullable=True)
 
     # Indexes
@@ -109,21 +101,13 @@ class AudioProcessingJob(Base):
             'isNew': self.isNew,
             'refinement_input_tokens': self.refinement_input_tokens,
             'refinement_output_tokens': self.refinement_output_tokens,
-            'refinement_thought_tokens': self.refinement_thought_tokens,
             'refinement_cost': self.refinement_cost,
             'refinement_model': self.refinement_model,
             'refinement_status': self.refinement_status,
             'refinement_error': self.refinement_error,
-            'refinement_error_chunk': self.refinement_error_chunk,
-            'refinement_total_chunks': self.refinement_total_chunks,
-            'refinement_total_tokens': self.refinement_total_tokens,
-            'refinement_cost_with_thought': self.refinement_cost_with_thought,
             'summary_input_tokens': self.summary_input_tokens,
             'summary_output_tokens': self.summary_output_tokens,
-            'summary_thought_tokens': self.summary_thought_tokens,
-            'summary_total_tokens': self.summary_total_tokens,
             'summary_cost': self.summary_cost,
-            'summary_cost_with_thought': self.summary_cost_with_thought,
             'summary_model': self.summary_model
         }
 

@@ -24,4 +24,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Default command
-CMD ["/app/venv/bin/python", "generate_transcriptions_vast.py", "--max-workers", "6", "--shiur-api-count", "160"]
+CMD ["/app/venv/bin/python", "word_level_api.py", "--max_workers", "6", "--shiur_api_count", "20"]
