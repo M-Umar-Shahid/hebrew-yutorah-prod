@@ -232,6 +232,7 @@ class ShiurAPI:
         chapters: List[Dict] = None,
         summary: str = "",
         quiz: Optional[List] = None,
+        level_tag: Optional[str] = None,
     ) -> Dict:
         """
         Submit a fully refined transcription with metadata.
@@ -243,7 +244,8 @@ class ShiurAPI:
             "chapters": [...],
             "summary": "...",
             "quiz": [...],
-            "refinedBy": "..."
+            "refinedBy": "...",
+            "levelTag": "beginner|intermediate|advanced"
         }
 
         Args:
@@ -253,6 +255,7 @@ class ShiurAPI:
             chapters: Chapter breakdown list of objects (title, summary, start_seconds, end_seconds)
             summary: Summary string
             quiz: List of quiz items (default empty list)
+            level_tag: Difficulty tag — "beginner", "intermediate", or "advanced"
 
         Returns:
             Dict: Response from the API
@@ -273,6 +276,8 @@ class ShiurAPI:
             ],
             "refinedBy": refined_by,
         }
+        if level_tag is not None:
+            payload["levelTag"] = level_tag
         try:
             response = requests.post(
                 url,
@@ -286,4 +291,29 @@ class ShiurAPI:
             if hasattr(e, 'response') and e.response is not None:
                 error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
             raise requests.RequestException(f"Failed to submit refined transcription: {error_msg}")
+
+    def get_pending_sofer_transcriptions(self, endpoint_url: str, count: int = 50) -> List[Dict]:
+        """
+        Fetch pending sofer transcriptions from the dedicated sofer endpoint.
+
+        Args:
+            endpoint_url: Full URL of the sofer transcription endpoint (from SOFER_API_ENDPOINT).
+            count: Maximum number of jobs to fetch.
+
+        Returns:
+            List of job dicts, each expected to contain at least 'id'/'shiurId'
+            and 'transcription'.
+        """
+        try:
+            response = requests.get(
+                endpoint_url,
+                headers=self.headers,
+                params={"count": count},
+                timeout=30,
+            )
+            response.raise_for_status()
+            result = response.json()
+            return result if isinstance(result, list) else result.get("data", [])
+        except requests.RequestException as e:
+            raise requests.RequestException(f"Failed to fetch sofer transcriptions: {e}")
 

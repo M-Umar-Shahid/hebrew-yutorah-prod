@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     CHECK_INTERVAL_SECONDS: int = 30
     NEW_SHIURIM_PERCENTAGE: float = 0.5
     FORCE_SPLIT_SUMMARY_CHAPTERS: bool = False
+
+    # Sofer pipeline — set ENABLE_SOFER_PIPELINE=true to activate.
+    # SOFER_API_ENDPOINT is the full URL that returns pending sofer transcriptions.
+    ENABLE_SOFER_PIPELINE: bool = False
+    SOFER_API_ENDPOINT: Optional[str] = None
     class Config:
         env_file = ".env"
         extra = "ignore"

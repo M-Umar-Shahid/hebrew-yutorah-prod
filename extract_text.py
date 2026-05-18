@@ -31,7 +31,7 @@ def seconds_to_ts(seconds: float) -> str:
 
 
 def clean_word(word: str) -> str:
-    return re.sub(r"[^\w֐-׿]", "", word).strip()
+    return re.sub(r"[^\w֐-׿'.,!?;:]", "", word).strip()
 
 
 # ── Extraction modes ──────────────────────────────────────────────────────────
