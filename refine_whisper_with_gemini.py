@@ -83,8 +83,24 @@ def extract_words(whisper_data: dict) -> list:
 
 
 def build_gemini_segments(gemini_data: dict) -> list:
-    """Return list of {text} dicts in transcript order."""
-    return [{"text": seg["text"]} for seg in gemini_data.get("transcript", [])]
+    """
+    Return list of {text} dicts in transcript order.
+
+    Handles two formats:
+    - Old: transcript is a list of {timestamp, text} dicts
+    - New: transcript is a plain string (paragraphs separated by blank lines)
+    """
+    transcript = gemini_data.get("transcript", [])
+
+    if isinstance(transcript, list):
+        return [{"text": seg["text"]} for seg in transcript]
+
+    # Plain string — split on blank lines to get paragraph-level segments
+    paragraphs = [p.strip() for p in transcript.split("\n\n") if p.strip()]
+    if not paragraphs:
+        # Fall back to sentence-per-line split
+        paragraphs = [ln.strip() for ln in transcript.splitlines() if ln.strip()]
+    return [{"text": p} for p in paragraphs]
 
 
 def gemini_reference_for_chunk(

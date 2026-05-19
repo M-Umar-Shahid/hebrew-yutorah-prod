@@ -48,7 +48,8 @@ MODEL_PRICING = {
 SAMPLES_DIR   = "samples"
 AUDIO_DIR     = "inbox"
 CSV_PATH      = os.path.join(SAMPLES_DIR, "transcription_performance.csv")
-OUTPUT_SUFFIX = "gemini_flash_transcription"
+OUTPUT_SUFFIX       = "gemini_flash_transcription"
+OUTPUT_SUFFIX_PLAIN = "gemini_plain"
 
 CSV_HEADERS = [
     "Timestamp", "ShiurID", "Model",
@@ -62,7 +63,7 @@ CSV_HEADERS = [
 
 TRANSCRIPTION_PROMPT = """\
 Role: You are an expert transcriptionist specializing in Jewish educational content (Shiurim).
-Task: Transcribe the uploaded audio file verbatim.
+Task: Transcribe the uploaded audio file verbatim as clean continuous prose.
 
 Language Instructions:
 - The primary language is English.
@@ -71,15 +72,13 @@ Language Instructions:
 - Hebrew Quotes: If the speaker quotes a full verse (Pasuk), a line of Gemara, or a long \
 phrase in Hebrew, render that specific part in Hebrew script (e.g., "ויהי אור").
 
-Formatting & Timestamps:
-- Provide a timestamp for every single sentence.
-- Use the format: [MM:SS] Text of the sentence.
-- Accuracy Check: You must ensure the timestamps correspond exactly to when the first word \
-of that sentence is spoken. Do not hallucinate or guess the timing; if you are unsure, \
-provide the best possible estimate based on the audio clock.
-- Identify the speaker if there are multiple people (e.g., students asking questions).
+Formatting:
+- No timestamps of any kind.
+- Start a new paragraph on each clear topic shift or speaker change.
+- If there are multiple speakers, prefix each paragraph with a speaker label \
+(e.g., "Rabbi:", "Student:").
 
-Output: A clean, professional transcript.\
+Output: Plain transcript text only — no timestamps, no headers, no metadata.\
 """
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -143,58 +142,6 @@ def download_audio(audio_url: str, shiur_id: int) -> str:
     print(f"  Downloaded: {filepath} ({os.path.getsize(filepath)/1024/1024:.1f} MB)")
     return filepath
 
-
-def parse_transcript(transcript: str) -> list:
-    """
-    Handles two formats the model produces:
-
-    Mode 1 — timestamp at line start (single speaker, one sentence per line):
-        **[00:00]** First sentence.
-        **[00:04]** Second sentence.
-
-    Mode 2 — inline timestamps after speaker labels (multi-speaker / interview):
-        **Host:** [00:00] First sentence. [00:04] Second sentence.
-        **Rabbi X:** [00:09] Reply.
-    """
-    ts_line_re = re.compile(r'^\*{0,2}\[(\d{1,2}:\d{2}(?::\d{2})?)\]\*{0,2}\s*(.*)')
-    ts_inline_re = re.compile(r'\*{0,2}\[(\d{1,2}:\d{2}(?::\d{2})?)\]\*{0,2}')
-    # Speaker label: "**Name:**" or "Name:" at beginning of a paragraph
-    trailing_speaker_re = re.compile(
-        r'\s*\n+\s*\*{0,2}[A-Z][^*\[\n\r]{1,60}?:\*{0,2}\s*$'
-    )
-
-    # ── Mode 1: line-start timestamps ────────────────────────────────────────
-    segments = []
-    for line in transcript.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        m = ts_line_re.match(line)
-        if m:
-            segments.append({"timestamp": m.group(1), "text": m.group(2).strip()})
-        elif segments:
-            segments[-1]["text"] += " " + line
-
-    if segments:
-        return segments
-
-    # ── Mode 2: inline timestamps (interview / multi-speaker) ────────────────
-    matches = list(ts_inline_re.finditer(transcript))
-    if not matches:
-        return []
-
-    for i, m in enumerate(matches):
-        ts = m.group(1)
-        text_start = m.end()
-        text_end = matches[i + 1].start() if i + 1 < len(matches) else len(transcript)
-        raw = transcript[text_start:text_end]
-        # Strip trailing "**Speaker:**" that belongs to the next segment
-        raw = trailing_speaker_re.sub('', raw)
-        text = re.sub(r'\s+', ' ', raw).strip()
-        if text:
-            segments.append({"timestamp": ts, "text": text})
-
-    return segments
 
 
 def length_str_to_seconds(length: str) -> int:
@@ -262,7 +209,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
     with open(audio_path, "rb") as fh:
         audio_bytes = fh.read()
 
-    print(f"  Sending to Vertex AI {MODEL} (audio_timestamp=True) …")
+    print(f"  Sending to Vertex AI {MODEL} …")
     api_start = time.time()
     response = client.models.generate_content(
         model=MODEL,
@@ -273,7 +220,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
             ])
         ],
         config=types.GenerateContentConfig(
-            audio_timestamp=True,
+            audio_timestamp=False,
             max_output_tokens=65536,
             temperature=0.1,
         ),
@@ -286,8 +233,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
     input_tokens  = getattr(usage, "prompt_token_count",     0) or 0
     output_tokens = getattr(usage, "candidates_token_count", 0) or 0
     thought_tokens = getattr(usage, "thoughts_token_count",  0) or 0
-    costs   = calculate_cost(input_tokens, output_tokens, thought_tokens)
-    segments = parse_transcript(transcript)
+    costs = calculate_cost(input_tokens, output_tokens, thought_tokens)
 
     result = {
         "shiur_id": shiur_id,
@@ -300,8 +246,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
         },
         "model":   MODEL,
         "backend": "vertex_ai",
-        "raw_transcript": transcript,
-        "transcript": segments,
+        "transcript": transcript,
         "usage": {
             "input_tokens":  input_tokens,
             "output_tokens": output_tokens,
@@ -320,7 +265,7 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
         json.dump(result, fh, ensure_ascii=False, indent=2)
     print(f"  Saved → {out_file}")
 
-    return result, processing_time, segments
+    return result, processing_time, transcript
 
 # ── Single-shiur mode ─────────────────────────────────────────────────────────
 
@@ -330,7 +275,7 @@ def run_single(shiur_id: int, details: dict):
     print_shiur_header(shiur_id, details)
 
     try:
-        result, proc_time, segments = _run_transcription(client, shiur_id, details)
+        result, proc_time, transcript = _run_transcription(client, shiur_id, details)
     except Exception as e:
         append_csv_row({
             "Timestamp": datetime.datetime.now().isoformat(),
@@ -359,7 +304,7 @@ def run_single(shiur_id: int, details: dict):
         "Total_Cost_USD":            f"{costs['total']:.6f}",
         "Audio_Length_Declared_Sec": declared_secs,
         "Total_Time_Sec":            f"{proc_time:.2f}",
-        "Segments_Count":            len(segments),
+        "Segments_Count":            len(transcript.splitlines()),
         "Success":                   True,
         "Error":                     "",
     })
@@ -367,8 +312,7 @@ def run_single(shiur_id: int, details: dict):
     print("\n" + "=" * 65)
     print("TRANSCRIPT")
     print("=" * 65)
-    for seg in segments:
-        print(f"[{seg['timestamp']}] {seg['text']}")
+    print(transcript)
 
     print("\n" + "=" * 65)
     print("USAGE & COST REPORT")
@@ -418,7 +362,7 @@ def run_batch(samples_dir: str, skip_existing: bool):
             details = get_shiur_info(shiur_id)
             print(f"  {details.get('shiur_title', '')} | {details.get('shiur_teachers', '')} | {details.get('shiur_length', '')}")
 
-            result, proc_time, segments = _run_transcription(client, shiur_id, details)
+            result, proc_time, transcript = _run_transcription(client, shiur_id, details)
 
             costs = result["cost"]
             usage = result["usage"]
@@ -438,7 +382,7 @@ def run_batch(samples_dir: str, skip_existing: bool):
                 "Total_Cost_USD":            f"{costs['total']:.6f}",
                 "Audio_Length_Declared_Sec": declared_secs,
                 "Total_Time_Sec":            f"{proc_time:.2f}",
-                "Segments_Count":            len(segments),
+                "Segments_Count":            len(transcript.splitlines()),
                 "Success":                   True,
                 "Error":                     "",
             })
@@ -446,7 +390,7 @@ def run_batch(samples_dir: str, skip_existing: bool):
             total_cost += costs["total"]
             total_time += proc_time
             success_count += 1
-            print(f"  Time: {proc_time:.1f}s | ${costs['total']:.4f} | {len(segments)} segments")
+            print(f"  Time: {proc_time:.1f}s | ${costs['total']:.4f} | {len(transcript.splitlines())} lines")
 
         except Exception as e:
             fail_count += 1
@@ -473,69 +417,6 @@ def run_batch(samples_dir: str, skip_existing: bool):
     print(f"  Cost log       : {CSV_PATH}")
     print("=" * 65)
 
-# ── Extract mode ─────────────────────────────────────────────────────────────
-
-def run_extract(directory: str):
-    """
-    For each *_gemini_flash_transcription.json in directory:
-      - Use transcript[] if non-empty
-      - Otherwise re-parse raw_transcript and patch the JSON in place
-    Saves a human-readable .txt file next to each JSON.
-    """
-    json_files = sorted(
-        f for f in os.listdir(directory)
-        if f.endswith(f"_{OUTPUT_SUFFIX}.json")
-    )
-    if not json_files:
-        print(f"No transcription JSON files found in {directory}/")
-        return
-
-    print(f"Found {len(json_files)} transcription file(s) in {directory}/\n")
-    reparsed = saved = 0
-
-    for fname in json_files:
-        json_path = os.path.join(directory, fname)
-        with open(json_path, "r", encoding="utf-8") as fh:
-            data = json.load(fh)
-
-        segments = data.get("transcript") or []
-
-        if not segments:
-            raw = data.get("raw_transcript", "")
-            if not raw:
-                print(f"  SKIP  {fname}  — no transcript and no raw_transcript")
-                continue
-            segments = parse_transcript(raw)
-            data["transcript"] = segments
-            with open(json_path, "w", encoding="utf-8") as fh:
-                json.dump(data, fh, ensure_ascii=False, indent=2)
-            print(f"  RE-PARSED  {fname}  → {len(segments)} segments")
-            reparsed += 1
-        else:
-            print(f"  OK         {fname}  → {len(segments)} segments")
-
-        shiur = data.get("shiur", {})
-        header_lines = [
-            f"Title   : {shiur.get('title', 'N/A')}",
-            f"Teacher : {shiur.get('teacher', 'N/A')}",
-            f"Length  : {shiur.get('length', 'N/A')}",
-            f"Date    : {shiur.get('date', 'N/A')}",
-            f"Model   : {data.get('model', 'N/A')}",
-            "=" * 65,
-            "",
-        ]
-        transcript_lines = [f"[{s['timestamp']}] {s['text']}" for s in segments]
-
-        txt_path = json_path.replace(f"_{OUTPUT_SUFFIX}.json", "_transcript.txt")
-        with open(txt_path, "w", encoding="utf-8") as fh:
-            fh.write("\n".join(header_lines + transcript_lines) + "\n")
-
-        print(f"             saved → {os.path.basename(txt_path)}")
-        saved += 1
-
-    print(f"\nDone. {saved} text file(s) written, {reparsed} JSON(s) re-parsed.")
-
-
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 def run_id_list(ids: list, samples_dir: str, skip_existing: bool):
@@ -560,7 +441,7 @@ def run_id_list(ids: list, samples_dir: str, skip_existing: bool):
             details = get_shiur_info(shiur_id)
             print(f"  {details.get('shiur_title', '')} | {details.get('shiur_teachers', '')} | {details.get('shiur_length', '')}")
 
-            result, proc_time, segments = _run_transcription(client, shiur_id, details)
+            result, proc_time, transcript = _run_transcription(client, shiur_id, details)
 
             costs = result["cost"]
             usage = result["usage"]
@@ -580,7 +461,7 @@ def run_id_list(ids: list, samples_dir: str, skip_existing: bool):
                 "Total_Cost_USD":            f"{costs['total']:.6f}",
                 "Audio_Length_Declared_Sec": declared_secs,
                 "Total_Time_Sec":            f"{proc_time:.2f}",
-                "Segments_Count":            len(segments),
+                "Segments_Count":            len(transcript.splitlines()),
                 "Success":                   True,
                 "Error":                     "",
             })
@@ -588,7 +469,7 @@ def run_id_list(ids: list, samples_dir: str, skip_existing: bool):
             total_cost += costs["total"]
             total_time += proc_time
             success_count += 1
-            print(f"  Time: {proc_time:.1f}s | ${costs['total']:.4f} | {len(segments)} segments")
+            print(f"  Time: {proc_time:.1f}s | ${costs['total']:.4f} | {len(transcript.splitlines())} lines")
 
         except Exception as e:
             fail_count += 1
@@ -625,7 +506,6 @@ def main():
     mode.add_argument("--ids-file",  type=str,      help="Path to a text file with one shiur ID per line")
     mode.add_argument("--pending",   action="store_true", help="Transcribe next pending shiur from queue")
     mode.add_argument("--batch",     action="store_true", help="Batch-transcribe all IDs found in samples dir")
-    mode.add_argument("--extract",   action="store_true", help="Extract/repair transcripts from existing JSON files")
 
     parser.add_argument("--dir",          default=SAMPLES_DIR,
                         help=f"Output directory (default: {SAMPLES_DIR})")
@@ -636,9 +516,7 @@ def main():
 
     out_dir = args.dir or args.samples_dir
 
-    if args.extract:
-        run_extract(out_dir)
-    elif args.batch:
+    if args.batch:
         run_batch(out_dir, args.skip_existing)
     elif args.shiur_ids:
         run_id_list(args.shiur_ids, out_dir, args.skip_existing)
