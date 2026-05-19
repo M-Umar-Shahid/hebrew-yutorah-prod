@@ -403,7 +403,6 @@ Typical Whisper errors to fix:
 - Garbled or misheared words that the Gemini reference shows clearly.
 - Two words run together as one token (e.g. "wantto", "goingto", "BeitHaMikdash") — split them.
 - Missing apostrophes in contractions and possessives (e.g. "dont" → "don't", "cant" → "can't", "Hashems" → "Hashem's").
-- Spurious duplicate or garbled fragments that do not correspond to anything in the Gemini reference.
 
 
 CORRECTION CRITERIA:
@@ -428,12 +427,7 @@ CORRECTION CRITERIA:
 4. CORRECT ENGLISH ERRORS
    When a Whisper English word is clearly wrong per the Gemini reference, correct it.
 
-5. DELETE DUPLICATES / GARBLED FRAGMENTS
-   If a word is a spurious repeat or noise with no match in the Gemini reference, emit:
-   `INDEX: [DELETE]`
-   Use this sparingly — only for clear duplicates or fragments that add nothing.
-
-6. LEAVE CORRECT WORDS ALONE
+5. LEAVE CORRECT WORDS ALONE
    Do NOT change a word that already matches the Gemini reference or is clearly correct.
 
 OUTPUT FORMAT:
@@ -444,7 +438,6 @@ Examples:
 55: want to
 107: don't
 130: Hashem's
-203: [DELETE]
 
 CRITICAL:
 - Return ONLY segments that need correction. Stay silent about correct words.
