@@ -552,23 +552,23 @@ def process_single_sofer_job(job: Dict, summary_gen: GeminiSummaryGenerator, api
     """
     Process one sofer transcription job.
 
-    Sofer field mapping:
-      job["shiur_id"]  → YUTorah shiur ID used for the API call
-      job["id"]        → internal sofer UUID (used for logging only)
-      job["timestamps"]→ word list [{start, end, word, hebrew_word_format, speaker}, ...]
+    Sofer GET field mapping:
+      job["shiurId"]              → YUTorah shiur ID
+      job["refinedTranscription"] → word list [{word, start, end, ...}, ...]
+      job["transcriptionSource"]  → source label (logged only)
 
     Skips word-level refinement — generates summary, chapters, quiz, and level_tag
-    directly from the sofer transcription, then syncs to the API.
+    directly from the sofer transcription, then POSTs to the sofer endpoint.
     """
-    sofer_record_id = job.get("id", "unknown")
-    shiur_id = job.get("shiur_id")
-    transcription = job.get("timestamps")
+    shiur_id = job.get("shiurId")
+    transcription = job.get("refinedTranscription")
+    transcription_source = job.get("transcriptionSource", "sofer")
 
     if not shiur_id:
-        logger.warning(f"Sofer record {sofer_record_id}: missing shiur_id, skipping")
+        logger.warning(f"Sofer job missing shiurId, skipping: {job}")
         return False
     if not transcription:
-        logger.warning(f"Sofer shiur {shiur_id}: empty timestamps list, skipping")
+        logger.warning(f"Sofer shiur {shiur_id}: empty refinedTranscription, skipping")
         return False
 
     # Normalise to the {word, start, end} shape the summary generator expects.
@@ -585,7 +585,7 @@ def process_single_sofer_job(job: Dict, summary_gen: GeminiSummaryGenerator, api
     except Exception as e:
         logger.warning(f"Sofer shiur {shiur_id}: could not fetch details ({e}), proceeding without metadata")
 
-    logger.info(f"Sofer shiur {shiur_id} (sofer_id={sofer_record_id}): generating summary/chapters/quiz")
+    logger.info(f"Sofer shiur {shiur_id} (source={transcription_source}): generating summary/chapters/quiz")
     summary_result = summary_gen.generate(normalised, str(shiur_id), shiur_details=shiur_details)
 
     summary_text = ""
@@ -598,22 +598,36 @@ def process_single_sofer_job(job: Dict, summary_gen: GeminiSummaryGenerator, api
         chapters_data = summary_result["data"].get("chapters", [])
         quiz_data = summary_result["data"].get("quiz")
         level_tag = summary_result["data"].get("level_tag")
+
+        summary_total_tokens = (
+            summary_result.get("input_tokens", 0)
+            + summary_result.get("output_tokens", 0)
+            + summary_result.get("thought_tokens", 0)
+        )
+        update_job_summary_stats(
+            shiur_id,
+            input_tokens=summary_result.get("input_tokens"),
+            output_tokens=summary_result.get("output_tokens"),
+            thought_tokens=summary_result.get("thought_tokens"),
+            total_tokens=summary_total_tokens,
+            model=summary_gen.model,
+        )
     else:
         logger.warning(f"Sofer shiur {shiur_id}: summary generation failed, submitting empty summary")
 
     try:
         logger.info(f"Sofer shiur {shiur_id}: syncing to API")
-        api.submit_refined_transcription(
+        api.submit_sofer_result(
             shiur_id=shiur_id,
-            transcription=normalised,
-            refined_by="sofer",
-            summary=summary_text,
             chapters=chapters_data,
+            summary=summary_text,
             quiz=quiz_data,
             level_tag=level_tag,
         )
+        update_job_refinement_stats(shiur_id, status="done", model="sofer")
     except Exception as api_err:
         logger.error(f"Sofer shiur {shiur_id}: API sync failed — {api_err}")
+        update_job_refinement_stats(shiur_id, status="error", error=str(api_err))
         return False
 
     return True
@@ -622,13 +636,9 @@ def process_single_sofer_job(job: Dict, summary_gen: GeminiSummaryGenerator, api
 def process_sofer_queue(summary_gen: GeminiSummaryGenerator, api: ShiurAPI,
                         parallel_jobs: int = 1, fetch_count: int = 50) -> int:
     """Fetch pending sofer transcriptions and process them in parallel."""
-    if not settings.SOFER_API_ENDPOINT:
-        logger.error("SOFER_API_ENDPOINT is not set — cannot run sofer pipeline")
-        return 0
-
     try:
         logger.info("Fetching pending sofer transcriptions...")
-        jobs = api.get_pending_sofer_transcriptions(settings.SOFER_API_ENDPOINT, count=fetch_count)
+        jobs = api.get_pending_sofer_transcriptions(count=fetch_count)
         if not jobs:
             return 0
 
@@ -781,17 +791,27 @@ def main():
 
     if settings.ENABLE_SOFER_PIPELINE:
         logger.info("Sofer pipeline ENABLED (ENABLE_SOFER_PIPELINE=true)")
-        if not settings.SOFER_API_ENDPOINT:
-            logger.warning("SOFER_API_ENDPOINT is not set — sofer pipeline will be skipped each cycle")
 
     logger.info(f"Refinement Service: {args.max_workers} workers")
     while True:
         try:
-            processed = process_refinement_queue(refiner, summary_gen, api, parallel_jobs=args.max_workers, fetch_count=args.shiur_api_count, use_audio=args.with_audio)
+            with ThreadPoolExecutor(max_workers=2) as cycle_pool:
+                # Whisper refinement jobs (source: refinement queue)
+                ref_future = cycle_pool.submit(
+                    process_refinement_queue, refiner, summary_gen, api,
+                    args.max_workers, args.shiur_api_count, args.with_audio,
+                )
+                # Sofer jobs (source: sofer endpoint) — run concurrently
+                sofer_future = (
+                    cycle_pool.submit(
+                        process_sofer_queue, summary_gen, api,
+                        args.max_workers, args.shiur_api_count,
+                    )
+                    if settings.ENABLE_SOFER_PIPELINE else None
+                )
 
-            sofer_processed = 0
-            if settings.ENABLE_SOFER_PIPELINE:
-                sofer_processed = process_sofer_queue(summary_gen, api, parallel_jobs=args.max_workers, fetch_count=args.shiur_api_count)
+                processed       = ref_future.result()
+                sofer_processed = sofer_future.result() if sofer_future else 0
 
             if processed == 0 and sofer_processed == 0:
                 time.sleep(args.interval)

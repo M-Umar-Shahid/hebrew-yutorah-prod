@@ -39,7 +39,7 @@ def clean_word(word: str) -> str:
 def extract_plain(data: dict) -> str:
     """Return space-joined plain words, no timestamps."""
     words = []
-    word_ts = data.get("word_timestamps", [])
+    word_ts = data.get("words", [])
     if word_ts:
         for item in word_ts:
             w = clean_word(item.get("word", ""))

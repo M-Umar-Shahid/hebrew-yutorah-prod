@@ -292,21 +292,53 @@ class ShiurAPI:
                 error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
             raise requests.RequestException(f"Failed to submit refined transcription: {error_msg}")
 
-    def get_pending_sofer_transcriptions(self, endpoint_url: str, count: int = 50) -> List[Dict]:
+    def submit_sofer_result(
+        self,
+        shiur_id: Union[str, int],
+        chapters: List[Dict] = None,
+        summary: str = "",
+        quiz: Optional[Dict] = None,
+        level_tag: Optional[str] = None,
+    ) -> Dict:
         """
-        Fetch pending sofer transcriptions from the dedicated sofer endpoint.
+        Submit sofer summary/chapters/quiz.
 
-        Args:
-            endpoint_url: Full URL of the sofer transcription endpoint (from SOFER_API_ENDPOINT).
-            count: Maximum number of jobs to fetch.
-
-        Returns:
-            List of job dicts, each expected to contain at least 'id'/'shiurId'
-            and 'transcription'.
+        Endpoint: POST {base_url}/shiur/sofer-transcriptions-complete/{shiur_id}
+        Body: { "chapters": [...], "summary": "...", "quiz": {...}, "level_tag": "..." }
         """
+        url = f"{self.base_url}/shiur/sofer-transcriptions-complete/{shiur_id}"
+        payload: Dict = {
+            "chapters": chapters if chapters is not None else [],
+            "summary": summary,
+            "quiz": quiz if quiz is not None else {},
+        }
+        if level_tag is not None:
+            payload["level_tag"] = level_tag
+        try:
+            response = requests.post(
+                url,
+                headers=self.headers,
+                data=json.dumps(payload, ensure_ascii=False),
+            )
+            response.raise_for_status()
+            return response.json() if response.text else {}
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, "response") and e.response is not None:
+                error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
+            raise requests.RequestException(f"Failed to submit sofer result: {error_msg}")
+
+    def get_pending_sofer_transcriptions(self, count: int = 50) -> List[Dict]:
+        """
+        Fetch pending sofer transcriptions.
+
+        Endpoint: GET {base_url}/shiur/sofer-transcriptions?count={count}
+        Returns list of dicts with keys: shiurId, refinedTranscription, TranscriptionSource
+        """
+        url = f"{self.base_url}/shiur/sofer-transcriptions"
         try:
             response = requests.get(
-                endpoint_url,
+                url,
                 headers=self.headers,
                 params={"count": count},
                 timeout=30,
