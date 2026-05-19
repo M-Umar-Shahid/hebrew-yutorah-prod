@@ -714,7 +714,7 @@ def main():
                 if settings.ENABLE_SOFER_PIPELINE:
                     sofer_future = cycle_pool.submit(
                         process_sofer_queue, summary_gen, api,
-                        args.max_workers, args.shiur_api_count,
+                        args.max_workers, settings.SOFER_FETCH_COUNT,
                     )
 
             processed = ref_future.result()
