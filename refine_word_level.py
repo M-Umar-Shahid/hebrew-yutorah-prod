@@ -255,7 +255,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                     transcription=[],
                     refined_by="",
                     summary="",
-                    chapters=[]
+                    chapters=[],
+                    level_tag=None,
                 )
                 # Update DB stats as skipped
                 update_job_refinement_stats(
@@ -361,6 +362,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 summary=summary_text,
                 chapters=chapters_data,
                 quiz=quiz_data,
+                level_tag=level_tag,
             )
         except Exception as api_err:
             logger.error(f"Failed to sync Shiur {shiur_id}: {api_err}")
@@ -397,7 +399,8 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                     transcription=[],
                     refined_by= None,
                     summary=None,
-                    chapters=[]
+                    chapters=[],
+                    level_tag=None,
                 )
             except Exception as fallback_err:
                 logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")

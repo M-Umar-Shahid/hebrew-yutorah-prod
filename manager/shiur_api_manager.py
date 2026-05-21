@@ -226,6 +226,7 @@ class ShiurAPI:
         chapters: List[Dict] = None,
         summary: str = "",
         quiz: Optional[List] = None,
+        level_tag: Optional[str] = None,
     ) -> Dict:
         """
         Submit a fully refined transcription with metadata.
@@ -237,7 +238,8 @@ class ShiurAPI:
             "chapters": [...],
             "summary": "...",
             "quiz": [...],
-            "refinedBy": "..."
+            "refinedBy": "...",
+            "levelTag": "..."
         }
 
         Args:
@@ -267,6 +269,8 @@ class ShiurAPI:
             ],
             "refinedBy": refined_by,
         }
+        if level_tag is not None:
+            payload["levelTag"] = level_tag
         try:
             response = requests.post(
                 url,
@@ -312,7 +316,7 @@ class ShiurAPI:
         Submit sofer summary/chapters/quiz.
 
         Endpoint: POST {base_url}/shiur/sofer-transcriptions-complete/{shiur_id}
-        Body: { "chapters": [...], "summary": "...", "quiz": {...}, "level_tag": "..." }
+        Body: { "chapters": [...], "summary": "...", "quiz": {...}, "levelTag": "..." }
         """
         url = f"{self.base_url}/shiur/sofer-transcriptions-complete/{shiur_id}"
         payload: Dict = {
@@ -321,7 +325,7 @@ class ShiurAPI:
             "quiz": quiz if quiz is not None else {},
         }
         if level_tag is not None:
-            payload["level_tag"] = level_tag
+            payload["levelTag"] = level_tag
         try:
             response = requests.post(url, headers=self.headers, data=json.dumps(payload, ensure_ascii=False))
             response.raise_for_status()
