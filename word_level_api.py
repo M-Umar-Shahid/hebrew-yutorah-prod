@@ -2,10 +2,12 @@ import argparse
 import gc
 import json
 import os
+import subprocess
 import time
 import threading
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from queue import Queue
 from typing import Dict, List
 
@@ -52,6 +54,33 @@ def download_audio_file(audio_url: str, audio_id: str, input_dir: str) -> str:
         response.close()
 
     return file_path
+
+# ----------------- Video → audio extraction -----------------
+def extract_audio_from_video(video_path: str, audio_id: str) -> str:
+    """Extract MP3 audio track from an MP4 file using ffmpeg. Returns the MP3 path."""
+    audio_path = str(Path(video_path).with_suffix(".mp3"))
+    if os.path.exists(audio_path):
+        logger.info(f"{audio_id}: Audio already extracted: {audio_path}")
+        return audio_path
+    logger.info(f"{audio_id}: Extracting audio from video {video_path} …")
+    result = subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", video_path,
+            "-vn",
+            "-acodec", "libmp3lame",
+            "-q:a", "2",
+            audio_path,
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"ffmpeg audio extraction failed for {video_path}:\n{result.stderr[-500:]}"
+        )
+    logger.info(f"{audio_id}: Extracted audio → {audio_path}")
+    return audio_path
+
 
 # ----------------- Word-level transcription -----------------
 def transcribe_with_word_timestamps(mp3_path: str) -> Dict:
@@ -101,16 +130,23 @@ def process_single_job(job_data):
 
     update_job_status(job_id, None, started_at=datetime.now(timezone.utc))
 
-    # Download
+
+        # Download + extract audio
     try:
-        audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
-        _try_update_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
+        url_suffix = Path(urlparse(file_url).path).suffix.lower()
+        if url_suffix == ".mp4":
+            video_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
+            audio_path = extract_audio_from_video(video_path, audio_id)
+        else:
+            audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
+            video_path = None
         update_job_status(job_id, 'downloaded')
+        update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
     except Exception as e:
         error_msg = f"Download failed: {e}"
-        logger.exception(f"[{audio_id}] Download failed")
-        _try_update_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
         update_job_status(job_id, 'download_failed', error_message=error_msg)
+        update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_ERROR)
+        logger.error(f"{audio_id}: {error_msg}")
         return (audio_id, 0, False, error_msg, 'download_failed')
 
     # Transcription
@@ -121,8 +157,25 @@ def process_single_job(job_data):
         transcriptions, duration_seconds = transcribe_with_word_timestamps(audio_path)
 
         try:
-            if os.path.isfile(audio_path):
-                os.remove(audio_path)
+            transcriptions, duration_seconds = transcribe_with_word_timestamps(audio_path)
+
+            # Remove audio (and original video if extracted) after transcription
+            try:
+                if os.path.isfile(audio_path):
+                    os.remove(audio_path)
+                if video_path and os.path.isfile(video_path):
+                    os.remove(video_path)
+            except Exception as e:
+                logger.warning(f"{audio_id}: Could not remove audio file: {e}")
+
+            # Send transcription to API
+            complete_shiur_with_transcription_json(audio_id, transcriptions)
+            update_job_status(job_id, 'completed', completed_at=datetime.now(timezone.utc), audio_duration_seconds=duration_seconds)
+            update_shiur_api_status(audio_id, TranscriptionState.PROCESSING_COMPLETED)
+
+            elapsed = time.time() - start_time
+            return (audio_id, elapsed, True, None, None)
+
         except Exception as e:
             logger.warning(f"[{audio_id}] Could not remove audio file: {e}")
 
