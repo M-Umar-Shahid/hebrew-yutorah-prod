@@ -18,6 +18,7 @@ from services.db_service import (
 )
 from core.config import settings
 from services.refinement_service import RefinementService, calculate_cost
+import requests
 
 dotenv.load_dotenv()
 
@@ -445,6 +446,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                 summary=summary_text,
                 chapters=chapters_data,
                 quiz=quiz_data,
+                level_tag=level_tag,
             )
         except Exception as api_err:
             logger.error(f"Failed to sync Shiur {shiur_id}: {api_err}")

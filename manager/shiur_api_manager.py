@@ -95,6 +95,30 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to get pending refinement: {str(e)}")
 
+    def get_shiur_transcription(self, shiur_id: Union[str, int]) -> Dict:
+        """
+        Fetch a single shiur's transcription payload (word-level Whisper output and metadata).
+
+        Endpoint: GET {base_url}/shiur/transcriptions/{shiur_id}
+
+        Returns a dict with keys such as: shiurId, transcriptionSource, transcription
+        (list of {word, start, end, probability}), summary, chapters, quiz, levelTag, etc.
+        """
+        url = f"{self.base_url}/shiur/transcriptions/{shiur_id}"
+        try:
+            response = requests.get(url, headers=self.headers, timeout=60)
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, "response") and e.response is not None:
+                error_msg = (
+                    f"HTTP {e.response.status_code} — {e.response.text[:500]} — {error_msg}"
+                )
+            raise requests.RequestException(
+                f"Failed to get shiur transcription for {shiur_id}: {error_msg}"
+            )
+
     def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
         """
         Update the status of a shiur transcription
@@ -232,6 +256,7 @@ class ShiurAPI:
         chapters: List[Dict] = None,
         summary: str = "",
         quiz: Optional[List] = None,
+        level_tag: Optional[str] = None,
     ) -> Dict:
         """
         Submit a fully refined transcription with metadata.
@@ -273,6 +298,11 @@ class ShiurAPI:
             ],
             "refinedBy": refined_by,
         }
+        valid_level_tags = {"beginner", "intermediate", "advanced"}
+        tag = (level_tag or "intermediate").strip().lower()
+        if tag not in valid_level_tags:
+            tag = "intermediate"
+        payload["levelTag"] = tag
         try:
             response = requests.post(
                 url,

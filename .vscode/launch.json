@@ -70,7 +70,7 @@
             "name": "Gemini Transcription – Fetch Pending",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/test_gemini_transcription.py",
+            "program": "${workspaceFolder}/gemini_transcription.py",
             "args": [
                 "--pending"
             ],
@@ -79,40 +79,23 @@
             "envFile": "${workspaceFolder}/.env"
         },
         {
-            "name": "Refine Whisper+Gemini – Single ID",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/refine_whisper_with_gemini.py",
-            "args": [
-                "--shiur-id",
-                "1170819",
-                "--model",
-                "gemini-3-flash-preview",
-                "--chunk-size",
-                "2000",
-                "--max-workers",
-                "4"
-            ],
-            "console": "integratedTerminal",
-            "justMyCode": true,
-            "envFile": "${workspaceFolder}/.env"
-        },
-        {
-            "name": "Refine Whisper+Gemini – Multiple IDs",
+            "name": "Refine Whisper+Gemini Service",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/refine_whisper_with_gemini.py",
             "args": [
                 "--shiur-ids",
-                "1170819",
-                "1170813",
-                "1170814",
-                "--model",
-                "gemini-3-flash-preview",
-                "--chunk-size",
-                "2000",
-                "--max-workers",
-                "4"
+                "978432", "978431", "978430",
+                "978428", "978427", "978424", "978423", "978421", "978419",
+                "978416", "978415", "978405", "978404", "978403", "978402",
+                "978396", "978386", "978384", "978383", "978380", "978379",
+                "978378", "978376", "978374", "978371", "978370", "978369",
+                "978367", "978366", "978365", "978364", "978363", "978361",
+                "978359", "978358", "978356", "978355", "978352", "978351",
+                "978346", "978345", "978344", "978343", "978342", "978341",
+                "978339", "978338",
+                "--max-workers", "3",
+                "--shiur_api_count", "5"
             ],
             "console": "integratedTerminal",
             "justMyCode": true,

@@ -1,15 +1,15 @@
 """
-test_gemini_transcription.py
+gemini_transcription.py
 ----------------------------
-Transcribe YuTorah shiurim via Vertex AI Gemini with audio_timestamp=True.
+Transcribe YuTorah shiurim via Vertex AI Gemini with audio_timestamp=False.
 
 Single shiur:
-    python test_gemini_transcription.py --shiur-id 1065428
-    python test_gemini_transcription.py --pending
+    python gemini_transcription.py --shiur-id 1065428
+    python gemini_transcription.py --pending
 
 Batch (reads IDs from samples/ directory JSON files):
-    python test_gemini_transcription.py --batch
-    python test_gemini_transcription.py --batch --skip-existing --samples-dir samples/
+    python gemini_transcription.py --batch
+    python gemini_transcription.py --batch --skip-existing --samples-dir samples/
 """
 
 import argparse
@@ -194,8 +194,15 @@ def extract_ids_from_samples(samples_dir: str) -> list:
 
 # ── Core transcription (shared by single & batch) ─────────────────────────────
 
-def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> dict:
+def _run_transcription(
+    client: genai.Client,
+    shiur_id: int,
+    details: dict,
+    samples_dir: str = None,
+    save_to_disk: bool = True,
+) -> dict:
     """Download audio, call Vertex AI, return result dict. Raises on failure."""
+    out_dir = samples_dir or SAMPLES_DIR
     processing_start = time.time()
 
     audio_path = download_audio(details["shiur_url"], shiur_id)
@@ -259,11 +266,12 @@ def _run_transcription(client: genai.Client, shiur_id: int, details: dict) -> di
         },
     }
 
-    out_file = os.path.join(SAMPLES_DIR, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
-    os.makedirs(SAMPLES_DIR, exist_ok=True)
-    with open(out_file, "w", encoding="utf-8") as fh:
-        json.dump(result, fh, ensure_ascii=False, indent=2)
-    print(f"  Saved → {out_file}")
+    if save_to_disk:
+        out_file = os.path.join(out_dir, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
+        os.makedirs(out_dir, exist_ok=True)
+        with open(out_file, "w", encoding="utf-8") as fh:
+            json.dump(result, fh, ensure_ascii=False, indent=2)
+        print(f"  Saved → {out_file}")
 
     return result, processing_time, transcript
 

@@ -19,7 +19,6 @@ With segment-level timestamps (Gemini or Whisper segments):
 import argparse
 import json
 import os
-import re
 import sys
 
 
@@ -30,25 +29,21 @@ def seconds_to_ts(seconds: float) -> str:
     return f"{m:02d}:{s:02d}.{int(frac * 100):02d}"
 
 
-def clean_word(word: str) -> str:
-    return re.sub(r"[^\w֐-׿]", "", word).strip()
-
-
 # ── Extraction modes ──────────────────────────────────────────────────────────
 
 def extract_plain(data: dict) -> str:
     """Return space-joined plain words, no timestamps."""
     words = []
-    word_ts = data.get("word_timestamps", [])
+    word_ts = data.get("words", [])
     if word_ts:
         for item in word_ts:
-            w = clean_word(item.get("word", ""))
+            w = (item.get("word") or "").strip()
             if w:
                 words.append(w)
     else:
         for seg in data.get("transcript", []):
             for token in seg.get("text", "").split():
-                w = clean_word(token)
+                w = token.strip()
                 if w:
                     words.append(w)
     return " ".join(words)
