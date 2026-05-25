@@ -268,9 +268,8 @@ class ShiurAPI:
                 }
             ],
             "refinedBy": refined_by,
+            "levelTag": level_tag
         }
-        if level_tag is not None:
-            payload["levelTag"] = level_tag
         try:
             response = requests.post(
                 url,
@@ -323,9 +322,8 @@ class ShiurAPI:
             "chapters": chapters if chapters is not None else [],
             "summary": summary,
             "quiz": quiz if quiz is not None else {},
+            "levelTag": level_tag
         }
-        if level_tag is not None:
-            payload["levelTag"] = level_tag
         try:
             response = requests.post(url, headers=self.headers, data=json.dumps(payload, ensure_ascii=False))
             response.raise_for_status()

@@ -42,7 +42,7 @@ class Settings(BaseSettings):
 
     # Service Configuration
     CHECK_INTERVAL_SECONDS: int = 30
-    NEW_SHIURIM_PERCENTAGE: float = 1
+    NEW_SHIURIM_PERCENTAGE: float = 0.8
 
     # Sofer pipeline — set ENABLE_SOFER_PIPELINE=true to activate
     ENABLE_SOFER_PIPELINE: bool = True

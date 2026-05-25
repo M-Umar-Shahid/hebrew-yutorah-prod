@@ -256,7 +256,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                     refined_by="",
                     summary="",
                     chapters=[],
-                    level_tag=None,
+                    level_tag="beginner",
                 )
                 # Update DB stats as skipped
                 update_job_refinement_stats(
@@ -400,7 +400,7 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
                     refined_by= None,
                     summary=None,
                     chapters=[],
-                    level_tag=None,
+                    level_tag="beginner",
                 )
             except Exception as fallback_err:
                 logger.error(f"Fallback submission also failed for {shiur_id}: {fallback_err}")
