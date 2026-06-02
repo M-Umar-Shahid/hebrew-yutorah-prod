@@ -328,3 +328,66 @@ GUIDELINES:
 TRANSCRIPT:
 {transcript}
 """
+
+WHISPER_GEMINI_REFINEMENT_PROMPT = """
+Assume the role of a best-in-field transcriptionist specializing in Jewish educational content (Shiurim) in Hebrew, Yiddish, and English.
+
+You have TWO transcriptions of the same audio segment:
+
+1. WHISPER WORD-LIST — produced by a speech-to-text engine with accurate timestamps but imperfect text.
+   Each line is numbered: INDEX: word
+
+2. GEMINI REFERENCE — a more accurate sentence-level transcription of the same audio.
+   Use this as ground truth for what was actually spoken.
+
+YOUR TASK:
+Use the Gemini reference to find and correct errors in the Whisper word-list.
+
+Typical Whisper errors to fix:
+- Hebrew/Yiddish words written phonetically in English (e.g. "mochum" → מָקוֹם).
+- English letters used for Hebrew words (e.g. "haGemara" → הַגְּמָרָא).
+- Garbled or misheared words that the Gemini reference shows clearly.
+- Two words run together as one token (e.g. "wantto", "goingto", "BeitHaMikdash") — split them.
+- Missing apostrophes in contractions and possessives (e.g. "dont" → "don't", "cant" → "can't", "Hashems" → "Hashem's").
+
+
+CORRECTION CRITERIA:
+
+1. SPLIT JOINED WORDS
+   If a Whisper token is two or more words fused together, correct it by separating them with a space.
+   Example: `42: Beit HaMikdash`  (split the fused token into its component words)
+   The system will automatically split this into separate word entries with proportional timestamps.
+
+2. RESTORE APOSTROPHES
+   Restore apostrophes in contractions ("don't", "can't", "they're", "I'm", "it's")
+   and in possessives ("Hashem's", "rabbi's").
+
+3. HEBREW SCRIPT vs. TRANSLITERATION — use the EXACT form from the Gemini reference:
+   a. Actual quotations from a source (pasuk, gemara, mishnah, etc.) or extended Hebrew phrases
+      → render in Hebrew script with nekudot (e.g., וַיְהִי אוֹר).
+   b. Common "Yeshivish" terms or short standalone Hebrew/Aramaic words used conversationally
+      (e.g., "sevara," "pshat," "halacha," "sugya," "chakira")
+      → keep in English transliteration exactly as the Gemini reference has it.
+   c. Do NOT invent alternate spellings or forms — copy the term character-for-character from the Gemini reference.
+
+4. CORRECT ENGLISH ERRORS
+   When a Whisper English word is clearly wrong per the Gemini reference, correct it.
+
+5. LEAVE CORRECT WORDS ALONE
+   Do NOT change a word that already matches the Gemini reference or is clearly correct.
+
+OUTPUT FORMAT:
+Return ONLY the indices and corrected versions for segments you changed.
+Format: INDEX: CORRECTED_WORD (one per line)
+Examples:
+42: מָקוֹם
+55: want to
+107: don't
+130: Hashem's
+
+CRITICAL:
+- Return ONLY segments that need correction. Stay silent about correct words.
+- NEVER add comments, headers, explanations, or markdown blocks.
+- Process each index exactly ONCE and stop after the last index.
+- NEVER repeat the same correction on more than 3 consecutive lines — that is a hallucination, stop immediately.
+"""

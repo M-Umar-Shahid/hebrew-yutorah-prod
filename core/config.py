@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     ENABLE_SOFER_PIPELINE: bool = True
     SOFER_FETCH_COUNT: int = 5
 
+    # Refinement method per shiur type: "direct" or "whisper_gemini"
+    NEW_SHIUR_REFINEMENT_METHOD: str = "whisper_gemini"
+    OLD_SHIUR_REFINEMENT_METHOD: str = "direct"
+
     class Config:
         env_file = ".env"
         extra = "ignore"

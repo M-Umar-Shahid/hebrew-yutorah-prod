@@ -95,6 +95,30 @@ class ShiurAPI:
         except requests.RequestException as e:
             raise requests.RequestException(f"Failed to get pending refinement: {str(e)}")
 
+    def get_shiur_transcription(self, shiur_id: Union[str, int]) -> Dict:
+        """
+        Fetch a single shiur's transcription payload (word-level Whisper output and metadata).
+
+        Endpoint: GET {base_url}/shiur/transcriptions/{shiur_id}
+
+        Returns a dict with keys such as: shiurId, transcriptionSource, transcription
+        (list of {word, start, end, probability}), summary, chapters, quiz, levelTag, etc.
+        """
+        url = f"{self.base_url}/shiur/transcriptions/{shiur_id}"
+        try:
+            response = requests.get(url, headers=self.headers, timeout=60)
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            error_msg = str(e)
+            if hasattr(e, "response") and e.response is not None:
+                error_msg = (
+                    f"HTTP {e.response.status_code} — {e.response.text[:500]} — {error_msg}"
+                )
+            raise requests.RequestException(
+                f"Failed to get shiur transcription for {shiur_id}: {error_msg}"
+            )
+
     def update_shiur(self, shiur_id: Union[str, int], new_state: TranscriptionState) -> Dict:
         """
         Update the status of a shiur transcription
@@ -189,6 +213,7 @@ class ShiurAPI:
         """
         public_base = "https://public-api.yutorah.org"
         try:
+            user_uuid = ""
             token_resp = requests.get(f"{public_base}/login/guestToken", timeout=10)
             if token_resp.status_code == 200 and token_resp.text.strip():
                 user_uuid = token_resp.json().get("UserUUID", "")
@@ -208,12 +233,17 @@ class ShiurAPI:
             )
             raw_length = (data.get("shiurLength") or "").split(".")[0]
 
+            raw_url = data.get("shiurURL") or data.get("downloadURL", "")
+            if raw_url and not raw_url.startswith("http"):
+                raw_url = f"https://shiurim.yutorah.net{raw_url}"
+
             return {
                 "shiur_title": data.get("shiurTitle", ""),
                 "shiur_teachers": teachers,
                 "shiur_length": raw_length,
                 "shiur_date": (data.get("shiurDate") or "").split("T")[0],
                 "shiur_description": data.get("shiurDescription", ""),
+                "shiur_url": raw_url,
             }
         except Exception:
             return {}

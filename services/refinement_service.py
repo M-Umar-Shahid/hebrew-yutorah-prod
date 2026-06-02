@@ -24,10 +24,11 @@ from utils.logger import get_logger
 logger = get_logger(__name__, "word_level_refinement_service.log")
 
 MODEL_PRICING: Dict[str, Dict[str, float]] = {
-    "gemini-2.5-pro":            {"input": 1.25,  "output": 10.00},
-    "gemini-2.5-flash":          {"input": 0.30,  "output": 2.50},
-    "gemini-2.5-flash-lite":     {"input": 0.10,  "output": 0.40},
-    "gemini-3.1-flash-lite-preview": {"input": 0.25, "output": 1.50},
+    "gemini-2.5-pro":                {"input": 1.25,  "output": 10.00},
+    "gemini-2.5-flash":              {"input": 0.30,  "output": 2.50},
+    "gemini-2.5-flash-lite":         {"input": 0.10,  "output": 0.40},
+    "gemini-3.1-flash-lite-preview": {"input": 0.25,  "output": 1.50},
+    "gemini-3-flash-preview":        {"input": 0.50,  "output": 3.00},
 }
 
 
@@ -105,17 +106,24 @@ class RefinementService:
         max_tokens: int = 65536,
         temperature: float = 0.1,
         json_mode: bool = False,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
+        thinking_budget: Optional[int] = None,
     ) -> Dict[str, Any]:
         """
         Call the model and return a normalised result dict.
+
+        Pass ``thinking_budget=0`` to disable thinking tokens entirely (useful
+        for gemini-3-flash-preview and similar models where thinking is on by
+        default but not needed for every task).
 
         If `json_mode=True` the response is parsed as JSON; on failure the
         dict will contain ``"_parse_failed": True`` instead of ``"data"``.
         """
         if self._use_vertex:
-            raw = self._call_vertex(prompt, model, max_tokens, temperature, json_mode)
+            raw = self._call_vertex(prompt, model, max_tokens, temperature, json_mode, audio_bytes, audio_mime_type, thinking_budget)
         else:
-            raw = self._call_rest(prompt, model, max_tokens, temperature, json_mode)
+            raw = self._call_rest(prompt, model, max_tokens, temperature, json_mode, audio_bytes, audio_mime_type, thinking_budget)
 
         if json_mode:
             return self._parse_json(raw)
@@ -130,6 +138,9 @@ class RefinementService:
         max_tokens: int,
         temperature: float,
         json_mode: bool,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
+        thinking_budget: Optional[int] = None,
     ) -> Dict[str, Any]:
         max_retries = 5
         for attempt in range(max_retries):
@@ -152,10 +163,22 @@ class RefinementService:
                 )
                 if json_mode:
                     cfg.response_mime_type = "application/json"
+                if thinking_budget is not None:
+                    cfg.thinking_config = genai_types.ThinkingConfig(
+                        thinking_budget=thinking_budget
+                    )
+
+                if audio_bytes:
+                    contents = [genai_types.Content(role="user", parts=[
+                        genai_types.Part(inline_data=genai_types.Blob(mime_type=audio_mime_type, data=audio_bytes)),
+                        genai_types.Part(text=prompt),
+                    ])]
+                else:
+                    contents = prompt
 
                 response = client.models.generate_content(
                     model=model,
-                    contents=prompt,
+                    contents=contents,
                     config=cfg,
                 )
 
@@ -220,7 +243,11 @@ class RefinementService:
         max_tokens: int,
         temperature: float,
         json_mode: bool,
+        audio_bytes: Optional[bytes] = None,
+        audio_mime_type: str = "audio/mpeg",
+        thinking_budget: Optional[int] = None,
     ) -> Dict[str, Any]:
+        import base64
         url = f"{self._REST_BASE}/{model}:generateContent?key={self.api_key}"
         gen_config: Dict[str, Any] = {
             "maxOutputTokens": max_tokens,
@@ -228,9 +255,19 @@ class RefinementService:
         }
         if json_mode:
             gen_config["responseMimeType"] = "application/json"
+        if thinking_budget is not None:
+            gen_config["thinkingConfig"] = {"thinkingBudget": thinking_budget}
+
+        if audio_bytes:
+            parts = [
+                {"inlineData": {"mimeType": audio_mime_type, "data": base64.b64encode(audio_bytes).decode("utf-8")}},
+                {"text": prompt},
+            ]
+        else:
+            parts = [{"text": prompt}]
 
         payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
+            "contents": [{"role": "user", "parts": parts}],
             "generationConfig": gen_config,
         }
 

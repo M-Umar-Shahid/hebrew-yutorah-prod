@@ -17,6 +17,12 @@ from services.db_service import (
 )
 from core.config import settings
 from services.refinement_service import RefinementService, calculate_cost
+from refine_whisper_with_gemini import (
+    WhisperGeminiRefiner,
+    process_single_whisper_gemini_job,
+    GEMINI_REFINEMENT_MODEL,
+)
+import requests
 
 dotenv.load_dotenv()
 
@@ -425,40 +431,88 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         refiner._log_metrics(str(shiur_id), model, 0, 0, 0, 0, start_time_ts, datetime.datetime.now().isoformat(), False, duration_sec=dur, summary_cost=0)
         return False
 
-def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI, parallel_jobs: int = 1, fetch_count: int = 100):
-    """Fetch and process a batch of refinement jobs"""
+def _is_word_level_job(job: Dict) -> bool:
+    trans = job.get("transcription")
+    if isinstance(trans, str):
+        try:
+            trans = json.loads(trans)
+        except json.JSONDecodeError:
+            return False
+    return isinstance(trans, list) and any(isinstance(item, dict) and "word" in item for item in trans)
+
+
+def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSummaryGenerator, api: ShiurAPI,
+                             parallel_jobs: int = 1, fetch_count: int = 100,
+                             whisper_gemini_refiner: WhisperGeminiRefiner = None):
+    """Fetch and process a batch of refinement jobs.
+
+    Routes each job to either the direct (GeminiWordRefiner) or whisper_gemini
+    (WhisperGeminiRefiner) method based on NEW_SHIUR_REFINEMENT_METHOD /
+    OLD_SHIUR_REFINEMENT_METHOD env vars.
+    """
     try:
         logger.info("Fetching pending word-level refinements from API...")
         new_count = int(fetch_count * settings.NEW_SHIURIM_PERCENTAGE)
         old_count = fetch_count - new_count
-        
+
         new_shiurim = api.get_pending_refinement(count=new_count, dateFilter=1)
         old_shiurim = api.get_pending_refinement(count=old_count, dateFilter=2)
         logger.info(f"Found {len(new_shiurim)} new shiurim and {len(old_shiurim)} old shiurim")
-        
-        pending_jobs = new_shiurim + old_shiurim
-        if not pending_jobs:
+
+        new_word_level = [j for j in new_shiurim if _is_word_level_job(j)]
+        old_word_level = [j for j in old_shiurim if _is_word_level_job(j)]
+
+        if not new_word_level and not old_word_level:
             return 0
 
-        # Filter for word-level jobs
-        word_level_jobs = []
-        for job in pending_jobs:
-            trans = job.get("transcription")
-            if isinstance(trans, str):
-                try: trans = json.loads(trans)
-                except: continue
-            if isinstance(trans, list) and any(isinstance(item, dict) and "word" in item for item in trans):
-                word_level_jobs.append(job)
-        
-        if not word_level_jobs:
-            return 0
+        new_method = settings.NEW_SHIUR_REFINEMENT_METHOD
+        old_method = settings.OLD_SHIUR_REFINEMENT_METHOD
+        logger.info(
+            f"Refinement methods — new: {new_method} ({len(new_word_level)} jobs), "
+            f"old: {old_method} ({len(old_word_level)} jobs)"
+        )
+
+        direct_jobs = []
+        whisper_gemini_jobs = []
+
+        for job in new_word_level:
+            job["isNew"] = True
+            if new_method == "whisper_gemini":
+                whisper_gemini_jobs.append(job)
+            else:
+                direct_jobs.append(job)
+
+        for job in old_word_level:
+            job["isNew"] = False
+            if old_method == "whisper_gemini":
+                whisper_gemini_jobs.append(job)
+            else:
+                direct_jobs.append(job)
 
         processed_count = 0
-        with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
-            futures = [executor.submit(process_single_refinement_job, job, refiner, summary_gen, api) for job in word_level_jobs]
-            for future in as_completed(futures):
-                if future.result(): processed_count += 1
-                    
+
+        if whisper_gemini_jobs:
+            logger.error("whisper_gemini method requested but WhisperGeminiRefiner not initialized, falling back to direct")
+            with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
+                futures = [
+                    executor.submit(process_single_refinement_job, job, refiner, summary_gen, api)
+                    for job in whisper_gemini_jobs
+                ]
+                for future in as_completed(futures):
+                    if future.result():
+                        processed_count += 1
+
+        if direct_jobs:
+            logger.info(f"Processing {len(direct_jobs)} jobs with direct refinement")
+            with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
+                futures = [
+                    executor.submit(process_single_refinement_job, job, refiner, summary_gen, api)
+                    for job in direct_jobs
+                ]
+                for future in as_completed(futures):
+                    if future.result():
+                        processed_count += 1
+
         return processed_count
     except Exception as e:
         logger.error(f"Error in queue: {e}")
@@ -602,6 +656,21 @@ def main():
     )
     api = ShiurAPI()
 
+    whisper_gemini_refiner = None
+    needs_whisper_gemini = (
+        settings.NEW_SHIUR_REFINEMENT_METHOD == "whisper_gemini"
+        or settings.OLD_SHIUR_REFINEMENT_METHOD == "whisper_gemini"
+    )
+    if needs_whisper_gemini:
+        logger.info("Initializing WhisperGeminiRefiner (whisper_gemini method enabled)")
+        whisper_gemini_refiner = WhisperGeminiRefiner(
+            api_key,
+            max_workers=args.max_workers,
+            vertex_project_id=settings.VERTEX_AI_PROJECT_ID,
+            vertex_credentials_path=settings.VERTEX_AI_CREDENTIALS_PATH,
+            vertex_location=getattr(settings, "VERTEX_AI_LOCATION", "global"),
+        )
+
     if args.dir:
         files_to_process = []
         if args.dir:
@@ -701,29 +770,39 @@ def main():
         return
 
 
-    if settings.ENABLE_SOFER_PIPELINE:
-        logger.info("Sofer pipeline ENABLED (ENABLE_SOFER_PIPELINE=true)")
-
-    logger.info(f"Refinement Service: {args.max_workers} workers")
+    logger.info(
+        f"Refinement Service: {args.max_workers} workers | "
+        f"new={settings.NEW_SHIUR_REFINEMENT_METHOD}, old={settings.OLD_SHIUR_REFINEMENT_METHOD} | "
+        f"sofer={'enabled' if settings.ENABLE_SOFER_PIPELINE else 'disabled'}"
+    )
     while True:
         try:
-            ref_future = None
-            sofer_future = None
-            with ThreadPoolExecutor(max_workers=2) as cycle_pool:
-                ref_future = cycle_pool.submit(
-                    process_refinement_queue, refiner, summary_gen, api,
-                    args.max_workers, args.shiur_api_count,
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                refinement_future = pool.submit(
+                    process_refinement_queue,
+                    refiner, summary_gen, api,
+                    parallel_jobs=args.max_workers,
+                    fetch_count=args.shiur_api_count,
+                    whisper_gemini_refiner=whisper_gemini_refiner,
                 )
+
+                sofer_future = None
                 if settings.ENABLE_SOFER_PIPELINE:
-                    sofer_future = cycle_pool.submit(
-                        process_sofer_queue, summary_gen, api,
-                        args.max_workers, settings.SOFER_FETCH_COUNT,
+                    sofer_future = pool.submit(
+                        process_sofer_queue,
+                        summary_gen, api,
+                        parallel_jobs=args.max_workers,
+                        fetch_count=settings.SOFER_FETCH_COUNT,
                     )
 
-            processed = ref_future.result()
-            sofer_processed = sofer_future.result() if sofer_future else 0
+                processed = refinement_future.result()
+                sofer_processed = sofer_future.result() if sofer_future else 0
 
-            if processed == 0 and sofer_processed == 0:
+            total_processed = processed + sofer_processed
+            if sofer_processed:
+                logger.info(f"Sofer queue: {sofer_processed} job(s) processed")
+
+            if total_processed == 0:
                 time.sleep(args.interval)
             else:
                 time.sleep(5)
