@@ -34,6 +34,77 @@ logger.info(f"Loading faster-whisper word-level model from {MODEL_DIR}...")
 word_model = WhisperModel(MODEL_DIR, device="cuda", compute_type="float16",local_files_only=True)
 logger.info("Model loaded successfully")
 
+GAP_THRESHOLD_SECONDS = 5.0
+
+
+# ----------------- Gap detection & re-transcription -----------------
+def _extract_audio_slice(src: str, start: float, end: float, dst: str) -> None:
+    result = subprocess.run(
+        ["ffmpeg", "-y", "-i", src, "-ss", str(start), "-to", str(end),
+         "-c:a", "libmp3lame", "-q:a", "2", dst],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg slice failed: {result.stderr[-300:]}")
+
+
+def _transcribe_slice_words(slice_path: str, time_offset: float) -> List[Dict]:
+    segments, _ = word_model.transcribe(
+        slice_path,
+        word_timestamps=True,
+        beam_size=5,
+        no_speech_threshold=0.85,
+        compression_ratio_threshold=2.4,
+        log_prob_threshold=-1.0,
+        condition_on_previous_text=False,
+        vad_filter=False,
+        temperature=0,
+    )
+    words = []
+    for segment in segments:
+        if segment.words:
+            for word in segment.words:
+                words.append({
+                    "word": word.word.strip(),
+                    "start": round(word.start + time_offset, 3),
+                    "end": round(word.end + time_offset, 3),
+                    "probability": round(word.probability, 3),
+                })
+    return words
+
+
+def _fill_timestamp_gaps(words: List[Dict], audio_path: str) -> List[Dict]:
+    if len(words) < 2:
+        return words
+
+    result = []
+    gap_count = 0
+    for i, word in enumerate(words):
+        result.append(word)
+        if i < len(words) - 1:
+            gap = words[i + 1]["start"] - word["end"]
+            if gap > GAP_THRESHOLD_SECONDS:
+                gap_count += 1
+                slice_path = audio_path + f".gap_{gap_count}.mp3"
+                try:
+                    _extract_audio_slice(audio_path, word["end"], words[i + 1]["start"], slice_path)
+                    slice_words = _transcribe_slice_words(slice_path, word["end"])
+                    if slice_words:
+                        logger.info(f"Gap {word['end']:.1f}s → {words[i+1]['start']:.1f}s: filled with {len(slice_words)} words")
+                        result.extend(slice_words)
+                    else:
+                        logger.info(f"Gap {word['end']:.1f}s → {words[i+1]['start']:.1f}s: genuine silence, kept")
+                except Exception as e:
+                    logger.warning(f"Could not fill gap at {word['end']:.1f}s: {e}")
+                finally:
+                    if os.path.exists(slice_path):
+                        os.remove(slice_path)
+
+    if gap_count:
+        logger.info(f"Processed {gap_count} gaps > {GAP_THRESHOLD_SECONDS}s in {os.path.basename(audio_path)}")
+    return result
+
+
 # ----------------- Audio download -----------------
 def download_audio_file(audio_url: str, audio_id: str, input_dir: str) -> str:
     os.makedirs(input_dir, exist_ok=True)
@@ -84,12 +155,28 @@ def extract_audio_from_video(video_path: str, audio_id: str) -> str:
 
 # ----------------- Word-level transcription -----------------
 def transcribe_with_word_timestamps(mp3_path: str) -> Dict:
-    """Return word-level transcription and audio duration"""
+    """Return word-level transcription and audio duration.
+
+    Pass 1: full-audio transcription with deterministic decoding.
+    Pass 2: re-transcribe any gap > GAP_THRESHOLD_SECONDS between words.
+    """
     if not os.path.exists(mp3_path):
         raise FileNotFoundError(f"{mp3_path} does not exist")
 
-    logger.info(f"Transcribing (word-level): {mp3_path}...")
-    segments, info = word_model.transcribe(mp3_path, word_timestamps=True, beam_size=5)
+    logger.info(f"[Pass 1] Starting full-audio transcription: {os.path.basename(mp3_path)}")
+    t0 = time.time()
+
+    segments, info = word_model.transcribe(
+        mp3_path,
+        word_timestamps=True,
+        beam_size=5,
+        no_speech_threshold=0.85,
+        compression_ratio_threshold=2.4,
+        log_prob_threshold=-1.0,
+        condition_on_previous_text=False,
+        vad_filter=False,
+        temperature=0,
+    )
 
     output_data = {
         "language": info.language,
@@ -107,10 +194,22 @@ def transcribe_with_word_timestamps(mp3_path: str) -> Dict:
                     "probability": round(word.probability, 3),
                 })
 
+    pass1_elapsed = time.time() - t0
+    logger.info(f"[Pass 1] Done — {len(output_data['words'])} words in {pass1_elapsed:.1f}s")
+
+    logger.info(f"[Pass 2] Scanning for gaps > {GAP_THRESHOLD_SECONDS}s ...")
+    t1 = time.time()
+    words_before = len(output_data["words"])
+    output_data["words"] = _fill_timestamp_gaps(output_data["words"], mp3_path)
+    words_added = len(output_data["words"]) - words_before
+    pass2_elapsed = time.time() - t1
+    logger.info(f"[Pass 2] Done — {words_added} words added from gap fills in {pass2_elapsed:.1f}s")
+
     duration_seconds = getattr(info, "duration", None)
     if not duration_seconds and output_data["words"]:
         duration_seconds = output_data["words"][-1]["end"]
 
+    logger.info(f"Total: {len(output_data['words'])} words | Duration: {float(duration_seconds or 0.0):.1f}s | Elapsed: {pass1_elapsed + pass2_elapsed:.1f}s")
     return output_data, float(duration_seconds or 0.0)
 
 # ----------------- Helpers -----------------
