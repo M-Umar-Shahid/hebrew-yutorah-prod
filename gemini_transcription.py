@@ -31,6 +31,11 @@ from google.oauth2 import service_account
 dotenv.load_dotenv()
 
 from manager.shiur_api_manager import ShiurAPI
+from utils.audio_processing import (
+    extract_audio_from_mp4,
+    check_file_size,
+    cleanup_extracted_audio,
+)
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -205,75 +210,95 @@ def _run_transcription(
     out_dir = samples_dir or SAMPLES_DIR
     processing_start = time.time()
 
-    audio_path = download_audio(details["shiur_url"], shiur_id)
+    downloaded_path = download_audio(details["shiur_url"], shiur_id)
+    audio_path = downloaded_path
+    is_extracted = False
 
-    suffix = Path(audio_path).suffix.lower()
-    mime_type = {".mp3": "audio/mpeg", ".wav": "audio/wav",
-                 ".m4a": "audio/mp4",  ".ogg": "audio/ogg",
-                 ".flac": "audio/flac"}.get(suffix, "audio/mpeg")
+    try:
+        # Handle MP4 video files by extracting audio
+        suffix = Path(downloaded_path).suffix.lower()
+        if suffix == ".mp4":
+            print(f"  Detected MP4 video file, extracting audio …")
+            audio_path = extract_audio_from_mp4(downloaded_path, shiur_id)
+            is_extracted = True
 
-    print(f"  Reading audio ({os.path.getsize(audio_path)/1024/1024:.1f} MB) …")
-    with open(audio_path, "rb") as fh:
-        audio_bytes = fh.read()
+        # Check file size before sending to Gemini
+        check_file_size(audio_path, shiur_id)
 
-    print(f"  Sending to Vertex AI {MODEL} …")
-    api_start = time.time()
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=[
-            types.Content(role="user", parts=[
-                types.Part(text=TRANSCRIPTION_PROMPT),
-                types.Part(inline_data=types.Blob(mime_type=mime_type, data=audio_bytes)),
-            ])
-        ],
-        config=types.GenerateContentConfig(
-            audio_timestamp=False,
-            max_output_tokens=65536,
-            temperature=0.1,
-        ),
-    )
-    api_response_time = time.time() - api_start
-    processing_time   = time.time() - processing_start
+        # Determine MIME type based on extracted/original file
+        suffix = Path(audio_path).suffix.lower()
+        mime_type = {
+            ".mp3": "audio/mpeg", ".wav": "audio/wav",
+            ".m4a": "audio/mp4", ".ogg": "audio/ogg",
+            ".flac": "audio/flac"
+        }.get(suffix, "audio/mpeg")
 
-    transcript    = response.text or ""
-    usage         = response.usage_metadata
-    input_tokens  = getattr(usage, "prompt_token_count",     0) or 0
-    output_tokens = getattr(usage, "candidates_token_count", 0) or 0
-    thought_tokens = getattr(usage, "thoughts_token_count",  0) or 0
-    costs = calculate_cost(input_tokens, output_tokens, thought_tokens)
+        file_size_mb = os.path.getsize(audio_path) / 1024 / 1024
+        print(f"  Reading audio ({file_size_mb:.1f} MB) …")
+        with open(audio_path, "rb") as fh:
+            audio_bytes = fh.read()
 
-    result = {
-        "shiur_id": shiur_id,
-        "shiur": {
-            "id":      shiur_id,
-            "title":   details.get("shiur_title", ""),
-            "teacher": details.get("shiur_teachers", ""),
-            "length":  details.get("shiur_length", ""),
-            "date":    details.get("shiur_date", ""),
-        },
-        "model":   MODEL,
-        "backend": "vertex_ai",
-        "transcript": transcript,
-        "usage": {
-            "input_tokens":  input_tokens,
-            "output_tokens": output_tokens,
-            "thought_tokens": thought_tokens,
-            "total_tokens":  input_tokens + output_tokens + thought_tokens,
-        },
-        "cost": costs,
-        "timing": {
-            "total_time_sec": round(processing_time, 2),
-        },
-    }
+        print(f"  Sending to Vertex AI {MODEL} …")
+        api_start = time.time()
+        response = client.models.generate_content(
+            model=MODEL,
+            contents=[
+                types.Content(role="user", parts=[
+                    types.Part(text=TRANSCRIPTION_PROMPT),
+                    types.Part(inline_data=types.Blob(mime_type=mime_type, data=audio_bytes)),
+                ])
+            ],
+            config=types.GenerateContentConfig(
+                audio_timestamp=False,
+                max_output_tokens=65536,
+                temperature=0.1,
+            ),
+        )
+        api_response_time = time.time() - api_start
+        processing_time   = time.time() - processing_start
 
-    if save_to_disk:
-        out_file = os.path.join(out_dir, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
-        os.makedirs(out_dir, exist_ok=True)
-        with open(out_file, "w", encoding="utf-8") as fh:
-            json.dump(result, fh, ensure_ascii=False, indent=2)
-        print(f"  Saved → {out_file}")
+        transcript    = response.text or ""
+        usage         = response.usage_metadata
+        input_tokens  = getattr(usage, "prompt_token_count",     0) or 0
+        output_tokens = getattr(usage, "candidates_token_count", 0) or 0
+        thought_tokens = getattr(usage, "thoughts_token_count",  0) or 0
+        costs = calculate_cost(input_tokens, output_tokens, thought_tokens)
 
-    return result, processing_time, transcript
+        result = {
+            "shiur_id": shiur_id,
+            "shiur": {
+                "id":      shiur_id,
+                "title":   details.get("shiur_title", ""),
+                "teacher": details.get("shiur_teachers", ""),
+                "length":  details.get("shiur_length", ""),
+                "date":    details.get("shiur_date", ""),
+            },
+            "model":   MODEL,
+            "backend": "vertex_ai",
+            "transcript": transcript,
+            "usage": {
+                "input_tokens":  input_tokens,
+                "output_tokens": output_tokens,
+                "thought_tokens": thought_tokens,
+                "total_tokens":  input_tokens + output_tokens + thought_tokens,
+            },
+            "cost": costs,
+            "timing": {
+                "total_time_sec": round(processing_time, 2),
+            },
+        }
+
+        if save_to_disk:
+            out_file = os.path.join(out_dir, f"{shiur_id}_{OUTPUT_SUFFIX}.json")
+            os.makedirs(out_dir, exist_ok=True)
+            with open(out_file, "w", encoding="utf-8") as fh:
+                json.dump(result, fh, ensure_ascii=False, indent=2)
+            print(f"  Saved → {out_file}")
+
+        return result, processing_time, transcript
+    finally:
+        # Clean up extracted MP3 to save disk space
+        cleanup_extracted_audio(audio_path, shiur_id, is_extracted)
 
 # ── Single-shiur mode ─────────────────────────────────────────────────────────
 
