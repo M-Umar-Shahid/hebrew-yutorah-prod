@@ -21,6 +21,10 @@ from services.db_service import get_incomplete_jobs, update_job_status, fetch_an
 from services.api_service import complete_shiur_with_transcription_json, update_shiur_api_status
 from manager.shiur_api_manager import TranscriptionState
 from faster_whisper import WhisperModel
+from utils.audio_processing import (
+    extract_audio_from_mp4,
+    extract_audio_slice,
+)
 import shutil
 
 logger = get_logger(__name__)
@@ -38,14 +42,6 @@ GAP_THRESHOLD_SECONDS = 5.0
 
 
 # ----------------- Gap detection & re-transcription -----------------
-def _extract_audio_slice(src: str, start: float, end: float, dst: str) -> None:
-    result = subprocess.run(
-        ["ffmpeg", "-y", "-i", src, "-ss", str(start), "-to", str(end),
-         "-c:a", "libmp3lame", "-q:a", "2", dst],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(f"ffmpeg slice failed: {result.stderr[-300:]}")
 
 
 def _transcribe_slice_words(slice_path: str, time_offset: float) -> List[Dict]:
@@ -87,7 +83,7 @@ def _fill_timestamp_gaps(words: List[Dict], audio_path: str) -> List[Dict]:
                 gap_count += 1
                 slice_path = audio_path + f".gap_{gap_count}.mp3"
                 try:
-                    _extract_audio_slice(audio_path, word["end"], words[i + 1]["start"], slice_path)
+                    extract_audio_slice(audio_path, word["end"], words[i + 1]["start"], slice_path)
                     slice_words = _transcribe_slice_words(slice_path, word["end"])
                     if slice_words:
                         logger.info(f"Gap {word['end']:.1f}s → {words[i+1]['start']:.1f}s: filled with {len(slice_words)} words")
@@ -126,31 +122,6 @@ def download_audio_file(audio_url: str, audio_id: str, input_dir: str) -> str:
 
     return file_path
 
-# ----------------- Video → audio extraction -----------------
-def extract_audio_from_video(video_path: str, audio_id: str) -> str:
-    """Extract MP3 audio track from an MP4 file using ffmpeg. Returns the MP3 path."""
-    audio_path = str(Path(video_path).with_suffix(".mp3"))
-    if os.path.exists(audio_path):
-        logger.info(f"{audio_id}: Audio already extracted: {audio_path}")
-        return audio_path
-    logger.info(f"{audio_id}: Extracting audio from video {video_path} …")
-    result = subprocess.run(
-        [
-            "ffmpeg", "-y", "-i", video_path,
-            "-vn",
-            "-acodec", "libmp3lame",
-            "-q:a", "2",
-            audio_path,
-        ],
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(
-            f"ffmpeg audio extraction failed for {video_path}:\n{result.stderr[-500:]}"
-        )
-    logger.info(f"{audio_id}: Extracted audio → {audio_path}")
-    return audio_path
 
 
 # ----------------- Word-level transcription -----------------
@@ -235,7 +206,7 @@ def process_single_job(job_data):
         url_suffix = Path(urlparse(file_url).path).suffix.lower()
         if url_suffix == ".mp4":
             video_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
-            audio_path = extract_audio_from_video(video_path, audio_id)
+            audio_path = extract_audio_from_mp4(video_path, audio_id)
         else:
             audio_path = download_audio_file(file_url, audio_id, settings.INPUT_DIR)
             video_path = None
