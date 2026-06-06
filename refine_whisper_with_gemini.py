@@ -41,6 +41,7 @@ from utils.logger import get_logger
 
 MAX_PARALLEL_JOBS = 3
 REFINEMENT_CHUNK_SIZE = 2000
+
 GEMINI_TRANSCRIPTION_MODEL = "gemini-3-flash-preview"
 GEMINI_REFINEMENT_MODEL = "gemini-3-flash-preview"
 
@@ -195,13 +196,20 @@ class WhisperGeminiRefiner:
 
     @staticmethod
     def _gemini_reference_for_chunk(
-        gemini_segs: list, chunk_words: list, anchor_words: int = 25
-    ) -> str:
+        gemini_segs: list, chunk_words: list, min_seg_idx: int = 0, anchor_words: int = 25
+    ) -> tuple:
+        """Find Gemini segments matching this chunk.
+
+        Returns:
+            (reference_text, start_idx, end_idx) - text and segment range used
+            This ensures proper tracking for non-overlapping sequential processing.
+        """
         n = len(gemini_segs)
         if n == 0:
-            return ""
+            return "", 0, 0
         if n == 1:
-            return gemini_segs[0]["text"]
+            return gemini_segs[0]["text"], 0, 0
+
         sample = min(anchor_words, len(chunk_words))
         first_q = " ".join(
             w["word"] for w in chunk_words[:sample] if w.get("word") is not None
@@ -210,13 +218,22 @@ class WhisperGeminiRefiner:
             w["word"] for w in chunk_words[-sample:] if w.get("word") is not None
         ).lower()
 
-        def best_idx(query: str) -> int:
+        def best_idx(query: str, min_idx: int = 0) -> int:
             scores = [fuzz.token_set_ratio(query, s["text"].lower()) for s in gemini_segs]
-            return scores.index(max(scores))
+            # Find best match that's >= min_idx to avoid overlapping chunks
+            valid_scores = [(i, scores[i]) for i in range(min_idx, len(scores))]
+            if not valid_scores:
+                return min_idx
+            return max(valid_scores, key=lambda x: x[1])[0]
 
-        start = min(best_idx(first_q), best_idx(last_q))
-        end = max(best_idx(first_q), best_idx(last_q)) + 1
-        return "\n".join(s["text"] for s in gemini_segs[start:end])
+        start = max(min_seg_idx, best_idx(first_q, min_seg_idx))
+        end = max(best_idx(last_q, start), start)
+
+        # Ensure we don't go out of bounds
+        end = min(end + 1, n)
+
+        reference = "\n".join(s["text"] for s in gemini_segs[start:end])
+        return reference, start, end
 
     def _refine_chunk(
         self, chunk: List[Dict], gemini_reference: str, model: str
@@ -330,13 +347,22 @@ WHISPER WORD-LIST:
             f"using {model}"
         )
 
+        # Pre-assign Gemini segments sequentially to avoid overlapping chunks
+        chunk_refs = []
+        last_seg_end = 0
+        for chunk in chunks:
+            reference, seg_start, seg_end = self._gemini_reference_for_chunk(
+                gemini_segs, chunk, min_seg_idx=last_seg_end
+            )
+            chunk_refs.append(reference)
+            last_seg_end = seg_end
+
         results = [None] * len(chunks)
         total_input = total_output = total_thought = total_corrections = 0
 
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             future_map = {}
-            for idx, chunk in enumerate(chunks):
-                reference = self._gemini_reference_for_chunk(gemini_segs, chunk)
+            for idx, (chunk, reference) in enumerate(zip(chunks, chunk_refs)):
                 future_map[
                     executor.submit(self._refine_chunk, chunk, reference, model)
                 ] = idx
@@ -415,7 +441,7 @@ def process_single_whisper_gemini_job(
         logger.warning("Job missing shiur ID, skipping")
         return False
 
-    model = GEMINI_REFINEMENT_MODEL
+    model = settings.NEW_SHIUR_GEMINI_MODEL
     start_time_ts = datetime.datetime.now().isoformat()
 
     shiur_details = {}
@@ -442,7 +468,7 @@ def process_single_whisper_gemini_job(
         )
 
         vertex_client = build_vertex_client()
-        logger.info(f"Shiur {shiur_id}: Gemini audio transcription ({GEMINI_TRANSCRIPTION_MODEL}) …")
+        logger.info(f"Shiur {shiur_id}: Gemini audio transcription ({model}) …")
         details = get_shiur_info(int(shiur_id))
         gemini_data, _, _ = _run_transcription(
             vertex_client,

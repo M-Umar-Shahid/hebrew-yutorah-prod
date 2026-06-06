@@ -36,13 +36,14 @@ from utils.audio_processing import (
     check_file_size,
     cleanup_extracted_audio,
 )
+from core.config import settings
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
 VERTEX_PROJECT  = os.environ.get("VERTEX_AI_PROJECT_ID", "")
 VERTEX_CREDS    = os.environ.get("VERTEX_AI_CREDENTIALS_PATH", "")
 
-MODEL = "gemini-3-flash-preview"
+MODEL = settings.NEW_SHIUR_GEMINI_MODEL
 
 MODEL_PRICING = {
     "input":          0.50,   # $/M tokens

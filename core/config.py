@@ -17,9 +17,9 @@ class Settings(BaseSettings):
     VERTEX_AI_LOCATION: str = "us-central1"
     VERTEX_AI_CREDENTIALS_PATH: Optional[str] = None
 
-    OLD_SHIUR_MODEL: str
-    
-    NEW_SHIUR_MODEL: str
+    # Gemini models for transcription and refinement
+    OLD_SHIUR_GEMINI_MODEL: str = "gemini-3.1-flash-lite-preview"
+    NEW_SHIUR_GEMINI_MODEL: str = "gemini-3-flash-preview"
 
     ENVIORNMENT: str
 

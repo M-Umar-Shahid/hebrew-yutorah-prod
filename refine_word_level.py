@@ -20,7 +20,6 @@ from services.refinement_service import RefinementService, calculate_cost
 from refine_whisper_with_gemini import (
     WhisperGeminiRefiner,
     process_single_whisper_gemini_job,
-    GEMINI_REFINEMENT_MODEL,
 )
 import requests
 
@@ -235,9 +234,9 @@ def process_single_refinement_job(job: Dict, refiner: GeminiWordRefiner, summary
         logger.warning(f"Job is missing ID or transcription data, skipping")
         return False
     
-    model = settings.NEW_SHIUR_MODEL
+    model = settings.NEW_SHIUR_GEMINI_MODEL
     if not is_new:
-        model = settings.OLD_SHIUR_MODEL
+        model = settings.OLD_SHIUR_GEMINI_MODEL
 
     shiur_details = {}
     try:
@@ -491,17 +490,6 @@ def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSumm
 
         processed_count = 0
 
-        if whisper_gemini_jobs:
-            logger.error("whisper_gemini method requested but WhisperGeminiRefiner not initialized, falling back to direct")
-            with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
-                futures = [
-                    executor.submit(process_single_refinement_job, job, refiner, summary_gen, api)
-                    for job in whisper_gemini_jobs
-                ]
-                for future in as_completed(futures):
-                    if future.result():
-                        processed_count += 1
-
         if direct_jobs:
             logger.info(f"Processing {len(direct_jobs)} jobs with direct refinement")
             with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
@@ -512,6 +500,28 @@ def process_refinement_queue(refiner: GeminiWordRefiner, summary_gen: GeminiSumm
                 for future in as_completed(futures):
                     if future.result():
                         processed_count += 1
+
+        if whisper_gemini_jobs:
+            if whisper_gemini_refiner is None:
+                logger.error("whisper_gemini method requested but WhisperGeminiRefiner not initialized, falling back to direct")
+                with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
+                    futures = [
+                        executor.submit(process_single_refinement_job, job, refiner, summary_gen, api)
+                        for job in whisper_gemini_jobs
+                    ]
+                    for future in as_completed(futures):
+                        if future.result():
+                            processed_count += 1
+            else:
+                logger.info(f"Processing {len(whisper_gemini_jobs)} jobs with whisper_gemini refinement")
+                with ThreadPoolExecutor(max_workers=parallel_jobs) as executor:
+                    futures = [
+                        executor.submit(process_single_whisper_gemini_job, job, whisper_gemini_refiner, summary_gen, api)
+                        for job in whisper_gemini_jobs
+                    ]
+                    for future in as_completed(futures):
+                        if future.result():
+                            processed_count += 1
 
         return processed_count
     except Exception as e:
@@ -687,7 +697,7 @@ def main():
                     data = json.load(f)
                     
                 # Use provided model, or fallback to environment variables
-                model_to_use = args.model or settings.NEW_SHIUR_MODEL
+                model_to_use = args.model or settings.NEW_SHIUR_GEMINI_MODEL
                 logger.info(f"Local refinement: Using model {model_to_use}")
                 
                 result = refiner.refine_shiur_data(data, os.path.basename(file_path), model_to_use)
