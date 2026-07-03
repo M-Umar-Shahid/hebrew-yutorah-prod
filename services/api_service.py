@@ -18,6 +18,12 @@ def complete_shiur_with_transcription(audio_id, transcription_data):
     ShiurAPI().complete_shiur(audio_id, full_text)
 
 
+def upload_shiur_audio_file(audio_id, file_path):
+    logger.info(f"[{audio_id}] Uploading extracted audio to Transcoder service")
+    ShiurAPI().upload_shiur_file(audio_id, file_path)
+    logger.info(f"[{audio_id}] Audio file uploaded successfully")
+
+
 def complete_shiur_with_transcription_json(audio_id, transcription_data):
     payload = transcription_data.get('words', []) if isinstance(transcription_data, dict) else transcription_data
     if not isinstance(payload, list):

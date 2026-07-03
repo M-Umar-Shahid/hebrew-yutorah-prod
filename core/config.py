@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     # API Configuration
     X_AUTH_TOKEN: str
     BASE_API_URL: str = "https://transcription.yutorah.org"
+    TRANSCODER_BASE_URL: str = "https://uploader.yutorah.org"
 
     # Whisper Model Configuration
     WHISPER_MODEL: str = 'openai/whisper-large-v3-turbo'

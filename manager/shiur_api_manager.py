@@ -1,3 +1,4 @@
+import base64
 import json
 import requests
 from typing import Dict, List, Optional, Union
@@ -291,4 +292,24 @@ class ShiurAPI:
             if hasattr(e, 'response') and e.response is not None:
                 error_msg = f"HTTP {e.response.status_code} - {e.response.text[:500]} - {str(e)}"
             raise requests.RequestException(f"Failed to submit refined transcription: {error_msg}")
+
+    def upload_shiur_file(self, shiur_id: Union[str, int], file_path: str) -> None:
+        """Upload an audio file to the Transcoder service.
+
+        Endpoint: POST {transcoder_base_url}/Transcoder/UploadShiurFile?shiurId={shiurId}
+        Body: Base64-encoded file bytes as a JSON string.
+        """
+        url = f"{settings.TRANSCODER_BASE_URL.rstrip('/')}/Transcoder/UploadShiurFile"
+        with open(file_path, "rb") as f:
+            encoded = base64.b64encode(f.read()).decode("ascii")
+        try:
+            response = requests.post(
+                url,
+                headers=self.headers,
+                params={"shiurId": shiur_id},
+                data=json.dumps(encoded),
+            )
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise _api_error("upload_shiur_file", e)
 

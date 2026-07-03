@@ -18,7 +18,7 @@ from utils.logger import get_logger
 from core.config import Settings
 from manager.shiur_api_manager import ShiurAPI
 from services.db_service import get_incomplete_jobs, update_job_status, fetch_and_sync_shiurim_from_api, get_or_create_job_from_shiur
-from services.api_service import complete_shiur_with_transcription_json, update_shiur_api_status
+from services.api_service import complete_shiur_with_transcription_json, update_shiur_api_status, upload_shiur_audio_file
 from manager.shiur_api_manager import TranscriptionState
 from faster_whisper import WhisperModel
 from utils.audio_processing import (
@@ -306,6 +306,12 @@ def process_single_job(job_data):
             video_path = None
         update_job_status(job_id, 'downloaded')
         update_shiur_api_status(audio_id, TranscriptionState.FILE_DOWNLOADED)
+
+        if video_path:
+            try:
+                upload_shiur_audio_file(audio_id, audio_path)
+            except Exception as e:
+                logger.warning(f"[{audio_id}] Failed to upload extracted audio: {e}")
     except Exception as e:
         error_msg = f"Download failed: {e}"
         update_job_status(job_id, 'download_failed', error_message=error_msg)
